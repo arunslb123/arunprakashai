@@ -2,30 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Temperature from '../components/Temperature.astro';
-import Timeline from '../components/Timeline.astro';
 import { allPosts, isOld, shorten, slugOf, yearOf } from '../lib/posts';
 import { TOPICS, TOPIC_KEYS } from '../lib/topics';
 
 const posts = await allPosts();
 const topics = TOPIC_KEYS.map(key => ({ key, ...TOPICS[key], count: posts.filter(post => post.data.topic === key).length })).filter(topic => topic.count);
-// Every year from the first post to the latest, empty ones too, so a gap shows as a gap.
-const first = yearOf(posts.at(-1)!), last = yearOf(posts[0]);
-const years = Array.from({ length: last - first + 1 }, (_, i) => ({ year: first + i, posts: posts.filter(post => yearOf(post) === first + i) }));
-const sections = years.filter(({ posts }) => posts.length).reverse();
+// Newest first, like the posts themselves.
+const sections = [...new Set(posts.map(yearOf))].map(year => ({ year, posts: posts.filter(post => yearOf(post) === year) }));
 ---
 <Base image={`/covers/${slugOf(posts[0])}.png`}>
   <div class="wrap hero">
     <div class="intro">
       <h1>AI and machine learning, explained until it clicks</h1>
-      <p>Hands-on posts by Arun Prakash, from a first web crawler in {first} to building with language models. Every cover is a small diagram of the one idea to take away.</p>
+      <p>Hands-on posts by Arun Prakash, from a first web crawler in {yearOf(posts.at(-1)!)} to building with language models. Every cover is a small diagram of the one idea to take away.</p>
     </div>
     <Temperature />
-  </div>
-
-  <div class="wrap history">
-    <h2>{posts.length} posts since {first}</h2>
-    <p>Each square is a post, coloured by topic. Choose a year to jump to it.</p>
-    <Timeline years={years} />
   </div>
 
   <div class="wrap browse">
@@ -69,7 +60,6 @@ const sections = years.filter(({ posts }) => posts.length).reverse();
   const search = form.querySelector<HTMLInputElement>('#search')!;
   const cards = [...document.querySelectorAll<HTMLElement>('.posts .card')];
   const years = [...document.querySelectorAll<HTMLElement>('.year')];
-  const squares = new Map([...document.querySelectorAll<HTMLElement>('.timeline i')].map(square => [square.dataset.id, square]));
   const none = document.querySelector<HTMLElement>('.none')!, status = form.querySelector('.status')!;
 
   /** Shows the posts that match. Only a change the reader makes is written to the address. */
@@ -80,17 +70,12 @@ const sections = years.filter(({ posts }) => posts.length).reverse();
     for (const card of cards) {
       const match = (!topic || card.dataset.topic === topic) && words.every(word => card.dataset.text!.includes(word));
       card.hidden = !match;
-      squares.get(card.dataset.id)!.classList.toggle('off', !match);
       if (match) count++;
     }
     for (const year of years) {
-      const left = year.querySelectorAll('.card:not([hidden])').length, name = left === 1 ? '1 post' : `${left} posts`;
+      const left = year.querySelectorAll('.card:not([hidden])').length;
       year.hidden = !left;
-      year.querySelector('h2 span')!.textContent = name;
-      const link = document.querySelector(`.timeline [data-year="${year.id}"]`)!;
-      link.setAttribute('aria-label', `${year.id.slice(1)}, ${name}`);
-      if (left) link.setAttribute('href', `#${year.id}`);
-      else link.removeAttribute('href');
+      year.querySelector('h2 span')!.textContent = left === 1 ? '1 post' : `${left} posts`;
     }
     const filtered = Boolean(topic || words.length);
     document.querySelector('.posts')!.classList.toggle('filtered', filtered);
@@ -115,12 +100,7 @@ const sections = years.filter(({ posts }) => posts.length).reverse();
   form.addEventListener('input', () => show());
   form.addEventListener('submit', event => event.preventDefault());
   none.querySelector('button')!.addEventListener('click', () => { form.reset(); search.value = ''; show(); search.focus(); });
-  if (location.search) {
-    fromAddress();
-    // Filtering moved the year this link points to. When a reader comes back, the browser restores the place itself.
-    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-    if (location.hash && visit?.type !== 'back_forward') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-  }
+  if (location.search) fromAddress();
 </script>
 
 <style>
@@ -145,13 +125,9 @@ const sections = years.filter(({ posts }) => posts.length).reverse();
   input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
   .status { margin-top: 0.9rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
-  /* the topic list doubles as the key to the timeline */
+  /* the colour each topic has on its covers */
   fieldset b { display: flex; align-items: baseline; gap: 0.5rem; }
   b[style]::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--topic); }
-
-  .history { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-  .history h2 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); margin-bottom: 1.5rem; }
-  .history p { margin: -0.75rem 0 1.5rem; color: var(--ink-soft); }
 
   .year:not([hidden]) ~ .year { margin-top: clamp(3rem, 5vw, 4.5rem); }
   .year[hidden] { display: none; }

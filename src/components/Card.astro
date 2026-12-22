@@ -8,7 +8,7 @@ interface Props { post: Post; inYear?: boolean; eager?: boolean; class?: string 
 const { post, inYear = false, eager = false, class: className } = Astro.props;
 const { title, date, topic, cover, tags, description } = post.data;
 ---
-<article class:list={['card', className]} data-id={post.id} data-topic={topic} data-text={searchable([title, description, cover.idea, TOPICS[topic].name, yearOf(post), ...tags].join(' '))}>
+<article class:list={['card', className]} data-topic={topic} data-text={searchable([title, description, cover.idea, TOPICS[topic].name, yearOf(post), ...tags].join(' '))}>
   <div class="card-cover">
     <img src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>
