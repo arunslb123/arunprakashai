@@ -4,7 +4,7 @@ description: "Mean, percentiles, variance, standard deviation, covariance and Pe
 date: 2017-02-04T10:00:00Z
 topic: data
 cover:
-  idea: "Same mean, very different spread"
+  idea: "See the middle and the spread"
   motif: boxes
 tags: ["Data Science","Data Visualization","Probability & Statistics","Python","NumPy","iris","standard deviation","covariance"]
 note: "In current seaborn, sns.boxplot needs x= and y= in front of the two column names. The Basemap import is not used and can be left out."

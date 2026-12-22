@@ -5,7 +5,7 @@ date: 2019-04-26T22:18:00Z
 topic: ml
 cover:
   idea: "A third neuron closes the shape"
-  motif: network
+  motif: hidden
 tags: ["Deep Learning", "PyTorch", "hidden layer", "decision boundary", "make_circles", "scikit-learn"]
 ---
 

@@ -7,6 +7,7 @@ cover:
   idea: "University lectures, free to watch"
   motif: talk
 tags: ["Data Science","Machine Learning","deep learning","NLP","reinforcement learning","MOOC"]
+note: "The links were collected between 2016 and June 2020, so some may no longer work."
 ---
 
 ## List of Free Machine Learning MOOCS \[Updated: June 13 2020\]

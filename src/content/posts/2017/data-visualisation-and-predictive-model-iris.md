@@ -4,7 +4,7 @@ description: "Box, swarm, density and pair plots of the iris data, then five sci
 date: 2017-03-04T14:47:00Z
 topic: ml
 cover:
-  idea: "28 of 30 flowers named correctly"
+  idea: "2 of 30 flowers named wrongly"
   motif: boundary
 tags: ["Data Science", "Data Visualization", "Machine Learning", "Projects", "iris", "scikit-learn", "Seaborn", "SVM"]
 note: "In today's scikit-learn, KFold with random_state but without shuffle=True raises an error. The Basemap import is never used and can be left out. iris.csv was not included with the post."

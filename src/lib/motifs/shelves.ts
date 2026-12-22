@@ -38,8 +38,8 @@ const checklist: Motif = ({ tint, rand }) => {
   return { art, lead: [[right ? 1015 : 185, 69 + (hot + 0.5) * step]], edge: 71 + (hot + 1) * step };
 };
 
-const ladder: Motif = ({ line, tint, rand }) => {
-  const count = whole(rand, 5, 7), hot = whole(rand, 2, count - 2), w = 920 / count, first = between(rand, 55, 95), bend = between(rand, 0.8, 1.35);
+const ladder: Motif = ({ line, tint, rand, count: steps }) => {
+  const drawn = whole(rand, 5, 7), count = steps ?? drawn, hot = whole(rand, 2, count - 2), w = 920 / count, first = between(rand, 55, 95), bend = between(rand, 0.8, 1.35);
   const top = (i: number) => 455 - first - (265 - first) * (i / (count - 1)) ** bend;
   const x = (i: number) => 140 + i * w, fx = x(count - 1) + w * 0.42;
   const art =

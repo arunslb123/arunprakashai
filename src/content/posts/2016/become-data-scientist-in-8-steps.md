@@ -6,6 +6,7 @@ topic: reading
 cover:
   idea: "Learn data science step by step"
   motif: ladder
+  count: 8
 tags: ["Data Science","DataCamp","infographic","career"]
 note: "This post showed an infographic by DataCamp that is no longer on their site. The last link opens the copy kept by the Internet Archive."
 ---

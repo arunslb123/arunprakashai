@@ -4,7 +4,7 @@ description: "A two-layer network for the diabetes data in PyTorch 0.4, built st
 date: 2018-05-05T12:22:00Z
 topic: ml
 cover:
-  idea: "Eight measurements in, one answer out"
+  idea: "Measurements in, a diagnosis out"
   motif: network
 tags: ["Deep Learning","PyTorch","Pytorch0.4","diabetes data","DataLoader","binary classification"]
 note: "The 0.77 accuracy was measured on rows the model had also trained on, because RandomSampler ignores the row numbers it is given; SubsetRandomSampler uses them. diabetes.csv was not included with the post."

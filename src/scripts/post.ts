@@ -29,7 +29,7 @@ for (const box of document.querySelectorAll<HTMLElement>('.code')) {
   const pre = box.querySelector<HTMLElement>('pre')!, button = document.createElement('button');
   button.className = 'copy';
   button.type = 'button';
-  const label = (text: string) => { button.innerHTML = COPY; button.append(text); };
+  const label = (text: string) => { button.innerHTML = COPY; button.append(text); button.classList.toggle('idle', text === 'Copy'); };
   label('Copy');
   button.addEventListener('click', async () => {
     try {

@@ -4,7 +4,7 @@ description: "Frequent item sets from ten shopping baskets at 30% minimum suppor
 date: 2016-11-30T22:44:00Z
 topic: data
 cover:
-  idea: "Every headset buyer took a tablet"
+  idea: "What else goes in the basket?"
   motif: basket
 tags: ["Computer Science", "association rules", "Apriori", "arules", "R"]
 ---

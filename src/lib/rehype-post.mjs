@@ -4,7 +4,7 @@ const classes = node => [].concat(node.properties?.className ?? node.properties?
 const has = (node, name) => node.type === 'element' && classes(node).includes(name);
 const wrap = (className, children, extra = {}) => ({ type: 'element', tagName: 'div', properties: { className: [className], ...extra }, children });
 
-const LANGUAGES = { python: 'Python', bash: 'Terminal', sh: 'Terminal', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', yaml: 'YAML', html: 'HTML', css: 'CSS', sql: 'SQL' };
+const LANGUAGES = { python: 'Python', bash: 'Terminal', sh: 'Terminal', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', yaml: 'YAML', html: 'HTML', css: 'CSS', sql: 'SQL', r: 'R', java: 'Java' };
 /** Code longer than this starts folded. */
 const LONG = 20;
 
@@ -39,8 +39,37 @@ const textOf = node => node.value ?? (node.children ?? []).map(textOf).join('');
 /** The id Quarto gave a heading, so links shared before the move to Astro still land on the right section. */
 const oldId = text => text.toLowerCase().replace(/[^\p{L}\p{N}_\-.\s]/gu, '').trim().replace(/\s+/g, '-').replace(/^[^\p{L}]+/u, '');
 const newId = text => text.toLowerCase().replace(/[^\p{L}\p{N}_\-\s]/gu, '').trim().replace(/\s/g, '-');
-/** Output that lines up in columns, such as df.info(), must not wrap. */
-const inColumns = text => text.split('\n').filter(line => /\S {3,}\S/.test(line)).length > 2;
+/** Output that lines up in columns, such as df.info() or an array, must not wrap. Long sentences must. */
+function inColumns(text) {
+  const lines = text.split('\n').filter(line => line.trim()), count = test => lines.filter(line => test.test(line)).length;
+  if (count(/^\d+ {2,}\S+( \S+){12,}/)) return false; // a numbered row that holds a whole message
+  if (count(/\S {3,}\S/) > 2) return true;
+  if (lines.length < 2 || lines.some(line => line.length > 120)) return false;
+  return count(/^\s+\S|\S {3,}\S|^-{20,}$|\[=+>?\.*\]/) > 0 || count(/\S {2,}\S/) > 1;
+}
+
+const NUMBER = /^([-+(]?[$£€]?[\d.,]*\d[\d.,]*(e[-+]?\d+)?[%)]?|[-+]?inf|nan|nat|none|\.{3}|…|)$/i;
+/** Marks the columns that hold only numbers, so those line up on the right and words on the left. */
+function markNumbers(table) {
+  const rows = [];
+  visit(table, 'element', node => { if (node.tagName === 'tr') rows.push(node.children.filter(cell => /^t[hd]$/.test(cell.tagName)).reverse()); });
+  if (rows.some(row => row.some(cell => cell.properties.colSpan > 1))) return;
+  // Columns are counted from the right, because row labels can span several rows on the left.
+  const body = rows.filter(row => row.some(cell => cell.tagName === 'td')), values = column => body.map(row => row[column]).filter(Boolean).map(cell => textOf(cell).trim());
+  for (let column = 0; column < Math.max(0, ...rows.map(row => row.length)); column++) {
+    const all = values(column);
+    if (!all.some(value => /\d/.test(value)) || !all.every(value => NUMBER.test(value))) continue;
+    for (const row of rows) if (row[column]) row[column].properties.className = [...classes(row[column]).filter(Boolean), 'num'];
+  }
+}
+
+/** A web address shown as text: undoes the typographic dash and lets the line break at its parts, not inside a word. */
+function address(link) {
+  visit(link, 'text', text => { text.value = text.value.replace(/—/g, '--'); });
+  if (link.children.length !== 1 || link.children[0].type !== 'text') return;
+  const parts = link.children[0].value.split(/(?<=[_?&=]|(?<![:/])\/)(?=.)|(?<=\w)(?=\.\w)/);
+  link.children = parts.flatMap((value, i) => [...(i ? [{ type: 'element', tagName: 'wbr', properties: {}, children: [] }] : []), { type: 'text', value }]);
+}
 
 /** Tidies a post: marks saved output, keeps wide tables scrollable and loads outside images late. */
 export function rehypePost() {
@@ -65,9 +94,11 @@ export function rehypePost() {
         // A table of short values, such as df.head(), stays compact with one line per row.
         let short = true;
         visit(node, 'element', cell => { if (/^t[hd]$/.test(cell.tagName) && textOf(cell).length > 60) short = false; });
+        if (short) markNumbers(node);
         parent.children[index] = wrap(short && node.children.length ? 'table data' : 'table', [node], { tabIndex: 0, role: 'region', ariaLabel: 'Table' });
         return SKIP;
       }
+      if (node.tagName === 'a' && /^https?:\/\//.test(textOf(node))) { address(node); return SKIP; }
       if (/^h[2-6]$/.test(node.tagName)) {
         const text = textOf(node), old = oldId(text);
         if (old && old !== newId(text)) node.children.unshift({ type: 'element', tagName: 'span', properties: { id: old }, children: [] });

@@ -4,7 +4,7 @@ description: "Matplotlib from a first line to subplots, line styles, markers and
 date: 2017-07-12T14:39:00Z
 topic: data
 cover:
-  idea: "One table, grouped or stacked bars"
+  idea: "Draw a table as bars"
   motif: bars
 tags: ["Data Visualization", "Python", "matplotlib", "pandas", "Seaborn", "bar chart"]
 note: "examples/spx.csv is not included here: it is in the GitHub repository of the book Python for Data Analysis (wesm/pydata-book). seaborn has since deprecated distplot: use histplot or displot."

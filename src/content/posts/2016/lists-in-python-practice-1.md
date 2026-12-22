@@ -1,6 +1,6 @@
 ---
 title: "Lists in Python - Practice 1"
-description: "First exercises with Python lists, using a few cricketers' names: reading items by index, negative indexes, slices, changing and deleting values, and checking whether a value is in the list."
+description: "First exercises with Python lists, using a few cricketers’ names: reading items by index, negative indexes, slices, changing and deleting values, and checking whether a value is in the list."
 date: 2016-12-20T22:42:00Z
 topic: python
 cover:

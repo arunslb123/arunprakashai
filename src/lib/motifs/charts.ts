@@ -33,24 +33,17 @@ const scatter: Motif = ({ line, tint, rand }) => {
     return out;
   };
   const around = (cx: number, cy: number, size: number) => (): Point => { const a = rand() * 6.283, d = Math.sqrt(rand()) * size; return [cx + Math.cos(a) * d * 1.25, cy + Math.sin(a) * d]; };
-  if (rand() < 0.55) {
-    const hot = whole(rand, 0, 2), high = rand() < 0.5, R = 112;
-    const spots = range(3).map((i): Point => [290 + i * 310 + between(rand, -25, 25), (i % 2 === 0) === high ? between(rand, 178, 200) : between(rand, 300, 325)]);
-    const [hx, hy] = spots[hot];
-    const art = axes(line) + dot(hx, hy, R, YELLOW) + spots.map(([x, y], i) => i === hot
-      ? throwPoints(9, around(x, y, 78), (a, b) => Math.hypot(a - hx, b - hy) < R - 26 && Math.hypot(a - hx, b - hy - R + 22) > 34, WHITE)
-      : throwPoints(whole(rand, 12, 15), around(x, y, 112), (a, b) => Math.hypot(a - hx, b - hy) > R + 28 && Math.abs(a - hx) > 30, i === (hot + 1) % 3 ? tint : WHITE)).join('');
-    return { art, lead: [[hx, hy + R - 20]], edge: hy + R };
-  }
-  const up = rand() < 0.5, hx = up ? between(rand, 780, 960) : between(rand, 240, 420), hy = between(rand, 325, 365), R = 48;
-  const slope = (): Point => { const t = rand(); return [150 + t * 916, (up ? 385 - t * 270 : 115 + t * 270) + between(rand, -62, 62)]; };
-  const art = axes(line) + throwPoints(44, slope, (a, b) => Math.hypot(a - hx, b - hy) > 112 && (Math.abs(a - hx) > 34 || b < hy), WHITE).replace(/#FFFFFF/g, () => (rand() < 0.35 ? tint : WHITE)) + dot(hx, hy, R, YELLOW);
-  return { art, lead: [[hx, hy + 12]], edge: hy + R };
+  const R = 112, spots: Point[] = [[270, 310], [690, 215], [900, 165]], [[hx, hy]] = spots;
+  const art = axes(line) + dot(hx, hy, R, YELLOW) + spots.map(([x, y], i) => i === 0
+    ? throwPoints(9, around(x, y, 78), (a, b) => Math.hypot(a - hx, b - hy) < R - 26 && Math.hypot(a - hx, b - hy - R + 22) > 34, WHITE)
+    : throwPoints(14, around(x, y, 112), (a, b) => Math.hypot(a - hx, b - hy) > R + 28, i === 1 ? tint : WHITE)).join('');
+  return { art, lead: [[hx, hy + R - 20]], edge: hy + R };
 };
 
 /** Least squares: the yellow square is the largest gap, squared. */
 const fit: Motif = ({ line, tint, rand }) => {
-  const up = rand() < 0.5, hot = whole(rand, 4, 6), side = between(rand, 112, 128), X = (x: number) => (up ? x : 1200 - x);
+  rand(); // not used, but without it every later number, and so the drawing, would change
+  const hot = whole(rand, 4, 6), side = between(rand, 112, 128);
   const from = between(rand, 385, 405), to = between(rand, 110, 140), at = (x: number) => from + ((x - 130) / 940) * (to - from);
   let above = rand() < 0.5;
   const points = range(9).map(i => {
@@ -59,9 +52,9 @@ const fit: Motif = ({ line, tint, rand }) => {
     return { x, over, y: i === hot ? at(x) + side : Math.min(425, Math.max(82, at(x) + between(rand, 32, 92) * (over ? -1 : 1))) };
   });
   const { x, y } = points[hot];
-  const art = axes(line) + box(up ? x : X(x) - side, y - side, side, side, YELLOW) + poly([[X(130), at(130)], [X(1070), at(1070)]], line, 9) +
-    points.map((p, i) => (i === hot ? '' : poly([[X(p.x), at(p.x)], [X(p.x), p.y]], line, 5)) + dot(X(p.x), p.y, 17, p.over ? tint : WHITE)).join('');
-  return { art, lead: [[X(x + side * 0.6), y - 24]], edge: y };
+  const art = axes(line) + box(x, y - side, side, side, YELLOW) + poly([[130, at(130)], [1070, at(1070)]], line, 9) +
+    points.map((p, i) => (i === hot ? '' : poly([[p.x, at(p.x)], [p.x, p.y]], line, 5)) + dot(p.x, p.y, 17, p.over ? tint : WHITE)).join('');
+  return { art, lead: [[x + side * 0.6, y - 24]], edge: y };
 };
 
 const histogram: Motif = ({ line, tint, rand }) => {

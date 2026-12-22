@@ -272,5 +272,3 @@ print len(amazon)
 for page in amazon:
     save_as_pdf(page)
 ```
-
-[This code on GitHub](https://gist.github.com/arunslb123/f87b7a9ac9bd6213f1cd)

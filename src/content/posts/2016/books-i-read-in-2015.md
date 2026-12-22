@@ -113,6 +113,8 @@ Maybe this year (2016), I should explore a few more genres. Also, I'm planning t
 
 ---
 
+The same books on Goodreads:
+
 - [Lean In for Graduates](https://www.goodreads.com/book/show/20587901-lean-in-for-graduates)
 - [The Presentation Secrets of Steve Jobs](https://www.goodreads.com/book/show/6908348-the-presentation-secrets-of-steve-jobs)
 - [Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability](https://www.goodreads.com/book/show/18197267-don-t-make-me-think-revisited)

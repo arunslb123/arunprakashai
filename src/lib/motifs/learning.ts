@@ -5,18 +5,23 @@ const at = (x: number, y: number, turn: number, art: string) => `<g transform="t
 const diamond = (x: number, y: number, r: number, fill: string) => path(`M${n(x - r * 1.25)} ${n(y)}L${n(x)} ${n(y - r)}L${n(x + r * 1.25)} ${n(y)}L${n(x)} ${n(y + r)}Z`, INK, 4, fill);
 const cross = (x: number, y: number, r: number, stroke: string) => path(`M${n(x - r)} ${n(y - r)}L${n(x + r)} ${n(y + r)}M${n(x + r)} ${n(y - r)}L${n(x - r)} ${n(y + r)}`, stroke, 7);
 
+const place = (sizes: number[]) => sizes.map((size, c) => range(size).map((i): Point => [160 + (c * 880) / (sizes.length - 1), 260 + (i - (size - 1) / 2) * 105]));
 /** Columns of nodes, at most four in each. */
 const layers = (rand: () => number): Point[][] => {
   const sizes = [whole(rand, 2, 3), 4, whole(rand, 3, 4), ...(rand() < 0.5 ? [whole(rand, 3, 4)] : []), whole(rand, 1, 2)];
-  return sizes.map((size, c) => range(size).map((i): Point => [160 + (c * 880) / (sizes.length - 1), 260 + (i - (size - 1) / 2) * 105]));
+  return place(sizes);
 };
 
-const network: Motif = ({ line, tint, rand }) => {
-  const cols = layers(rand), hot = whole(rand, 1, cols.length - 1), [hx, hy] = cols[hot][cols[hot].length - 1];
+/** Every node joined to the next column. The last node of column `hot` is the yellow one. */
+const joined = (cols: Point[][], hot: number, line: string, tint: string) => {
+  const [hx, hy] = cols[hot][cols[hot].length - 1];
   const joins = (thick: boolean) => cols.slice(1).map(col => col.map(b => (b[0] === hx && b[1] === hy) === thick ? cols[cols.indexOf(col) - 1].map(a => poly([a, b], line, thick ? 9 : 3)).join('') : '').join('')).join('');
   const art = joins(false) + joins(true) + cols.map((col, c) => col.map(([x, y]) => dot(x, y, 44, x === hx && y === hy ? YELLOW : c % 2 ? tint : WHITE)).join('')).join('');
-  return { art, lead: [[hx, hy + 14]], edge: hy + 44 };
+  return { art, lead: [[hx, hy + 14]] as Point[], edge: hy + 44 };
 };
+const network: Motif = ({ line, tint, rand }) => { const cols = layers(rand); return joined(cols, whole(rand, 1, cols.length - 1), line, tint); };
+/** Two inputs, three hidden neurons, one output. */
+const hidden: Motif = ({ line, tint }) => joined(place([2, 3, 1]), 1, line, tint);
 
 /** Nodes that are switched off lose their joins and get a cross. */
 const dropout: Motif = ({ line, tint, rand }) => {
@@ -196,4 +201,4 @@ const gene: Motif = ({ line, tint, rand }) => {
   return { art, lead: [[hx, 300]], edge: Math.max(wave(hx, 1), wave(hx, -1)) + 17 };
 };
 
-export const learning = { network, dropout, folds, search, tree, boost, descent, boundary, tensor, pixels, dials, pipeline, bag, gene } satisfies Record<string, Motif>;
+export const learning = { network, hidden, dropout, folds, search, tree, boost, descent, boundary, tensor, pixels, dials, pipeline, bag, gene } satisfies Record<string, Motif>;

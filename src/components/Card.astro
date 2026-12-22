@@ -1,5 +1,5 @@
 ---
-import { dayAndMonth, shortDate, slugOf, urlOf, yearOf, type Post } from '../lib/posts';
+import { dayAndMonth, keepDash, shortDate, slugOf, urlOf, yearOf, type Post } from '../lib/posts';
 import { searchable } from '../lib/search';
 import { TOPICS } from '../lib/topics';
 
@@ -12,7 +12,7 @@ const { title, date, topic, cover, tags, description } = post.data;
   <div class="card-cover">
     <img src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>
-  <h3><a href={urlOf(post)}>{title}</a></h3>
+  <h3><a href={urlOf(post)}>{keepDash(title)}</a></h3>
   <slot />
   <p class="card-meta"><span>{TOPICS[topic].name}</span><time datetime={date.toISOString().slice(0, 10)}>{(inYear ? dayAndMonth : shortDate)(date)}</time></p>
 </article>

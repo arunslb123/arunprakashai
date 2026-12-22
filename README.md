@@ -31,7 +31,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
 | `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of each file in `src/lib/motifs/`. |
 | `cover.ground` | Optional. `deep` or `light` background. |
-| `cover.count` | Optional, for the `episodes` drawing only. The number of tiles, from 14 to 140. |
+| `cover.count` | Optional. The number of tiles in the `episodes` drawing (14 to 140) or of steps in the `ladder` drawing (5 to 8). |
 | `note` | Optional. A message above the post, for example when its code no longer runs. |
 | `tags` | Optional. Extra words for the homepage search. |
 | `draft` | Optional. `true` keeps the post out of the published site. It still shows in `npm run dev`. |

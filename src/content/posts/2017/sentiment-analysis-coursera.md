@@ -1,6 +1,6 @@
 ---
 title: "Sentiment Analysis: Coursera"
-description: "Amazon phone reviews sorted into positive and negative with logistic regression. Word counts give an AUC of 0.897, tf-idf 0.890, and adding word pairs 0.911, enough to tell \"not an issue\" from \"an issue\"."
+description: "Amazon phone reviews sorted into positive and negative with logistic regression. Word counts give an AUC of 0.897, tf-idf 0.890, and adding word pairs 0.911, enough to tell “not an issue” from “an issue”."
 date: 2017-08-30T12:55:00Z
 topic: ml
 cover:
