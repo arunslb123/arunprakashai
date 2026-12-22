@@ -1,17 +1,18 @@
 ---
-import { shortDate, slugOf, urlOf, type Post } from '../lib/posts';
+import { dayAndMonth, shortDate, slugOf, urlOf, yearOf, type Post } from '../lib/posts';
 import { searchable } from '../lib/search';
 import { TOPICS } from '../lib/topics';
 
-interface Props { post: Post; level?: 'h2' | 'h3'; eager?: boolean; class?: string }
-const { post, level: Heading = 'h3', eager = false, class: className } = Astro.props;
+/** `inYear`: the card sits under its year, so the date leaves the year out. */
+interface Props { post: Post; inYear?: boolean; eager?: boolean; class?: string }
+const { post, inYear = false, eager = false, class: className } = Astro.props;
 const { title, date, topic, cover, tags, description } = post.data;
 ---
-<article class:list={['card', className]} data-topic={topic} data-text={searchable([title, description, cover.idea, TOPICS[topic].name, ...tags].join(' '))}>
+<article class:list={['card', className]} data-id={post.id} data-topic={topic} data-text={searchable([title, description, cover.idea, TOPICS[topic].name, yearOf(post), ...tags].join(' '))}>
   <div class="card-cover">
     <img src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>
-  <Heading><a href={urlOf(post)}>{title}</a></Heading>
+  <h3><a href={urlOf(post)}>{title}</a></h3>
   <slot />
-  <p class="card-meta"><span>{TOPICS[topic].name}</span><time datetime={date.toISOString().slice(0, 10)}>{shortDate(date)}</time></p>
+  <p class="card-meta"><span>{TOPICS[topic].name}</span><time datetime={date.toISOString().slice(0, 10)}>{(inYear ? dayAndMonth : shortDate)(date)}</time></p>
 </article>

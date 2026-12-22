@@ -1,0 +1,37 @@
+---
+import { type Post } from '../lib/posts';
+import { TOPICS } from '../lib/topics';
+
+interface Props { years: { year: number; posts: Post[] }[] }
+const { years } = Astro.props;
+---
+<nav class="timeline" aria-label="Posts by year">
+  <ol>
+    {years.map(({ year, posts }) => (
+      <li>
+        {posts.length ? (
+          <a href={`#y${year}`} data-year={`y${year}`} aria-label={`${year}, ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}>
+            <span class="stack">{posts.toReversed().map(post => <i data-id={post.id} style={`--topic:${TOPICS[post.data.topic].deep}`} />)}</span>
+            <b>{year}</b>
+          </a>
+        ) : <b class="empty">{year}</b>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .timeline { --size: 0.875rem; --space: 0.1875rem; --across: 5; }
+  ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; list-style: none; margin: 0; padding: 0; border-bottom: 2px solid var(--ink); }
+  a { display: block; text-decoration: none; }
+  /* oldest post at the bottom left, newest at the top */
+  .stack { display: grid; grid-template-columns: repeat(var(--across), var(--size)); gap: var(--space); transform: scaleY(-1); }
+  i { width: var(--size); height: var(--size); background: var(--topic); }
+  i.off { background: var(--rule); }
+  b { display: block; padding: 0.55rem 0 0.45rem; font: 600 1.1875rem/1 var(--display); font-variant-numeric: tabular-nums; }
+  .empty { color: var(--ink-soft); font-weight: 400; }
+  a[href]:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+  @media (max-width: 68rem) { .timeline { --size: 0.6875rem; --space: 0.125rem; } b { font-size: 1rem; } }
+  @media (max-width: 52rem) { .timeline { --across: 4; } }
+  @media (max-width: 38rem) { .timeline { --size: 0.4375rem; --space: 1px; --across: 3; } b { font-size: 0.6875rem; letter-spacing: -0.02em; } }
+</style>

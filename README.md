@@ -4,7 +4,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 
 ## Write a post
 
-1. Add a file at `src/content/posts/<folder>/<file>.md`. It is published at `/posts/<folder>/<file>.html`.
+1. Add a file at `src/content/posts/<folder>/<file>.md`. It is published at `/posts/<folder>/<file>.html`. The folder can be the year, such as `2026`, or a name of its own.
 2. Start it with these settings:
 
    ```yaml
@@ -26,9 +26,10 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 
 | Setting | What it does |
 | --- | --- |
-| `topic` | `tools`, `api`, `models`, `podcasts` or `applied`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
+| `date` | Also places the post on the homepage timeline. Posts from the same day keep their order if you add a time: `2026-12-22T09:30:00Z`. |
+| `topic` | `tools`, `api`, `models`, `podcasts`, `applied`, `ml`, `data`, `python` or `reading`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
-| `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of `src/lib/motifs.ts`. |
+| `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of each file in `src/lib/motifs/`. |
 | `cover.ground` | Optional. `deep` or `light` background. |
 | `cover.count` | Optional, for the `episodes` drawing only. The number of tiles, from 14 to 140. |
 | `note` | Optional. A message above the post, for example when its code no longer runs. |
@@ -42,6 +43,10 @@ Covers are drawn when the site is built. There are no image files to make.
 Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. Pictures in text cells can be files saved beside the notebook. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
 
 **Check the outputs for API keys and private paths before you push. This repository is public.**
+
+## The old blog
+
+The 85 posts from 2014 to 2019 in the year folders came from My Academic Journal, an earlier blog on Blogger. They keep their text, code, results and dates. Their pages say where they first appeared, and the RSS feed leaves them out, so subscribers are not sent ten-year-old posts. That is decided by date; see `OLD_BLOG` in `src/lib/site.ts`.
 
 ## Commands
 

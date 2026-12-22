@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import sharp from 'sharp';
-import { outline } from '../../lib/cover';
+import { outline } from '../../lib/outline';
 import { INK } from '../../lib/motifs';
 import { SITE } from '../../lib/site';
 

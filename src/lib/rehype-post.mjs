@@ -62,7 +62,10 @@ export function rehypePost() {
     if (top) visit(tree, 'element', node => { if (/^h[1-5]$/.test(node.tagName)) node.tagName = `h${+node.tagName[1] + 1}`; });
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName === 'table' && !(parent.type === 'element' && has(parent, 'table'))) {
-        parent.children[index] = wrap('table', [node], { tabIndex: 0, role: 'region', ariaLabel: 'Table' });
+        // A table of short values, such as df.head(), stays compact with one line per row.
+        let short = true;
+        visit(node, 'element', cell => { if (/^t[hd]$/.test(cell.tagName) && textOf(cell).length > 60) short = false; });
+        parent.children[index] = wrap(short && node.children.length ? 'table data' : 'table', [node], { tabIndex: 0, role: 'region', ariaLabel: 'Table' });
         return SKIP;
       }
       if (/^h[2-6]$/.test(node.tagName)) {
