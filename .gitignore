@@ -1,6 +1,8 @@
 .DS_Store
-.quarto/
-.ipynb_checkpoints/
+.astro/
 .env
+.ipynb_checkpoints/
+.quarto/
+dist/
 node_modules/
-* [0-9].*
+public/notebook-images/

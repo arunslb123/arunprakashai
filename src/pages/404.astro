@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" noindex>
+  <div class="wrap lost">
+    <h1>There is no page at this address</h1>
+    <p>The link may be mistyped or out of date. <a href="/">Browse all posts</a> to find what you were looking for.</p>
+  </div>
+</Base>
+<style>
+  .lost { padding-block: clamp(2rem, 8vw, 7rem); }
+  h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 0.98; letter-spacing: -0.03em; max-width: 16ch; }
+  p { margin-top: 1.5rem; font-size: 1.1875rem; max-width: 34rem; }
+</style>

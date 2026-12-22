@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Temperature from '../components/Temperature.astro';
+import Timeline from '../components/Timeline.astro';
+import { allPosts, isOld, shorten, slugOf, yearOf } from '../lib/posts';
+import { TOPICS, TOPIC_KEYS } from '../lib/topics';
+
+const posts = await allPosts();
+const topics = TOPIC_KEYS.map(key => ({ key, ...TOPICS[key], count: posts.filter(post => post.data.topic === key).length })).filter(topic => topic.count);
+// Every year from the first post to the latest, empty ones too, so a gap shows as a gap.
+const first = yearOf(posts.at(-1)!), last = yearOf(posts[0]);
+const years = Array.from({ length: last - first + 1 }, (_, i) => ({ year: first + i, posts: posts.filter(post => yearOf(post) === first + i) }));
+const sections = years.filter(({ posts }) => posts.length).reverse();
+---
+<Base image={`/covers/${slugOf(posts[0])}.png`}>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>AI and machine learning, explained until it clicks</h1>
+      <p>Hands-on posts by Arun Prakash, from a first web crawler in {first} to building with language models. Every cover is a small diagram of the one idea to take away.</p>
+    </div>
+    <Temperature />
+  </div>
+
+  <div class="wrap history">
+    <h2>{posts.length} posts since {first}</h2>
+    <p>Each square is a post, coloured by topic. Choose a year to jump to it.</p>
+    <Timeline years={years} />
+  </div>
+
+  <div class="wrap browse">
+    <form class="find" role="search">
+      <div class="field">
+        <label for="search">Find a post</label>
+        <input id="search" type="search" autocomplete="off" />
+      </div>
+      <fieldset>
+        <legend>Topic</legend>
+        <label><input type="radio" name="topic" value="" checked /><span><b>All posts</b> <i>{posts.length}</i></span></label>
+        {topics.map(topic => (
+          <label><input type="radio" name="topic" value={topic.key} /><span><b style={`--topic:${topic.deep}`}>{topic.name}</b> <i>{topic.count}</i></span></label>
+        ))}
+      </fieldset>
+      <p class="status" role="status"></p>
+    </form>
+
+    <div class="posts">
+      {sections.map(({ year, posts }, s) => (
+        <section id={`y${year}`} class:list={['year', { newest: s === 0, many: s === 0 && posts.length > 2, old: isOld(posts[0]) }]} style={s === 0 ? `--columns:${Math.min(posts.length, 3)}` : undefined}>
+          <h2>{year} <span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span></h2>
+          <div class="cards">
+            {posts.map((post, i) => (
+              <Card post={post} inYear eager={s === 0}>
+                {s === 0 && i < 2 && <p class="summary">{shorten(post.data.description)}</p>}
+              </Card>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="none" hidden>No posts match. <button type="button">Show all posts</button></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { searchable } from '../lib/search';
+
+  const form = document.querySelector<HTMLFormElement>('.find')!;
+  const search = form.querySelector<HTMLInputElement>('#search')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.posts .card')];
+  const years = [...document.querySelectorAll<HTMLElement>('.year')];
+  const squares = new Map([...document.querySelectorAll<HTMLElement>('.timeline i')].map(square => [square.dataset.id, square]));
+  const none = document.querySelector<HTMLElement>('.none')!, status = form.querySelector('.status')!;
+
+  /** Shows the posts that match. Only a change the reader makes is written to the address. */
+  const show = (keepAddress = false) => {
+    const topic = (form.elements.namedItem('topic') as RadioNodeList).value;
+    const words = searchable(search.value).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const card of cards) {
+      const match = (!topic || card.dataset.topic === topic) && words.every(word => card.dataset.text!.includes(word));
+      card.hidden = !match;
+      squares.get(card.dataset.id)!.classList.toggle('off', !match);
+      if (match) count++;
+    }
+    for (const year of years) {
+      const left = year.querySelectorAll('.card:not([hidden])').length, name = left === 1 ? '1 post' : `${left} posts`;
+      year.hidden = !left;
+      year.querySelector('h2 span')!.textContent = name;
+      const link = document.querySelector(`.timeline [data-year="${year.id}"]`)!;
+      link.setAttribute('aria-label', `${year.id.slice(1)}, ${name}`);
+      if (left) link.setAttribute('href', `#${year.id}`);
+      else link.removeAttribute('href');
+    }
+    const filtered = Boolean(topic || words.length);
+    document.querySelector('.posts')!.classList.toggle('filtered', filtered);
+    none.hidden = count > 0;
+    status.textContent = filtered ? `Showing ${count} of ${cards.length} posts` : '';
+    if (keepAddress) return;
+    // The filter lives in the address, so it survives the Back button and can be shared.
+    const query = new URLSearchParams({ ...(topic && { topic }), ...(search.value.trim() && { q: search.value.trim() }) }).toString();
+    history.replaceState(null, '', query ? `?${query}` : location.pathname);
+    // Further down the page the newest matches would be out of sight above.
+    const browse = document.querySelector('.browse')!;
+    if (browse.getBoundingClientRect().top < 0) browse.scrollIntoView({ behavior: 'instant' });
+  };
+
+  const fromAddress = () => {
+    const query = new URLSearchParams(location.search), topics = [...form.querySelectorAll<HTMLInputElement>('[name=topic]')];
+    search.value = query.get('q') ?? '';
+    (topics.find(input => input.value === (query.get('topic') ?? '')) ?? topics[0]).checked = true;
+    show(true);
+  };
+  addEventListener('popstate', fromAddress);
+  form.addEventListener('input', () => show());
+  form.addEventListener('submit', event => event.preventDefault());
+  none.querySelector('button')!.addEventListener('click', () => { form.reset(); search.value = ''; show(); search.focus(); });
+  if (location.search) {
+    fromAddress();
+    // Filtering moved the year this link points to. When a reader comes back, the browser restores the place itself.
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (location.hash && visit?.type !== 'back_forward') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap) calc(var(--gap) * 2); padding-block: clamp(1rem, 2.5vw, 2.25rem) clamp(3rem, 6vw, 5.5rem); }
+  .intro { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  h1 { font-size: clamp(2.75rem, 6.1vw, 5.75rem); line-height: 0.96; letter-spacing: -0.035em; }
+  .intro p { max-width: 30rem; font-size: 1.1875rem; line-height: 1.5; }
+
+  .browse { display: grid; grid-template-columns: minmax(12rem, 3fr) minmax(0, 11fr); gap: calc(var(--gap) * 2); align-items: start; }
+  .find { position: sticky; top: 1.1rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; padding: 0.4rem; margin: -0.4rem; }
+  .field label, legend { font: 600 1.1875rem/1.2 var(--display); padding: 0; }
+  #search { display: block; width: 100%; margin-top: 0.6rem; padding: 0.6rem 0.75rem; border: 2px solid var(--ink); border-radius: 0; background: #fff; }
+  fieldset { border: 0; margin: 1.75rem 0 0; padding: 0; min-width: 0; }
+  legend { margin-bottom: 0.45rem; }
+  fieldset label { display: block; position: relative; cursor: pointer; }
+  fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  fieldset span { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--rule); }
+  b { font-weight: 400; }
+  i { font-style: normal; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  fieldset label:hover b { text-decoration: underline; }
+  input:checked + span b { background: var(--mark); box-shadow: 0 0 0 0.2em var(--mark); font-weight: 600; }
+  input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .status { margin-top: 0.9rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+  /* the topic list doubles as the key to the timeline */
+  fieldset b { display: flex; align-items: baseline; gap: 0.5rem; }
+  b[style]::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--topic); }
+
+  .history { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .history h2 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); margin-bottom: 1.5rem; }
+  .history p { margin: -0.75rem 0 1.5rem; color: var(--ink-soft); }
+
+  .year:not([hidden]) ~ .year { margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .year[hidden] { display: none; }
+  .year h2 { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.6rem 0.5rem; margin-bottom: 1.25rem; background: var(--paper); border-bottom: 2px solid var(--ink); font-size: clamp(1.75rem, 2.7vw, 2.5rem); font-variant-numeric: tabular-nums; }
+  .year h2 span { font: 400 1rem/1.2 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+  .cards { display: grid; grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: clamp(1.75rem, 2.6vw, 2.5rem) var(--gap); }
+  .old .cards { --columns: 4; }
+  .cards :global(.card[hidden]) { display: none; }
+  /* room for the year that stays at the top, when moving backwards with the keyboard */
+  .cards :global(h3 a) { scroll-margin-top: min(22rem, 50vh); }
+  .old :global(h3) { font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.01em; margin-top: 0.75rem; }
+  .old :global(.card-meta) { font-size: 0.875rem; margin-top: 0.4rem; }
+  .newest :global(h3) { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .summary { margin-top: 0.6rem; max-width: 42rem; }
+  .none { font-size: 1.1875rem; }
+  .none button { background: none; border: 0; padding: 0; text-decoration: underline; }
+
+  @media (max-width: 68rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .intro { gap: 1.25rem; }
+    .year:not(.newest) .cards { --columns: 2; }
+    .old.old .cards { --columns: 3; }
+    .newest.many .cards { --columns: 2; }
+  }
+  @media (max-width: 52rem) {
+    .browse { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .find { position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
+    fieldset { margin-top: 1.25rem; }
+    fieldset label { display: inline-block; margin: 0 1.1rem 0.35rem 0; }
+    fieldset span { gap: 0.4rem; border: 0; }
+  }
+  @media (max-width: 38rem) {
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    .newest .cards { gap: 2.25rem; }
+    .cards :global(h3 a) { scroll-margin-top: 5rem; }
+    /* on a phone the older posts are rows, so ten years stay scrollable */
+    .year:not(.newest) :global(.card) { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 0.9rem; }
+    .year:not(.newest) :global(.card-cover) { grid-row: 1 / 3; align-self: start; }
+    .year:not(.newest) :global(h3) { margin-top: 0; font-size: 1.0625rem; line-height: 1.2; letter-spacing: -0.01em; }
+    .year:not(.newest) :global(.card-meta) { margin-top: 0.25rem; }
+  }
+</style>

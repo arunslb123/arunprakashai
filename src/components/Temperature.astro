@@ -1,0 +1,98 @@
+---
+// The worked example from the model parameters post: the same 20 starting odds and the same
+// formula, p ^ (1 / T) rescaled to add up to 1. The words are examples.
+const ODDS = [0.19, 0.12, 0.1, 0.09, 0.08, 0.07, 0.06, 0.05, 0.04, 0.03, 0.03, 0.03, 0.02, 0.02, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01];
+const WORDS = ['coffee', 'tea', 'water', 'cocoa', 'chai', 'juice', 'milk', 'soup', 'matcha', 'cider', 'sugar', 'flour', 'broth', 'rice', 'punch', 'sake', 'noodles', 'gravy', 'ice', 'luck'];
+const total = ODDS.reduce((a, b) => a + b);
+/** The tallest any bar gets, at the lowest temperature. Heights are true proportions of it. */
+const TOP = 0.65;
+---
+<section class="demo" aria-labelledby="demo-title" data-odds={JSON.stringify(ODDS)} data-top={TOP}>
+  <h2 id="demo-title">Why does the same prompt get different answers?</h2>
+  <p class="sentence">I would like a cup of <span class="blank marked">coffee</span></p>
+  <div class="chart" aria-hidden="true">
+    {WORDS.map((word, i) => (
+      <div class:list={['col', i === 0 && 'on']} data-word={word}>
+        <div class="space"><div class="fill" style={`height:${((ODDS[i] / total / TOP) * 100).toFixed(1)}%`}><span class="tag">{Math.round((ODDS[i] / total) * 100)}%</span></div></div>
+        <span class="word">{word}</span>
+      </div>
+    ))}
+  </div>
+  <div class="controls">
+    <label for="temperature">Temperature <output for="temperature">1.0</output></label>
+    <input id="temperature" type="range" min="0.3" max="2" step="0.1" value="1" />
+    <button type="button">Pick the next word</button>
+  </div>
+  <p class="says">At 1.0, the model picks “coffee” about 19 times in 100.</p>
+  <p class="picks" aria-live="polite">Press the button a few times to see how often the answer changes.</p>
+  <p class="source">Example words, with the odds from <a href="/posts/understanding-openai-chatcompletion-model-parameters/llm_temperature.html">Understanding OpenAI ChatCompletion Model Parameters</a></p>
+</section>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('.demo')) {
+    const odds: number[] = JSON.parse(demo.dataset.odds!), top = +demo.dataset.top!;
+    const cols = [...demo.querySelectorAll<HTMLElement>('.col')];
+    const words = cols.map(col => col.dataset.word!);
+    const slider = demo.querySelector('input')!, shown = demo.querySelector('output')!;
+    const blank = demo.querySelector<HTMLElement>('.blank')!, says = demo.querySelector<HTMLElement>('.says')!;
+    const picks = demo.querySelector<HTMLElement>('.picks')!, invite = picks.textContent!;
+    let now = odds, picked: string[] = [];
+
+    const draw = () => {
+      const t = +slider.value, raw = odds.map(p => p ** (1 / t)), sum = raw.reduce((a, b) => a + b);
+      now = raw.map(p => p / sum);
+      cols.forEach((col, i) => {
+        col.querySelector<HTMLElement>('.fill')!.style.height = `${(now[i] / top) * 100}%`;
+        col.querySelector('.tag')!.textContent = now[i] < 0.01 ? 'under 1%' : `${Math.round(now[i] * 100)}%`;
+      });
+      shown.value = t.toFixed(1);
+      slider.setAttribute('aria-valuetext', t.toFixed(1));
+      says.textContent = `At ${t.toFixed(1)}, the model picks “coffee” about ${Math.round(now[0] * 100)} times in 100.`;
+    };
+    const choose = (index: number) => {
+      cols.forEach((col, i) => col.classList.toggle('on', i === index));
+      blank.textContent = words[index];
+    };
+    slider.addEventListener('input', () => { picked = []; picks.textContent = invite; draw(); });
+    demo.querySelector('button')!.addEventListener('click', () => {
+      let left = Math.random();
+      const index = Math.max(0, now.findIndex(p => (left -= p) <= 0));
+      choose(index);
+      picked = [...picked, words[index]].slice(-8);
+      picks.textContent = `Your picks: ${picked.join(', ')}`;
+    });
+    draw();
+  }
+</script>
+
+<style>
+  .demo { background: #d3c4ff; padding: clamp(1.25rem, 2.4vw, 2rem); display: flex; flex-direction: column; min-width: 0; }
+  h2 { font-size: 1.1875rem; }
+  .sentence { font: 600 clamp(1.6rem, 2.7vw, 2.375rem)/1.2 var(--display); letter-spacing: -0.015em; margin-top: 0.9rem; }
+  .blank { padding: 0 0.15em; box-shadow: none; }
+  .chart { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: clamp(2px, 0.45vw, 7px); margin-top: 0.5rem; }
+  .space { height: clamp(12.5rem, 18vw, 17rem); padding-top: 2.6rem; display: flex; align-items: flex-end; border-bottom: 3px solid var(--ink); }
+  .fill { position: relative; width: 100%; background: #fff; border: 2px solid var(--ink); border-bottom: 0; min-height: 2px; }
+  .col:nth-child(-n + 5) .fill { background: #a78bf5; }
+  .col.on .fill { background: var(--mark); }
+  .tag { display: none; position: absolute; left: 50%; bottom: calc(100% + 0.55rem); transform: translateX(-50%); background: var(--ink); color: #fff; font: 600 0.8125rem/1 var(--text); padding: 0.35rem 0.45rem; white-space: nowrap; z-index: 1; }
+  .tag::after { content: ''; position: absolute; left: calc(50% - 1px); top: 100%; width: 2px; height: 0.55rem; background: var(--ink); }
+  .col.on .tag { display: block; }
+  .col:first-child .tag { left: 0; transform: none; }
+  .col:first-child .tag::after { left: 0.75rem; }
+  .col:nth-child(n + 19) .tag { left: auto; right: 0; transform: none; }
+  .col:nth-child(n + 19) .tag::after { left: auto; right: 0.6rem; }
+  .word { display: block; writing-mode: vertical-rl; font-size: clamp(0.75rem, 1vw, 0.875rem); line-height: 1; margin: 0.5rem auto 0; height: 4.2em; }
+  .col.on .word { font-weight: 700; }
+  .controls { display: grid; grid-template-columns: auto minmax(6rem, 1fr) auto; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
+  label { font-weight: 600; }
+  output { display: inline-block; min-width: 1.7em; font-variant-numeric: tabular-nums; }
+  input { width: 100%; accent-color: var(--ink); height: 1.75rem; margin: 0; }
+  button { background: var(--ink); color: #fff; border: 0; padding: 0.6rem 1.1rem; font-weight: 600; }
+  button:hover { background: #263678; }
+  .says { margin-top: 0.75rem; font-weight: 600; }
+  .picks { margin-top: 0.15rem; min-height: 1.6em; }
+  .source { margin-top: 0.15rem; font-size: 0.9375rem; }
+  @media (max-width: 34rem) { .controls { grid-template-columns: auto 1fr; } button { grid-column: 1 / -1; } .picks { min-height: 3.2em; } }
+  @media (prefers-reduced-motion: no-preference) { .fill { transition: height 0.25s ease-out; } }
+</style>
