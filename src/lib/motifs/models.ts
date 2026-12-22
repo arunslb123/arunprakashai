@@ -201,4 +201,16 @@ const gather: Motif = ({ line, tint, rand }) => {
   return { art, lead: [[600, 430]], edge: 452 };
 };
 
-export const models = { curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** One fact is taught (yellow) and every other answer moves a little, up or down. */
+const nudge: Motif = ({ line, tint, rand }) => {
+  const count = 17, w = 38, gap = 20, x0 = 600 - (count * (w + gap) - gap) / 2, hot = whole(rand, 6, 10), y = 318;
+  const art = range(count).map(i => {
+    const x = x0 + i * (w + gap);
+    if (i === hot) return box(x - 8, 72, w + 16, y - 72, YELLOW);
+    const up = rand() < 0.5, h = between(rand, 0.35, 1) * (up ? 128 : 104) * (1 - Math.abs(i - hot) / 16);
+    return box(x, up ? y - h : y, w, h, up ? tint : WHITE);
+  }).join('');
+  return { art: art + poly([[x0 - 32, y], [1200 - x0 + 32, y]], line, 7), lead: [[x0 + hot * (w + gap) + w / 2, y - 34]], edge: y };
+};
+
+export const models = { nudge, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;

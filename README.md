@@ -26,7 +26,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 
 | Setting | What it does |
 | --- | --- |
-| `date` | Also places the post on the homepage timeline. Posts from the same day keep their order if you add a time: `2026-12-22T09:30:00Z`. |
+| `date` | Also places the post under its year on the homepage. Posts from the same day keep their order if you add a time: `2026-12-22T09:30:00Z`. |
 | `topic` | `tools`, `api`, `models`, `podcasts`, `applied`, `ml`, `data`, `python` or `reading`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
 | `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of each file in `src/lib/motifs/`. |
