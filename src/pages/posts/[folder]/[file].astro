@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Card from '../../../components/Card.astro';
+import ForecastCharts from '../../../components/ForecastCharts.astro';
 import { allPosts, isOld, keepDash, longDate, shorten, slugOf, type Post } from '../../../lib/posts';
 import { OLD_BLOG } from '../../../lib/site';
 import { TOPICS } from '../../../lib/topics';
@@ -52,6 +53,7 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
           </aside>
         )}
         <Content />
+        {post.body?.includes('data-chart="') && <ForecastCharts />}
       </div>
     </div>
   </article>

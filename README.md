@@ -42,6 +42,8 @@ Covers are drawn when the site is built. There are no image files to make.
 
 Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. Pictures in text cells can be files saved beside the notebook. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
 
+The charts in `2026/forecast-own-learning.ipynb` are the one exception. An empty `<div data-chart="name">` in a text cell is drawn by `src/scripts/forecast/charts.ts` from `data.json` beside it, and `src/components/ForecastCharts.astro` holds the styles.
+
 **Check the outputs for API keys and private paths before you push. This repository is public.**
 
 ## The old blog
