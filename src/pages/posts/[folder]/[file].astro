@@ -178,8 +178,7 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
   .output:has(> .output-body > p > img:only-child, > .output-body > img:only-child, > .output-body > .pair, > .output-body > .map) .output-body { max-height: none; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .prose .narrow { max-width: 19rem; }
-  /* six charts in one row are unreadable at phone width, so they scroll sideways */
-  @media (max-width: 44rem) { .output-body img:is([alt^='The same six charts'], [alt^='Six charts in one row']) { max-width: none; width: 46rem; } }
+  @media (max-width: 44rem) { .strip img { max-width: none; width: 46rem; } }
 
   /* the shadow at an edge shows only while there is more of the table to scroll to */
   .table { overflow-x: auto; background: linear-gradient(to right, var(--paper) 40%, transparent) left / 2.5rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local, linear-gradient(to right, rgb(20 32 74 / 0.24), transparent) left / 1rem 100% no-repeat scroll, linear-gradient(to left, rgb(20 32 74 / 0.24), transparent) right / 1rem 100% no-repeat scroll; }

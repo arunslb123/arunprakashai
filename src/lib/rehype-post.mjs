@@ -82,7 +82,10 @@ export function rehypePost() {
       });
       node.properties = { className: ['output', ...classes(node).filter(c => c.startsWith('cell-output-')).map(c => c.replace('cell-', ''))], role: 'group', ariaLabel: 'Output' };
       visit(node, 'element', child => { if (child.tagName === 'pre' && inColumns(textOf(child))) child.properties.className = [...classes(child), 'columns']; });
-      node.children = [wrap('output-body', node.children)];
+      // Six charts in one row are unreadable at phone width, so there they scroll sideways, by keyboard too.
+      let row = false;
+      visit(node, 'element', child => { if (child.tagName === 'img' && /^(The same six charts|Six charts in one row)/.test(child.properties.alt ?? '')) row = true; });
+      node.children = [row ? wrap('output-body', node.children, { className: ['output-body', 'strip'], tabIndex: 0, role: 'region', ariaLabel: 'Charts' }) : wrap('output-body', node.children)];
       return SKIP;
     });
     // The page title is the only main heading, so a post that uses # for its sections moves down one level.
