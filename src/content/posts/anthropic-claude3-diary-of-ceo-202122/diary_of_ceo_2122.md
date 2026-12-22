@@ -114,7 +114,6 @@ df.set_index('date_published', inplace=True)
 ```
 
 ```python
-
 # Duration distribution
 plt.figure(figsize=(8, 6))
 sns.histplot(df['duration_in_minute'], kde=True)
@@ -134,13 +133,13 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-8-output-1.png)
+![Histogram of podcast durations](./cell-8-output-1.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-8-output-2.png)
+![Scatter plot of word count against duration](./cell-8-output-2.png)
 
 </div>
 
@@ -169,6 +168,8 @@ plt.ylabel('Count')
 plt.title('Distribution of Processing Time')
 plt.show()
 
+
+
 # Plot 4: Correlation Heatmap
 plt.figure(figsize=(8, 6))
 corr_matrix = df[['Processing Time (s)', 'Word Count', 'Input Tokens', 'Output Tokens']].corr()
@@ -179,25 +180,25 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-1.png)
+![Scatter plot of processing time against word count](./cell-9-output-1.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-2.png)
+![Scatter plot of input tokens against output tokens](./cell-9-output-2.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-3.png)
+![Histogram of processing times](./cell-9-output-3.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-4.png)
+![Heatmap showing how processing time, word count, input tokens and output tokens are related](./cell-9-output-4.png)
 
 </div>
 
@@ -251,6 +252,7 @@ def download_playlist_transcripts(playlist_url):
             print(f"An error occurred: {e}")
     
     return podcast_info
+
 
 playlist_url = 'https://www.youtube.com/playlist?list=PL22egh3ok4cP0T7UZRmP6TMLErZYWMN-l'
 podcast_info = download_playlist_transcripts(playlist_url)
@@ -411,6 +413,7 @@ Provide your full response inside <result> tags.
 
 import time
 
+
 # Process each transcript file in the directory
 results = {}
 for i, filename in enumerate(df_2021_22['File Name']):
@@ -441,21 +444,12 @@ for i, filename in enumerate(df_2021_22['File Name']):
         display(Markdown(f"Podcast Word count: {word_count}"))
 ```
 
-<div class="cell-output cell-output-markdown">
+## Episode summaries
 
-**Processed 1/140: Liam Payne Opens Up About His Darkest Moments, Failed Relationships & Entrepreneurship!.txt**
+Select an episode to read its summary.
 
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Liam Payne Opens Up About His Darkest Moments, Failed Relationships &amp; Entrepreneurship!</summary>
 
 Here is my attempt at summarizing the key points from the podcast transcript:
 
@@ -467,91 +461,21 @@ Key insights and lessons shared: • Fame and success don’t necessarily equate
 
 Personal anecdotes and stories: • Liam shared stories of his wild experiences touring the world with One Direction, like breaking into famous stadiums for fun • He opened up about his battles with alcoholism and mental health struggles trying to adjust to post-band life • Liam talked about growing up poor and how that impacted his relationship with money and drive for success
 
-</div>
+<p class="stats"><span>Input tokens: 29558</span> <span>Output tokens: 332</span> <span>Processing time: 34.0 seconds</span> <span>Podcast Word count: 23318</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29558
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 332
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.027299880981445 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23318
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 2/140: Molly Mae: How She Became Creative Director Of PLT At 22 \| 110.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Molly Mae: How She Became Creative Director Of PLT At 22 | 110</summary>
 
 Here is a summary of the key points from the interview with Molly Mae: 1. Molly Mae is a 22-year-old social media influencer and entrepreneur who rose to fame after appearing on the TV show Love Island. She is now the Creative Director of fashion brand Pretty Little Thing. 2. The main topics discussed include Molly Mae’s rapid rise to success, the challenges of being in the public eye, dealing with negativity and trolling on social media, her transition into the business world as Creative Director of Pretty Little Thing, her relationship with boyfriend Tommy, and her future goals and ambitions. 3. Key lessons and advice shared by Molly Mae: - Always be your authentic, honest self and your audience will resonate with that - Don’t take on brand deals or opportunities that aren’t aligned with your values or that you don’t believe in, no matter how much money is offered - Stay grounded and grateful for your success, but always strive for more - Surround yourself with a small circle of trusted people - In a relationship, trust is the most important foundation 4. Molly Mae shares personal stories about her childhood growing up in Hitchin, moving to Manchester alone at age 18 to pursue influencer opportunities, getting filler and then having it dissolved, and recently having her home burglarized which made her feel unsafe. 5. In terms of her mindset and strategies for success, Molly Mae emphasizes always wanting more and not being satisfied, pushing herself out of her comfort zone, having complete trust in her manager Fran, being completely transparent and honest with her audience, and always staying true to herself. She admits she still has a lot to learn about business but isn’t afraid to ask questions. Her humility, work ethic and “never enough” attitude propel her forward.
 
-</div>
+<p class="stats"><span>Input tokens: 29179</span> <span>Output tokens: 403</span> <span>Processing time: 38.3 seconds</span> <span>Podcast Word count: 23138</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29179
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 403
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.25450873374939 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23138
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 3/140: Jordan Peterson: How To Become The Person You’ve Always Wanted To Be \| E113.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jordan Peterson: How To Become The Person You’ve Always Wanted To Be | E113</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -565,47 +489,12 @@ Personal anecdote: - Wherever Peterson goes in the world, people come up to him,
 
 Mindset and success strategies: - Peterson has debated pursuing a political career at various decision points in his life, but has always chosen to focus on encouraging the individual, which he sees as a theological rather than political enterprise - He aims to speak truthfully, take the consequences, and have faith that truth, beauty and love will make things work out favorably in the end
 
-</div>
+<p class="stats"><span>Input tokens: 13978</span> <span>Output tokens: 460</span> <span>Processing time: 35.9 seconds</span> <span>Podcast Word count: 10771</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 13978
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 460
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.85672187805176 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 10771
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 4/140: The Happiness Expert That Made 51 Million People Happier: Mo Gawdat \| E101.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Happiness Expert That Made 51 Million People Happier: Mo Gawdat | E101</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -621,47 +510,12 @@ Personal anecdotes: - After achieving success at Google, Gawdat still found hims
 
 Gawdat’s mindset and strategies: - He approaches the topic of happiness from an engineering and problem-solving mindset - Gawdat believes in taking full responsibility for one’s thoughts, emotions and experience of life - He is an optimist about humanity’s ability to deal with the challenges of AI by demonstrating positive values and ethics - Gawdat aims to spread ripples of positivity by reaching enough people with his message of happiness
 
-</div>
+<p class="stats"><span>Input tokens: 27458</span> <span>Output tokens: 576</span> <span>Processing time: 44.9 seconds</span> <span>Podcast Word count: 21788</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27458
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 576
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.94824814796448 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21788
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 5/140: Jimmy Carr: The Easiest Way To Live A Happier Life \| E106.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jimmy Carr: The Easiest Way To Live A Happier Life | E106</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Jimmy Carr is a successful comedian who tours the world and is on TV. He graduated from Cambridge and worked at Shell before pursuing comedy.
 
@@ -673,47 +527,12 @@ Personal anecdotes: - Dealt with his mother’s depression growing up by trying 
 
 Mindset and success strategies: - Views depression and anxiety as the flip side of creativity. Chooses to face it with a positive attitude. - Believes in taking an honest look at your inner critic to identify your starting point, then working to improve from there - Sees failure as an inevitable part of the journey to success. Has “made friends with failure” as a comedian. - Sets ambitious goals for himself to keep growing, like changing up his comedy style to get better as a performer
 
-</div>
+<p class="stats"><span>Input tokens: 26683</span> <span>Output tokens: 497</span> <span>Processing time: 48.2 seconds</span> <span>Podcast Word count: 20739</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26683
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 497
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 48.21305203437805 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20739
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 6/140: Matt Hancock: Opens Up About His Affair, Mistakes & The Pandemic \| E121.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Matt Hancock: Opens Up About His Affair, Mistakes &amp; The Pandemic | E121</summary>
 
 Here is my summary of the key points from the interview: Bio: Matt Hancock served as the United Kingdom’s Secretary of State for Health and Social Care from 2018 to 2021, including during the COVID-19 pandemic.
 
@@ -725,91 +544,21 @@ Personal anecdotes shared: • Hancock shared the story of his family’s busine
 
 Mindset and strategies for success: • Hancock emphasized the importance of empathy in leadership and politics. He acknowledged he has struggled at times to show emotion but it’s something he is working on. • Hancock discussed learning from mistakes, taking responsibility for one’s actions, and focusing on fixing problems rather than assigning blame. • Hancock shared his motivation to use his platform to create positive change, such as his current focus on improving support for people with dyslexia.
 
-</div>
+<p class="stats"><span>Input tokens: 24449</span> <span>Output tokens: 543</span> <span>Processing time: 43.7 seconds</span> <span>Podcast Word count: 19394</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24449
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 543
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.696882009506226 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19394
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 7/140: Ant Middleton Opens Up About His Personal Demons, Being “Cancelled” & His Spirituality \| E74.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ant Middleton Opens Up About His Personal Demons, Being “Cancelled” &amp; His Spirituality | E74</summary>
 
 Here is my analysis of the transcript: 1. Ant Middleton is an adventurer, military veteran, television host, author, and entrepreneur. He became highly respected as an authority on survival, endurance, and leadership techniques due to his experiences as an elite special forces member. 2. No book recommendations found in transcript. 3. Main topics discussed: - Being honest with yourself and true to who you are - Facing your demons and not locking away negative thoughts - The importance of personal responsibility for your outcomes in life - Flipping negatives into positives and learning from failure - The psychological impact of living a life that isn’t true to yourself - Challenging negativity and victimhood mindset - Feeling connected to the world and mother earth 4. Key lessons and advice: - Acknowledge your weaknesses and insecurities to be okay with who you are - Exercise your demons by being honest with them, not locking them away - You are with yourself 24 hours a day your whole life, so you must honor and make yourself happy first - Being honest with yourself is the most courageous and liberating thing you can do - Stop living in the “void” of complacency - embrace change and evolve your mindset - Find your purpose by going on a journey to become the best version of yourself 5. Personal stories: - Ant’s father passed away when he was 5 years old, then he moved to France with his mom and new stepfather which was a difficult transition - He joined the British military at age 16 and struggled to fit into the aggressive drinking and fighting culture - After leaving the military, he got in trouble with fighting and drinking until a pivotal moment sitting on the steps of a job center when he realized he was pretending to be someone he wasn’t - He rejoined the military with the mindset of being true to himself and went on to great success in the Royal Marines and Special Forces 6. Mindset and success strategies: - Train your mindset to think positively and flip negatives into positives - Learn from failure and setbacks - use them to fuel you to become a better version of yourself - Be addicted to and obsessed with constantly trying to become the best version of yourself - Feel a connection to the planet and draw strength from that to feel like there isn’t much you can’t achieve
 
-</div>
+<p class="stats"><span>Input tokens: 25297</span> <span>Output tokens: 526</span> <span>Processing time: 42.1 seconds</span> <span>Podcast Word count: 19724</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25297
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 526
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.08317494392395 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19724
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 8/140: Gymshark CEO: How I Built A \$1.5 Billion Business At 19! Ben Francis.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Gymshark CEO: How I Built A $1.5 Billion Business At 19! Ben Francis</summary>
 
 Here is my summary of the key points from the interview: The guest is Ben Francis, the founder and CEO of Gymshark, a global fitness apparel brand based in the UK. Gymshark was founded in 2012 when Ben was in his early 20s and has grown rapidly to become a company with 900 employees and a valuation in the billions.
 
@@ -821,135 +570,30 @@ Personal anecdotes: - Getting negative 360-degree feedback about his leadership 
 
 Mindset and success strategies: - Retaining an incredible work ethic while also investing in the right people and surrounding yourself with a great team - Developing resilience to deal with the daily challenges and major crises that come with being a CEO - Staying humble and down-to-earth despite the massive success of the business - Constantly learning and being open to feedback in order to grow as a leader
 
-</div>
+<p class="stats"><span>Input tokens: 26339</span> <span>Output tokens: 493</span> <span>Processing time: 40.4 seconds</span> <span>Podcast Word count: 20995</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26339
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 493
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.362231969833374 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20995
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 9/140: Moonpig Founder: How I Built A \$150 Million Business WITHOUT Sacrifice: Nick Jenkins \| E97.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Moonpig Founder: How I Built A $150 Million Business WITHOUT Sacrifice: Nick Jenkins | E97</summary>
 
 Here is my summary of the conversation with Nick Jenkins: 1. Guest bio: Nick Jenkins is the former CEO and founder of Moonpig, a personalized greeting card company he started that is now worth \$1.6 billion. He sold most of his stake in the company in 2011. 3. Main topics discussed: - Nick’s entrepreneurial journey starting and building Moonpig over 11 years - The difficulties and challenges Moonpig faced in its early years, especially getting customers and managing cash flow - Selling the company and becoming wealthy, and how that impacted Nick’s life and priorities - Nick’s views on what makes a successful business and a successful human being - Advice for other entrepreneurs 4. Key lessons and advice: - Focus is critical; don’t try to do too many businesses or projects at once - As an entrepreneur, decisiveness and a healthy attitude towards risk are important - The ability to persuasively communicate and sell, both verbally and in writing, is a vital skill - Don’t be afraid of competition; you can succeed by executing better than competitors - Being wealthy doesn’t necessarily equate to happiness and success; aim to be a good person and live a balanced life 5. Personal anecdotes: - In Moonpig’s early years, the business struggled to get customers and Nick went from being a millionaire to having almost no money - All of Nick’s investors wanted to give up on Moonpig, but he persevered because he believed in the customer loyalty metrics and growth potential - After selling Moonpig, Nick worked for a year as CEO of a children’s charity to focus on making a positive social impact 6. Mindset and success strategies: - Nick is driven by passion rather than demons or a desire to prove himself - He aims for balance and being a good person in his personal and professional life - Nick greatly enjoys the process of learning and creating new things in business - He manages his own expectations for success and doesn’t put pressure on himself to outdo his past achievements
 
-</div>
+<p class="stats"><span>Input tokens: 19805</span> <span>Output tokens: 454</span> <span>Processing time: 37.4 seconds</span> <span>Podcast Word count: 15774</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19805
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 454
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.380472898483276 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15774
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 10/140: The Rise, The Fall & The Rebuild Of True Geordie \| E87.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Rise, The Fall &amp; The Rebuild Of True Geordie | E87</summary>
 
 Here is a summary of the key points from the transcript: 1. Bio: True Geordie (Brian) is a YouTuber who runs one of the biggest football shows, podcasts, and boxing shows. Born in a council estate, he went through adversity including depression and anxiety to get to where he is today. 2. Book recommendations: None mentioned 3. Main topics discussed: - True Geordie’s difficult upbringing in a council estate and how it shaped him - His rise as a YouTuber and the financial stress he went through even after becoming successful - Dealing with depression, anxiety, and suicidal thoughts, especially after his mother passed away - The contradiction between his tough exterior and sensitive interior - His desire to prove himself and gain respect in the industry 4. Key lessons and advice: - Face your problems and trauma head on in order to process them - Money doesn’t buy happiness, but it can provide freedom and solve many problems - Be authentic to who you are, even if it doesn’t fit the mainstream mold 5. Personal stories: - Growing up poor in a council estate with an absent father who had been in prison - His mother passing away and how he kept it private because she was too precious to share - Financial difficulties even after becoming a successful YouTuber, and the toll it took on his mental health - Turning off social media comments for the sake of his mental health and wellbeing 6. Mindset and strategies: - Not being afraid to be vulnerable and show his sensitive side - Dedicating himself fully to his craft in order to produce the best content - Striving to prove people wrong who doubted him or looked down on him - Focusing on building something for himself rather than waiting for the mainstream to accept him
 
-</div>
+<p class="stats"><span>Input tokens: 25933</span> <span>Output tokens: 396</span> <span>Processing time: 36.0 seconds</span> <span>Podcast Word count: 20208</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25933
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 396
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.965460777282715 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20208
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 11/140: Israel Adesanya: Becoming World Champion Was The Lowest Day Of My Life!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Israel Adesanya: Becoming World Champion Was The Lowest Day Of My Life!</summary>
 
 Here is a summary of the key points from the interview with Israel Adesanya:
 
@@ -963,47 +607,12 @@ Personal anecdotes and stories: - When Adesanya bought his dream car, a McLaren,
 
 Mindset and success strategies: - Adesanya has a powerful imagination and strong belief in manifesting his goals and dreams. He even practices paddle shifting his steering wheel to prepare for the sports cars he envisions owning. - Legacy is very important to Adesanya. He wants to be remembered in history books as one of the greatest and leave behind a lasting positive feeling in those he impacted. - While Adesanya enjoys the perks of fame, he doesn’t let it define him. He knows his self-worth and identity outside of fighting and championship belts.
 
-</div>
+<p class="stats"><span>Input tokens: 24837</span> <span>Output tokens: 537</span> <span>Processing time: 40.6 seconds</span> <span>Podcast Word count: 19599</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24837
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 537
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.630833864212036 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19599
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 12/140: Deliveroo Founder: From £0 to £5 Billion: Will Shu \| E88.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Deliveroo Founder: From £0 to £5 Billion: Will Shu | E88</summary>
 
 Here is a summary of the key points from the transcript: 1. Bio: Will is the founder and CEO of Deliveroo, one of Europe’s fastest-growing technology companies. He started the food delivery company in London in 2013.
 
@@ -1039,47 +648,12 @@ Here is a summary of the key points from the transcript: 1. Bio: Will is the fou
 - Despite Deliveroo’s success, he still lives simply and doesn’t buy many things
 - He believes it’s important for founders to create space to step back from always being pulled by urgent demands
 
-</div>
+<p class="stats"><span>Input tokens: 21747</span> <span>Output tokens: 454</span> <span>Processing time: 37.5 seconds</span> <span>Podcast Word count: 16999</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21747
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 454
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.493093967437744 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16999
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 13/140: Patricia Bright: How She Made Her Millions \| E91.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Patricia Bright: How She Made Her Millions | E91</summary>
 
 Here is a summary of the key points from the transcript: Bio: Patricia Bright is a creator, author, and entrepreneur who grew up in London with an immigrant single mother and became a successful influencer on YouTube.
 
@@ -1087,47 +661,12 @@ Main discussion points: - Patricia’s childhood growing up on a council estate 
 
 Key lessons and advice: - Be authentic and true to yourself, and focus on connecting with an audience that resonates with your genuine self - Consistency is key - Patricia credits her success to consistently creating content over many years - Don’t be afraid to set boundaries and make choices to protect your well-being, even if it means turning down opportunities - Lean into your unique voice and perspective, and don’t try to be something you’re not just to chase trends or popularity
 
-</div>
+<p class="stats"><span>Input tokens: 17607</span> <span>Output tokens: 336</span> <span>Processing time: 30.6 seconds</span> <span>Podcast Word count: 13756</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17607
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 336
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.64594006538391 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13756
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 14/140: Grace Beverley: How To Build A Multi-Million Pound Empire At 24 \| E69.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Grace Beverley: How To Build A Multi-Million Pound Empire At 24 | E69</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -1169,47 +708,12 @@ Here is my attempt at extracting the requested information from the transcript:
 - Giving herself permission to still live life as a normal 20-something while running her businesses
 - Practicing more self-compassion and not tying her self-worth to external validation
 
-</div>
+<p class="stats"><span>Input tokens: 31636</span> <span>Output tokens: 516</span> <span>Processing time: 47.9 seconds</span> <span>Podcast Word count: 25098</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 31636
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 516
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.8820219039917 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 25098
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 15/140: Productivity Expert: How To Finally Stay Productive: Ali Abdaal \| E93.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Productivity Expert: How To Finally Stay Productive: Ali Abdaal | E93</summary>
 
 Here is a summary of the key points from the interview with Ali Abdaal: Bio: Ali Abdaal is a 27-year-old creator, entrepreneur, and productivity expert who studied medicine at Cambridge. He has millions of subscribers on YouTube.
 
@@ -1221,47 +725,12 @@ Personal anecdotes: - Ali’s evolving relationship with money and realizing pur
 
 Mindset and success strategies: - Enjoying the process rather than just focusing on outcomes - Defining productivity around meaning and fulfillment, not just output - Focusing on your “daily highlight” - the one key thing to get done each day - Admitting to yourself the real reasons behind your actions and motivations
 
-</div>
+<p class="stats"><span>Input tokens: 26232</span> <span>Output tokens: 392</span> <span>Processing time: 39.8 seconds</span> <span>Podcast Word count: 20737</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26232
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 392
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.80533194541931 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20737
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 16/140: Rochelle Humes: Learning To Be At Peace With Uncertainty \| E118.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Rochelle Humes: Learning To Be At Peace With Uncertainty | E118</summary>
 
 Here is a summary of the key points from the interview with Rochelle Humes: Bio: Rochelle Humes is a former member of the UK girl group The Saturdays and current TV presenter and entrepreneur. She is married with three children.
 
@@ -1274,91 +743,21 @@ Personal anecdotes: - Rochelle shared the story of meeting her husband Marvin an
 Mindset and success strategies:  
 \- Rochelle focuses on being authentic and true to herself in the projects she takes on - She has learned not to respond to negativity or criticism and prioritize the bigger picture - Taking control of her own career by managing herself was an empowering decision
 
-</div>
+<p class="stats"><span>Input tokens: 23764</span> <span>Output tokens: 401</span> <span>Processing time: 36.0 seconds</span> <span>Podcast Word count: 18741</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23764
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 401
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.95145797729492 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18741
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 17/140: Jim Chapman: Overcoming Failure Anxiety, Finding Love & Life-Changing Therapy \| E78.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jim Chapman: Overcoming Failure Anxiety, Finding Love &amp; Life-Changing Therapy | E78</summary>
 
 Here is my summary of the key points from the transcript: 1. Jim Chapman is a British celebrity and social media influencer with over 6-8 million followers across platforms. 2. No book recommendations were mentioned in the transcript. 3. The main topics discussed include: - Jim’s difficult childhood and abusive father who was removed from his life at a young age - The challenges of being a public figure and dealing with rumors, gossip, and negativity online - His divorce from ex-wife Tanya Burr and new relationship with fiancée Sarah - The importance of hard work, passion, and appreciating your self-worth in your career - Resisting being labeled and put into a box by others - His work on various creative projects including screenplays and a production company 4. Some key lessons and advice from Jim: - Don’t let worry and anxiety hold you back, and try to maintain perspective on what really matters in life - Appreciate and value your loved ones, and make sure they feel appreciated in return - Work hard and follow your passion, but know when to take breaks and enjoy the moment 5. Jim shared personal stories about his childhood with an abusive father who was physically violent towards his mother. He had to help raise his siblings after his father was removed from their lives. He also opened up about his public divorce from Tanya Burr and new relationship with fiancée Sarah. 6. Jim discussed his tendency to be a workaholic at times, which stems from anxiety about maintaining his career. However, he understands the importance of stepping back, being present, and appreciating what he has in life. He tries to maintain a positive, neutral view of the world rather than always assuming the worst.
 
-</div>
+<p class="stats"><span>Input tokens: 24178</span> <span>Output tokens: 384</span> <span>Processing time: 34.5 seconds</span> <span>Podcast Word count: 18992</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24178
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 384
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.475932121276855 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18992
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 18/140: Jay Shetty: The 3 Simple Things A Happy Life Needs \| E119.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jay Shetty: The 3 Simple Things A Happy Life Needs | E119</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -1372,47 +771,12 @@ Personal Anecdotes: - Jay shared how his parents made him take public speaking c
 
 Mindset/Strategies for Success: - Humility is the most admirable quality in a person - Be open, random, and supportive (ORS mindset) rather than closed, selective, and controlling (CSC mindset) to expand your growth - Persistence is key - Jay mentioned DMing Cristiano Ronaldo 30+ times in hopes of one day interviewing him - View life as a series of experiences that build upon each other rather than as wasted time
 
-</div>
+<p class="stats"><span>Input tokens: 27268</span> <span>Output tokens: 564</span> <span>Processing time: 44.8 seconds</span> <span>Podcast Word count: 21694</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27268
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 564
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.82961702346802 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21694
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 19/140: James Smith: How To Create The Life You’ve Always Wanted \| E120.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>James Smith: How To Create The Life You’ve Always Wanted | E120</summary>
 
 Here is my summary of the key information from the transcript: Guest bio: James Smith is the world’s fastest growing online personal trainer, author of three books, and an unapologetic, outspoken figure who reaches millions of people online every week.
 
@@ -1420,47 +784,12 @@ Main topics discussed: - James’ feelings of inadequacy growing up and struggli
 
 Key lessons and insights: - If you’re unhappy in your career, have the courage to make a change and pursue your passion, even if it’s a struggle at first. Don’t waste years being unfulfilled. - Consistency and commitment are key to building a successful business or brand, even if growth is slow in the beginning. Stay the course. - Express yourself authentically on social media and in your content. Polarizing people and being disliked by some is okay, as long as you cultivate a loyal audience that resonates with your true self. - Work on improving yourself and your character flaws for the sake of being a better human and partner in a relationship. Take responsibility rather than blaming others. - Don’t attribute people’s success to luck. Preparation meeting opportunity is what enables people to capitalize on “lucky” breaks through hard work.
 
-</div>
+<p class="stats"><span>Input tokens: 25398</span> <span>Output tokens: 348</span> <span>Processing time: 34.8 seconds</span> <span>Podcast Word count: 19842</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25398
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 348
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.84925103187561 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19842
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 20/140: World Leading Sex Therapist: How To Avoid Having Bad Sex: Kate Moyle \| E73.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>World Leading Sex Therapist: How To Avoid Having Bad Sex: Kate Moyle | E73</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Kate Moyle is a sex and relationship therapist.
 
@@ -1470,47 +799,12 @@ Key insights and advice: • Avoid assumptions and strive for open communication
 
 Personal anecdotes from Steven Bartlett: • Shared stories of past sexual issues that led to relationship breakdowns, including a partner with low libido and physical sexual incompatibility with another partner • As an entrepreneur, struggles to compromise and prioritize a partner’s needs due to learned behaviors and mindset required for business success
 
-</div>
+<p class="stats"><span>Input tokens: 23617</span> <span>Output tokens: 305</span> <span>Processing time: 31.9 seconds</span> <span>Podcast Word count: 18616</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23617
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 305
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.94117307662964 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18616
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 21/140: World Leading Psychologist: How To Detach From Overthinking & Anxiety: Dr Julie Smith \| E122.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>World Leading Psychologist: How To Detach From Overthinking &amp; Anxiety: Dr Julie Smith | E122</summary>
 
 Here is my response based on the transcript:
 
@@ -1554,47 +848,12 @@ Here is my response based on the transcript:
 - Embracing discomfort for the sake of her values and beliefs
 - Focusing on human connection and relationships as the fabric of a meaningful life
 
-</div>
+<p class="stats"><span>Input tokens: 24486</span> <span>Output tokens: 501</span> <span>Processing time: 41.1 seconds</span> <span>Podcast Word count: 19539</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24486
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 501
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.12719106674194 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19539
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 22/140: Karren Brady: How To Win At Entrepreneurship & Love (at the same time!).txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Karren Brady: How To Win At Entrepreneurship &amp; Love (at the same time!)</summary>
 
 Here is my summary of the key points from the interview:
 
@@ -1608,91 +867,21 @@ Personal anecdotes: • Being dismissed and turned away from the boardroom as a 
 
 Mindset and strategies for success: • Be logical vs. emotional when making tough business decisions • Find a way to keep going and push through when faced with obstacles, even if it means finding another way • Hire people who are better than you and then listen to their opinions • Focus on controlling only what you can control, and don’t worry about the rest • Be very candid and honest in your relationships, both personal and professional
 
-</div>
+<p class="stats"><span>Input tokens: 19092</span> <span>Output tokens: 555</span> <span>Processing time: 44.3 seconds</span> <span>Podcast Word count: 15201</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19092
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 555
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.29131293296814 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15201
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 23/140: Klarna Founder: From \$0 to \$46 Billion: Sebastian Siemiatkowski \| E98.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Klarna Founder: From $0 to $46 Billion: Sebastian Siemiatkowski | E98</summary>
 
 Here is a summary of the main points from the interview: 1. Sebastian Siemiatkowski is the CEO and co-founder of Klarna, Europe’s most highly valued privately held fintech company worth 45 billion dollars. He grew up in an immigrant family from Poland in Sweden in humble circumstances. 2. Main topics discussed: - Sebastian’s childhood growing up in an immigrant family in Sweden and how that shaped his drive and worldview - The founding story of Klarna and challenges faced early on, such as dealing with engineers leaving and having to learn how to hire technical talent without a technical background himself - Fostering a culture of learning and challenge at Klarna - The pain and frustration that comes with entrepreneurship and leadership - The struggles Sebastian faced with his father’s alcoholism and passing - Sebastian’s thoughts on parenting and wealth 3. Key lessons and advice: - Be careful about who you take advice from and ensure they have actually built real success themselves - Sit with employees to understand their work when you don’t have expertise in their domain - You can spoil someone without having a lot of financial means - Money does make life easier in many ways, despite what some wealthy people claim - Building a person’s self-confidence and belief in their ability to positively impact their own life is key to their happiness 4. Personal stories: - Traveling around the world without flying when he was younger, including having to find work in Australia when plans went awry - His father’s struggles with alcoholism and depression and eventual passing 5. Mindset and strategies: - Focusing intently on the business in 6-month sprints in the early days - Comparing the stress response to crises (moving into execution mode) vs. the stress of when things are going well (worrying something must be wrong) - Considering sending his kids to a challenging school environment for a few years to build their resilience and confidence that they can solve problems for themselves
 
-</div>
+<p class="stats"><span>Input tokens: 21051</span> <span>Output tokens: 435</span> <span>Processing time: 36.7 seconds</span> <span>Podcast Word count: 17058</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21051
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 435
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.67239499092102 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17058
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 24/140: Jaackmaate: The Untold Story Of My Battle With Health Anxiety & OCD \| E127.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jaackmaate: The Untold Story Of My Battle With Health Anxiety &amp; OCD | E127</summary>
 
 Here is my summary of the key information from the transcript: Bio: Jack Dean, also known as “JaackMaate”, is a popular YouTuber and podcast host of the “Happy Hour” podcast.
 
@@ -1704,47 +893,12 @@ Personal stories: - As a child, Jack would experience abuse from his mom. At sch
 
 Strategies for success: - Saying yes to every opportunity that came his way for a full year early in his YouTube career. - Buying a whiteboard to plan out his content, treating YouTube like a full-time job. - Surrounding himself with supportive people like his podcast co-host Stevie and girlfriend Fiona. - Being honest and open with his audience about his struggles and journey.
 
-</div>
+<p class="stats"><span>Input tokens: 26023</span> <span>Output tokens: 508</span> <span>Processing time: 43.7 seconds</span> <span>Podcast Word count: 20515</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26023
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 508
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.725462913513184 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20515
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 25/140: Rio Ferdinand’s Reveals The Training Ground & Dressing Room Secrets That Made United Unbeatable!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Rio Ferdinand’s Reveals The Training Ground &amp; Dressing Room Secrets That Made United Unbeatable!</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -1758,47 +912,12 @@ Personal stories and anecdotes: - Pursuing ballet as a child while living on a c
 
 Mindset and strategies for success: - Intense dedication and desire to be the best, to the point of obsession - Sponge-like curiosity to always ask questions and learn from others - Not being afraid to show vulnerability or admit you don’t know something - Understanding people and knowing how to motivate each individual differently as a leader
 
-</div>
+<p class="stats"><span>Input tokens: 24641</span> <span>Output tokens: 433</span> <span>Processing time: 39.1 seconds</span> <span>Podcast Word count: 19298</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24641
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 433
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.0791962146759 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19298
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-\*\*Processed 26/140: The Subtle Art Of Not Giving A F\*ck: Mark Manson \| E111.txt\*\*
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Subtle Art Of Not Giving A F*ck: Mark Manson | E111</summary>
 
 Here is my summary of the key points from the transcript: Bio: Mark Manson is the bestselling author of the book “The Subtle Art of Not Giving a F\*ck”. He previously worked as a dating coach and entrepreneur before becoming a successful blogger and author.
 
@@ -1810,91 +929,21 @@ Personal anecdotes: - Mark shared stories about his first job in finance that ma
 
 Mindset and strategies: - Be radically honest with yourself and others. Face the uncomfortable truths. - Take responsibility for everything in your life, even if it’s not your fault. You’re always choosing how to respond. - Define your own metrics for success and happiness instead of society’s expectations. Keep exploring new “whys” as you grow. - Find a community of like-minded people who support your growth and hold you accountable.
 
-</div>
+<p class="stats"><span>Input tokens: 22154</span> <span>Output tokens: 618</span> <span>Processing time: 45.9 seconds</span> <span>Podcast Word count: 17321</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22154
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 618
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.90584969520569 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17321
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 27/140: Ann Summers CEO: The Heartbreaking Story Of One Of Britain’s Richest Women! Jacqueline Gold CBE.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ann Summers CEO: The Heartbreaking Story Of One Of Britain’s Richest Women! Jacqueline Gold CBE</summary>
 
 Here is my summary of the key points from the podcast transcript: Bio: Jacqueline Gold is the CEO of Ann Summers, a successful chain of sex shops in the UK. She has led the company for over 40 years and built it into a female empowerment brand. Topics discussed: - Gold’s difficult childhood, including sexual abuse and challenges with her parents - Becoming CEO of Ann Summers at a young age and leading the company to success - Facing stigma and opposition when trying to open Ann Summers stores, especially in Ireland - Her battle with breast cancer and resilience through the illness - Struggles with infertility and IVF, and the tragic loss of her infant son Alfie - An incident where her nanny poisoned her food in an attempt to get a cook fired Lessons and insights: - Having the courage to pursue your passion, even in the face of adversity and stigma - The importance of resilience and finding the positives in negative situations - Recognizing the value of people and networking for business success Personal anecdotes: - Gold’s unconventional childhood with an overprotective mother and sexual abuse from her stepfather - Holding Ann Summers parties in her early 20s and seeing how much women enjoyed them - Being sent a bullet in the post when trying to open a store in Dublin - Her nanny poisoning her soup with screen wash in an attempt to get a cook fired Mindset and success strategies: - Always looking for the opportunity or silver lining in bad situations - Focusing on empowering women and making them feel safe and comfortable - Wishing she had recognized the importance of networking and valuing people earlier in her career
 
-</div>
+<p class="stats"><span>Input tokens: 19005</span> <span>Output tokens: 385</span> <span>Processing time: 31.7 seconds</span> <span>Podcast Word count: 14746</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19005
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 385
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.68141198158264 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14746
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 28/140: Monzo CEO On Death Threats, Depression & Digital Banking Wars: Tom BlomField.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Monzo CEO On Death Threats, Depression &amp; Digital Banking Wars: Tom BlomField</summary>
 
 Here is my summary of the key points from the transcript: Bio: Tom Bloomfield is an entrepreneur, investor and founder of Monzo, a digital bank based in the UK that disrupted the traditional banking industry.
 
@@ -1906,47 +955,12 @@ Personal anecdotes: - Bloomfield’s upbringing with ambitious and driven parent
 
 Mindset and success strategies: - Impulsiveness and naivety to just go for big opportunities without overthinking the risks - Hiring the best people and empowering them to handle their responsibilities to reduce burden on the CEO - Separating one’s identity and self-worth from the company and its success or failure - Deprioritizing balance and self-care as an entrepreneur, but later realizing its critical importance - Now consciously choosing activities and relationships that provide intrinsic happiness and meaning
 
-</div>
+<p class="stats"><span>Input tokens: 27812</span> <span>Output tokens: 557</span> <span>Processing time: 44.6 seconds</span> <span>Podcast Word count: 21636</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27812
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 557
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.61892008781433 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21636
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 29/140: Fearne Cotton: THIS Is How To Build Confidence & Set Yourself Free \| E116.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Fearne Cotton: THIS Is How To Build Confidence &amp; Set Yourself Free | E116</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Fern Cotton is a writer who previously worked as a TV and radio presenter on shows like Radio 1 in the UK. She now focuses on writing books and hosting her podcast Happy Place.
 
@@ -1958,47 +972,12 @@ Personal anecdotes: - Fern’s first panic attack while driving on the motorway 
 
 Mindset and strategies: - Listening to your authentic inner voice about what you want, even if it goes against expectations - Countering negative self-talk by focusing on self-compassion and all you have to be grateful for - Believing you are supported by something greater, even if it’s not a formal religious belief - Continuing to strive to show up authentically and do more of what makes you happy
 
-</div>
+<p class="stats"><span>Input tokens: 22725</span> <span>Output tokens: 470</span> <span>Processing time: 41.4 seconds</span> <span>Podcast Word count: 17879</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22725
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 470
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.40902280807495 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17879
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 30/140: Russell Howard: How To Laugh Through Fear, Anxiety & Imposter Syndrome \| E109.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Russell Howard: How To Laugh Through Fear, Anxiety &amp; Imposter Syndrome | E109</summary>
 
 Here is a summary of the key points from the transcript of Steven Bartlett’s interview with Russell Howard:
 
@@ -2010,135 +989,30 @@ Key insights: - Fear is a powerful motivator to work hard and be prepared, but i
 
 Personal anecdotes: - Howard shared the story of his grandfather’s passing, which was the lowest moment of his life but also highlighted the excellence and love in his family - He discussed his pre-show rituals and superstitions like doing keepie-uppies with his opening acts - Meeting peculiar people around the world provides him with funny stories to tell on stage
 
-</div>
+<p class="stats"><span>Input tokens: 25678</span> <span>Output tokens: 355</span> <span>Processing time: 34.2 seconds</span> <span>Podcast Word count: 19770</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25678
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 355
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.15355968475342 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19770
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 31/140: How To Fix Your Focus & Stop Procrastinating: Johann Hari \| E114.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How To Fix Your Focus &amp; Stop Procrastinating: Johann Hari | E114</summary>
 
 Here is my summary of the key information from the podcast transcript: Guest Bio: Johann Hari is an author and journalist who has written several books including Lost Connections and most recently Stolen Focus. Book Recommendations: - Stolen Focus by Johann Hari Main Topics: - There is an attention and focus crisis happening due to various factors like technology, lack of sleep, poor diet, etc. - Social media platforms are designed to hijack our attention as much as possible to maximize ad revenue - We need an “attention movement” and regulations on tech companies to reclaim our ability to focus Key Lessons and Insights: - Reading physical books leads to better understanding and memory retention compared to reading on screens - Getting into “flow states” by choosing meaningful goals at the edge of your abilities and avoiding distractions is key for productivity and happiness - We need to restore childhood play and move to a 4-day workweek to give people back more time to rest and focus - Eating a diet of real, unprocessed foods like our grandparents ate can significantly improve attention and brain function Personal Stories: - Johann’s godson developed an intense but brief obsession with Elvis as a child, which led to them taking a trip to Graceland years later that made Johann realize how fragmented his godson’s attention had become - Johann spent childhood summers on his grandparents’ farm in Switzerland and was puzzled by the real, unprocessed food his grandmother served compared to the junk food he was used to
 
-</div>
+<p class="stats"><span>Input tokens: 25785</span> <span>Output tokens: 338</span> <span>Processing time: 33.1 seconds</span> <span>Podcast Word count: 20286</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25785
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 338
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.10983896255493 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20286
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 32/140: Phones 4u Founder: The Pain Of Becoming A Billionaire: John Caudwell \| E124.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Phones 4u Founder: The Pain Of Becoming A Billionaire: John Caudwell | E124</summary>
 
 Here is my summary of the key points from the interview: 1. John Caudwell is the billionaire founder of Phones 4u, a mobile phone retailer in the UK that he grew to 12,000 employees and £2.4 billion in revenue before exiting. 2. Main topics discussed: - Caudwell’s difficult childhood and relationship with his parents, especially his strict father - The extreme challenges, crises, and threats Caudwell faced in growing his business and the tremendous resilience required - Caudwell’s son Rufus’s struggle with Lyme disease and PANS/PANDAS, which caused severe neurological and psychiatric symptoms - Caudwell’s transition to focusing on philanthropy after exiting his business, pledging to give away 70% of his wealth through his charity Caudwell Children 3. Key lessons and insights: - The importance of fairness, loving the people in your life, and telling them daily - Criticism, especially self-criticism, is one of the most powerful things in life to identify how to improve - In business, always strive to do things very differently from competitors in order to make a quantum leap forward - Never rely on any one supplier, customer, or employee for more than 10% of your business - Wealth enables you to help others in need, which provides the greatest sense of meaning and satisfaction in life 4. Personal stories: - When Caudwell was a child, his father made him wear uncomfortable army shoes and would get angry when Caudwell inevitably scuffed them playing outside - To save his business early on, Caudwell worked 22 hours a day, 7 days a week for 6 months straight, surviving on only 1-2 hours of sleep per night - When his son Rufus became ill, Caudwell went to extreme lengths to get him treatment, including buying a \$200,000 motorhome to transport Rufus comfortably to doctors 5. Mindset and strategies: - Caudwell believes he was born with tremendous resilience, ambition, and drive to succeed, which carried him through immense challenges - He is relentlessly focused on finding solutions and has an attitude that every problem or threat has a solution if you direct your intellect to finding it - Caudwell is a hard taskmaster and holds people to high standards, but is also deeply devoted to caring for people and improving society
 
-</div>
+<p class="stats"><span>Input tokens: 19112</span> <span>Output tokens: 552</span> <span>Processing time: 41.8 seconds</span> <span>Podcast Word count: 14914</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19112
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 552
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.82660269737244 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14914
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 33/140: David Gandy: Highest Paid Male Model Opens Up About Insecurities & Imposter Syndrome \| E102.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>David Gandy: Highest Paid Male Model Opens Up About Insecurities &amp; Imposter Syndrome | E102</summary>
 
 Here is a summary of the key points from the interview with David Gandy:
 
@@ -2152,91 +1026,21 @@ Personal anecdotes: - Not fitting in and being bullied at school when younger - 
 
 Mindset and success strategies: - Keen observation of successful people and learning from them - Not believing his own hype and press; staying humble - Pushing himself out of his comfort zone with public speaking, writing, etc. - Thinking outside the box and not always following the pack - Promise to make people smile and spread more positivity in a polarized world through his new brand
 
-</div>
+<p class="stats"><span>Input tokens: 15028</span> <span>Output tokens: 366</span> <span>Processing time: 30.8 seconds</span> <span>Podcast Word count: 11655</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15028
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 366
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.781734704971313 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11655
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 34/140: Mel Robbins: This One Hack Will Unlock Your Happier Life \| E108.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Mel Robbins: This One Hack Will Unlock Your Happier Life | E108</summary>
 
 Here is a summary of the key points from the interview with Mel Robbins: Bio: Mel Robbins is a best-selling author who offers simple solutions to have a transformative impact on your life. She has written three best-selling books. Book recommendations: None mentioned Main topics discussed: • Mel’s childhood trauma of being molested and how that led to anxiety and disassociation later in life • Feeling stuck in life and having anxiety about the future • The 5 Second Rule: A tool Mel developed to help herself take action when she was feeling stuck by counting backwards from 5 • The High 5 Habit: The importance of accepting and encouraging yourself, which Mel discovered through the simple act of high-fiving herself in the mirror each morning • How self-criticism and self-rejection hold people back from achieving their potential Key lessons and insights: • Talking about your struggles and traumas is an important first step in healing and overcoming them • You can change your life through understanding your thinking patterns and behaviors and intentionally replacing them with healthier ones • Accept and encourage yourself rather than criticizing and rejecting yourself. Build a partnership with yourself. • To achieve big goals, focus on manifesting and visualizing the small steps and actions needed rather than just the end result • Feeling stuck is a signal that you’ve stopped growing. Taking action, learning new things, or having something to look forward to can get you unstuck. Personal anecdotes: • Mel’s experience of being molested as a child and not remembering it until years later, which led to anxiety and unhealthy coping mechanisms • Hitting a low point in life at age 40 - unemployed, in debt, drinking heavily, and feeling stuck. This is when she discovered the 5 Second Rule. • Recently being upset about not being included on a New York Times audiobook best seller list despite high sales of her book, which triggered feelings of being left out Mindset and strategies: • Using the 5 Second Rule (counting backwards from 5) to interrupt negative thought patterns and take action • High-fiving yourself in the mirror each morning to encourage and accept yourself • Focusing on sharing your authentic self with the world rather than seeking external validation • Trusting that if you’re a good person and work hard, things will work out as they’re meant to, even if not on your expected timeline
 
-</div>
+<p class="stats"><span>Input tokens: 25337</span> <span>Output tokens: 540</span> <span>Processing time: 45.8 seconds</span> <span>Podcast Word count: 19824</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25337
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 540
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.80973505973816 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19824
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 35/140: Roman Kemp: Why Communication Is More Important Than Ever \| E123.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Roman Kemp: Why Communication Is More Important Than Ever | E123</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -2271,47 +1075,12 @@ Here is my attempt at summarizing the key points from the transcript:
 - He said you have to knock on doors and prove yourself to get ahead in your career
 - Roman believes in manifesting what you want and credits his mom with instilling that mindset
 
-</div>
+<p class="stats"><span>Input tokens: 21795</span> <span>Output tokens: 369</span> <span>Processing time: 31.4 seconds</span> <span>Podcast Word count: 17318</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21795
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 369
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.355462789535522 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17318
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 36/140: Patrice Evra: Learning How To Cry Saved My Life!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Patrice Evra: Learning How To Cry Saved My Life!</summary>
 
 Here is my summary of the key points from the transcript:
 
@@ -2325,91 +1094,21 @@ Personal stories: - Details of his impoverished upbringing and the abuse he suff
 
 Mindset and success strategies: - An unshakeable belief in himself and determination to achieve his dreams despite constant doubters - Never giving up even when things were difficult early in his football career - Using his platform to help and inspire others, which gives his life meaning beyond football - Allowing himself to be vulnerable and to grow as a person by getting in touch with his emotions
 
-</div>
+<p class="stats"><span>Input tokens: 20881</span> <span>Output tokens: 439</span> <span>Processing time: 34.9 seconds</span> <span>Podcast Word count: 16549</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20881
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 439
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.90848398208618 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16549
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 37/140: Reggie Yates Reveals The Secret To Staying Driven & Reaching Your Potential \| E90.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Reggie Yates Reveals The Secret To Staying Driven &amp; Reaching Your Potential | E90</summary>
 
 Here is my summary of the key points from the conversation: Bio: Reggie Yates is a critically acclaimed filmmaker, writer, director, and entrepreneur who has been on television for over three decades. Book recommendations: None mentioned in the transcript. Main topics discussed: - Reggie’s journey growing up in a council estate in North London to becoming a successful filmmaker and entrepreneur - Being a role model and having a sense of responsibility with the platform and success he’s achieved - The importance of being your authentic self and doing work that intrinsically fulfills you - Relationships and love, and the challenge of finding the right partner who truly understands you - The future of Reggie’s production company and his drive to empower others and be creatively fulfilled Key lessons and insights shared: - The impact of growing up with immigrant parents and their focus on education and bettering their circumstances - Understanding the power of your platform and using it responsibly to inspire and help others - Doing the self-work to figure out who you are and what you want before getting into a relationship - Not being constrained by your past or circumstances, and manifesting the future you want Personal stories and anecdotes: - Being raised by his single mother on a council estate and seeing the contrast with wealthier areas when walking to school - Seeing a gun for the first time at age 9 when police raided a flat on his estate - Working as a child actor from age 8 and feeling different from his friends - Going to therapy to work through issues with father figures and past relationships Mindset and strategies for success: - Believing your potential is unlimited if you’re willing to put in the work - Following your passions and only doing work that aligns with your values and purpose - Shortening the distance between yourself and those you mentor to have a real impact - Allowing friends and mentees to make mistakes and find their own path without judgment
 
-</div>
+<p class="stats"><span>Input tokens: 26417</span> <span>Output tokens: 431</span> <span>Processing time: 37.2 seconds</span> <span>Podcast Word count: 20790</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26417
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 431
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.19641184806824 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20790
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 38/140: How To Take Full Control Of Your Mind: Prof. Steve Peters, The Chimp Paradox \| E96.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How To Take Full Control Of Your Mind: Prof. Steve Peters, The Chimp Paradox | E96</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Professor Steve Peters is a world-leading psychiatrist who has worked with elite athletes, business leaders, and the NHS. He is the author of the best-selling book The Chimp Paradox.
 
@@ -2423,91 +1122,21 @@ Personal anecdotes: - Steven Bartlett shares a personal story about a painful ro
 
 Mindset and strategies for success: - Have a clear idea of the qualities and character traits you want to embody, and let that guide you - Aim to respond to others and approach life with compassion, even when your “chimp” wants to react emotionally - Take time regularly to reflect and gain perspective before starting your day - Develop a habit of gratitude by focusing on the good things in your life
 
-</div>
+<p class="stats"><span>Input tokens: 19470</span> <span>Output tokens: 462</span> <span>Processing time: 36.8 seconds</span> <span>Podcast Word count: 15247</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19470
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 462
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.7915358543396 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15247
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 39/140: How I Make \$1.2 Million A Year From This Podcast \| E94.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How I Make $1.2 Million A Year From This Podcast | E94</summary>
 
 Here is my analysis of the transcript: 1. \[No short bio given as the transcript does not mention a guest’s background\] 2. \[No book recommendations discussed in the transcript\] 3. Main topics discussed: - How the host started the podcast and grew it to be successful - The importance of consistency in podcasting and other areas of life - Strategies for growing a podcast organically, such as inviting on guests with their own audiences - Maintaining high quality standards for the podcast - How the host monetized the podcast by directly reaching out to sponsors he uses and values - The podcast now generates over \$1.2 million per year - Podcasting allows for more depth and impact compared to short viral videos, even if the reach is smaller - Podcasting has helped the host sharpen his communication and presentation skills - Having guests on the podcast has allowed the host to build genuine friendships 4. Key lessons and advice shared: - Figure out how to be consistent with publishing podcast episodes, as consistency is key to growth - To grow a podcast, figure out how it will reach new audiences organically - Find the right balance between consistency and maintaining high quality standards - Consider reaching out directly to sponsors you genuinely use and value, rather than going through podcast advertising middlemen - Journaling and reflecting on your experiences can accelerate learning and self-awareness - Podcasting can help improve communication skills and comfort presenting on camera 5. \[No personal anecdotes shared as the host is speaking about his own experiences throughout\] 6. Mindset and strategies for success: - The host is very focused on maintaining high quality and is willing to delete podcast episodes that don’t meet his standards - He believes in the importance of depth and impact over viral reach - Journaling and self-reflection are key parts of his personal growth strategy - He has ambitious goals for the future of continuing to grow and improve the podcast
 
-</div>
+<p class="stats"><span>Input tokens: 7677</span> <span>Output tokens: 423</span> <span>Processing time: 29.3 seconds</span> <span>Podcast Word count: 6082</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 7677
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 423
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 29.331576824188232 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 6082
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 40/140: Life Changing Lessons From 100 Of The World’s Greatest Minds \| E104.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Life Changing Lessons From 100 Of The World’s Greatest Minds | E104</summary>
 
 Here is my summary of the transcript: 1. Guest bio: There is no direct mention of the guest’s name or background to extract a bio from the transcript.
 
@@ -2540,47 +1169,12 @@ Here is my summary of the transcript: 1. Guest bio: There is no direct mention o
 - Questioning your thoughts and perceptions: Is it true? Can I do something about it? Can I accept it?
 - Dedicating yourself to a purpose after a loss as a way of honoring a loved one
 
-</div>
+<p class="stats"><span>Input tokens: 15005</span> <span>Output tokens: 444</span> <span>Processing time: 32.5 seconds</span> <span>Podcast Word count: 11726</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15005
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 444
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.46681809425354 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11726
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 41/140: Jack Maynard: The Untold Story: How Being Thrown Out The Jungle Changed My Life Forever \| E71.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jack Maynard: The Untold Story: How Being Thrown Out The Jungle Changed My Life Forever | E71</summary>
 
 Here is my analysis of the transcript:
 
@@ -2613,47 +1207,12 @@ Here is my analysis of the transcript:
 - Seizing every opportunity to branch out from YouTube into TV, radio, music, etc. in order to grow his career
 - Focusing on expanding into business ventures like his production company as a long-term career strategy
 
-</div>
+<p class="stats"><span>Input tokens: 16851</span> <span>Output tokens: 429</span> <span>Processing time: 33.5 seconds</span> <span>Podcast Word count: 13479</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16851
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 429
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.52409791946411 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13479
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 42/140: Starling CEO: Building a \$1.5 Billion Business Against The Odds: Anne Boden \| E107.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Starling CEO: Building a $1.5 Billion Business Against The Odds: Anne Boden | E107</summary>
 
 Here is my summary of the key points from the transcript: 1. Bio: Ann Boden is the founder and CEO of Starling Bank, a digital bank based in the UK. She started her career working at traditional banks before quitting at age 54 to start Starling in 2014.
 
@@ -2686,47 +1245,12 @@ Here is my summary of the key points from the transcript: 1. Bio: Ann Boden is t
 - She is driven by a desire to change financial services for the better and help more people have a good relationship with money
 - Ann tries to maintain perspective that despite the challenges, running Starling is a privilege and she still finds joy and excitement in what she’s building
 
-</div>
+<p class="stats"><span>Input tokens: 18554</span> <span>Output tokens: 490</span> <span>Processing time: 38.2 seconds</span> <span>Podcast Word count: 14437</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18554
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 490
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.24022603034973 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14437
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 43/140: Sir David Brailsford: Manchester United’s New Director Reveals His Approach To Winning!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sir David Brailsford: Manchester United’s New Director Reveals His Approach To Winning!</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -2738,47 +1262,12 @@ Key lessons and insights shared: - Success is about finding people’s intrinsic
 
 Personal anecdotes shared: - As a teenager, he bought a one-way ticket to France with his bike and 700 pounds to his name to try to become a pro cyclist, not speaking any French - He lied on the floor to come up with the idea of “marginal gains,” inspired by the concept in economics - Struggling emotionally after not winning the Tour de France in 2014 and feeling he let everyone down and “failed” - Wanting to spend more time with his daughter Millie after his recent health scares and re-evaluate his priorities in life
 
-</div>
+<p class="stats"><span>Input tokens: 25114</span> <span>Output tokens: 577</span> <span>Processing time: 48.8 seconds</span> <span>Podcast Word count: 20081</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25114
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 577
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 48.77033185958862 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20081
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 44/140: Calm App Founder: From \$0 To \$2 Billion By Making The World Meditate: Michael Acton Smith \| E117.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Calm App Founder: From $0 To $2 Billion By Making The World Meditate: Michael Acton Smith | E117</summary>
 
 Here is my summary of the key points from the transcript:
 
@@ -2792,47 +1281,12 @@ Personal anecdotes: • Michael wasn’t very popular in school and felt like an
 
 Mindset and strategies: • Believes developing a meditation practice has made him a better leader and person • Focuses on the foundations of nutrition, exercise, mindfulness and sleep • Aims to be a calm, stable leader for his team instead of overreacting to highs and lows • Believes psychedelics combined with therapy hold promise for the mental health crisis
 
-</div>
+<p class="stats"><span>Input tokens: 22390</span> <span>Output tokens: 440</span> <span>Processing time: 35.1 seconds</span> <span>Podcast Word count: 17683</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22390
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 440
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.13962388038635 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17683
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 45/140: World Leading Mindset Expert: How To Reach Your Full Potential - Matthew Syed \| E84.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>World Leading Mindset Expert: How To Reach Your Full Potential - Matthew Syed | E84</summary>
 
 Here is a summary of the key points from the conversation: Bio: Matthew Syed has written six books on topics like high performance, mindset, and leadership. He is a former table tennis professional and has worked as a writer and columnist.
 
@@ -2844,47 +1298,12 @@ Personal anecdotes: - Syed shared a story about seeing an empty parking space ev
 
 Mindset and strategies for success: - Having a growth mindset and believing talents can be developed through effort - Being proactive and taking initiative to act on ideas rather than just thinking about them - Fostering an environment of psychological safety where people feel they can speak up and share dissenting views - Praising effort and process rather than just talent or results
 
-</div>
+<p class="stats"><span>Input tokens: 25088</span> <span>Output tokens: 411</span> <span>Processing time: 35.9 seconds</span> <span>Podcast Word count: 19497</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25088
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 411
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.91846990585327 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19497
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 46/140: Professor Green: How To Overcome Life’s Hardest Challenges & Find A Purpose \| E80.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Professor Green: How To Overcome Life’s Hardest Challenges &amp; Find A Purpose | E80</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Professor Green (Stephen Manderson) is a rapper and documentary filmmaker who has faced a lot of adversity in his life, including his father committing suicide.
 
@@ -2896,91 +1315,21 @@ Personal stories: - The loving relationship he had with his great-grandmother wh
 
 Mindset and strategies: - He’s become more focused on being present and enjoying the moment rather than worrying about the future - He believes in taking ownership and accountability in business and not just presenting problems without offering solutions - He’s learned to be detail-oriented and have high standards for himself and expects the same from others he works with - Continuously learning and being curious is vital. Losing that desire to learn is a kind of death.
 
-</div>
+<p class="stats"><span>Input tokens: 25104</span> <span>Output tokens: 513</span> <span>Processing time: 41.6 seconds</span> <span>Podcast Word count: 19649</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25104
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 513
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.5786669254303 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19649
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 47/140: How To Build A Following Of 10 Million: Mrwhosetheboss \| E95.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How To Build A Following Of 10 Million: Mrwhosetheboss | E95</summary>
 
 Here is my summary of the key information from the transcript: 1. Bio: Aaron Maney is one of the UK’s most successful ever YouTubers with over 8 million subscribers. His YouTube channel covers technology topics and he aims to be synonymous with tech. 2. Book recommendations: None mentioned in the transcript. 3. Main topics discussed: - Aaron’s journey to becoming a successful YouTuber, starting from making videos on optimizing phones as a teenager - The importance of relationships, friendships and having a work-life balance - Setting meaningful, “uncompletable” goals to enjoy the process and find purpose - Using data and feedback to understand your audience and adapt your content - The dangers of materialism and being driven by external validation 4. Key lessons and advice: - Find what you’re passionate about by trying many things when you’re young - Don’t neglect relationships and getting your core needs met in the pursuit of success - Set goals around enjoying the process, not achieving specific metrics - Use both explicit and implicit feedback from your audience to keep improving your content - Practice gratitude and take periodic breaks from stimulation and dopamine 5. Personal stories: - Aaron was bullied as a “lanky Asian nerd” in school before finding an outlet in technology - He broke down crying on camera at one point from exhaustion making daily videos - Realizing his happiness didn’t require anything more than quality time with friends and family 6. Mindset and strategies: - Being very analytical and metrics-driven in looking at what works and doesn’t work - Detaching his self-worth from numbers and external validation - Allocating his time very efficiently and setting boundaries - Setting “uncompletable” goals to motivate himself and enjoy the process
 
-</div>
+<p class="stats"><span>Input tokens: 23385</span> <span>Output tokens: 395</span> <span>Processing time: 34.6 seconds</span> <span>Podcast Word count: 18482</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23385
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 395
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.61586284637451 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18482
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 48/140: Jonny Wilkinson: Winning The World Cup Led To My Darkest Days \| E131.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jonny Wilkinson: Winning The World Cup Led To My Darkest Days | E131</summary>
 
 Here is my summary of the key points from the transcript: Bio: Johnny Wilkinson is a former English rugby player who was instrumental in England’s 2003 Rugby World Cup victory.
 
@@ -2992,47 +1341,12 @@ Personal stories: • Johnny’s feelings of emptiness and confusion after achie
 
 Mindset and success strategies: • Surrendering the need to control and predict outcomes, and instead trusting in the journey of life • Letting go of self-judgment and a fixed identity in order to be open to growth and new possibilities • Following your inner knowing and excitement rather than what you think you “should” do • Understanding that we’re all interconnected and everything happens for our highest good
 
-</div>
+<p class="stats"><span>Input tokens: 22763</span> <span>Output tokens: 426</span> <span>Processing time: 35.3 seconds</span> <span>Podcast Word count: 17978</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22763
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 426
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.28802490234375 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17978
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 49/140: Russell Kane: How To Build Confidence & Stay Young \| E79.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Russell Kane: How To Build Confidence &amp; Stay Young | E79</summary>
 
 Here is a summary of the key points from the transcript: 1. Russell Kane is a multi-award-winning comedian, presenter, actor, author and scriptwriter.
 
@@ -3066,47 +1380,12 @@ Here is a summary of the key points from the transcript: 1. Russell Kane is a mu
 - He stressed the need to take full responsibility for your life and not blame your circumstances or upbringing
 - Russell believes in constantly educating himself and staying on top of the latest science and strategies for optimizing his health and career
 
-</div>
+<p class="stats"><span>Input tokens: 28197</span> <span>Output tokens: 403</span> <span>Processing time: 37.6 seconds</span> <span>Podcast Word count: 21623</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28197
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 403
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.591991662979126 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21623
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 50/140: Johann Hari: Everything You Think You Know About Meaning & Happiness Is Wrong \| E82.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Johann Hari: Everything You Think You Know About Meaning &amp; Happiness Is Wrong | E82</summary>
 
 Here is my attempt at extracting the key information you requested from the transcript:
 
@@ -3145,47 +1424,12 @@ Here is my attempt at extracting the key information you requested from the tran
 - Limiting social media use to avoid its negative psychological effects
 - Harnessing the power of committed groups of citizens to drive positive social changes
 
-</div>
+<p class="stats"><span>Input tokens: 29390</span> <span>Output tokens: 496</span> <span>Processing time: 43.1 seconds</span> <span>Podcast Word count: 22776</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29390
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 496
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.09319591522217 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22776
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 51/140: Dr Rangan Chatterjee: 3 Steps To “Core” Happiness \| E129.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dr Rangan Chatterjee: 3 Steps To “Core” Happiness | E129</summary>
 
 Here is my summary of the transcript: 1. Dr. Rangan Chatterjee is a doctor and broadcaster whose son getting sick at 6 months old changed the course of his career. He is passionate about helping people live better lives through his books, TV shows, and podcast.
 
@@ -3208,47 +1452,12 @@ Here is my summary of the transcript: 1. Dr. Rangan Chatterjee is a doctor and b
 
 6.  Dr. Chatterjee no longer values attachment to always being right or knowing the truth. Instead, he values curiosity, learning, and being open to changing his assumptions when presented with new information. This mindset shift has been beneficial for him.
 
-</div>
+<p class="stats"><span>Input tokens: 27669</span> <span>Output tokens: 386</span> <span>Processing time: 34.8 seconds</span> <span>Podcast Word count: 21571</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27669
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 386
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.84126877784729 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21571
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 52/140: 6 BEST Pieces Of Business Advice That Made Me Millions \| E103.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>6 BEST Pieces Of Business Advice That Made Me Millions | E103</summary>
 
 Here is a summary of the key points from the transcript: Main topics and interesting points discussed: - The importance of focus, especially early in one’s career, and dedicating time to pursue ideas and goals - Key character traits for success in business: self-belief and resilience in the early stages, humility and self-awareness as the business grows - Embracing the feeling of being an “imposter” and using it as motivation to grow and challenge oneself - Tips for reaching out to potential mentors: research them, find the best channel to contact them, offer value, and be respectful of their time - Signs you’re on the right path to success: enjoying the work, making incremental progress, and getting validation that your idea has potential
 
@@ -3256,47 +1465,12 @@ Key lessons and advice shared: - Focus is critical, especially when you’re you
 
 Mindset and strategies for success: - Default to logic and reason over emotion, especially when facing challenges - Detach your ego from your work and focus on the best outcome for the business - Spend your life pursuing worthwhile goals that challenge you alongside people you love
 
-</div>
+<p class="stats"><span>Input tokens: 7125</span> <span>Output tokens: 424</span> <span>Processing time: 29.4 seconds</span> <span>Podcast Word count: 5479</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 7125
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 424
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 29.413179874420166 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 5479
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 53/140: How To Finally Stop Procrastinating: Oliver Burkeman \| E125.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How To Finally Stop Procrastinating: Oliver Burkeman | E125</summary>
 
 Here is my attempt at summarizing the key points from the conversation:
 
@@ -3312,91 +1486,21 @@ Personal anecdotes: - Burkeman describes becoming a father and how the common ad
 
 Mindset and strategies: - Aim to make writing (or other important work) a modest daily practice, not an all-consuming endeavor - Do creative work in small increments and stop after a set period of time, even if you feel on a roll - Deliberately carve out time to go slowly and be “unproductive,” like spending 3 hours looking at a single painting
 
-</div>
+<p class="stats"><span>Input tokens: 20268</span> <span>Output tokens: 541</span> <span>Processing time: 41.1 seconds</span> <span>Podcast Word count: 15927</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20268
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 541
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.06344509124756 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15927
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 54/140: How I Built 5 Multi-Million Dollar Companies: Marcia Kilgore \| E99.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How I Built 5 Multi-Million Dollar Companies: Marcia Kilgore | E99</summary>
 
 Here is my response based on the transcript: 1. Marcia Kilgore is a serial entrepreneur who has founded multiple successful companies including Bliss, Soap & Glory, FitFlop, and Beauty Pie. She sold Bliss and Soap & Glory for hundreds of millions of dollars. 2. No book recommendations were mentioned in the transcript. 3. Main topics discussed: - Marcia’s entrepreneurial journey starting multiple companies in the beauty and wellness space - Providing excellent customer service and experiences to develop customer loyalty - Having high standards and not compromising on quality - Connecting dots in new ways to come up with creative business ideas - Choosing yourself and not waiting for others to give you opportunities 4. Key lessons and advice: - Focus on the customer, treat them how you would want to be treated, and make them feel appreciated - Be grateful for your customers and the opportunity to serve them - Roll up your sleeves, learn skills hands-on, and perfect your craft - Look at feedback objectively and keep improving your offerings - Make more good decisions than bad ones - Create products you yourself would love to buy at the price you’re selling them 5. Personal stories: - Marcia’s father passed away when she was young which made her grow up fast - She moved to New York at age 18 and started as a personal trainer, eventually opening her first spa - The death of her father gave her perspective to not let small failures affect her too much 6. Mindset and strategies: - Ask “so what?” to evaluate if a business idea is compelling and worth pursuing - Use a “deathbed test” to prioritize what’s most important in life and business - Choose to have a positive outlook even during challenging moments - Be a lifelong learner and be willing to pivot when needed
 
-</div>
+<p class="stats"><span>Input tokens: 20847</span> <span>Output tokens: 409</span> <span>Processing time: 34.9 seconds</span> <span>Podcast Word count: 16652</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20847
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 409
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.91686391830444 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16652
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 55/140: The Real Trick To Long Term Motivation: Daniel Pink \| E130.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Real Trick To Long Term Motivation: Daniel Pink | E130</summary>
 
 Here is a summary of the key points from the interview with Daniel Pink:
 
@@ -3408,47 +1512,12 @@ Key Lessons and Insights: - Regret, if confronted properly, can clarify what we 
 
 Personal Stories: - Daniel shared a personal regret from his childhood about times he saw other kids being bullied or excluded and didn’t stand up for them. This clarified that he values kindness. - He also shared a regret about taking on a project - a training business - that he wasn’t fully committed to, and learned not to do things if it’s not a strong “yes”.
 
-</div>
+<p class="stats"><span>Input tokens: 25954</span> <span>Output tokens: 436</span> <span>Processing time: 37.6 seconds</span> <span>Podcast Word count: 20213</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25954
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 436
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.592031955718994 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20213
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 56/140: Lewis Howes: The Single Biggest Killer Of Relationships \| E134.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Lewis Howes: The Single Biggest Killer Of Relationships | E134</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -3464,47 +1533,12 @@ Personal stories: • Was sexually abused at age 5 and felt unlovable, unworthy,
 
 Mindset and success strategies: • Has a personal mission to serve 100 million lives weekly to help them improve their quality of life • Believes we all have unique gifts and talents and wants to see how far his talents can spread to have an impact • Always chooses to go into the fear at the “crossroads of fear” which has led to tremendous confidence and opportunities • Focuses on inner peace and showing up as his best, authentic self each day
 
-</div>
+<p class="stats"><span>Input tokens: 23106</span> <span>Output tokens: 498</span> <span>Processing time: 42.1 seconds</span> <span>Podcast Word count: 18241</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23106
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 498
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.07007193565369 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18241
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 57/140: NotOnTheHighStreet.com Founder: Rapid Success Lead To My Darkest Days - Holly Tucker \| E92.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>NotOnTheHighStreet.com Founder: Rapid Success Lead To My Darkest Days - Holly Tucker | E92</summary>
 
 Here is a summary of the key points from the podcast transcript: Guest bio: Holly Tucker is the ex-CEO and founder of Not On The High Street, one of the UK’s most loved brands and a pioneer in its space. She built an online tech company from scratch that went on to be worth hundreds of millions of pounds.
 
@@ -3516,47 +1550,12 @@ Personal anecdotes: - Working multiple jobs from a young age, including cleaning
 
 Mindset and success strategies: - Relentless optimism and a refusal to see obstacles. If something doesn’t exist, Holly creates it herself. - Creativity as a savior during difficult times. Tapping into her creative roots helped Holly rebuild her identity. - Seeing her businesses as her babies and loving them as a parent loves their child. This fuels resilience. - Shifting from an “empire building” to a “good life” mindset. Redefining success to focus on happiness, family time, and fulfillment.
 
-</div>
+<p class="stats"><span>Input tokens: 20051</span> <span>Output tokens: 594</span> <span>Processing time: 46.1 seconds</span> <span>Podcast Word count: 15786</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20051
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 594
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.09596586227417 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15786
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 58/140: A Billionaire’s Guide To Healing Your Mind And Extending Your Life: Christian Angermayer \| E72.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>A Billionaire’s Guide To Healing Your Mind And Extending Your Life: Christian Angermayer | E72</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -3570,47 +1569,12 @@ Key lessons and advice: - Visualize what you want in life and believe it will ha
 
 Mindset and success strategies: - Christian has an extremely strong work ethic and works with relentless intensity and drive - He doesn’t believe in work-life balance and instead sees work as an enjoyable hobby. He says if you’re truly passionate about your work it won’t feel like a sacrifice. - He believes in serendipity and that things are “meant to happen” at the right time if you are open to them. He attributes a lot of his success to this perspective.
 
-</div>
+<p class="stats"><span>Input tokens: 27168</span> <span>Output tokens: 517</span> <span>Processing time: 42.4 seconds</span> <span>Podcast Word count: 21404</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27168
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 517
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.39646315574646 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21404
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 59/140: Mary Portas: How To Stop Living A Life That Isn’t True To You \| E85.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Mary Portas: How To Stop Living A Life That Isn’t True To You | E85</summary>
 
 Here is my summary of the key points from the interview with Mary Portas: Bio: Mary Portas is a British retail consultant and broadcaster known for her retail and business career as well as her books.
 
@@ -3624,47 +1588,12 @@ Personal anecdotes: - Feeling lost and crying every day despite outward success 
 
 Mindset and strategies: - Not getting excited for things as a self-preservation mechanism - Using meditation to still her mind, laugh at negative thoughts, open up her energy and reset - Manifesting meeting a new partner when she felt ready for a relationship again
 
-</div>
+<p class="stats"><span>Input tokens: 20607</span> <span>Output tokens: 375</span> <span>Processing time: 32.5 seconds</span> <span>Podcast Word count: 16105</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20607
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 375
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.47387409210205 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16105
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 60/140: Extremely Honest Q&A \| The Diary Of A CEO \| E70.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Extremely Honest Q&amp;A | The Diary Of A CEO | E70</summary>
 
 Here is a summary of the key points from the transcript: 2. No book recommendations were mentioned in the transcript.
 
@@ -3701,91 +1630,21 @@ Here is a summary of the key points from the transcript: 2. No book recommendati
 - Pursue your happiness and don’t let the fear of a few negative comments hold you back from your potential.
 - It’s the small, seemingly insignificant decisions that pile up over time that have the greatest impact on your life and success.
 
-</div>
+<p class="stats"><span>Input tokens: 14456</span> <span>Output tokens: 570</span> <span>Processing time: 45.1 seconds</span> <span>Podcast Word count: 11222</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 14456
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 570
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.05194902420044 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11222
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 61/140: Ben Fogle: Overcoming My Lifelong Battle With Self-doubt \| E81.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ben Fogle: Overcoming My Lifelong Battle With Self-doubt | E81</summary>
 
 Here is a summary of the key points from the conversation: 1. Ben Fogel is a TV presenter, broadcaster and author who has climbed Mount Everest, trekked across Antarctica, and rowed across the Atlantic Ocean. He relentlessly pursues adventure, risk and challenge to rebuild his confidence, which he lacked as a child due to failing in school and feeling hopeless at everything. 2. Main topics discussed: - Resisting society’s labels and conventions to take control of your own narrative and life story - The importance of self-belief, positive attitude, and realistic goal-setting to achieve success - The power of nature, simplicity, and removing things that make you unhappy to achieve true happiness and tranquility - The need for openness and honesty about mental health struggles like anxiety 3. Key lessons and advice: - Don’t buy into someone else’s narrative of you or let others define you. Own your unique personality and who you are. - Have confidence and self-belief to achieve your goals, but make sure they are realistic based on your abilities. Take things step-by-step. - Strip away the complexities and noise of modern life and return to simple pleasures to find real happiness. Money and material things only provide fleeting happiness. - Be open and honest about your struggles with mental health. Seeking help through therapy or counseling, even preventatively in relationships, can be very beneficial. 4. Personal anecdotes: - Ben shared how losing his third child before birth profoundly affected him and his wife, leading to anxiety and withdrawal. They sought counseling to help them through it. - He described feeling truly happy and at peace when in nature away from the noise of modern life, such as when sitting by a river in the jungles of Bali. 5. Mindset and strategies: - Ben believes in living life as a “yes man” - seizing opportunities and not overthinking things. He tries to live with no regrets. - He uses sport and staying active to keep the “dark cloud” of sadness at bay when it comes around once a month or so. - Ben wants to use his platform and the lessons from his adventures to help make a difference for others, such as by improving the education system. He feels the drive to do more for others as he gets older.
 
-</div>
+<p class="stats"><span>Input tokens: 25456</span> <span>Output tokens: 515</span> <span>Processing time: 44.2 seconds</span> <span>Podcast Word count: 19861</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25456
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 515
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.170931339263916 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19861
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 62/140: Elizabeth Day Opens Up About Heartbreak, Miscarriage & Failure \| E77.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Elizabeth Day Opens Up About Heartbreak, Miscarriage &amp; Failure | E77</summary>
 
 Here is a summary of the key points from the conversation:
 
@@ -3799,47 +1658,12 @@ Personal anecdotes: • Elizabeth shared her experiences with divorce, infertili
 
 Guest’s mindset and strategies: • Elizabeth aims to be her authentic, integrated self in all areas of her life. She pursues real, intrinsic ambitions. • When dealing with grief and failure, she allows herself to mourn and feel sadness, but tries not to constantly relive the pain or become defined by it. She looks for meaning and how to respond. • She manages criticism by trying not to take it too personally, having compassion for where it’s coming from, and curating her social media feeds. But she still struggles with it affecting her sometimes.
 
-</div>
+<p class="stats"><span>Input tokens: 22371</span> <span>Output tokens: 487</span> <span>Processing time: 41.2 seconds</span> <span>Podcast Word count: 17355</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22371
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 487
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.20303010940552 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17355
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 63/140: The Secret To A Good Nights Sleep with Stephanie Romiszewski \| E64.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Secret To A Good Nights Sleep with Stephanie Romiszewski | E64</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -3851,91 +1675,21 @@ Key lessons and advice: - Quality of sleep is more important than total duration
 
 Personal anecdotes: - When she has to give a big lecture and feels nervous, she focuses on enjoying herself and relaxing leading up to bedtime rather than pouring over her notes. Even if she only gets a few hours of sleep as a result, she finds the quality is better than if she forces herself to go to bed extra early. - Stephanie uses herself as an example of someone who usually sleeps well because she has educated herself about sleep for years. But she emphasizes it’s normal for everyone, including herself, to go through periods of poor sleep due to life stressors, changes in routine, etc. The key is not catastrophizing it.
 
-</div>
+<p class="stats"><span>Input tokens: 16852</span> <span>Output tokens: 469</span> <span>Processing time: 35.2 seconds</span> <span>Podcast Word count: 13134</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16852
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 469
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.1575071811676 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13134
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 64/140: Craig David Opens Up About His Painful Rise, Fall & Redemption \| E135.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Craig David Opens Up About His Painful Rise, Fall &amp; Redemption | E135</summary>
 
 Here is my analysis of the transcript: 1. Guest bio: Craig David is a British singer, songwriter, rapper, and record producer who first rose to fame in 1999 and has released several successful albums over a career spanning more than 20 years. 2. Book recommendations: None mentioned. 3. Main topics discussed: - Craig’s early interest in music and DJing as a child - His meteoric rise to fame with his debut album Born to Do It at age 18-19 - The “roller coaster” of his career, including a period where he felt he abandoned himself and his musical roots - His resurgence and return to making music that feels authentic to him - His mental health journey and experience with depression after an injury - His upcoming album 22, reflecting on his journey 22 years after his debut 4. Key lessons and insights: - Find the fun and “feeling” in the music you create; make music that feels true to yourself - Be conscious of when you start seeking validation and approval from others rather than trusting your own intuition - Speaking openly about mental health challenges like depression is important to help others feel less alone - Slowing down and being still is sometimes what allows growth to happen 5. Personal stories: - Growing up in Southampton in a working class family with his mother and grandmother primarily raising him - Being bullied as a child for his weight - Performing in Miami with Beyonce, Missy Elliott, and Jennifer Lopez in the audience as his career took off - Moving to Miami for several years and getting caught up in partying and an unhealthy lifestyle - Dealing with a severe back injury that led to depression and dark thoughts 6. Mindset and strategies: - Channeling the energy and fun he had making music as a kid, before the pressure of the music industry - Recognizing when his lifestyle and choices are not in alignment with his true self - Being willing to be vulnerable and share his authentic self with others
 
-</div>
+<p class="stats"><span>Input tokens: 25938</span> <span>Output tokens: 443</span> <span>Processing time: 38.8 seconds</span> <span>Podcast Word count: 20503</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25938
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 443
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.75932002067566 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20503
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 65/140: How To Chase Your Dreams Without Fear Holding You Back with Fran Millar \| E67.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How To Chase Your Dreams Without Fear Holding You Back with Fran Millar | E67</summary>
 
 Here is my summary of the key points from the transcript: 1. Bio: Fran Miller is the current CEO of Belstaff. She previously worked at Team Sky cycling for over 10 years, eventually becoming CEO there. She is the sister of professional cyclist David Miller.
 
@@ -3970,47 +1724,12 @@ Here is my summary of the key points from the transcript: 1. Bio: Fran Miller is
 - Money becomes irrelevant after a certain point - spend it on experiences with loved ones
 - You can’t follow someone else’s exact path to success - you have to create your own journey
 
-</div>
+<p class="stats"><span>Input tokens: 24309</span> <span>Output tokens: 447</span> <span>Processing time: 39.0 seconds</span> <span>Podcast Word count: 19035</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24309
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.99895215034485 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19035
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 66/140: Suicidal Drug Addict To Elite Military Commando with Ben Williams \| E68.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Suicidal Drug Addict To Elite Military Commando with Ben Williams | E68</summary>
 
 Here is my summary of the transcript: 1. Guest bio: Ben Williams is a former Royal Marine commando who faced drug addiction and suicidal thoughts before turning his life around and joining the military. After serving in Afghanistan and getting injured by the Taliban, he left the military and started a coaching company, working with the England football team before the World Cup. He also founded a tech startup called Lupin during the pandemic.
 
@@ -4047,47 +1766,12 @@ Here is my summary of the transcript: 1. Guest bio: Ben Williams is a former Roy
 - The guest stresses the importance of constantly striving to be 0.1% better every day and putting in your best effort, rather than expecting perfection
 - He also talks about the courage required to pursue your ambitions and take steps towards your goals, even when it’s difficult
 
-</div>
+<p class="stats"><span>Input tokens: 30360</span> <span>Output tokens: 609</span> <span>Processing time: 47.3 seconds</span> <span>Podcast Word count: 23915</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30360
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 609
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.29435205459595 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23915
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 67/140: The Secret To Loving Your Work with Bruce Daisley \| E66.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Secret To Loving Your Work with Bruce Daisley | E66</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Bruce Daisley is an expert on workplace culture who spent 5-10 years studying what makes work joyous or miserable. He was named one of the most influential Londoners and Britons, and his book “The Joy of Work” was a bestselling business book in 2019.
 
@@ -4097,47 +1781,12 @@ Key insights and advice: - Burnout happens when we treat our energy and brain po
 
 Personal anecdote: Bruce shared that as VP of Europe for Twitter, he would often have back-to-back meetings all day. Then he’d sit at home at night answering emails for hours, until he realized he was so burnt out that he’d spend as much time changing the music as actually writing the emails. This made him realize the limits of brain power and the need for breaks.
 
-</div>
+<p class="stats"><span>Input tokens: 19047</span> <span>Output tokens: 361</span> <span>Processing time: 34.7 seconds</span> <span>Podcast Word count: 14721</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19047
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 361
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.699387073516846 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14721
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 68/140: I Won 11 World Titles Because They Said I Couldn’t: Anna Hemmings MBE \| E65.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>I Won 11 World Titles Because They Said I Couldn’t: Anna Hemmings MBE | E65</summary>
 
 Here is a summary of the key points from the interview with Anna Hemmings:
 
@@ -4151,47 +1800,12 @@ Personal anecdotes: - Being told at age 12 by her coach that she would never be 
 
 Mindset and strategies: - Growth mindset instilled by her mother - constantly wanting to learn and improve - Optimistic and believing there is always a solution or way forward - Using visualization to prepare for races and activate the subconscious to generate ideas - Expressing emotions and being vulnerable rather than always putting on a tough front
 
-</div>
+<p class="stats"><span>Input tokens: 21198</span> <span>Output tokens: 451</span> <span>Processing time: 38.4 seconds</span> <span>Podcast Word count: 16627</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21198
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 451
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.36828804016113 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16627
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 69/140: The productivity Hack I Use Everyday (part 2) \| E63.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The productivity Hack I Use Everyday (part 2) | E63</summary>
 
 Here is a summary of the key information from the transcript:
 
@@ -4228,47 +1842,12 @@ Here is a summary of the key information from the transcript:
 - Invest money to build wealth
 - Work hard but prioritize happiness
 
-</div>
+<p class="stats"><span>Input tokens: 8731</span> <span>Output tokens: 398</span> <span>Processing time: 34.7 seconds</span> <span>Podcast Word count: 6645</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 8731
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 398
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.67773199081421 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 6645
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 70/140: Piers Morgan: Dealing With Repeat Failure, Death Threats & Regrets \| E137.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Piers Morgan: Dealing With Repeat Failure, Death Threats &amp; Regrets | E137</summary>
 
 Here is my summary of the key points from the conversation with Piers Morgan: Bio: Piers Morgan is a British media personality and TV host known for his strong opinions and controversial views. He has worked as a newspaper editor and TV host, including on shows like Good Morning Britain and Piers Morgan Uncensored.
 
@@ -4280,47 +1859,12 @@ Personal anecdotes: • Practicing his autograph as a kid because he wanted to b
 
 Mindset and success strategies: • Believing every chapter ending means another chapter is about to start • Not seeing his career “failures” as catastrophic and instead viewing them as learning experiences • Thriving on the challenge and excitement of trying something new, like his upcoming show • Following your passions and dreams from a young age, even if the journey isn’t always smooth
 
-</div>
+<p class="stats"><span>Input tokens: 19247</span> <span>Output tokens: 447</span> <span>Processing time: 39.0 seconds</span> <span>Podcast Word count: 14902</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19247
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.038398027420044 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14902
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 71/140: Terry Crews Breaks Down About His Sexual Abuse & Beating Up His Dad!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Terry Crews Breaks Down About His Sexual Abuse &amp; Beating Up His Dad!</summary>
 
 Here is a summary of the key points from the Terry Crews interview: 1. Bio: Terry Crews is an athlete, artist, and actor who grew up in Flint, Michigan in a household with an alcoholic father and a religious mother. He played in the NFL before becoming a successful actor in his 30s.
 
@@ -4355,47 +1899,12 @@ Here is a summary of the key points from the Terry Crews interview: 1. Bio: Terr
 - He stopped trying to be the best and focused on being the only. There is only one Terry Crews.
 - He shifted from working to prove his worth and keep up with others to working because he enjoyed it.
 
-</div>
+<p class="stats"><span>Input tokens: 17709</span> <span>Output tokens: 549</span> <span>Processing time: 41.2 seconds</span> <span>Podcast Word count: 13832</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17709
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 549
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.23940372467041 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13832
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 72/140: Jessie J: I Quit Music, Deleted An Album, Then Changed My Mind \| E139.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jessie J: I Quit Music, Deleted An Album, Then Changed My Mind | E139</summary>
 
 Here is a summary of the key points from the transcript: 1. Jessie J is a singer and songwriter who has faced various health challenges throughout her life and career, including a stroke at age 17. She uses her experiences to relate to others and help people through her music.
 
@@ -4426,47 +1935,12 @@ Here is a summary of the key points from the transcript: 1. Jessie J is a singer
 
 6.  Jessie said her mindset now is about acting on her instincts, making music that she loves and that speaks to her, finding a team that shares her passion, and nurturing her personal life as much as her career. She wants to get into acting and doing stand-up comedy in the future.
 
-</div>
+<p class="stats"><span>Input tokens: 24541</span> <span>Output tokens: 459</span> <span>Processing time: 39.5 seconds</span> <span>Podcast Word count: 19400</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24541
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 459
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.524909019470215 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19400
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 73/140: How To Find Ultimate Fulfilment At Work: Marcus Buckingham \| E140.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How To Find Ultimate Fulfilment At Work: Marcus Buckingham | E140</summary>
 
 Here is my summary of the transcript: 1. Bio: Marcus Buckingham is a best-selling author and expert on employee engagement and strengths-based management. Despite having a severe stammer as a child, he went on to become one of the top public speakers in the US.
 
@@ -4500,47 +1974,12 @@ Here is my summary of the transcript: 1. Bio: Marcus Buckingham is a best-sellin
 - Frequent communication between managers and employees (weekly check-ins) is key to employee engagement and performance
 - In relationships, always look for the best, most generous explanation for your partner’s actions and believe it
 
-</div>
+<p class="stats"><span>Input tokens: 26401</span> <span>Output tokens: 468</span> <span>Processing time: 42.5 seconds</span> <span>Podcast Word count: 20664</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26401
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 468
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.49063992500305 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20664
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 74/140: Classpass Founder: Quitting My 9-5 Led To A \$1 Billion Business: Payal Kadakia \| E141.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Classpass Founder: Quitting My 9-5 Led To A $1 Billion Business: Payal Kadakia | E141</summary>
 
 Here is a summary of the key points from the interview with Payal Kadakia: Bio: Payal Kadakia is the founder of ClassPass, a fitness class subscription service that grew to a billion-dollar valuation. She has an Indian heritage and background in dance.
 
@@ -4552,47 +1991,12 @@ Personal anecdotes: - As a child, Kadakia felt like she didn’t fit in as an In
 
 Mindset and strategies: - There’s always a light to guide you towards your purpose. Trust it and rebel against expectations if needed. - You have to earn your stripes and build a foundation before taking a rebellious leap in your career. - Be intentional with how you spend money. Save up so you have runway to pursue your dreams. - Learn what motivates and energizes you at work. Delegate things that drain you. - Have a backup plan and budget when starting a business so you don’t make fear-based decisions.
 
-</div>
+<p class="stats"><span>Input tokens: 18728</span> <span>Output tokens: 620</span> <span>Processing time: 52.5 seconds</span> <span>Podcast Word count: 15165</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18728
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 620
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 52.523330211639404 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15165
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 75/140: Matthew Hussey: The Secret To Building A Perfect Relationship \| E142.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Matthew Hussey: The Secret To Building A Perfect Relationship | E142</summary>
 
 Here is a summary of the key points from the transcript: Bio: Matthew Hussey is the number one YouTube channel in the world for dating and a New York Times best-selling author.
 
@@ -4604,47 +2008,12 @@ Personal stories: - His experience with chronic ear pain that caused him the dar
 
 Mindset and strategies: - Always suspect your negative beliefs about people and look for real examples of kindness and connection to dissolve those beliefs - Be curious about understanding the reasons behind differences with your partner rather than judging them - Reframe trauma as preparing you with lessons and tools to handle future difficulties in life
 
-</div>
+<p class="stats"><span>Input tokens: 20190</span> <span>Output tokens: 512</span> <span>Processing time: 46.3 seconds</span> <span>Podcast Word count: 15762</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20190
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 512
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.25026798248291 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15762
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 76/140: The Man Who Coached Michael Jordan AND Kobe Bryant To WIN! Tim Grover.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Man Who Coached Michael Jordan AND Kobe Bryant To WIN! Tim Grover</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Tim Grover is a sports enhancement specialist and trainer who has worked with Michael Jordan, Kobe Bryant, and other top athletes.
 
@@ -4656,91 +2025,21 @@ Personal anecdotes: - Tim’s father worked disposing of cadavers, which exposed
 
 Mindset and success strategies: - Be obsessed with improvement, not just interested - Pay attention to every detail - Make the hard decisions that need to be made - Take accountability and hold others accountable - Learn how to use your dark side and pain to drive you
 
-</div>
+<p class="stats"><span>Input tokens: 16750</span> <span>Output tokens: 366</span> <span>Processing time: 30.7 seconds</span> <span>Podcast Word count: 13127</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16750
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 366
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.735606908798218 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13127
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 77/140: The Happiness Expert: Retrain Your Brain For Maximum Happiness! Mo Gawdat.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Happiness Expert: Retrain Your Brain For Maximum Happiness! Mo Gawdat</summary>
 
 Here is a summary of the key points from the transcript: Bio: Mo Gawdat is an expert on happiness who formerly worked at Google as the head of Google X. He is the author of the book “That Little Voice in Your Head”. Main topics discussed: • The role of money and material things in happiness. Mo argues that experiences, knowledge and love are more important for happiness than money and possessions. • How our brains work and the concept of neuroplasticity - that we can rewire our brains through repetition. This allows us to change our thoughts and behaviors. • The balance of masculine and feminine qualities. Mo believes the world has become overly masculine, and we need to embrace more feminine qualities like empathy, intuition, and creativity to solve problems. • Finding love and a life partner. Mo discusses the economics of dating and how we need to advertise ourselves authentically to attract an ideal match. • Being true to yourself and following your own path in life, even if it means being single or taking an unconventional approach. Key lessons and insights: • 90% of our unhappiness comes from the thoughts and stories we tell ourselves, not external events. We can train our brains to focus more on the positive. • Happiness is a primary function of the brain. A happy brain performs better. We need to prioritize our happiness. • We are all complex beings with masculine and feminine qualities. True success and fulfillment comes from embracing a balance of both. • Life is not a straight line - it’s more like sailing a ship and adjusting the sails as you go. Be open to going with the flow rather than trying to rigidly control everything. Personal anecdotes: • Mo shares how the loss of his son Ali led him on a journey to find happiness and completely changed his approach to life and work. • He discusses ending his 27-year marriage because he and his wife wanted to focus on different things. He wanted the freedom to travel and she wanted to focus on herself. Mindset and success strategies: • Practice self-awareness, self-reflection and introspection to understand your thoughts, feelings and conditioning. • Approach life as a “quest” - be open to serendipity and new experiences rather than always having a set plan. • Prioritize what matters most to you (your mission, creativity, relationships, etc.) and be willing to make tradeoffs. You can’t always have everything.
 
-</div>
+<p class="stats"><span>Input tokens: 29785</span> <span>Output tokens: 545</span> <span>Processing time: 46.4 seconds</span> <span>Podcast Word count: 23685</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29785
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 545
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.43994402885437 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23685
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 78/140: Simon Sinek: The Number One Reason Why You’re Not Succeeding \| E145.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Simon Sinek: The Number One Reason Why You’re Not Succeeding | E145</summary>
 
 Here is a summary of the key points from the podcast conversation:
 
@@ -4756,47 +2055,12 @@ Personal anecdotes: - Simon shared that he struggles to read books, despite bein
 
 Mindset and success strategies: - Simon doesn’t believe he is brilliant, he sees himself as simplifying complex ideas he learns from others so anyone can understand them - He is driven by genuine childlike curiosity to understand how things work and share what he learns - His cause is to create a world where the vast majority of people are inspired, safe and fulfilled by their work - He believes happiness comes not from achieving selfish goals in the past but from solving problems in service of a greater cause
 
-</div>
+<p class="stats"><span>Input tokens: 23866</span> <span>Output tokens: 534</span> <span>Processing time: 42.3 seconds</span> <span>Podcast Word count: 18753</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23866
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 534
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.32084393501282 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18753
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 79/140: Tom Bilyeu: From Broke & Sleeping On The Floor To A \$1 Billion Business!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Tom Bilyeu: From Broke &amp; Sleeping On The Floor To A $1 Billion Business!</summary>
 
 Here is a summary of the key points from the interview with Tom Bilyeu: Bio: Tom Bilyeu is an American entrepreneur and broadcaster who co-founded and sold a billion-dollar company, Quest Nutrition.
 
@@ -4808,47 +2072,12 @@ Personal anecdotes: - Tom’s wife Lisa believed in him irrationally even when h
 
 Mindset and strategies: - Believe that if you put in effort, you can get better at skills and change your situation - Be honest with yourself and others, and don’t lie even if it would be easier in the moment - Maintain the ability to detach from success and achievement so your identity isn’t tied to outcomes - Realize you can do anything you set your mind to, but not everything. Focus is key.
 
-</div>
+<p class="stats"><span>Input tokens: 20704</span> <span>Output tokens: 438</span> <span>Processing time: 39.3 seconds</span> <span>Podcast Word count: 16308</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20704
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 438
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.26082992553711 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16308
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 80/140: FBI’s Top Hostage Negotiator: The Art Of Negotiating To Get Whatever You Want: Chris Voss \| E147.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>FBI’s Top Hostage Negotiator: The Art Of Negotiating To Get Whatever You Want: Chris Voss | E147</summary>
 
 Here is a summary of the key points from the Chris Voss interview:
 
@@ -4862,47 +2091,12 @@ Personal anecdotes: - To get into hostage negotiation, Voss volunteered at a sui
 
 Voss didn’t explicitly discuss his own mindset or success habits in this interview. The conversation focused more on sharing negotiation principles and stories from his FBI career.
 
-</div>
+<p class="stats"><span>Input tokens: 13997</span> <span>Output tokens: 472</span> <span>Processing time: 35.5 seconds</span> <span>Podcast Word count: 10693</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 13997
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 472
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.47650623321533 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 10693
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 81/140: Strava Founder: How I Motivated 100 Million People To Stay Active: Michael Horvath \| E148.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Strava Founder: How I Motivated 100 Million People To Stay Active: Michael Horvath | E148</summary>
 
 Here is my summary of the key points from the interview:
 
@@ -4916,47 +2110,12 @@ Personal stories: - Michael met his late wife Anna in his backyard when he was i
 
 Mindset and strategies: - View balance as something you continually strive to return to, even if you can’t always stay there - Separate your identity and emotions from your company. Make decisions based on what’s in the best interest of the company, not your personal feelings. - Invest time in creative outlets and activities outside of work that are meaningful to you
 
-</div>
+<p class="stats"><span>Input tokens: 20637</span> <span>Output tokens: 493</span> <span>Processing time: 39.5 seconds</span> <span>Podcast Word count: 16293</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20637
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 493
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.450855016708374 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16293
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 82/140: How I Taught Millions Of Women The Most Important Skill: Girls Who Code Founder: Reshma Saujani.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How I Taught Millions Of Women The Most Important Skill: Girls Who Code Founder: Reshma Saujani</summary>
 
 Here is a summary of the key points from the interview with Reshma: Bio: Reshma is the founder and CEO of Girls Who Code, an organization that has taught coding to over 500,000 girls worldwide. She is also a bestselling author.
 
@@ -4968,47 +2127,12 @@ Personal anecdotes: - Reshma shared a story of being beaten up as a child by bul
 
 Mindset and success strategies: - Being intensely driven by passion and purpose - Always pushing herself and others to do more and have greater impact - Hiring people smarter than her and not being constrained by ego - Setting tangible boundaries to protect personal time - Not chasing external validation or awards anymore; staying focused on her core mission
 
-</div>
+<p class="stats"><span>Input tokens: 18874</span> <span>Output tokens: 469</span> <span>Processing time: 35.1 seconds</span> <span>Podcast Word count: 14954</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18874
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 469
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.057018756866455 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14954
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 83/140: The Marketing Genius Behind Nike: Greg Hoffman \| E150.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Marketing Genius Behind Nike: Greg Hoffman | E150</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -5022,47 +2146,12 @@ Personal anecdotes: - As a child, Greg was racially abused and told the KKK woul
 
 Mindset and success strategies: - Art and sports provided an escape from adversity and outsider status growing up - Nike’s culture of valuing the diversity of each individual while maintaining structure allowed creativity to flourish - Empathy, curiosity, and courage are the most important traits Greg looks for when hiring marketers
 
-</div>
+<p class="stats"><span>Input tokens: 16196</span> <span>Output tokens: 432</span> <span>Processing time: 33.7 seconds</span> <span>Podcast Word count: 12553</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16196
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 432
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.72747802734375 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12553
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 84/140: Dermalogica Founder: Building A Billion Dollar Business While Looking After Your Mental Health.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dermalogica Founder: Building A Billion Dollar Business While Looking After Your Mental Health</summary>
 
 Here is my summary of the key points from the transcript: Bio: Jane Wurwand is the founder of Dermalogica, a skincare company that was acquired by Unilever in 2015. She also co-founded the International Dermal Institute, the top training program in the skincare industry.
 
@@ -5074,47 +2163,12 @@ Personal anecdotes: - Her boyfriend dumping her possessions out on the street wh
 
 Mindset and strategies: - Viewing her own impatience as both a strength and weakness - Reframing difficult experiences, like her mother’s Alzheimer’s, with a sense of pride rather than shame - Accepting herself authentically, flaws and all, while remaining open to learning and growth
 
-</div>
+<p class="stats"><span>Input tokens: 19453</span> <span>Output tokens: 576</span> <span>Processing time: 39.9 seconds</span> <span>Podcast Word count: 15269</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19453
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 576
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.92264699935913 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15269
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 85/140: Example: The Dark Side Of Money & Fame \| E152.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Example: The Dark Side Of Money &amp; Fame | E152</summary>
 
 Here is my attempt at summarizing and extracting key information from the transcript:
 
@@ -5152,47 +2206,12 @@ Here is my attempt at summarizing and extracting key information from the transc
 - Elliot doesn’t chase chart success as much anymore, he focuses on staying true to himself artistically
 - He has become more spiritual and embraced practices like yoga and breathwork
 
-</div>
+<p class="stats"><span>Input tokens: 19406</span> <span>Output tokens: 485</span> <span>Processing time: 39.9 seconds</span> <span>Podcast Word count: 15155</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19406
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 485
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.91893911361694 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15155
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 86/140: How I Raised \$700 Million: Charity: Water Founder: Scott Harrison \| E153.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How I Raised $700 Million: Charity: Water Founder: Scott Harrison | E153</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -5202,47 +2221,12 @@ In the conversation, Scott discusses: - His childhood with a mother who became c
 
 Scott shares personal stories about seeing the impact access to clean water has on people’s lives in developing countries, such as a 14-year-old boy who had a surgery to remove a huge facial tumor. He says the houses, cars, and wealth he’s seen are not where true purpose lies, and that the more you give, the more you want to give. His own life was transformed when he started focusing on helping others.
 
-</div>
+<p class="stats"><span>Input tokens: 17492</span> <span>Output tokens: 324</span> <span>Processing time: 30.4 seconds</span> <span>Podcast Word count: 13495</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17492
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 324
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.395854711532593 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13495
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 87/140: World Leading Therapist: 3 Simple Steps To Remove Your Negative Thoughts: Marisa Peer \| E154.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>World Leading Therapist: 3 Simple Steps To Remove Your Negative Thoughts: Marisa Peer | E154</summary>
 
 Here is a summary of the key points from the interview with Marissa Peer: Bio: Marissa Peer is Britain’s number one hypnotherapist and the founder of rapid transformation therapy. She has been a therapist for 35 years and worked with millionaires, movie stars, and Olympic athletes.
 
@@ -5256,47 +2240,12 @@ Personal stories: • As a child, Peer felt “not enough” and different as th
 
 Mindset and strategies: • Peer emphasizes having an optimistic, “I can” attitude and expecting the best • She believes in being “flawsome” - accepting that you are flawed and that’s okay, instead of trying to be perfect • Peer focuses on identifying and treating the childhood experiences and beliefs underlying issues as quickly as possible instead of just managing symptoms
 
-</div>
+<p class="stats"><span>Input tokens: 19180</span> <span>Output tokens: 470</span> <span>Processing time: 38.2 seconds</span> <span>Podcast Word count: 14976</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19180
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 470
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.212337017059326 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14976
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 88/140: Bear Grylls: Man VS Failure, Anxiety & Imposter Syndrome \| E155.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Bear Grylls: Man VS Failure, Anxiety &amp; Imposter Syndrome | E155</summary>
 
 Here is a summary of the key points from the conversation:
 
@@ -5312,47 +2261,12 @@ Personal stories and anecdotes: - Breaking his back during SAS service and the d
 
 Mindset and success strategies: - When everyone else is complaining or quitting, that’s the time to give more and keep going - Always try to empower and encourage others to find their own adventures - Stay humble, be honest about your flaws and struggles - Don’t let fame or success define your self-worth. Keep things in perspective.
 
-</div>
+<p class="stats"><span>Input tokens: 19379</span> <span>Output tokens: 367</span> <span>Processing time: 32.9 seconds</span> <span>Podcast Word count: 15362</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19379
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 367
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.93582105636597 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15362
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 89/140: Tony Bellew: Nothing Made Me Happy Until I Found This \| E156.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Tony Bellew: Nothing Made Me Happy Until I Found This | E156</summary>
 
 Here is my summary of the podcast based on the transcript: Bio: Tony Bellew is a former professional boxer and world champion who grew up in Liverpool, England. He fought as a professional for many years, winning multiple titles including the WBC cruiserweight title, before retiring in 2018.
 
@@ -5366,47 +2280,12 @@ Personal anecdotes: • Getting expelled from school at age 15 for fighting • 
 
 Mindset and success strategies: • Having unwavering self-belief and being willing to take major risks to achieve his goals • Always wanting to keep improving and striving for more, even after accomplishing his dreams • Staying level-headed and calm in the face of adversity, understanding he can only control his own actions and mindset • Practicing gratitude and perspective on what really matters in life • Wanting to show others, especially kids from similar backgrounds, that they too can overcome the odds and achieve great things
 
-</div>
+<p class="stats"><span>Input tokens: 22405</span> <span>Output tokens: 542</span> <span>Processing time: 42.9 seconds</span> <span>Podcast Word count: 17607</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22405
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 542
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.94235110282898 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17607
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 90/140: Brewdog Founder: The Untold Story Of One Britain’s Fastest Growing Companies: James Watt \| E157.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Brewdog Founder: The Untold Story Of One Britain’s Fastest Growing Companies: James Watt | E157</summary>
 
 Here is my summary of the key points from the interview: Guest bio: James Watt is the co-founder and CEO of BrewDog, a large craft beer company based in Scotland that he started in 2007 with his friend Martin Dickie.
 
@@ -5420,47 +2299,12 @@ Personal anecdotes: - James struggled with a speech impediment and severe acne a
 
 Mindset and success strategies: - Have a clear mission and set of beliefs for your business and ensure your actions tie back to those - Be willing to take risks and gambles when you believe in something - Align incentives with your team and make them feel ownership in the business - Resilience is key - James and BrewDog faced many obstacles and near-failures but persevered
 
-</div>
+<p class="stats"><span>Input tokens: 29997</span> <span>Output tokens: 510</span> <span>Processing time: 45.1 seconds</span> <span>Podcast Word count: 23804</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29997
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 510
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.09185981750488 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23804
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 91/140: Michael Pollan: How To Change Your Mind \| E158.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Michael Pollan: How To Change Your Mind | E158</summary>
 
 Here is my summary of the key points from the conversation:
 
@@ -5474,47 +2318,12 @@ Personal anecdotes: - Pollan bought a cow and followed it through the food syste
 
 Mindset and habits: - Willingness to go into topics that others aren’t exploring and not being afraid to ask naive questions - Immersing himself in experiences, not just writing from the sidelines - Seeking out new projects and breaking out of habitual ways of thinking to stay fresh and resilient
 
-</div>
+<p class="stats"><span>Input tokens: 15690</span> <span>Output tokens: 536</span> <span>Processing time: 40.1 seconds</span> <span>Podcast Word count: 12108</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15690
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 536
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.12896275520325 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12108
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 92/140: Lilly Singh: My Deepest Insecurities Led To My Greatest Achievements \| E136.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Lilly Singh: My Deepest Insecurities Led To My Greatest Achievements | E136</summary>
 
 Here is my attempt at the requested summary of the interview:
 
@@ -5553,47 +2362,12 @@ Here is my attempt at the requested summary of the interview:
 - Lilly has worked to stop defining herself by external labels like “YouTube sensation” or “late night host”. She focuses on being a complete person outside of her accomplishments.
 - Lilly believes having a strong foundation of knowing who you are and what you value is key to not losing yourself as you achieve success.
 
-</div>
+<p class="stats"><span>Input tokens: 24549</span> <span>Output tokens: 584</span> <span>Processing time: 48.0 seconds</span> <span>Podcast Word count: 19703</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24549
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 584
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.99395418167114 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19703
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 93/140: Chris Eubank Jr. Opens Up About His Grief, Living In His Father’s Shadow & His Future \| E159.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Chris Eubank Jr. Opens Up About His Grief, Living In His Father’s Shadow &amp; His Future | E159</summary>
 
 Here is my summary of the key points from the transcript: Bio: Chris Eubank Jr is a professional boxer with a record of 34 fights and 32 wins. His father is former boxing champion Chris Eubank.
 
@@ -5605,47 +2379,12 @@ Personal stories: - When Chris was younger, he almost attacked another student w
 
 Mindset and success strategies: - Chris has always been extremely disciplined, hard-working and driven to succeed. He maintains a strict training regimen and healthy lifestyle year-round to optimize his boxing performance. - Chris uses brain training apps and exercises to work on his memory and mental sharpness, which can decline due to head impacts from boxing. - In boxing, it’s important to be a “character” that inspires strong emotions in fans, whether they love you or hate you. Being polarizing sells more than being neutral.
 
-</div>
+<p class="stats"><span>Input tokens: 16851</span> <span>Output tokens: 571</span> <span>Processing time: 42.4 seconds</span> <span>Podcast Word count: 13061</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16851
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 571
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.39302611351013 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13061
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 94/140: Victimhood & Self-sabotage Is Destroying The World In 2022: Africa Brooke \| E160.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Victimhood &amp; Self-sabotage Is Destroying The World In 2022: Africa Brooke | E160</summary>
 
 Here is my attempt at extracting the key information you requested from the transcript:
 
@@ -5659,47 +2398,12 @@ Personal stories: - Her father was abusive when drunk but she still has fond mem
 
 Mindset and strategies: - Take personal responsibility for your life and behaviors - Be willing to hold multiple truths, not black-and-white thinking - Make peace with the fact that past hurts won’t completely go away - Communicate vulnerably with partners about desires and boundaries - Question dominant social scripts and beliefs to find your own truth
 
-</div>
+<p class="stats"><span>Input tokens: 24460</span> <span>Output tokens: 520</span> <span>Processing time: 46.7 seconds</span> <span>Podcast Word count: 19472</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24460
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 520
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.72079300880432 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19472
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 95/140: Soho House Founder: How I Built The World’s Most Exclusive Club: Nick Jones \| E163.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Soho House Founder: How I Built The World’s Most Exclusive Club: Nick Jones | E163</summary>
 
 Here is a summary of the podcast transcript: 1. Bio: Nick Jones is the founder and CEO of Soho House, an empire of private membership clubs around the world.
 
@@ -5736,91 +2440,21 @@ Here is a summary of the podcast transcript: 1. Bio: Nick Jones is the founder a
 - Wanting to prove that hospitality could be done differently
 - Flourishing comes from bringing like-minded creative people together as a community
 
-</div>
+<p class="stats"><span>Input tokens: 16028</span> <span>Output tokens: 411</span> <span>Processing time: 31.4 seconds</span> <span>Podcast Word count: 12705</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16028
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 411
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.440356969833374 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12705
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 96/140: Coinbase Founder: The Crazy Journey Of Building A \$100 Billion Company: Brian Armstrong.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Coinbase Founder: The Crazy Journey Of Building A $100 Billion Company: Brian Armstrong</summary>
 
 Here is my summary of the transcript: 1. Brian Armstrong is the CEO and co-founder of Coinbase, the largest U.S. cryptocurrency exchange. 2. The main topics discussed include: - Brian’s early interest in computers and technology as an introvert - Starting a tutoring company in college and lessons learned from that experience - Joining Airbnb as an early employee and lessons learned there - Reading the Bitcoin white paper in 2010 and starting to work on what would become Coinbase - Challenges of finding product-market fit and growing Coinbase in the early years - Dealing with the volatility of the crypto market and its impact on Coinbase as a company - Managing Coinbase’s culture and making the decision to not allow politics in the workplace - The emotional challenges of leadership, such as laying off employees 3. Key lessons and insights shared by Brian: - The importance of determination and powering through difficulties when starting a company - Hiring slowly and maintaining a high talent bar is crucial for a company’s success - Leaders need to learn to ignore a lot of noise, both positive and negative, and do what they authentically believe is right - It’s important to transition from being motivated by fear to being motivated by love and joy to avoid burnout 4. Brian shared a personal anecdote about traveling in Argentina for a year in his 20s when he was trying to figure out what to do with his life. This experience exposed him to the effects of hyperinflation and shaped his perspective. 5. In terms of mindset, Brian discussed the importance of being an independent thinker, not letting praise or criticism get to you too much, and being willing to be polarizing at times by just doing what you believe is right. He also shared his strategy of ignoring most media and only doing interviews he’s truly interested in.
 
-</div>
+<p class="stats"><span>Input tokens: 28651</span> <span>Output tokens: 412</span> <span>Processing time: 39.2 seconds</span> <span>Podcast Word count: 22812</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28651
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 412
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.152003049850464 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22812
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 97/140: Malcolm Gladwell: Working From Home Is Destroying Us! \| E162.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Malcolm Gladwell: Working From Home Is Destroying Us! | E162</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -5835,47 +2469,12 @@ Personal stories: - Gladwell got emotional discussing his late father and how he
 Mindset and success strategies:  
 \- Effective management involves implicitly ensuring subordinates feel that they belong to the team - As a journalist and interviewer, always have the expectation that the other person has something to teach you - Have faith that an innovative idea will eventually come to fruition, even if it takes longer than expected
 
-</div>
+<p class="stats"><span>Input tokens: 22336</span> <span>Output tokens: 368</span> <span>Processing time: 32.6 seconds</span> <span>Podcast Word count: 17447</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22336
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 368
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.552226066589355 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 98/140: Krept: From Rapper To Building A £17.5 Million Baby Business! \| E164.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Krept: From Rapper To Building A £17.5 Million Baby Business! | E164</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Krept is a rapper and entrepreneur who co-founded the skincare brand Nyla’s Baby with his former partner.
 
@@ -5885,47 +2484,12 @@ Key lessons and advice: - Always try to see the bigger picture and avoid getting
 
 Personal stories: - After Konan’s family was attacked, Krept and Konan had to decide whether to retaliate or focus on their music, and they chose music which changed their lives - Krept shared the emotional story of finding out his cousin Cadet died in a car accident and the profound impact that loss had on him
 
-</div>
+<p class="stats"><span>Input tokens: 25181</span> <span>Output tokens: 370</span> <span>Processing time: 32.8 seconds</span> <span>Podcast Word count: 19865</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25181
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 370
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.82222270965576 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19865
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 99/140: The Marketing Secrets Apple & Tesla Always Use: Rory Sutherland \| E165.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Marketing Secrets Apple &amp; Tesla Always Use: Rory Sutherland | E165</summary>
 
 Here is a summary of the key points from the transcript: Bio of the guest: Rory Sutherland is an author, columnist, and the vice chairman of Ogilvy UK, one of the largest marketing companies in the world. He’s an ad man.
 
@@ -5937,91 +2501,21 @@ Personal anecdotes: - Rory went to the government’s Behavioral Insights Team e
 
 Mindset and strategies for success: - Rory has been successful by maintaining a degree of unconventional thinking and having “one foot outside the industry” - His curiosity and love for the advertising industry have driven him - He’s quite good at speaking engagingly by introducing ideas in a compelling way and telling stories
 
-</div>
+<p class="stats"><span>Input tokens: 24197</span> <span>Output tokens: 419</span> <span>Processing time: 38.1 seconds</span> <span>Podcast Word count: 18802</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24197
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 419
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.096619844436646 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18802
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 100/140: James Bay: Imposter Syndrome, Trauma & Controlling The Voice In Your Head \| E166.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>James Bay: Imposter Syndrome, Trauma &amp; Controlling The Voice In Your Head | E166</summary>
 
 Here is my summary of the transcript: 1. James Bay is a singer-songwriter from England. His debut album Chaos and the Calm was number one on the charts in 2015. 2. Main topics discussed: - James’ early life and interest in music from a young age - His career journey from playing in pubs to signing a record deal and hitting number one on the charts - The importance of idle time for creativity and coming up with song ideas - The voices of self-doubt and feeling like an imposter despite his success - His long-term relationship with his girlfriend Lucy and how she grounds him - The inspiration and meaning behind his new album Leap and learning to be more vulnerable 3. Key lessons and insights: - Idle time is critical for creativity, even if it may seem unproductive. Give yourself space to think and come up with ideas. - Success and acclaim can lead to imposter syndrome, self-doubt, and feeling like you still haven’t achieved enough. It’s an ongoing battle to manage those voices. - Having someone who knows and supports you, like a longtime partner, is invaluable for navigating the ups and downs of life and career. - Being more open and vulnerable, while scary, can lead to more meaningful art and connections. - The greatest risk in life is taking no risks at all. You have to “leap” into the unknown at times. 4. Personal stories: - James learned to play guitar as a teenager and would play open mic nights to hone his craft, even when no one was listening. He had a burning desire to make it as a musician. - A video of James singing in a pub made its way to a record label, leading to him getting signed and his career taking off. - James has been with his girlfriend Lucy since they were teenagers. She is his anchor and support through everything. 5. Mindset and strategies: - Give yourself permission to stare out the window and let your mind wander. Creativity often comes in idle moments. - Surround yourself with people who know and support you unconditionally. They will help you stay grounded. - Challenge the negative voices in your head. Question if they are really true. - Take leaps of faith at times, even when it’s scary. That’s how you grow and experience life fully.
 
-</div>
+<p class="stats"><span>Input tokens: 24457</span> <span>Output tokens: 514</span> <span>Processing time: 41.9 seconds</span> <span>Podcast Word count: 19172</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24457
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 514
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.87376809120178 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19172
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 101/140: The More Successful You Are The Longer You’ll Live! Will Storr.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The More Successful You Are The Longer You’ll Live! Will Storr</summary>
 
 Here is my summary of the key points from the interview: Guest bio: Will Storr is an award-winning author of six critically acclaimed books. His ideas are disruptive, challenging, and life-changing, and some of them will make you feel incredibly uncomfortable.
 
@@ -6033,91 +2527,21 @@ Personal anecdotes: - Will had a strict Catholic upbringing and went to a bad sc
 
 Mindset and habits: - Will has a harsh judge in his head that motivates him to work hard as a self-employed writer. He is trying to balance that with also being kind and understanding with himself. - To find more connection and meaning, Will plans to start volunteering for a charity. He is also focusing on maintaining friendships as he gets older. - When Will feels depressed, he turns to writing and creation to “find the light”. If he writes something he is proud of, it gives him a psychological status boost.
 
-</div>
+<p class="stats"><span>Input tokens: 26853</span> <span>Output tokens: 664</span> <span>Processing time: 54.8 seconds</span> <span>Podcast Word count: 21015</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26853
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 664
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 54.78054189682007 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21015
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 102/140: Five Guys CEO: How we built a burger empire WITHOUT ANY Marketing: John Eckbert \| E168.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Five Guys CEO: How we built a burger empire WITHOUT ANY Marketing: John Eckbert | E168</summary>
 
 Here is a summary of the key points from the podcast transcript: 1. John Eckford is the CEO of Five Guys in Europe. He is responsible for 225 restaurants and 8,600 people across the UK, Germany, France, Spain and Portugal. 2. The main topics discussed include: - Five Guys’ focus on simplicity, freshness, customization, and not compromising on quality - The importance of hiring the right talent and promoting from within to maintain Five Guys’ culture and values as they scale - How John dealt with personal challenges like going through a painful divorce and being separated from his kids - The need for CEOs to be vulnerable, seek feedback, and become more self-aware about their blind spots and unconscious motivations 4. Some key lessons and advice from John: - Focus on the things you can control, not the things you can’t - Hire people who are a good cultural fit and embody your company’s values - It’s okay to show vulnerability as a leader and admit when you’re wrong - Invest in your mental health and don’t neglect your personal relationships in pursuit of professional success 5. John shared a personal story about going through a divorce and a legal battle that resulted in his ex-wife being allowed to take his kids back to America. This was a defining moment for him and made him re-evaluate his identity and what was most important to him. 6. John believes strongly in hiring talented professionals and trusting them to do their jobs without micromanagement. He tries to be hands-off as a leader and empower his team. He also emphasized the importance of empathy, human connection, and taking care of his employees’ well-being, especially during vulnerable moments in their lives.
 
-</div>
+<p class="stats"><span>Input tokens: 24209</span> <span>Output tokens: 385</span> <span>Processing time: 34.4 seconds</span> <span>Podcast Word count: 19280</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24209
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 385
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.38325309753418 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19280
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 103/140: VP Of Meta: Running A Trillion Dollar Business With An Incurable Illness: Nicola Mendelsohn \| E169.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>VP Of Meta: Running A Trillion Dollar Business With An Incurable Illness: Nicola Mendelsohn | E169</summary>
 
 Here is my summary of the key points from the transcript: Bio: Nicola Mendelsohn is the Vice President for Europe, Middle East and Africa at Facebook (now Meta). She previously spent 20 years working in advertising.
 
@@ -6129,47 +2553,12 @@ Personal anecdotes: - Nicola shared the story of being diagnosed with incurable 
 
 Mindset and success strategies: - Nicola practices “vision writing” where she writes down her goals for the next year in her personal life, work, and community. She involves other people to help hold herself accountable. - She has her own informal “board of advisors” - mentors and people a few steps ahead of her that she can go to for advice and perspective when making decisions. - Nicola emphasized the importance of understanding your core strengths and skills. Get input from others on what you’re good at and play to those strengths.
 
-</div>
+<p class="stats"><span>Input tokens: 27766</span> <span>Output tokens: 461</span> <span>Processing time: 39.7 seconds</span> <span>Podcast Word count: 22171</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27766
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 461
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.74790000915527 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22171
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 104/140: Gary Neville: From Football Legend To Building A Business Empire \| E170.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Gary Neville: From Football Legend To Building A Business Empire | E170</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Gary Neville is a former Manchester United footballer who is now an entrepreneur and media personality. He has a large and diverse business portfolio in the Greater Manchester area.
 
@@ -6181,47 +2570,12 @@ Personal anecdotes: - Gary shared stories about his father’s incredible work e
 
 Mindset and success strategies: - Gary has a relentless work ethic and drive instilled in him from a young age - He focuses his business interests in Greater Manchester because he is passionate about investing in his local community - Gary sets long-term goals in 10 year cycles and is always striving to establish himself outside of just being an ex-footballer - He wants to do something special with his life by bringing together all his diverse experiences in football, business and media
 
-</div>
+<p class="stats"><span>Input tokens: 26589</span> <span>Output tokens: 481</span> <span>Processing time: 42.0 seconds</span> <span>Podcast Word count: 20887</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26589
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 481
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.96898102760315 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20887
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 105/140: Liver King Responds To Steroid Accusations! \| E171.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Liver King Responds To Steroid Accusations! | E171</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -6233,47 +2587,12 @@ Key lessons and advice: • We need to live more in accordance with our ancestra
 
 Personal anecdotes: • Liver King’s son Rad got very sick with PANDAS which was the hardest moment of his adult life. They were able to heal him through dietary changes. • Meeting his wife while snowboarding was a catalyst for him to become a better man and shaped him into who he is today • He has his sons undergo a grueling physical rite of passage called the “Barbarian” to teach them grit and perseverance • Liver King used to be terrified of public speaking to the point of being unable to get words out. He faced this fear to spread his message.
 
-</div>
+<p class="stats"><span>Input tokens: 28795</span> <span>Output tokens: 492</span> <span>Processing time: 43.4 seconds</span> <span>Podcast Word count: 22837</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28795
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 492
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.428062200546265 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22837
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 106/140: Growing A 10+ Million Youtube Following At The Age of 22: Joe Sugg \| E172.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Growing A 10+ Million Youtube Following At The Age of 22: Joe Sugg | E172</summary>
 
 Here is a summary of the key points from the interview with Joe: Bio: Joe is a former roof thatcher turned YouTube sensation who gained immense popularity in his early 20s and grew his channel to over 6 million subscribers.
 
@@ -6283,47 +2602,12 @@ Key lessons and insights: - Success, especially at a young age, can be a curse b
 
 Personal anecdotes: - Around 2016-2017, Joe hit a major burnout point with YouTube where he was trying to maintain three channels simultaneously while also working on other projects. It made him question if he even wanted to continue doing YouTube anymore. - When Joe first started dating Dianne, paparazzi began following them. On one of their first trips together, they ended up being tailed by paparazzi on the road which caused Joe a lot of anxiety. - Early in his YouTube career, Joe remembers a group outing to the Harry Potter studio tour with other British YouTubers. Although not a huge Harry Potter fan, it’s a fond memory of that exciting time when they were all on the same journey together.
 
-</div>
+<p class="stats"><span>Input tokens: 15366</span> <span>Output tokens: 485</span> <span>Processing time: 38.6 seconds</span> <span>Podcast Word count: 12056</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15366
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 485
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.5943021774292 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12056
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 107/140: Pret & Itsu Founder: How I Built TWO Billion Dollar Brands At The Same Time!: Julian Metcalfe \| E173.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Pret &amp; Itsu Founder: How I Built TWO Billion Dollar Brands At The Same Time!: Julian Metcalfe | E173</summary>
 
 Here is my summary of the key points from the transcript: 1. Julian Metcalfe is the co-founder of Pret A Manger and itsu. He built Pret into a successful business with over 400 stores before selling it. He is now focused on growing itsu, a chain of affordable, healthy Asian-inspired fast food restaurants.
 
@@ -6357,47 +2641,12 @@ Here is my summary of the key points from the transcript: 1. Julian Metcalfe is 
 - Stay focused on your vision and the long-term, even if it means making unconventional decisions. Julian takes a 30-year view in his business strategy.
 - Pour your energy and creativity into your work. Julian finds great happiness and fulfilment in the creative process of building his businesses and brands.
 
-</div>
+<p class="stats"><span>Input tokens: 19076</span> <span>Output tokens: 616</span> <span>Processing time: 42.6 seconds</span> <span>Podcast Word count: 14824</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19076
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 616
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.59683799743652 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14824
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 108/140: James Smith: Become Confident In 100 Minutes \| E174.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>James Smith: Become Confident In 100 Minutes | E174</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -6414,47 +2663,12 @@ Personal anecdotes: - James hit a low point in 2017 when he moved to Australia a
 Mindset and success strategies:  
 \- You have to be happy with losing and failing. If you avoid failure, you can’t build confidence. - You need to have long-term thinking and delay gratification. Do small beneficial things consistently now to reap larger rewards in the future. - Take ownership and appreciate that your ability to pursue opportunities now is enabled by sacrifices and good decisions made by those before you, like your parents.
 
-</div>
+<p class="stats"><span>Input tokens: 28815</span> <span>Output tokens: 521</span> <span>Processing time: 46.7 seconds</span> <span>Podcast Word count: 22685</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28815
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 521
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.69892191886902 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22685
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 109/140: Chris Kamara: The Untold Heartbreaking Story Of A Football Legend!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Chris Kamara: The Untold Heartbreaking Story Of A Football Legend!</summary>
 
 Here is my analysis of the transcript: 1. Bio: Chris Kamara is a former professional footballer, football manager, and long-time football pundit on TV in the UK. He recently left Sky Sports after nearly 20 years as a presenter on programs like Soccer Saturday.
 
@@ -6486,47 +2700,12 @@ Here is my analysis of the transcript: 1. Bio: Chris Kamara is a former professi
 - Throwing himself into various treatments and therapies to improve his condition and not letting it defeat him
 - Continuing to say yes to broadcasting opportunities despite his speaking difficulties
 
-</div>
+<p class="stats"><span>Input tokens: 12497</span> <span>Output tokens: 384</span> <span>Processing time: 29.2 seconds</span> <span>Podcast Word count: 9395</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 12497
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 384
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 29.152507066726685 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 9395
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 110/140: 4 Moments On The Diary Of A CEO That Changed My Life \| E175.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>4 Moments On The Diary Of A CEO That Changed My Life | E175</summary>
 
 Here is a summary of the key points from the interview transcript: 1. The guest’s name is Mel, but no other biographical details are provided in the transcript.
 
@@ -6563,47 +2742,12 @@ Here is a summary of the key points from the interview transcript: 1. The guest�
 - The guest has made a commitment to herself to no longer stay in a dysregulated, anxious state for extended periods, after spending many years living that way
 - When setbacks happen, she reminds herself that she has the mindset, work ethic and ability to figure it out and keep going until she is rewarded in the way she is meant to be
 
-</div>
+<p class="stats"><span>Input tokens: 11285</span> <span>Output tokens: 589</span> <span>Processing time: 41.9 seconds</span> <span>Podcast Word count: 8858</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 11285
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 589
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.852758169174194 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 8858
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 111/140: Simon Sinek: The Advice Young People NEED To Hear \| E176.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Simon Sinek: The Advice Young People NEED To Hear | E176</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Simon Sinek is a multiple time best selling author and gave the third most watched TED talk of all time.
 
@@ -6615,47 +2759,12 @@ Personal anecdotes: - Simon shared a story of his female military friend who str
 
 Mindset and success strategies: - Simon emphasizes the importance of thinking about your career as a continuum, not just an event. Take a long-term view. - He believes mindset is not a privilege - it’s something that is there for the taking, regardless of your circumstances. You can convince yourself of anything. - Sharing your struggles and being vulnerable with people who love you unconditionally is how you work through challenges. Surround yourself with people who will take care of you.
 
-</div>
+<p class="stats"><span>Input tokens: 26893</span> <span>Output tokens: 660</span> <span>Processing time: 54.9 seconds</span> <span>Podcast Word count: 21184</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26893
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 660
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 54.929871797561646 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21184
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 112/140: Lewis Capaldi: The Untold Story Of Becoming A Global Superstar At 22 \| E178.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Lewis Capaldi: The Untold Story Of Becoming A Global Superstar At 22 | E178</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Lewis Capaldi is a 25-year-old musician from Scotland who has achieved global success with his music, including a number one album.
 
@@ -6667,47 +2776,12 @@ Personal anecdotes: • Getting up on stage to sing “We Will Rock You” by Qu
 
 Mindset and strategies: • Practicing and performing live as much as possible from a young age to gain confidence and experience • Using self-deprecating humor and being himself on social media to connect with fans in an authentic way • Focusing on writing songs that are meaningful and personal rather than trying to chase hits • Surrounding himself with family, friends and his music team to stay grounded and have a strong support system
 
-</div>
+<p class="stats"><span>Input tokens: 30381</span> <span>Output tokens: 491</span> <span>Processing time: 42.8 seconds</span> <span>Podcast Word count: 23877</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30381
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 491
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.77996206283569 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23877
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 113/140: Mel C: The Harsh Reality Of Being In The World’s Biggest Girl Band \| E179.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Mel C: The Harsh Reality Of Being In The World’s Biggest Girl Band | E179</summary>
 
 Here is a summary of the key points from the interview with Mel C of the Spice Girls: Bio: Melanie Chisholm, known as Mel C, is a singer and songwriter best known for being a member of the Spice Girls. She grew up just outside Liverpool in a working-class family.
 
@@ -6717,47 +2791,12 @@ Personal stories: - Recounts waiting outside as a young child for her nanny who 
 
 Lessons and insights: - You can’t control the pressures of fame, but you can control how you react to them - It’s important to listen to your inner voice and essence, and not let others define you - Appreciate the journey and good times when you’re in the midst of success, because it’s hard to do so at the time - Exercise can be helpful for mental health and problem-solving, but be careful not to overdo it
 
-</div>
+<p class="stats"><span>Input tokens: 21632</span> <span>Output tokens: 441</span> <span>Processing time: 40.2 seconds</span> <span>Podcast Word count: 17298</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21632
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 441
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.21838092803955 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17298
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 114/140: The Speaking Expert: How To Speak So Everyone Hears You! Julian Treasure.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Speaking Expert: How To Speak So Everyone Hears You! Julian Treasure</summary>
 
 Here is a summary of the key points from the transcript: Bio: Julian Treasure is an expert on audio branding and the author of “How to be Heard”. His TED Talk is the 6th most listened to TED Talk of all time.
 
@@ -6769,135 +2808,30 @@ Personal anecdotes: - Julian shared a story about the birth of his stillborn dau
 
 Mindset and strategies: - Julian tries to grow and become a little more conscious every day. He believes challenges are opportunities to learn, even if it’s how not to do something. - Having faith that “all will be well” gives Julian the courage to take on challenges and live life with acceptance, going with the flow.
 
-</div>
+<p class="stats"><span>Input tokens: 24046</span> <span>Output tokens: 447</span> <span>Processing time: 40.7 seconds</span> <span>Podcast Word count: 18907</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24046
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.66345191001892 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18907
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 115/140: Maisie Williams: The Painful Past Of A Game Of Thrones Star \| E181.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Maisie Williams: The Painful Past Of A Game Of Thrones Star | E181</summary>
 
 Here is a summary of the key points from the conversation: 1. Guest bio: Maisie Williams is an actress best known for her role as Arya Stark on Game of Thrones. She started acting professionally at a young age. 2. Book recommendations: None mentioned. 3. Main topics discussed: - Maisie’s traumatic childhood relationship with her father and how it has impacted her into adulthood - Her struggles with anxiety, self-esteem, and self-criticism - How Game of Thrones and acting provided an escape and outlet to channel her emotions - The importance of self-discovery, introspection, and healing from past trauma - Her mission to help enable more creative people to sustain a living from their art 4. Key lessons and insights shared: - Trauma and pain from childhood can have lasting effects, but you can find healing and closure - Recognize patterns of self-sabotage and work to consciously change them - Acting and creative expression can be liberating and life-changing - We are all capable of being artists and creators in some way 5. Personal anecdotes shared: - Details of the abusive and traumatic relationship she had with her father as a child - Being “set for life” financially at age 12 when Game of Thrones took off - Her very close relationship traveling the world with her mother from ages 12-17 - Being diagnosed with ADHD and the challenges of managing her medication while working abroad 6. Mindset and strategies for success: - Stopping negative self-talk and being kinder to herself - Meditation and spirituality helping provide peace and perspective - Letting go of trying to rigidly plan and control her time, and instead focusing on priorities while letting things fall into place
 
-</div>
+<p class="stats"><span>Input tokens: 22510</span> <span>Output tokens: 402</span> <span>Processing time: 38.9 seconds</span> <span>Podcast Word count: 17731</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22510
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 402
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.89359426498413 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17731
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 116/140: Alex Scott: I’ve Never Told The FULL Truth About My Past \| E182.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Alex Scott: I’ve Never Told The FULL Truth About My Past | E182</summary>
 
 Here is a summary of the key points from the transcript: 1. Alex Scott is a former professional soccer player for Arsenal and England, who is now working as a sports broadcaster. 2. Main topics discussed: - Alex’s difficult childhood growing up with an abusive father and the impact it had on her and her family - How soccer provided an escape and purpose for Alex from a young age - Alex’s successful soccer career playing for Arsenal and England - Her transition from playing to working as a broadcaster - The online abuse and trolling Alex has faced as a female sports pundit - Alex’s journey with therapy to address her childhood trauma and emotions - Her relationship with her mother and brother, and her estranged relationship with her father 3. Key lessons and insights: - The importance of having an escape or passion to help get through difficult times - Being brave enough to make a career change and follow your passions - Asking for help and going to therapy when needed - Not letting online trolls and abuse bring you down or stop you from succeeding - The lasting impact childhood trauma can have, even when you find success 4. Personal stories: - Alex shared stories of her childhood living in fear of her abusive father - A pivotal moment was when her mother finally told her father to leave when Alex was 7 - Alex had a speech impediment growing up which made her scared to use her voice - She broke down crying one night a few years ago due to the online abuse, which led her to seek therapy 5. Mindset and strategies: - Alex has a strong work ethic and always gave 100% effort in training in her soccer career - She tries to stay true to herself and be authentic rather than change herself for others - Alex knew she needed to address her emotional trauma and be vulnerable in order to heal and move forward - She maintains a positive outlook and tries to see the good in people despite challenges she’s faced
 
-</div>
+<p class="stats"><span>Input tokens: 22451</span> <span>Output tokens: 425</span> <span>Processing time: 41.0 seconds</span> <span>Podcast Word count: 17749</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22451
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 425
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.973448276519775 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17749
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 117/140: How I Became The Worlds Best DJ With Only One Arm: Black Coffee \| E183.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>How I Became The Worlds Best DJ With Only One Arm: Black Coffee | E183</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -6911,91 +2845,21 @@ Personal stories: - Details of his childhood living in poverty, milking cows, wi
 
 Mindset and strategies: - Escaping into and being healed by music from a young age gave him purpose - Acceptance of his disability and working 10X harder to prove himself - Not limiting himself creatively or chasing mainstream success - staying true to his sound and releasing music on his own terms - Distinguishing between his public and private personas to have some semblance of a normal life - Viewing his success with gratitude and a desire to build a legacy for the future
 
-</div>
+<p class="stats"><span>Input tokens: 13081</span> <span>Output tokens: 561</span> <span>Processing time: 40.8 seconds</span> <span>Podcast Word count: 10209</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 13081
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 561
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.813803911209106 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 10209
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 118/140: World Leading Life Coach: 3 Steps To Figuring Out ANYTHING You Want: Marie Forleo \| E184.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>World Leading Life Coach: 3 Steps To Figuring Out ANYTHING You Want: Marie Forleo | E184</summary>
 
 Here is my summary of the key points from the transcript: 1. Marie Forleo is a multi-million dollar entrepreneur, award-winning host of MarieTV, and international best-selling author. 2. Book recommendation: Getting the Love You Want by Harville Hendricks and Helen LaKelly Hunt 3. Main topics discussed: - Finding your purpose and pursuing your passions, even if that means being “multi-passionate” - The importance of starting before you’re ready and not waiting for perfection - Balancing ambition and drive with taking care of your mental health and relationships - Setting boundaries with social media and being intentional about consumption - Trusting your instincts and inner wisdom to guide you 4. Key lessons and advice: - Track your time for 7 days to see where it’s being wasted on things that don’t create value - Clarity comes from engagement, not thought - take action to figure out what you want to do - Understand the difference between “I can’t” and “I won’t” to be honest with yourself - Create before you consume, especially in the morning - Fight for the relationships and people that matter most to you 5. Personal anecdote: Marie shared the story of a low point in her relationship with her partner Josh, where he said he didn’t love her anymore. Her instinct told her to fight for the relationship, be humble, and be willing to do anything to repair it, which ultimately saved their relationship. 6. Mindset and strategies for success: - Adopt the “everything is figureoutable” philosophy - Give yourself permission to pursue multiple passions - Be willing to be bad at things when you’re first starting - Heal your relationship with time and focus on what matters most - Trust your intuition and inner voice to guide you
 
-</div>
+<p class="stats"><span>Input tokens: 23598</span> <span>Output tokens: 407</span> <span>Processing time: 41.0 seconds</span> <span>Podcast Word count: 18846</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23598
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 407
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.04779124259949 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18846
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 119/140: David Harewood: The Chilling Story Of How A Hollywood Star Lost His Mind \| E185.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>David Harewood: The Chilling Story Of How A Hollywood Star Lost His Mind | E185</summary>
 
 Here is my summary of the key points from the interview: 1. Bio: David Harewood was the first black actor to play certain major roles on stage in England. He is a prolific actor who has starred in shows like Homeland and Supergirl.
 
@@ -7026,47 +2890,12 @@ Here is my summary of the key points from the interview: 1. Bio: David Harewood 
 - Inspiring others through your actions and “cracking open the universe”
 - Starting his own production company to create the roles and content he wants to see
 
-</div>
+<p class="stats"><span>Input tokens: 19106</span> <span>Output tokens: 502</span> <span>Processing time: 43.3 seconds</span> <span>Podcast Word count: 14791</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19106
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 502
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.30199599266052 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14791
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 120/140: The Man Behind Red Bull Racing’s Success! Christian Horner.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Man Behind Red Bull Racing’s Success! Christian Horner</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -7104,47 +2933,12 @@ Here is my attempt at summarizing the key points from the transcript:
 - Constantly looks for ways to innovate and push the boundaries
 - Maintains perspective that family is the most important thing and makes time for them
 
-</div>
+<p class="stats"><span>Input tokens: 16717</span> <span>Output tokens: 436</span> <span>Processing time: 33.6 seconds</span> <span>Podcast Word count: 13133</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16717
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 436
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.56639909744263 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13133
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 121/140: World’s No.1 Matchmaker: How To FIND And KEEP Real Love!: Paul Brunson \| E187.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>World’s No.1 Matchmaker: How To FIND And KEEP Real Love!: Paul Brunson | E187</summary>
 
 Here is a summary of the key points from the conversation: Bio: Paul Brunson is a matchmaker, relationship coach, and TV host who has worked with Oprah Winfrey. He is the co-host of two shows in the UK, “Married at First Sight UK” and “Celebs Go Dating”.
 
@@ -7158,47 +2952,12 @@ Personal stories: - The guest shares how he faced discrimination and bullying as
 
 Mindset and strategies: - The guest believes in always pursuing your passions, even if the metrics look dismal at first. He kept making YouTube videos despite getting only 11 views because he believed in creating quality content for his brand. This ultimately led to Oprah discovering him. - He believes in focusing on the small details and moments in life and work. Excellence comes from caring more about the small things that are easy to overlook but make the biggest difference. - The guest emphasizes the importance of being fully present and grateful for small moments with loved ones, especially when you have limited time together. He practices gratitude every morning by reflecting on moments from the previous day he appreciates.
 
-</div>
+<p class="stats"><span>Input tokens: 24357</span> <span>Output tokens: 645</span> <span>Processing time: 54.7 seconds</span> <span>Podcast Word count: 19199</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24357
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 645
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 54.6991491317749 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19199
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 122/140: Richard Osman: The Untold Story Of A TV Legend’s Addiction!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Richard Osman: The Untold Story Of A TV Legend’s Addiction!</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Richard Osman is a best-selling novelist, television producer, and presenter.
 
@@ -7212,47 +2971,12 @@ Personal anecdotes: - Osman’s father left when he was 9 years old, which was v
 
 Mindset and success strategies: - Pour yourself into creative work that you personally love and are proud of. Success will follow if you focus on making things you believe in. - You can’t be happy all the time, but strive for an overall sense of contentment and that you’re in the right place. Ask for help if you need it. - Have empathy for people who have wronged you in life. Understanding their perspective helps release resentment.
 
-</div>
+<p class="stats"><span>Input tokens: 27720</span> <span>Output tokens: 500</span> <span>Processing time: 47.8 seconds</span> <span>Podcast Word count: 22136</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27720
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 500
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.78556489944458 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22136
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 123/140: Whoop Founder: How I Built A \$3.6 BILLION Company & BEAT Apple! Will Ahmed \| E189.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Whoop Founder: How I Built A $3.6 BILLION Company &amp; BEAT Apple! Will Ahmed | E189</summary>
 
 Here is a summary of the podcast episode based on the transcript: Guest bio: Will Ahmed is the founder and CEO of Whoop, a wearable technology and health monitoring company. He studied at Harvard and was a college squash player.
 
@@ -7264,47 +2988,12 @@ Personal anecdotes: - Having panic attacks from the stress of running the compan
 
 Mindset and success strategies: - Develop a process for conviction in your ideas and be willing to dig your heels in on the things you feel most strongly about - Cultivate an “inevitability mindset” - being so obsessed with solving a problem that starting the company becomes an inevitability - Do things that make you authentically happy, even if they involve short-term pain or discomfort - Train yourself to recognize what you’re about to say or do before you do it, so you can make more conscious decisions
 
-</div>
+<p class="stats"><span>Input tokens: 24347</span> <span>Output tokens: 566</span> <span>Processing time: 54.7 seconds</span> <span>Podcast Word count: 19093</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24347
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 566
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 54.70013403892517 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19093
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 124/140: The Number One Reason This Generation Is Struggling: Scott Galloway \| E190.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Number One Reason This Generation Is Struggling: Scott Galloway | E190</summary>
 
 Here is a summary of the key points from the conversation:
 
@@ -7318,47 +3007,12 @@ Personal anecdotes: - Going through a difficult time in 2008 with the financial 
 
 Mindset and strategies: - Recognizing the role of luck vs. talent in success and not taking it for granted - The importance of putting in the work and grit, especially early in your career, rather than expecting instant success - Expressing kindness, love and positive reinforcement to others as a key to feeling strong and fulfilled
 
-</div>
+<p class="stats"><span>Input tokens: 21844</span> <span>Output tokens: 464</span> <span>Processing time: 44.0 seconds</span> <span>Podcast Word count: 16936</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21844
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 464
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.01170206069946 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16936
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 125/140: Gabby Logan Opens Up About Her Heartbreaking Past \| E191.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Gabby Logan Opens Up About Her Heartbreaking Past | E191</summary>
 
 Here is my summary of the conversation: Bio: Gabby Logan is a well-known British broadcaster who has covered many major sporting events including the Olympics, football, and rugby. She is married to former Scottish international rugby union player Kenny Logan.
 
@@ -7368,91 +3022,21 @@ Key lessons and advice: • Put in the hard work and hours early in your career 
 
 Personal stories and anecdotes: • Gabby shared the story of the day her brother collapsed and died suddenly at age 15, and how her family was unprepared for the shock and grief of losing him so young • She opened up about struggling with unhealthy habits like drinking too much and low self-esteem early in her career at Sky Sports, not liking the person she was becoming as she tried to fit into the male-dominated culture • Gabby recounted lashing out at her family due to the mood swings and anxiety caused by menopause, and the relief of rebalancing her hormones through HRT • She vulnerably shared the story of her husband Kenny’s prostate cancer diagnosis, and how he caught it early thanks to getting tested after hearing her talk about menopause on her podcast
 
-</div>
+<p class="stats"><span>Input tokens: 21793</span> <span>Output tokens: 587</span> <span>Processing time: 47.9 seconds</span> <span>Podcast Word count: 17446</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21793
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 587
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.93127489089966 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17446
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 126/140: Dame Dash: The Man That DISCOVERED & Built Jay-z & Kanye West! \| E192.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dame Dash: The Man That DISCOVERED &amp; Built Jay-z &amp; Kanye West! | E192</summary>
 
 Here is a summary of the key points from the interview with Dame Dash: 1. Dame Dash is one of the founders of Rockefeller Records who discovered artists like Jay-Z and Kanye West. 2. Main topics discussed: - Growing up in Harlem and defining moments in his childhood that shaped his mindset and drive - Getting his start in the music industry and building Rockefeller Records - Discovering and working with Jay-Z and Kanye West - Lessons learned from the end of Rockefeller and his business relationship with Jay-Z - His approach to business, art, and following his passions - Dealing with loss and hardship in his personal life - His focus on being a father and the lessons he imparts to his children 3. Key lessons and insights: - Never let anyone else make you feel small or embarrassed. Don’t care what others think, and always express yourself. - Visualize your dreams and go after them relentlessly. Dream big and don’t let anyone tell you it’s not possible. - Be your own boss and maintain ownership of your creations. Don’t give up control for money. - Hard work and executing on your ideas is everything. Ideas are not enough, you have to do the work. - Money is the “devil” and a distraction. Focus on making money from what makes you happiest, which is your art and what you love doing. 4. Personal stories: - Getting kicked out of school for parking in the principal’s spot and questioning authority from a young age - Losing his mother at age 16 and how that fueled his drive to be successful - Dealing with the tragic loss of his girlfriend Aaliyah and having to be strong and keep going - Fighting to be present in his children’s lives and be a good father 5. Mindset and success strategies: - Never take no for an answer and never stop fighting for what you believe in - Trust very few people in business - Hire the best people and those with strong work ethic and discipline - Seek therapy or guidance to understand yourself, your triggers, and how to react to situations - Always keep learning and pushing yourself to evolve and be better
 
-</div>
+<p class="stats"><span>Input tokens: 23726</span> <span>Output tokens: 497</span> <span>Processing time: 44.0 seconds</span> <span>Podcast Word count: 18525</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23726
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 497
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.01828217506409 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18525
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 127/140: Gabor Mate: The Childhood Lie That’s Ruining All Of Our Lives. \| E193.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Gabor Mate: The Childhood Lie That’s Ruining All Of Our Lives. | E193</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Dr. Gabor Maté is a physician and best-selling author known for his expertise on addiction, stress, and childhood development.
 
@@ -7462,47 +3046,12 @@ Key lessons and advice: - Trauma is not what happens to you, but what happens in
 
 Personal anecdotes: - Dr. Maté shares his own experience as an infant during the Holocaust and how it impacted his sense of self-worth - He discusses his own workaholism and shopping addiction as attempts to escape emotional pain and gain a sense of worth - Dr. Maté describes a therapeutic experience with psilocybin where he accessed the guilt he felt as a one-year-old child
 
-</div>
+<p class="stats"><span>Input tokens: 26883</span> <span>Output tokens: 367</span> <span>Processing time: 39.2 seconds</span> <span>Podcast Word count: 20978</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26883
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 367
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.197916746139526 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20978
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 128/140: I Spent 12 Years In Jail For A Murder I Did Not Commit! Raphael Rowe.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>I Spent 12 Years In Jail For A Murder I Did Not Commit! Raphael Rowe</summary>
 
 Here is my summary of the key information from the transcript:
 
@@ -7516,47 +3065,12 @@ Personal stories: - Growing up with an abusive father and getting expelled from 
 
 Mindset and strategies: - Never giving up hope that he would prove his innocence and not letting the system break him - Studying journalism and the law while in prison to advocate for himself - Focusing on being a voice for the voiceless and making a difference in prisoners’ lives - Not being consumed by anger or a desire for revenge - Accepting that he can’t change the past and being grateful for the person he’s become
 
-</div>
+<p class="stats"><span>Input tokens: 30791</span> <span>Output tokens: 483</span> <span>Processing time: 45.8 seconds</span> <span>Podcast Word count: 24820</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30791
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 483
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.762836933135986 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24820
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 129/140: Bumble Founder: World’s Youngest Female Self-Made Billionaire: Whitney Wolfe Herd \| E195.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Bumble Founder: World’s Youngest Female Self-Made Billionaire: Whitney Wolfe Herd | E195</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -7570,47 +3084,12 @@ Personal anecdotes: - Whitney shared how she reached one of her darkest moments 
 
 Mindset and success strategies: - Whitney emphasized the importance of pursuing goals with passion and drive, even when it requires personal sacrifice. She remains motivated by her mission to achieve gender equality and create a world where women feel empowered. - Reframing negative experiences into motivation to solve problems has been key to Whitney’s success. The difficulties she experienced leaving Tinder fueled her drive to create something better with Bumble.
 
-</div>
+<p class="stats"><span>Input tokens: 21105</span> <span>Output tokens: 513</span> <span>Processing time: 43.3 seconds</span> <span>Podcast Word count: 16572</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21105
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 513
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.30243682861328 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16572
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 130/140: Peter Crouch Opens Up About His Dark Times & Crying Himself To Sleep \| E196.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Peter Crouch Opens Up About His Dark Times &amp; Crying Himself To Sleep | E196</summary>
 
 Here is my summary of the key points from the interview:
 
@@ -7622,91 +3101,21 @@ Key lessons and advice: - Having a strong support system from family is crucial 
 
 Personal anecdotes: - His father once left him at training as a teenager after he jumped out of a tackle, to teach him a harsh lesson about always giving full effort - He went 18 games without scoring after transferring to Liverpool and contemplated quitting football due to the abuse from fans - He knew he wanted to retire after realizing he was now just a backup plan coming off the bench for Burnley
 
-</div>
+<p class="stats"><span>Input tokens: 27684</span> <span>Output tokens: 347</span> <span>Processing time: 38.8 seconds</span> <span>Podcast Word count: 21860</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27684
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 347
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.82640099525452 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21860
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 131/140: Labrinth: The Musical Genius Behind Euphoria!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Labrinth: The Musical Genius Behind Euphoria!</summary>
 
 Here is a summary of the key points from the transcript: 1. Bio: The guest is a musician from Hackney who signed to Simon Cowell’s label and has achieved musical success, though he has struggled with the pressures and expectations of the music industry. 2. Book recommendations: None found in the transcript. 3. Main topics discussed: - The guest’s musical upbringing in a family of musicians and singers - Struggling with ADHD, anger issues, and the pressures of the music industry to please others and fit a certain mold - Working to be his most authentic self and “clean the windows” of his soul to let his true self shine through in his music - Finding joy and inspiration in his children 4. Key lessons and advice: - Live your life and experience what you need to in order to find your true self - Learn to observe yourself and be at peace with yourself - Simplify your desires and focus on being a “tap” for the universe to express itself through you 5. Personal stories: - Nearly hitting a camerawoman after throwing a guitar on stage out of anger and frustration - His wife helping him get psychological help and support when he was struggling - His distant relationship with his father and how his father’s death made him realize the importance of a father figure 6. Mindset and strategies: - Aiming to be his most authentic self and make music that expresses his soul - Always looking for inspiration in everything around him, from a water bottle to the energy of his children - Accepting what is and not getting caught up in expectations of what could be
 
-</div>
+<p class="stats"><span>Input tokens: 22539</span> <span>Output tokens: 359</span> <span>Processing time: 39.5 seconds</span> <span>Podcast Word count: 17925</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22539
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 359
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.4743230342865 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17925
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 132/140: Louis Theroux: “The Thing That Makes Me Great At Work, Makes Me Bad At Life!” \| E198.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Louis Theroux: “The Thing That Makes Me Great At Work, Makes Me Bad At Life!” | E198</summary>
 
 Here is a summary of the key points from the conversation: Bio: Louis Theroux is an acclaimed British documentary filmmaker and journalist who has interviewed a wide range of people, from celebrities to those on the fringes of society, over his 25+ year career.
 
@@ -7718,91 +3127,21 @@ Personal anecdotes: - Louis shared stories about his anxious tendencies as a chi
 
 Mindset and strategies: - Louis approaches interviews with the mindset that both people can “win” from the exchange and he’s not trying to catch the other person out - Despite discomfort, he committed to opportunities like the Michael Moore job, recognizing them as chances for growth - He has worked to be more present in his family life by taking on projects with more controllable schedules
 
-</div>
+<p class="stats"><span>Input tokens: 28835</span> <span>Output tokens: 504</span> <span>Processing time: 54.7 seconds</span> <span>Podcast Word count: 19955</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28835
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 504
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 54.72656583786011 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19955
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 133/140: Charlie Sloth: From Homeless, To Fire In The Booth, To An £800 Million Business! \| E199.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Charlie Sloth: From Homeless, To Fire In The Booth, To An £800 Million Business! | E199</summary>
 
 Here is a summary of the key points from the transcript: 1. Bio: Charlie Sloth is a successful British DJ, hip-hop artist, and entrepreneur. He has worked at BBC Radio 1 and 1Xtra and created the influential freestyle platform “Fire in the Booth”. 2. Book recommendations: None mentioned. 3. Main topics discussed: - Charlie’s working-class upbringing and how it shaped his drive and outlook on life - His early career at BBC Radio 1 and 1Xtra, including creating “Fire in the Booth” which became an influential platform for UK rap and grime artists - The importance of self-belief, hard work, and having a vision for success - Partnering with Apple Music to take “Fire in the Booth” to the next level - Co-founding the premium vodka brand AU Vodka and its rapid growth and success 4. Key lessons and insights: - Hard work and dedication are essential for success. Charlie emphasizes the importance of an unrelenting work ethic. - Believing in yourself is crucial, even when others doubt you. Charlie trusted his vision even when BBC colleagues laughed at his ambitions. - Truly understanding your audience and customer is key for effective branding and marketing. Charlie has his finger on the pulse of urban culture. 5. Personal anecdotes: - Charlie’s father always told him he would never be as successful as him, which Charlie later realized referred to being a successful father, not financial success. - At one point early in his career, Charlie was living in a shed with his partner and newborn son, barely able to afford necessities. This fueled his determination to succeed. - A key moment was convincing BBC leadership to give him his own show after covering for DJ Semtex, which set his radio career in motion. 6. Mindset and strategies: - Charlie is extremely goal-oriented and creates detailed plans to achieve his ambitions. He emphasizes the power of visualization and self-belief. - He has an astute understanding of branding and marketing, especially within urban culture and music. He pioneered grassroots and stealth marketing techniques. - Charlie struggles with work-life balance and admits to constantly chasing success and achievement, which stems from childhood insecurities and a desire to prove himself. Finding more balance is something he continues to work on.
 
-</div>
+<p class="stats"><span>Input tokens: 22718</span> <span>Output tokens: 529</span> <span>Processing time: 45.6 seconds</span> <span>Podcast Word count: 18006</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22718
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 529
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.649791955947876 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18006
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 134/140: Billy McFarland: The Man Behind The Infamous Fyre Festival Disaster \| E202.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Billy McFarland: The Man Behind The Infamous Fyre Festival Disaster | E202</summary>
 
 Here is a summary of the key points from the interview: Bio: Billy McFarland is the entrepreneur behind the infamous Fyre Festival. He pleaded guilty to fraud charges and was sentenced to six years in prison.
 
@@ -7814,47 +3153,12 @@ Personal stories and anecdotes: - McFarland recounts being discouraged from his 
 
 Mindset and strategies: - McFarland realizes he has a propensity to move too fast and take shortcuts in pursuit of his goals - He believes he is good at building products and marketing, but needs help with finances and logistics - With his new venture PYRT, he wants to continue connecting people through technology and experiences, but in a more managed, honest, and transparent way
 
-</div>
+<p class="stats"><span>Input tokens: 27982</span> <span>Output tokens: 536</span> <span>Processing time: 46.8 seconds</span> <span>Podcast Word count: 22275</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27982
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 536
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.797504901885986 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22275
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 135/140: Richard Branson: How A Dyslexic Drop-out Build A Billion Dollar Empire!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Richard Branson: How A Dyslexic Drop-out Build A Billion Dollar Empire!</summary>
 
 Here is my summary of the key points from the transcript: Bio: Sir Richard Branson is a billionaire entrepreneur and founder of the Virgin Group. He has started over 50 companies in industries including music, airlines, cruises, and space travel.
 
@@ -7866,47 +3170,12 @@ Personal anecdotes: - Learning the difference between net and gross profit from 
 
 Mindset and success strategies: - Don’t waste time regretting past decisions, keep moving forward - See problems as opportunities to expand and improve - When you lose a loved one, remember that you live on through your parents and children - Money and possessions ultimately don’t matter; love for family and others is most important
 
-</div>
+<p class="stats"><span>Input tokens: 16331</span> <span>Output tokens: 511</span> <span>Processing time: 45.9 seconds</span> <span>Podcast Word count: 12787</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16331
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 511
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.92243814468384 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12787
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 136/140: Barbara Corcoran: Turning \$1,000 to \$1Billion! \| E204.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Barbara Corcoran: Turning $1,000 to $1Billion! | E204</summary>
 
 Here is my summary of the key points from the interview: Bio: Barbara Corcoran is a successful entrepreneur and investor who built the largest residential real estate brokerage in New York. She is also a star and investor on the TV show Shark Tank.
 
@@ -7918,91 +3187,21 @@ Personal anecdotes: - Being told she was stupid by a teacher in 3rd grade, which
 
 Mindset and habits for success: - Incredible work ethic, imagination and ability to generate publicity and attention - Building efficient systems and great teams by playing to people’s strengths - Maintaining a fun, positive culture and eliminating negativity - Favoring entrepreneurs who have overcome difficult backgrounds and have something to prove - Not feeling feminine when out-earning her more accomplished husband but persisting regardless - Always getting back up from failure and finding new opportunities
 
-</div>
+<p class="stats"><span>Input tokens: 17580</span> <span>Output tokens: 577</span> <span>Processing time: 50.0 seconds</span> <span>Podcast Word count: 13978</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17580
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 577
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 50.04176211357117 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13978
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 137/140: Neil deGrasse Tyson: Do THIS Every Morning To Find Happiness & Meaning In Your Life!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Neil deGrasse Tyson: Do THIS Every Morning To Find Happiness &amp; Meaning In Your Life!</summary>
 
 Here is a summary of the key points from the transcript: 1. Neil deGrasse Tyson is a world-renowned astrophysicist, TV host, and best-selling author. 2. Main topics discussed: - The influence of Neil’s parents on his life and values, including resisting bitterness in the face of racism - Gaining meaning and happiness through continuous learning, lessening the suffering of others, and making each day count - How Neil improved his communication skills to engage audiences and convey complex scientific ideas - Opening up emotionally and appreciating art and music after a transformative experience in college 3. Key lessons and advice: - Find your passion by exposing yourself to many different experiences and pursuits - Dedicate yourself to continually learning and gaining wisdom throughout life - Recognize the urgency to take action and accomplish things, knowing our time is limited - Strive to be the best at what you do and put in the work to succeed - Use a cosmic perspective to rise above polarization and see our shared humanity 4. Personal anecdotes: - Neil rationalized away his emotions as a teenager at a classmate’s funeral - In college, an art class radically changed Neil’s perspective and opened him up emotionally - Neil worked hard to tailor his communication style to different audiences and media like TV interviews 5. Mindset and success strategies: - Hone your ability to read people’s facial expressions and emotions - Solicit feedback to determine if your explanations engage and excite others - Invest the time and energy to look natural and polished, rather than just winging it - Marry someone different from you so you can continually learn and grow together
 
-</div>
+<p class="stats"><span>Input tokens: 21640</span> <span>Output tokens: 383</span> <span>Processing time: 34.3 seconds</span> <span>Podcast Word count: 16704</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21640
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 383
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.25635600090027 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16704
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 138/140: Jamie Carragher: The Untold Story of Liverpool Legend That Pushed Himself Too Far \| E206.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jamie Carragher: The Untold Story of Liverpool Legend That Pushed Himself Too Far | E206</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -8016,47 +3215,12 @@ Personal anecdotes: - A story about his birth and the difficulties his mother fa
 
 Mindset and success strategies: - An obsessive focus on winning and a refusal to accept anything less - Never losing the “fear” of failure or being surpassed by others - Quickly moving on from celebrating victories to refocus on the next challenge - Advising his kids to “have a story” and go for amazing experiences in life
 
-</div>
+<p class="stats"><span>Input tokens: 24165</span> <span>Output tokens: 443</span> <span>Processing time: 40.0 seconds</span> <span>Podcast Word count: 18886</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24165
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 443
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.951971769332886 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18886
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 139/140: Gary Vee’s Emotional Confession About His Success & Family! \| E207.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Gary Vee’s Emotional Confession About His Success &amp; Family! | E207</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -8072,75 +3236,18 @@ Mindset and success strategies: - Macro happiness comes from your mindset, not y
 
 Gary would want his tombstone to read: “He gave more than he took.”
 
-</div>
+<p class="stats"><span>Input tokens: 19892</span> <span>Output tokens: 504</span> <span>Processing time: 40.8 seconds</span> <span>Podcast Word count: 15331</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19892
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 504
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.80128479003906 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15331
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 140/140: 5 Scientific Rules for Making & Breaking Habits in 2023! \| E208.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>5 Scientific Rules for Making &amp; Breaking Habits in 2023! | E208</summary>
 
 Here is my summary of the key information from the transcript: 1. \[Guest bio not found in transcript\] 2. \[No book recommendations mentioned in transcript\] 3. Main topics discussed: - The science of making and breaking habits, especially as it relates to New Year’s resolutions - Why most people fail at keeping their resolutions and how to increase your chances of success - The habit loop of cue, routine, and reward and how to change bad habits by replacing them with new routines 4. Key lessons and advice: - Keep stress levels low when trying to form a new habit, as stress undermines willpower and the ability to regulate impulsivity - Focus on replacing bad habits with new action-oriented goals rather than just trying to stop a bad habit - Have a strong intrinsic motivation and reason for wanting to change that is genuinely important to you - Start with small, achievable goals as willpower is a limited resource that gets depleted with too much sacrifice or restraint 5. Personal anecdotes: - The host’s father successfully quit smoking by replacing his cigarettes with lollipops, disrupting the habit loop - The host changed his own health habits after realizing how fragile life is during the pandemic and making his health his top priority 6. Mindset and strategies for success: - Willpower is like a muscle that gets fatigued with overuse, so it’s important to pace yourself and reward yourself along the way when making changes - Asking yourself a yes or no question about a habit you want to implement, like “Are you going to go to the gym today?” is a simple but effective way to influence your behavior through the question-behavior effect
 
-</div>
+<p class="stats"><span>Input tokens: 14456</span> <span>Output tokens: 375</span> <span>Processing time: 31.5 seconds</span> <span>Podcast Word count: 11255</span></p>
 
-<div class="cell-output cell-output-markdown">
-
-Input tokens: 14456
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 375
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.494865894317627 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11255
-
-</div>
+</details>
 
 ```python
 import pandas as pd

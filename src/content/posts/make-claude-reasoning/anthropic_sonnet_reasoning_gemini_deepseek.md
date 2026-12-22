@@ -5,9 +5,9 @@ date: 2025-01-26
 topic: models
 cover:
   motif: relay
-  idea: "One model thinks, Claude answers"
+  idea: "Two models think, Claude answers"
 tags: ["llm","anthropic","claude","deepseek","gemini","reasoning"]
-note: "Written in January 2025 for Claude 3.5 Sonnet, which has since been retired. Current Claude models can think before answering without this workaround."
+note: "Written in January 2025 for Claude 3.5 Sonnet, which has since been retired. Google and DeepSeek have also announced the end of the Gemini and DeepSeek model names used here. Current Claude models can think before answering without this workaround."
 ---
 
 ## DeepSeek Reasoner
@@ -149,14 +149,18 @@ To verify, we can convert the decimals to fractions: - 9.11 = 9 + 11/100 - 9.8 =
 
 Comparing 11/100 and 80/100, we see 80/100 is larger, confirming 9.8 is greater.
 
-Subtracting 9.11 from 9.8: \[ $$\begin{array}{r}
+Subtracting 9.11 from 9.8:
+
+$$
+\begin{array}{r}
 9.80 \\
 -9.11 \\
 \hline
 0.69 \\
-\end{array}$$
+\end{array}
+$$
 
-\] The positive result (0.69) shows 9.8 is greater.
+The positive result (0.69) shows 9.8 is greater.
 
 Considering place value and money analogy, 80 cents (from 9.80) is more than 11 cents (from 9.11), confirming 9.8 is greater.
 
@@ -167,7 +171,6 @@ Thus, the greater number is .
 ## How to Use Gemini Reasoning Models
 
 ```python
-
 import google.genai as genai
 client = genai.Client(
     api_key=gemini_api_key,

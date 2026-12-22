@@ -39,20 +39,24 @@ const curve: Motif = ({ line, tint, rand }) => {
   return { art: art + poly([[x0 - 30, 455], [1200 - x0 + 30, 455]], line), lead: [[x0 + top * (w + gap) + w / 2, 400]], edge: 455 };
 };
 
+/** Two models think out loud, and their notes help a third one answer. */
 const relay: Motif = ({ line, tint, rand }) => {
-  let turn = `M250 262`;
-  for (let i = 1; i <= 46; i++) { const a = i * 0.55, r = 4 + i * 2.1; turn += `L${n(250 + Math.cos(a) * r)} ${n(262 + Math.sin(a) * r)}`; }
+  const thought = (cx: number, cy: number) => {
+    let turn = `M${cx} ${cy}`;
+    for (let i = 1; i <= 34; i++) { const a = i * 0.55, r = 3 + i * 1.9; turn += `L${n(cx + Math.cos(a) * r)} ${n(cy + Math.sin(a) * r)}`; }
+    return box(cx - 125, cy - 90, 250, 180, WHITE) + path(turn, INK, 5);
+  };
   const art =
-    poly([[385, 262], [500, 262]], line) + poly([[700, 262], [815, 262]], line) +
-    box(115, 120, 270, 285, WHITE) + path(turn, INK, 5) +
+    poly([[365, 155], [430, 155], [430, 235], [500, 235]], line) + poly([[365, 365], [430, 365], [430, 290], [500, 290]], line) + poly([[700, 262], [815, 262]], line) +
+    thought(240, 155) + thought(240, 365) +
     box(815, 120, 270, 285, tint) + text(855, 170, 190, 7, INK, rand, 30) +
-    box(500, 175, 200, 175, YELLOW) + text(530, 215, 140, 4, INK, rand, 28);
-  return { art, lead: [[600, 325]], edge: 350 };
+    box(500, 175, 200, 175, YELLOW) + text(530, 215, 140, 4, INK, rand, 26);
+  return { art, lead: [[600, 328]], edge: 350 };
 };
 
 const candles: Motif = ({ line, tint, rand }) => {
   const count = 17, w = 34, gap = 24, x0 = 600 - (count * (w + gap) - gap) / 2;
-  const from = whole(rand, 10, 12), wide = 4;
+  const wide = 4, from = count - wide;
   let level = 340, bars = '';
   for (const i of range(count)) {
     const move = between(rand, -48, 40), a = level, b = Math.max(140, Math.min(390, level + move));
@@ -77,7 +81,7 @@ const wave: Motif = ({ tint, line, rand }) => {
 
 /** One small tile per item, so the drawing shows the real count. */
 const episodes: Motif = ({ tint, rand, count = 84 }) => {
-  const rows = 7, cols = Math.ceil(count / rows), step = 56, size = 42, x0 = 600 - (cols * step - (step - size)) / 2, hot = whole(rand, Math.floor(cols * 0.25), Math.floor(cols * 0.75));
+  const rows = 7, cols = Math.ceil(count / rows), step = 56, size = 42, x0 = 600 - (cols * step - (step - size)) / 2, hot = Math.min(whole(rand, Math.floor(cols * 0.25), Math.floor(cols * 0.75)), Math.floor(count / rows) - 1);
   const art = range(count).map(i => {
     const c = Math.floor(i / rows), r = i % rows, x = x0 + c * step, y = 68 + r * step, on = c === hot && r === rows - 1;
     const marks = range(3).map(k => { const h = between(rand, 8, 28); return bar(x + 9 + k * 9, y + 21 - h / 2, 5, h, INK); }).join('');
@@ -117,7 +121,7 @@ const parts: Motif = ({ tint, rand }) => {
   const art =
     path('M150 66H1050V400H330L250 456V400H150Z', INK, 4, WHITE) +
     text(195, 120, 220, 9, INK, rand, 28) + text(800, 120, 210, 9, tint, rand, 28) +
-    box(460, 104, 290, 256, YELLOW) + path('M460 330L560 215L635 295L680 250L750 320V360H460Z', INK, 4, WHITE) + dot(675, 165, 24, WHITE);
+    box(460, 104, 290, 256, YELLOW) + path('M460 330L560 215L635 295L680 250L750 320V360H460Z', INK, 4, YELLOW) + dot(675, 165, 24, WHITE);
   return { art, lead: [[605, 340]], edge: 400 };
 };
 
@@ -153,18 +157,16 @@ const stream: Motif = ({ tint, line, rand }) => {
   return { art: art + box(last, 402, 120, 40, YELLOW, INK, 3) + bar(last + 136, 396, 8, 52, line), lead: [[last + 60, 422]], edge: 442 };
 };
 
+/** A chat that grows. The yellow panel is the history that goes along with every new message. */
 const bubbles: Motif = ({ tint, line }) => {
-  let art = '', lead: Point[] = [];
+  let art = '';
   range(4).forEach(c => {
-    const items = c * 2 + 1, x = 130 + c * 245;
-    for (const i of range(items)) {
-      const y = 402 - (items - 1 - i) * 55, mine = i % 2 === 0, on = c === 3 && i === items - 1;
-      art += box(x + (mine ? 36 : 0), y, 170, 42, on ? YELLOW : mine ? WHITE : tint, INK, 3);
-      if (on) lead = [[x + 121, y + 21]];
-    }
-    if (c < 3) art += poly([[x + 222, 423], [x + 236, 423]], line, 6);
+    const items = c * 2 + 1, x = 100 + c * 245;
+    if (c === 3) art += box(x - 16, 58, 262, 338, YELLOW);
+    for (const i of range(items)) art += box(x + (i % 2 ? 0 : 36), 412 - (items - 1 - i) * 55 - (i < items - 1 ? 14 : 0), 170, 42, i % 2 ? tint : WHITE, INK, 3);
+    if (c < 3) art += poly([[x + 219, 433], [x + 233, 433]], line, 6);
   });
-  return { art, lead, edge: 444 };
+  return { art, lead: [[1061, 372]], edge: 396 };
 };
 
 const crew: Motif = ({ line, tint, rand }) => {
@@ -181,7 +183,7 @@ const split: Motif = ({ line, tint, rand }) => {
   const art =
     poly([[230, 262], [330, 150], [1080, 150]], line) + poly([[230, 262], [330, 382], [1080, 382]], line) + dot(200, 262, 48, WHITE) +
     range(4).map(i => range(i + 1).map(k => box(370 + i * 178 + k * 24, 104 + k * 9, 70, 80, k === i ? tint : WHITE)).join('')).join('') +
-    range(4).map(i => (i === 1 ? '' : box(380 + i * 178, 352, 62, 60, WHITE))).join('') + box(518, 312, 170, 140, YELLOW) + text(544, 340, 118, 4, INK, rand, 25);
+    range(4).map(i => (i === 1 ? '' : box(380 + i * 178, 352, 62, 60, WHITE))).join('') + box(518, 312, 170, 140, YELLOW) + text(544, 340, 118, 3, INK, rand, 25);
   return { art, lead: [[603, 432]], edge: 452 };
 };
 
@@ -207,16 +209,16 @@ const cycle: Motif = ({ line, tint, rand }) => {
   const [a, b, c] = [at(-155), at(-25), at(90)];
   const arrow = (deg: number, turn: number) => { const [x, y] = at(deg); return `<path d="M-16 -14L10 0L-16 14" transform="translate(${n(x)} ${n(y)}) rotate(${turn})" fill="none" stroke="${line}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`; };
   const card = ([x, y]: Point, fill: string, rows: number) => box(x - 115, y - 62, 230, 124, fill) + text(x - 82, y - 30, 160, rows, INK, rand, 26);
-  const art = `<ellipse cx="600" cy="235" rx="330" ry="145" fill="none" stroke="${line}" stroke-width="5"/>` + arrow(-90, 0) + arrow(35, 142) + arrow(146, 212) + card(a, WHITE, 3) + card(b, tint, 3) + card(c, YELLOW, 3);
+  const art = `<ellipse cx="600" cy="235" rx="330" ry="145" fill="none" stroke="${line}" stroke-width="5"/>` + arrow(-90, 0) + arrow(35, 142) + arrow(146, 212) + card(a, WHITE, 3) + card(b, tint, 3) + card(c, YELLOW, 2);
   return { art, lead: [[c[0], c[1] + 40]], edge: c[1] + 62 };
 };
 
 const lanes: Motif = ({ line, tint, rand }) => {
-  const ys = [120, 215, 310, 405];
+  const ys = [110, 200, 290, 380];
   const art = box(560, 62, 210, 395, YELLOW) +
     ys.map(y => path(`M230 262C360 262 330 ${y} 460 ${y}H1080`, line, 4)).join('') + ys.map(y => poly([[560, y], [770, y]], INK)).join('') + dot(210, 262, 50, WHITE) +
     ys.map((y, i) => box(600, y - 26, 130, 52, WHITE) + text(620, y - 12, 90, 2, INK, rand, 18) + dot(between(rand, 850, 1050), y, 17, i % 2 ? tint : WHITE)).join('');
-  return { art, lead: [[665, 443]], edge: 457 };
+  return { art, lead: [[665, 434]], edge: 457 };
 };
 
 const gather: Motif = ({ line, tint, rand }) => {

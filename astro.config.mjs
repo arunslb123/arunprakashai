@@ -14,7 +14,8 @@ export default defineConfig({
   markdown: {
     shikiConfig: { theme: codeTheme },
     processor: unified({
-      remarkPlugins: [remarkMath],
+      // Only $$ marks a formula, so prices such as $5 and $6 stay as they are.
+      remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],
       rehypePlugins: [rehypeRaw, [rehypeKatex, { output: 'mathml' }], rehypePost],
     }),
   },

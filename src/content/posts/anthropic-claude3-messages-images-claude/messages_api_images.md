@@ -124,7 +124,7 @@ Image('claude_results.jpeg', width=800)
 
 <div class="cell-output cell-output-display">
 
-![](./cell-10-output-1.jpeg)
+![Benchmark table comparing Claude 3 Opus, Sonnet and Haiku with GPT-4, GPT-3.5 and Gemini 1.0](./cell-10-output-1.jpeg)
 
 </div>
 
@@ -361,7 +361,7 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-18-output-1.png)
+![Bar chart of the benchmark scores of Claude 3 Opus, Sonnet and Haiku](./cell-18-output-1.png)
 
 </div>
 
@@ -382,7 +382,7 @@ Image('recipe.jpg', width=800)
 
 <div class="cell-output cell-output-display">
 
-![](./cell-21-output-1.jpeg)
+![Pastry filled with cream and topped with chocolate and raspberries](./cell-21-output-1.jpeg)
 
 </div>
 
@@ -529,7 +529,7 @@ Image('suit.jpeg', width=500)
 
 <div class="cell-output cell-output-display">
 
-![](./cell-27-output-1.jpeg)
+![Person in a blue suit and blue shirt wearing a watch](./cell-27-output-1.jpeg)
 
 </div>
 
@@ -539,7 +539,7 @@ Image('black_shoe.jpeg', width=500)
 
 <div class="cell-output cell-output-display">
 
-![](./cell-28-output-1.jpeg)
+![Black leather lace-up shoes](./cell-28-output-1.jpeg)
 
 </div>
 
@@ -549,7 +549,7 @@ Image('brown_shoe.jpeg', width=500)
 
 <div class="cell-output cell-output-display">
 
-![](./cell-29-output-1.jpeg)
+![Tan leather lace-up shoes on cobblestones among autumn leaves](./cell-29-output-1.jpeg)
 
 </div>
 

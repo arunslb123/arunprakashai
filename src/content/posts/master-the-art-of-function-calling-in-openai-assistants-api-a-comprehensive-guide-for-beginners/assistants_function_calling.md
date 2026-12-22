@@ -8,10 +8,10 @@ cover:
   idea: "Ask, run, hand back the result"
   ground: deep
 tags: ["llm","openai","function_calling","openai_assistants_api"]
-note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it."
+note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
-![](./assistant.png)
+![Illustration of a person in profile wearing futuristic headphones](./assistant.png)
 
 ```python
 # !pip3 install openai -U

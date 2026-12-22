@@ -5,6 +5,10 @@
   --panel: #eef2fd;
   --rule: #d3dbf2;
   --mark: #ffe24a;
+  --code-ground: #f7f9ff;
+  --code-text: #14204a;
+  --code-soft: #4d5a86;
+  --code-rule: #d3dbf2;
   --display: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --text: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --code: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
@@ -16,7 +20,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); }
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
 p { margin: 0; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -59,5 +63,6 @@ button { cursor: pointer; }
 }
 
 @media print {
-  .site-header, .site-footer, .contents, .more, .copy { display: none !important; }
+  .site-header, .site-footer, .contents, .more, .copy, .fold { display: none !important; }
+  .output-body, .code .astro-code { max-height: none !important; overflow: visible !important; mask: none !important; -webkit-mask: none !important; white-space: pre-wrap; }
 }

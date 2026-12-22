@@ -516,7 +516,12 @@ Regardless of the mode, the key idea is that Claude can ask to use external tool
 
 This function calling technique allows you to leverage the language understanding and generation capabilities of Claude, while augmenting it with additional capabilities provided by external functions. It’s a powerful way to create more capable and versatile AI systems.
 
-Some common use cases for function calling include: - Performing complex calculations or data transformations - Retrieving real-time data from APIs - Accessing databases or knowledge bases - Executing actions in external systems
+Some common use cases for function calling include:
+
+- Performing complex calculations or data transformations
+- Retrieving real-time data from APIs
+- Accessing databases or knowledge bases
+- Executing actions in external systems
 
 ```python
 !git clone https://github.com/anthropics/anthropic-tools.git

@@ -10,8 +10,10 @@ const W = 1200, H = 630, SIZE = 46, PAD = 26, EDGE = 60;
 const file = createRequire(import.meta.url).resolve('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2');
 const font = (fontkit.create(readFileSync(file)) as fontkit.Font).getVariation({ wght: 600 });
 
-function outline(caption: string) {
-  const run = font.layout(caption), scale = SIZE / font.unitsPerEm;
+export function outline(caption: string, size = SIZE) {
+  const missing = [...caption].find(letter => !font.hasGlyphForCodePoint(letter.codePointAt(0)!));
+  if (missing) throw new Error(`The cover font has no "${missing}", used in "${caption}". Please reword it.`);
+  const run = font.layout(caption), scale = size / font.unitsPerEm;
   let x = 0, d = '';
   run.glyphs.forEach((glyph, i) => {
     const step = run.positions[i];
@@ -21,7 +23,7 @@ function outline(caption: string) {
   return { d: d.replace(/-?\d+\.\d+/g, v => String(Math.round(+v * 10) / 10)), width: x * scale };
 }
 
-/** Same slug, same numbers: a post keeps its cover for good. */
+/** Same folder, same numbers: a post keeps its cover for good. */
 function seeded(slug: string) {
   let h = 2166136261;
   for (const c of slug) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
@@ -36,7 +38,7 @@ function seeded(slug: string) {
 export type CoverSpec = { slug: string; topic: Topic; idea: string; motif?: MotifName; ground?: 'deep' | 'light'; count?: number };
 
 export function cover({ slug, topic, idea, motif, ground, count }: CoverSpec): string {
-  const colours = TOPICS[topic], rand = seeded(slug);
+  const colours = TOPICS[topic], rand = seeded(slug.split('--')[0]);
   const deep = (ground ?? (rand() < 0.5 ? 'deep' : 'light')) === 'deep';
   const line = deep ? WHITE : INK;
   const { art, lead, edge } = MOTIFS[motif ?? colours.motif]({ line, tint: colours.tint, strong: colours.deep, rand, count });

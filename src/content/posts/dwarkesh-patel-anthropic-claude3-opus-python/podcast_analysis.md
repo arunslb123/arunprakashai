@@ -111,7 +111,6 @@ df.set_index('date_published', inplace=True)
 ```
 
 ```python
-
 # Duration distribution
 plt.figure(figsize=(8, 6))
 sns.histplot(df['duration_in_minute'], kde=True)
@@ -131,13 +130,13 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-8-output-1.png)
+![Histogram of podcast durations](./cell-8-output-1.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-8-output-2.png)
+![Scatter plot of word count against duration](./cell-8-output-2.png)
 
 </div>
 
@@ -166,6 +165,8 @@ plt.ylabel('Count')
 plt.title('Distribution of Processing Time')
 plt.show()
 
+
+
 # Plot 4: Correlation Heatmap
 plt.figure(figsize=(8, 6))
 corr_matrix = df[['Processing Time (s)', 'Word Count', 'Input Tokens', 'Output Tokens']].corr()
@@ -176,25 +177,25 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-1.png)
+![Scatter plot of processing time against word count](./cell-9-output-1.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-2.png)
+![Scatter plot of input tokens against output tokens](./cell-9-output-2.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-3.png)
+![Histogram of processing times](./cell-9-output-3.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-4.png)
+![Heatmap showing how processing time, word count, input tokens and output tokens are related](./cell-9-output-4.png)
 
 </div>
 
@@ -246,6 +247,7 @@ def download_playlist_transcripts(playlist_url):
             print(f"An error occurred: {e}")
     
     return podcast_info
+
 
 playlist_url = 'https://www.youtube.com/watch?v=UTuuTTnjxMQ&list=PLd7-bHaQwnthaNDpZ32TtYONGVk95-fhF'
 podcast_info = download_playlist_transcripts(playlist_url)
@@ -373,7 +375,6 @@ from IPython.display import Markdown
 ## Podcast Outputs
 
 ```python
-
 # Load API keys from .env file
 load_dotenv()
 api_key = os.getenv("ANTHROPIC_API_KEY")
@@ -456,23 +457,12 @@ for i, filename in enumerate(os.listdir(transcript_directory)):
 
 ```
 
-<div class="cell-output cell-output-display">
+## Episode summaries
 
-```text
-'Processed 1/63: Ananyo Bhattacharya - John von Neumann, Jewish Genius, and Nuclear War.txt'
-```
+Select an episode to read its summary.
 
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ananyo Bhattacharya - John von Neumann, Jewish Genius, and Nuclear War</summary>
 
 Here is my attempt at completing the specified tasks based on the transcript:
 
@@ -491,49 +481,12 @@ Here is my attempt at completing the specified tasks based on the transcript:
 
 5.  No direct discussion of the guest’s personal learning process. The guest advises against trying to emulate Von Neumann’s intense work habits and narrow focus on intellectual pursuits at the expense of personal relationships and work-life balance.
 
-</div>
+<p class="stats"><span>Input tokens: 11108</span> <span>Output tokens: 296</span> <span>Processing time: 24.7 seconds</span> <span>Podcast Word count: 8463</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 11108
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 296
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 24.720909118652344 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 8463
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-"Processed 2/63: Sholto Douglas & Trenton Bricken - How to Build & Understand GPT-7's Mind.txt"
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sholto Douglas &amp; Trenton Bricken - How to Build &amp; Understand GPT-7's Mind</summary>
 
 Here is my response based on the information provided in the transcript: 1. Sholto and Trenton are AI researchers who have made important contributions in the field of AI safety and mechanistic interpretability of AI models in the early stages of their careers at Google Brain and Anthropic.
 
@@ -554,49 +507,12 @@ Here is my response based on the information provided in the transcript: 1. Shol
 
 5.  Sholto learns by obsessively reading papers, talking to domain experts to absorb their knowledge, and fearlessly taking on challenging research problems. He emphasizes the importance of ruthlessly prioritizing the highest-leverage problems to work on.
 
-</div>
+<p class="stats"><span>Input tokens: 46658</span> <span>Output tokens: 428</span> <span>Processing time: 48.1 seconds</span> <span>Podcast Word count: 31262</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 46658
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 428
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 48.144148111343384 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 31262
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 3/63: Brian Potter - Future of Construction, Ugly Modernism, & Environmental Review.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Brian Potter - Future of Construction, Ugly Modernism, &amp; Environmental Review</summary>
 
 Here is my summary of the key information requested from the podcast transcript: 1. Bio of the guest: Brian Potter is an engineer and the author of the construction physics blog where he writes about how the construction industry works and why it has been slow to industrialize and innovate.
 
@@ -618,49 +534,12 @@ Here is my summary of the key information requested from the podcast transcript:
 
 5.  Guest’s learning process: Not discussed in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 34310</span> <span>Output tokens: 261</span> <span>Processing time: 35.0 seconds</span> <span>Podcast Word count: 27475</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 34310
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 261
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.006452322006226 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 27475
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 4/63: Will MacAskill - Longtermism, Effective Altruism, History, & Technology.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Will MacAskill - Longtermism, Effective Altruism, History, &amp; Technology</summary>
 
 Here is a summary of the requested information from the podcast transcript:
 
@@ -680,49 +559,12 @@ Here is a summary of the requested information from the podcast transcript:
 
 5.  Learning process: Not directly discussed in the podcast.
 
-</div>
+<p class="stats"><span>Input tokens: 14302</span> <span>Output tokens: 311</span> <span>Processing time: 27.4 seconds</span> <span>Podcast Word count: 11151</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 14302
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 311
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 27.399937868118286 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11151
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 5/63: Dario Amodei (Anthropic CEO) - $10 Billion Models, OpenAI, Scaling, & Alignment.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dario Amodei (Anthropic CEO) - $10 Billion Models, OpenAI, Scaling, &amp; Alignment</summary>
 
 Here is my attempt at completing the requested steps based on the transcript:
 
@@ -744,49 +586,12 @@ Here is my attempt at completing the requested steps based on the transcript:
 
 5.  Dario learned about AI scaling laws empirically through hands-on experience and experiments early in his career at Baidu and OpenAI. He found consistent patterns that more compute, data, and model size led to smooth improvements in capabilities across many domains. Discussions with others like Ilya Sutskever further convinced him that this scaling phenomenon was a fundamental driver of AI progress.
 
-</div>
+<p class="stats"><span>Input tokens: 28815</span> <span>Output tokens: 328</span> <span>Processing time: 33.3 seconds</span> <span>Podcast Word count: 19829</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28815
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 328
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.30003094673157 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19829
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 6/63: Matjaž Leonardis - Science, Identity and Probability.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Matjaž Leonardis - Science, Identity and Probability</summary>
 
 Here is my response based on the information in the transcript:
 
@@ -809,49 +614,12 @@ Here is my response based on the information in the transcript:
 - Connect with other people and groups working on problems, as this will surface valuable things you can contribute to.
 - People have tremendous goodwill towards helping young people learn. The key challenge is idiosyncratically finding the right mentors and problems to work on.
 
-</div>
+<p class="stats"><span>Input tokens: 8299</span> <span>Output tokens: 345</span> <span>Processing time: 25.1 seconds</span> <span>Podcast Word count: 6561</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 8299
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 345
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 25.074346780776978 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 6561
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 7/63: Nadia Asparouhova - Tech Elites, Democracy, Open Source, & Philanthropy.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Nadia Asparouhova - Tech Elites, Democracy, Open Source, &amp; Philanthropy</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -873,49 +641,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  Learning process: Talk to people - you can learn a lot more by directly talking to open source developers than speculating about what they might be thinking. Be observant and write about what you see.
 
-</div>
+<p class="stats"><span>Input tokens: 18977</span> <span>Output tokens: 395</span> <span>Processing time: 34.2 seconds</span> <span>Podcast Word count: 12834</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18977
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 395
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.19145703315735 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12834
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 8/63: Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, & Rationality.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, &amp; Rationality</summary>
 
 Here is my attempt at the requested information from the podcast transcript: 1. Eliezer Yudkowsky is a prominent AI safety researcher who has been working on the problem of AI alignment for over 20 years and wrote the popular Harry Potter fanfiction “Harry Potter and the Methods of Rationality”.
 
@@ -933,49 +664,12 @@ Here is my attempt at the requested information from the podcast transcript: 1. 
 
 5.  Eliezer has tried to help others develop the skills needed for AI alignment research through his writing, such as the Rationality Sequences on Less Wrong and Harry Potter and the Methods of Rationality. But he believes the education system does not properly train people to do real science and revolutionary insights, which are often passed down through apprenticeship instead. Overall, he has spent many years on the problem of how to transmit the necessary skills and has not fully solved it.
 
-</div>
+<p class="stats"><span>Input tokens: 57983</span> <span>Output tokens: 365</span> <span>Processing time: 50.4 seconds</span> <span>Podcast Word count: 38775</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 57983
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 365
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 50.36423921585083 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 38775
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 9/63: Robin Hanson - The Long View and The Elephant in the Brain.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Robin Hanson - The Long View and The Elephant in the Brain</summary>
 
 Here is my attempt at completing the requested tasks based on the provided transcript:
 
@@ -997,49 +691,12 @@ Here is my attempt at completing the requested tasks based on the provided trans
 
 5.  The guest’s learning process involves moving from one interesting topic to the next as he gains key insights that change what topics seem most important and interesting to pursue. He tries to take a broad perspective to identify important areas that are neglected by others.
 
-</div>
+<p class="stats"><span>Input tokens: 24464</span> <span>Output tokens: 338</span> <span>Processing time: 32.9 seconds</span> <span>Podcast Word count: 19118</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24464
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 338
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.86100196838379 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19118
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 10/63: Bethany McLean - Enron, FTX, 2008, Musk, Frauds, & Visionaries.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Bethany McLean - Enron, FTX, 2008, Musk, Frauds, &amp; Visionaries</summary>
 
 Here is my attempt at the requested summary of the transcript:
 
@@ -1060,49 +717,12 @@ Here is my attempt at the requested summary of the transcript:
 
 5.  Guest’s learning process: Bethany says writing is a key part of her learning and thought process. Only by writing about a topic and trying to explain it clearly does she realize what she truly understands and doesn’t understand. She finds writing to be difficult but invaluable for clarifying her thinking.
 
-</div>
+<p class="stats"><span>Input tokens: 20906</span> <span>Output tokens: 366</span> <span>Processing time: 28.7 seconds</span> <span>Podcast Word count: 16323</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20906
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 366
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 28.6966609954834 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16323
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-"Processed 11/63: Caleb Watney - America's Innovation Engine.txt"
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Caleb Watney - America's Innovation Engine</summary>
 
 Here is a summary of the key information requested from the transcript:
 
@@ -1123,49 +743,12 @@ Here is a summary of the key information requested from the transcript:
 
 5.  Guest’s learning process: Not directly discussed in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 15488</span> <span>Output tokens: 257</span> <span>Processing time: 22.5 seconds</span> <span>Podcast Word count: 12024</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15488
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 257
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 22.48008441925049 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12024
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 12/63: Bryan Caplan - Feminists, Billionaires, and Demagogues.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Bryan Caplan - Feminists, Billionaires, and Demagogues</summary>
 
 Here is the information I extracted from the transcript: 1. Brian Caplan is the author of “Don’t Be a Feminist: Essays on Genuine Justice” and “How Evil Are Politicians? Essays on Demagoguery”. He is a professional public speaker.
 
@@ -1187,49 +770,12 @@ Here is the information I extracted from the transcript: 1. Brian Caplan is the 
 
 - When studying a controversial issue, focus on looking at data and historical facts rather than pontificating
 
-</div>
+<p class="stats"><span>Input tokens: 33079</span> <span>Output tokens: 300</span> <span>Processing time: 29.7 seconds</span> <span>Podcast Word count: 26183</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 33079
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 300
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 29.67089319229126 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 26183
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 13/63: Carl Shulman (Pt 1) - Intelligence Explosion, Primate Evolution, Robot Doublings, & Alignment.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Carl Shulman (Pt 1) - Intelligence Explosion, Primate Evolution, Robot Doublings, &amp; Alignment</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -1250,49 +796,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  \[No discussion of the guest’s personal learning process was found in the transcript.\]
 
-</div>
+<p class="stats"><span>Input tokens: 32437</span> <span>Output tokens: 235</span> <span>Processing time: 30.6 seconds</span> <span>Podcast Word count: 22553</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 32437
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 235
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.634654998779297 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22553
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 14/63: Kenneth T. Jackson - Robert Moses, Hero of New York?.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Kenneth T. Jackson - Robert Moses, Hero of New York?</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information provided in the transcript:
 
@@ -1312,49 +821,12 @@ Here is my attempt at completing the requested tasks based solely on the informa
 4.  
 5.  
 
-</div>
+<p class="stats"><span>Input tokens: 20408</span> <span>Output tokens: 320</span> <span>Processing time: 28.3 seconds</span> <span>Podcast Word count: 13707</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20408
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 320
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 28.263413906097412 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13707
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 15/63: Grant Sanderson (3Blue1Brown) - Past, Present, & Future of Mathematics.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Grant Sanderson (3Blue1Brown) - Past, Present, &amp; Future of Mathematics</summary>
 
 Here is my attempt at extracting the requested information from the podcast transcript:
 
@@ -1368,49 +840,12 @@ Here is my attempt at extracting the requested information from the podcast tran
 
 5.  Grant discussed the importance of working through calculations yourself when self-learning math, rather than just reading explanations, in order to build intuition. He also mentioned that explaining concepts well requires remembering what it was like to not understand the concept, which gets harder over time.
 
-</div>
+<p class="stats"><span>Input tokens: 24499</span> <span>Output tokens: 326</span> <span>Processing time: 34.0 seconds</span> <span>Podcast Word count: 16911</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24499
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 326
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.956478118896484 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16911
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 16/63: Fin Moorhouse - Longtermism, Space, & Entrepreneurship.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Fin Moorhouse - Longtermism, Space, &amp; Entrepreneurship</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -1438,49 +873,12 @@ Here is my attempt at extracting the requested information from the transcript:
 - Having conversations with experts to extract and spread important ideas
 - Proactively reaching out to people he looks up to as potential mentors to learn from them
 
-</div>
+<p class="stats"><span>Input tokens: 36900</span> <span>Output tokens: 389</span> <span>Processing time: 41.9 seconds</span> <span>Podcast Word count: 27881</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 36900
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 389
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.87009596824646 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 27881
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 17/63: Edward Glaeser - Cities, Terrorism, Housing, & Remote Work.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Edward Glaeser - Cities, Terrorism, Housing, &amp; Remote Work</summary>
 
 Here is my attempt at summarizing the key information requested from the transcript:
 
@@ -1501,49 +899,12 @@ Here is my attempt at summarizing the key information requested from the transcr
 
 5.  No significant discussion of the guest’s learning process or how they learn.
 
-</div>
+<p class="stats"><span>Input tokens: 14848</span> <span>Output tokens: 336</span> <span>Processing time: 28.6 seconds</span> <span>Podcast Word count: 11490</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 14848
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 336
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 28.60408091545105 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11490
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 18/63: Scott Aaronson - Quantum Computing, Complexity, and Creativity.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Scott Aaronson - Quantum Computing, Complexity, and Creativity</summary>
 
 Here is the response based on the transcript: 1. Bio: Scott Aaronson is a Professor of Computer Science at the University of Texas at Austin. He received his PhD at age 22 and is known for his work in quantum computing and complexity theory.
 
@@ -1561,49 +922,12 @@ Here is the response based on the transcript: 1. Bio: Scott Aaronson is a Profes
 
 5.  Learning process: Scott learned by taking advanced courses early on in college. He would read new quantum computing papers every day, flag interesting ones to read, and reach out to the authors with questions and ideas. He expanded his expertise by starting narrow and gradually broadening.
 
-</div>
+<p class="stats"><span>Input tokens: 19530</span> <span>Output tokens: 354</span> <span>Processing time: 32.6 seconds</span> <span>Podcast Word count: 15147</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19530
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 354
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.598668813705444 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15147
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 19/63: Demis Hassabis - Scaling, Superhuman AIs, AlphaZero atop LLMs, Rogue Nations Threat.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Demis Hassabis - Scaling, Superhuman AIs, AlphaZero atop LLMs, Rogue Nations Threat</summary>
 
 Here is my attempt at completing the requested steps based on the transcript:
 
@@ -1623,49 +947,12 @@ Here is my attempt at completing the requested steps based on the transcript:
 
 5.  \[The guest did not discuss his personal learning process in this podcast.\]
 
-</div>
+<p class="stats"><span>Input tokens: 17087</span> <span>Output tokens: 303</span> <span>Processing time: 27.6 seconds</span> <span>Podcast Word count: 11395</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17087
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 303
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 27.64421510696411 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11395
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 20/63: Tyler Cowen - Hayek, Keynes, & Smith on AI, Animal Spirits, Anarchy, & Growth.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Tyler Cowen - Hayek, Keynes, &amp; Smith on AI, Animal Spirits, Anarchy, &amp; Growth</summary>
 
 Here is my attempt at the requested information from the transcript: 1. Tyler Cowen is an economist, blogger, and author. He is a professor at George Mason University and runs the blog Marginal Revolution.
 
@@ -1684,49 +971,12 @@ Here is my attempt at the requested information from the transcript: 1. Tyler Co
 
 5.  No clear information provided about Tyler Cowen’s personal learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 28844</span> <span>Output tokens: 243</span> <span>Processing time: 31.0 seconds</span> <span>Podcast Word count: 18829</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28844
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 243
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.989137172698975 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18829
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 21/63: Nat Friedman (Github CEO) - Reading Ancient Scrolls, Open Source, & AI.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Nat Friedman (Github CEO) - Reading Ancient Scrolls, Open Source, &amp; AI</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information in the transcript:
 
@@ -1748,49 +998,12 @@ Here is my attempt at completing the requested tasks based solely on the informa
 
 5.  Nat said he has a high willingness to try new things and jump into new projects impulsively. He cultivates a forward-looking view and doesn’t dwell on past accomplishments. No other explicit discussion of his learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 25392</span> <span>Output tokens: 394</span> <span>Processing time: 38.1 seconds</span> <span>Podcast Word count: 17064</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25392
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 394
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.10643720626831 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17064
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 22/63: Joseph Carlsmith - Utopia, AI, & Infinite Ethics.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Joseph Carlsmith - Utopia, AI, &amp; Infinite Ethics</summary>
 
 Here is my attempt at the requested information from the transcript:
 
@@ -1810,49 +1023,12 @@ Here is my attempt at the requested information from the transcript:
 
 5.  Summary of guest’s learning process:
 
-</div>
+<p class="stats"><span>Input tokens: 23890</span> <span>Output tokens: 250</span> <span>Processing time: 27.0 seconds</span> <span>Podcast Word count: 18522</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23890
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 250
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 27.040849924087524 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18522
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 23/63: Bryan Caplan - Nurturing Orphaned Ideas, Education, and UBI.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Bryan Caplan - Nurturing Orphaned Ideas, Education, and UBI</summary>
 
 Here is my attempt at completing the requested tasks based on the podcast transcript:
 
@@ -1873,49 +1049,12 @@ Here is my attempt at completing the requested tasks based on the podcast transc
 
 5.  Learning process: No discussion of Caplan’s personal learning process was found in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 14490</span> <span>Output tokens: 260</span> <span>Processing time: 20.0 seconds</span> <span>Podcast Word count: 11571</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 14490
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 260
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 20.04172420501709 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11571
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 24/63: Dominic Cummings - How Dysfunctional Govt Killed 1000s in COVID.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dominic Cummings - How Dysfunctional Govt Killed 1000s in COVID</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -1940,49 +1079,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  No specific discussion of Dominic’s learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 37957</span> <span>Output tokens: 371</span> <span>Processing time: 40.7 seconds</span> <span>Podcast Word count: 24862</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 37957
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 371
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.7433021068573 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24862
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 25/63: Byrne Hobart - Optionality, Stagnation, and Secret Societies.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Byrne Hobart - Optionality, Stagnation, and Secret Societies</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -2011,49 +1113,12 @@ Here is my attempt at extracting the requested information from the transcript:
 - He finds that reading multiple books on the same topic allows you to draw insightful connections between ideas that any single author might miss
 - Byrne retains knowledge through this process of connecting ideas across different sources. The more context and connections you have, the more what you learn will make sense and stick with you.
 
-</div>
+<p class="stats"><span>Input tokens: 18651</span> <span>Output tokens: 424</span> <span>Processing time: 36.8 seconds</span> <span>Podcast Word count: 14715</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18651
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 424
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.757038831710815 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14715
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-"Processed 26/63: Carl Shulman (Pt 2) - AI Takeover, Bio & Cyber Attacks, Detecting Deception, & Humanity's Far Future.txt"
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Carl Shulman (Pt 2) - AI Takeover, Bio &amp; Cyber Attacks, Detecting Deception, &amp; Humanity's Far Future</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -2078,49 +1143,12 @@ Here is my attempt at extracting the requested information from the transcript:
 - Relying on data and quantitative information to evaluate hypotheses, doing back-of-the-envelope calculations for consistency
 - Trying to be exhaustive by systematically going through taxonomies of possibilities (e.g. reviewing global catastrophic risk scenarios across different scientific fields)
 
-</div>
+<p class="stats"><span>Input tokens: 35371</span> <span>Output tokens: 352</span> <span>Processing time: 39.6 seconds</span> <span>Podcast Word count: 24723</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 35371
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 352
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.60577988624573 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24723
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 27/63: Austin Vernon - Energy Superabundance, Starship Missiles, & Finding Alpha.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Austin Vernon - Energy Superabundance, Starship Missiles, &amp; Finding Alpha</summary>
 
 Here is my attempt at summarizing the key information from the podcast transcript:
 
@@ -2142,49 +1170,12 @@ Here is my attempt at summarizing the key information from the podcast transcrip
 
 5.  The guest talked about learning about cryptography and blockchain concepts by writing blog posts explaining topics like hash functions in order to understand things like the Bitcoin whitepaper. Blogging has also helped the guest learn about topics they write about and make valuable connections.
 
-</div>
+<p class="stats"><span>Input tokens: 35002</span> <span>Output tokens: 338</span> <span>Processing time: 41.7 seconds</span> <span>Podcast Word count: 27397</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 35002
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 338
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.73274803161621 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 27397
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 28/63: Agustin Lebron - Trading, Crypto, and Adverse Selection.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Agustin Lebron - Trading, Crypto, and Adverse Selection</summary>
 
 Here is my attempt at summarizing the relevant information from the podcast transcript:
 
@@ -2203,49 +1194,12 @@ Here is my attempt at summarizing the relevant information from the podcast tran
 
 5.  The guest believes in being “sequentially obsessive” - spending 5-6 years getting really good at one thing, then moving on to master something else for the next 5-6 years, and so on. He finds value in developing deep expertise in a field but then cross-pollinating by learning new fields over the course of a career. This sequential excellence allows you to bring new perspectives to each new area.
 
-</div>
+<p class="stats"><span>Input tokens: 16826</span> <span>Output tokens: 447</span> <span>Processing time: 36.4 seconds</span> <span>Podcast Word count: 13269</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16826
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.44933819770813 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13269
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 29/63: Charles C. Mann - Americas Before Columbus & Scientific Wizardry.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Charles C. Mann - Americas Before Columbus &amp; Scientific Wizardry</summary>
 
 Here is my attempt at the requested information:
 
@@ -2268,49 +1222,12 @@ Here is my attempt at the requested information:
 
 5.  No discussion of the guest’s learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 22159</span> <span>Output tokens: 352</span> <span>Processing time: 30.2 seconds</span> <span>Podcast Word count: 17181</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22159
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 352
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.224998235702515 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17181
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-"Processed 30/63: Andrew Roberts - SV's Napoleon Cult, Why Hitler Lost WW2, Churchill as Applied Historian.txt"
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Andrew Roberts - SV's Napoleon Cult, Why Hitler Lost WW2, Churchill as Applied Historian</summary>
 
 Here is my attempt at the requested information from the transcript:
 
@@ -2332,49 +1249,12 @@ Here is my attempt at the requested information from the transcript:
 
 5.  Guest’s learning process: Andrew Roberts starts work at 4am each day to get focused time before distractions, and takes a 30 minute nap every afternoon to effectively “get two days’ worth of work out of one day.” He started this habit in his early 20s.
 
-</div>
+<p class="stats"><span>Input tokens: 17445</span> <span>Output tokens: 400</span> <span>Processing time: 30.7 seconds</span> <span>Podcast Word count: 11443</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17445
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 400
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.742560148239136 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11443
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 31/63: Andy Matuschak -  Self-Teaching, Spaced Repetition, Why Books Don’t Work.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Andy Matuschak -  Self-Teaching, Spaced Repetition, Why Books Don’t Work</summary>
 
 Here is my response based on the transcript:
 
@@ -2398,49 +1278,12 @@ Here is my response based on the transcript:
 - Balances journaling to explore ideas in the moment with more durable notes that try to stand outside of time
 - Uses spaced repetition to memorize facts that won’t come up frequently enough to be naturally reinforced
 
-</div>
+<p class="stats"><span>Input tokens: 34417</span> <span>Output tokens: 311</span> <span>Processing time: 36.8 seconds</span> <span>Podcast Word count: 23178</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 34417
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 311
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.83078932762146 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23178
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 32/63: Manifold Markets Founder - Predictions Markets & Revolutionizing Governance.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Manifold Markets Founder - Predictions Markets &amp; Revolutionizing Governance</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -2460,49 +1303,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  Guest’s learning process: Stephen learned about prediction market mechanisms like Uniswap, Hanson’s logarithmic market scoring rule, and dynamic parimutuel systems mostly by reading academic papers after already coming up with related ideas from first principles thinking. He dove into the technical details as he was building Manifold Markets.
 
-</div>
+<p class="stats"><span>Input tokens: 12473</span> <span>Output tokens: 313</span> <span>Processing time: 25.2 seconds</span> <span>Podcast Word count: 9759</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 12473
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 313
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 25.157910108566284 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 9759
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 33/63: Shane Legg (DeepMind Founder) - 2028 AGI, Superhuman Alignment, New Architectures.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Shane Legg (DeepMind Founder) - 2028 AGI, Superhuman Alignment, New Architectures</summary>
 
 Here is my attempt at summarizing the key information from the podcast transcript:
 
@@ -2523,49 +1329,12 @@ Here is my attempt at summarizing the key information from the podcast transcrip
 
 5.  Learning process: No discussion of Shane’s personal learning process or advice on how to learn.
 
-</div>
+<p class="stats"><span>Input tokens: 10393</span> <span>Output tokens: 256</span> <span>Processing time: 22.0 seconds</span> <span>Podcast Word count: 6960</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 10393
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 256
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 21.963053941726685 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 6960
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 34/63: Charles Murray - Human Accomplishment and the Future of Liberty | The Lunar Society #10.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Charles Murray - Human Accomplishment and the Future of Liberty | The Lunar Society #10</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -2592,49 +1361,12 @@ Here is my attempt at extracting the requested information from the transcript:
 - Murray immerses himself in a topic he’s interested in, reading and writing about it idiosyncratically rather than systematically planning out a book
 - He spent years gathering data on human accomplishment by poring over indexes of books and quantifying references to significant figures and events
 
-</div>
+<p class="stats"><span>Input tokens: 22189</span> <span>Output tokens: 479</span> <span>Processing time: 38.7 seconds</span> <span>Podcast Word count: 17027</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22189
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 479
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.65663528442383 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17027
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 35/63: Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, AI, & Apocalypse.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, AI, &amp; Apocalypse</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -2654,49 +1386,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  No explicit discussion of Rhodes’ learning process or how he learns was found in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 32022</span> <span>Output tokens: 216</span> <span>Processing time: 28.8 seconds</span> <span>Podcast Word count: 22868</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 32022
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 216
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 28.844836950302124 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22868
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 36/63: Bryan Caplan - Labor Econ, Poverty, & Mental Illness.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Bryan Caplan - Labor Econ, Poverty, &amp; Mental Illness</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information provided in the transcript:
 
@@ -2716,49 +1411,12 @@ Here is my attempt at completing the requested tasks based solely on the informa
 
 5.  No discussion of the guest’s learning process or how he learns.
 
-</div>
+<p class="stats"><span>Input tokens: 17174</span> <span>Output tokens: 341</span> <span>Processing time: 31.8 seconds</span> <span>Podcast Word count: 13481</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17174
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 341
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.83338499069214 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13481
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 37/63: David Deutsch - AI, America, Fun, & Bayes.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>David Deutsch - AI, America, Fun, &amp; Bayes</summary>
 
 Here is my attempt at the requested information from the transcript:
 
@@ -2779,49 +1437,12 @@ Here is my attempt at the requested information from the transcript:
 
 5.  No substantive discussion of the guest’s personal learning process or how he learns.
 
-</div>
+<p class="stats"><span>Input tokens: 16416</span> <span>Output tokens: 248</span> <span>Processing time: 21.3 seconds</span> <span>Podcast Word count: 12529</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16416
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 248
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 21.287183046340942 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12529
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-"Processed 38/63: Holden Karnofsky - History's Most Important Century.txt"
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Holden Karnofsky - History's Most Important Century</summary>
 
 Here is my attempt at the requested information from the transcript:
 
@@ -2842,49 +1463,12 @@ Here is my attempt at the requested information from the transcript:
 
 5.  No explicit discussion of Holden’s personal learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 34407</span> <span>Output tokens: 370</span> <span>Processing time: 39.6 seconds</span> <span>Podcast Word count: 23822</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 34407
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 370
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.61585807800293 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23822
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 39/63: Lars Doucet - Progress, Poverty, Georgism, & Why Rent is Too Damn High.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Lars Doucet - Progress, Poverty, Georgism, &amp; Why Rent is Too Damn High</summary>
 
 Here is my attempt at summarizing the key information requested from the transcript:
 
@@ -2903,49 +1487,12 @@ Here is my attempt at summarizing the key information requested from the transcr
 
 5.  \[No explicit discussion of the guest’s learning process.\]
 
-</div>
+<p class="stats"><span>Input tokens: 27870</span> <span>Output tokens: 250</span> <span>Processing time: 29.9 seconds</span> <span>Podcast Word count: 20715</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27870
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 250
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 29.887240886688232 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20715
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 40/63: Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, Spies, Microsoft, & Enlightenment.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, Spies, Microsoft, &amp; Enlightenment</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -2966,49 +1513,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  The guest said he tries really hard and gives his work everything he’s got, which has worked for him so far. He implied perseverance is necessary but not sufficient for success as a researcher. Having the right way of looking at things is also important.
 
-</div>
+<p class="stats"><span>Input tokens: 11888</span> <span>Output tokens: 316</span> <span>Processing time: 27.0 seconds</span> <span>Podcast Word count: 7782</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 11888
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 316
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 27.0299551486969 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 7782
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 41/63: Marc Andreessen - AI, Crypto, 1000 Elon Musks, Regrets, Vulnerabilities, & Managerial Revolution.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Marc Andreessen - AI, Crypto, 1000 Elon Musks, Regrets, Vulnerabilities, &amp; Managerial Revolution</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -3031,49 +1541,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  No substantive discussion of Marc Andreessen’s personal learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 21751</span> <span>Output tokens: 318</span> <span>Processing time: 32.0 seconds</span> <span>Podcast Word count: 14552</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21751
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 318
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.03044891357422 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14552
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 42/63: Brett Harrison - FTX US Former President Speaks Out.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Brett Harrison - FTX US Former President Speaks Out</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -3096,49 +1569,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  Learning process: No explicit discussion of the guest’s learning process.
 
-</div>
+<p class="stats"><span>Input tokens: 35891</span> <span>Output tokens: 350</span> <span>Processing time: 38.1 seconds</span> <span>Podcast Word count: 28548</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 35891
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 350
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.08158898353577 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 28548
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 43/63: Paul Christiano - Preventing an AI Takeover.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Paul Christiano - Preventing an AI Takeover</summary>
 
 Here is my attempt at completing the requested tasks:
 
@@ -3158,49 +1594,12 @@ Here is my attempt at completing the requested tasks:
 
 5.  No discussions were included about Paul’s personal learning process or tips for how to learn.
 
-</div>
+<p class="stats"><span>Input tokens: 59338</span> <span>Output tokens: 248</span> <span>Processing time: 42.2 seconds</span> <span>Podcast Word count: 40944</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 59338
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 248
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.23641395568848 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 40944
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 44/63: Sarah Fitz-Claridge - Taking Children Seriously | The Lunar Society #15.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sarah Fitz-Claridge - Taking Children Seriously | The Lunar Society #15</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -3220,49 +1619,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  Learning process: Not found in transcript
 
-</div>
+<p class="stats"><span>Input tokens: 11888</span> <span>Output tokens: 268</span> <span>Processing time: 23.0 seconds</span> <span>Podcast Word count: 8930</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 11888
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 268
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 22.962816953659058 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 8930
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 45/63: Byrne Hobart - FTX, Drugs, Twitter, Taiwan, & Monasticism.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Byrne Hobart - FTX, Drugs, Twitter, Taiwan, &amp; Monasticism</summary>
 
 Here is my attempt at the requested information from the podcast transcript:
 
@@ -3283,49 +1645,12 @@ Here is my attempt at the requested information from the podcast transcript:
 
 5.  No direct discussion of the guest’s specific learning process or how he learns.
 
-</div>
+<p class="stats"><span>Input tokens: 20238</span> <span>Output tokens: 406</span> <span>Processing time: 33.3 seconds</span> <span>Podcast Word count: 15020</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20238
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 406
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.34837627410889 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15020
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 46/63: Richard Hanania - Foreign Policy, Fertility, and Experts.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Richard Hanania - Foreign Policy, Fertility, and Experts</summary>
 
 Here is my attempt at summarizing the key information from the transcript:
 
@@ -3346,49 +1671,12 @@ Here is my attempt at summarizing the key information from the transcript:
 
 5.  No information about the guest’s learning process was found in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 17346</span> <span>Output tokens: 286</span> <span>Processing time: 30.2 seconds</span> <span>Podcast Word count: 13724</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17346
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 286
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.215448141098022 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13724
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 47/63: Tyler Cowen - The Great Reset.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Tyler Cowen - The Great Reset</summary>
 
 Here is my attempt at summarizing the key information from the podcast transcript:
 
@@ -3417,49 +1705,12 @@ Here is my attempt at summarizing the key information from the podcast transcrip
 - He wishes he had learned more math, statistics and computer programming when he was younger
 - He believes his learning rate has slowed down since his late 20s but is still pretty high
 
-</div>
+<p class="stats"><span>Input tokens: 11003</span> <span>Output tokens: 379</span> <span>Processing time: 27.9 seconds</span> <span>Podcast Word count: 8343</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 11003
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 379
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 27.943734884262085 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 8343
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 48/63: Patrick Collison (Stripe CEO) - Craft, Beauty, & The Future of Payments.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Patrick Collison (Stripe CEO) - Craft, Beauty, &amp; The Future of Payments</summary>
 
 Here is my attempt at completing the requested steps based on the transcript:
 
@@ -3480,49 +1731,12 @@ Here is my attempt at completing the requested steps based on the transcript:
 
 5.  No specific discussion of Patrick’s personal learning process or how he learns.
 
-</div>
+<p class="stats"><span>Input tokens: 24019</span> <span>Output tokens: 259</span> <span>Processing time: 31.9 seconds</span> <span>Podcast Word count: 17078</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24019
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 259
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.90658402442932 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17078
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 49/63: Jung Chang (Wild Swans author) - Mao, Cultural Revolution, Great Leap Forward, & Modern CCP.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jung Chang (Wild Swans author) - Mao, Cultural Revolution, Great Leap Forward, &amp; Modern CCP</summary>
 
 Here is my attempt at the requested information from the transcript:
 
@@ -3542,49 +1756,12 @@ Here is my attempt at the requested information from the transcript:
 
 5.  No explicit discussion of the guest’s learning process was found in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 15745</span> <span>Output tokens: 379</span> <span>Processing time: 31.0 seconds</span> <span>Podcast Word count: 12351</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15745
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 379
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.04735779762268 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12351
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 50/63: Scott Young - Ultralearning, The MIT Challenge.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Scott Young - Ultralearning, The MIT Challenge</summary>
 
 Here is my analysis of the podcast transcript:
 
@@ -3604,49 +1781,12 @@ Here is my analysis of the podcast transcript:
 
 5.  Scott’s learning process: Scott focuses more on understanding than memorization when learning, as he believes it leads to better retention and transfer to other domains. He immerses himself in a field to develop chunked patterns and an intuitive understanding.
 
-</div>
+<p class="stats"><span>Input tokens: 26208</span> <span>Output tokens: 414</span> <span>Processing time: 36.8 seconds</span> <span>Podcast Word count: 20748</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26208
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 414
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.75805592536926 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20748
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 51/63: Jason Crawford - The Roots of Progress & the History of Technology.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jason Crawford - The Roots of Progress &amp; the History of Technology</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -3666,49 +1806,12 @@ Here is my attempt at summarizing the key points from the transcript:
 
 5.  The guest did not discuss his own learning process or provide advice on how to learn.
 
-</div>
+<p class="stats"><span>Input tokens: 11935</span> <span>Output tokens: 382</span> <span>Processing time: 29.7 seconds</span> <span>Podcast Word count: 9126</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 11935
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 382
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 29.660333156585693 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 9126
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 52/63: Uncle Bob - The Long Reach of Code, Automating Programming, and Developing Coding Talent.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Uncle Bob - The Long Reach of Code, Automating Programming, and Developing Coding Talent</summary>
 
 Here is my attempt at summarizing the requested information from the transcript:
 
@@ -3735,49 +1838,12 @@ Here is my attempt at summarizing the requested information from the transcript:
 
 5.  The guest did not directly discuss his own learning process or techniques in this interview.
 
-</div>
+<p class="stats"><span>Input tokens: 9628</span> <span>Output tokens: 319</span> <span>Processing time: 24.4 seconds</span> <span>Podcast Word count: 7366</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 9628
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 319
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 24.402140140533447 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 7366
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 53/63: Sarah C. M. Paine - WW2, Taiwan, Ukraine, & Maritime vs Continental Powers.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sarah C. M. Paine - WW2, Taiwan, Ukraine, &amp; Maritime vs Continental Powers</summary>
 
 Here is my attempt at completing the requested tasks based on the transcript:
 
@@ -3809,49 +1875,12 @@ Here is my attempt at completing the requested tasks based on the transcript:
 - Co-editing books on unfamiliar topics (like naval warfare) to gain knowledge in new areas
 - Keeping an open mind, constantly looking for unknown unknowns, and being willing to reassess previous views
 
-</div>
+<p class="stats"><span>Input tokens: 34304</span> <span>Output tokens: 519</span> <span>Processing time: 46.3 seconds</span> <span>Podcast Word count: 22921</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 34304
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 519
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.30790305137634 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22921
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 54/63: Sam Bankman-Fried - Crypto, FTX, Altruism, & Leadership.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sam Bankman-Fried - Crypto, FTX, Altruism, &amp; Leadership</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -3877,49 +1906,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  No significant discussion of the guest’s learning process was found in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 10138</span> <span>Output tokens: 354</span> <span>Processing time: 28.3 seconds</span> <span>Podcast Word count: 6727</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 10138
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 354
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 28.26761484146118 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 6727
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 55/63: Garett Jones - Immigration, National IQ, & Less Democracy.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Garett Jones - Immigration, National IQ, &amp; Less Democracy</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information provided in the transcript:
 
@@ -3938,49 +1930,12 @@ Here is my attempt at completing the requested tasks based solely on the informa
 4.  
 5.  
 
-</div>
+<p class="stats"><span>Input tokens: 17350</span> <span>Output tokens: 288</span> <span>Processing time: 27.1 seconds</span> <span>Podcast Word count: 11534</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17350
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 288
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 27.13167691230774 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11534
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 56/63: Tyler Cowen - Why Society Will Collapse & Why Sex is Pessimistic.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Tyler Cowen - Why Society Will Collapse &amp; Why Sex is Pessimistic</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -4012,49 +1967,12 @@ Here is my attempt at summarizing the key points from the transcript:
 - Preferring travel to reading books as a way to learn new things and get context
 - Teaching others informally how to do things like start a podcast or write a blog to help them take risks and learn
 
-</div>
+<p class="stats"><span>Input tokens: 24166</span> <span>Output tokens: 377</span> <span>Processing time: 34.7 seconds</span> <span>Podcast Word count: 18758</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24166
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 377
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.69293808937073 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18758
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 57/63: George Hotz vs Eliezer Yudkowsky AI Safety Debate.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>George Hotz vs Eliezer Yudkowsky AI Safety Debate</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -4075,49 +1993,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  \[The transcript does not contain any substantive discussion of Eliezer Yudkowsky’s personal learning process or how he learns.\]
 
-</div>
+<p class="stats"><span>Input tokens: 21492</span> <span>Output tokens: 275</span> <span>Processing time: 24.0 seconds</span> <span>Podcast Word count: 16625</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21492
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 275
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 24.04459810256958 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16625
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 58/63: Alexander Mikaberidze - Napoleon, War, Progress, and Global Order.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Alexander Mikaberidze - Napoleon, War, Progress, and Global Order</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -4136,49 +2017,12 @@ Here is my attempt at extracting the requested information from the transcript:
 
 5.  Guest’s learning process: Not discussed in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 17152</span> <span>Output tokens: 235</span> <span>Processing time: 21.7 seconds</span> <span>Podcast Word count: 13094</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17152
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 235
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 21.725136756896973 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13094
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 59/63: Alex Tabarrok - Prizes, Prices, and Public Goods.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Alex Tabarrok - Prizes, Prices, and Public Goods</summary>
 
 Here is my attempt to extract the requested information from the transcript:
 
@@ -4202,49 +2046,12 @@ Here is my attempt to extract the requested information from the transcript:
 
 5.  The guest did not discuss his own learning process in the transcript.
 
-</div>
+<p class="stats"><span>Input tokens: 19281</span> <span>Output tokens: 291</span> <span>Processing time: 26.4 seconds</span> <span>Podcast Word count: 14865</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19281
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 291
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 26.35242199897766 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14865
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 60/63: Michael Huemer - Anarchy, Capitalism, and Progress.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Michael Huemer - Anarchy, Capitalism, and Progress</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
 
@@ -4271,49 +2078,12 @@ Here is my attempt at extracting the requested information from the transcript:
 - Going through a PhD program teaches you valuable skills like thoroughly researching a topic, considering objections and alternatives, and modifying your views
 - The guest would probably be worse at philosophy if he had not gone through grad school training, although this could partly be a selection effect rather than just the training
 
-</div>
+<p class="stats"><span>Input tokens: 21908</span> <span>Output tokens: 361</span> <span>Processing time: 31.4 seconds</span> <span>Podcast Word count: 16978</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21908
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 361
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.41848397254944 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16978
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 61/63: David Friedman - Dating Markets, Legal Systems, Bitcoin, and Automation.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>David Friedman - Dating Markets, Legal Systems, Bitcoin, and Automation</summary>
 
 Here is my attempt at the requested information from the podcast transcript:
 
@@ -4334,49 +2104,12 @@ Here is my attempt at the requested information from the podcast transcript:
 
 5.  Learning process: Not directly discussed, though Dr. Friedman reads widely, processes ideas and writes on his blog, and engages in discussion with other intellectuals online and at conferences to refine his thinking on various topics. He relies on both systematic analysis and intuition.
 
-</div>
+<p class="stats"><span>Input tokens: 18718</span> <span>Output tokens: 358</span> <span>Processing time: 31.2 seconds</span> <span>Podcast Word count: 14668</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18718
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 358
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 31.18577480316162 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14668
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 62/63: Steve Hsu - Intelligence, Embryo Selection, & The Future of Humanity.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Steve Hsu - Intelligence, Embryo Selection, &amp; The Future of Humanity</summary>
 
 Here is my attempt at completing the requested tasks based on the transcript:
 
@@ -4395,49 +2128,12 @@ Here is my attempt at completing the requested tasks based on the transcript:
 
 5.  As a physicist, Hsu learned to work with messy, real-world data and deeply understand both the theoretical models and the actual data to resolve any mismatches. Physicists routinely have to deeply engage with the systems they work with.
 
-</div>
+<p class="stats"><span>Input tokens: 34431</span> <span>Output tokens: 277</span> <span>Processing time: 34.9 seconds</span> <span>Podcast Word count: 26785</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 34431
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 277
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.868486166000366 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 26785
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'Processed 63/63: Jimmy Soni - Peter Thiel, Elon Musk, and the Paypal Mafia.txt'
-```
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jimmy Soni - Peter Thiel, Elon Musk, and the Paypal Mafia</summary>
 
 Here is my summary of the key information from the podcast transcript:
 
@@ -4457,31 +2153,9 @@ Here is my summary of the key information from the podcast transcript:
 
 5.  Guest’s learning process: Jimmy Soni spends years exhaustively researching a book topic, poring through historical documents and press releases to find small insights. He finds the process of making tiny discoveries that shed light on the full picture to be thrilling. He tries to approach projects by asking what writers he admires like Robert Caro would do.
 
-</div>
+<p class="stats"><span>Input tokens: 17968</span> <span>Output tokens: 406</span> <span>Processing time: 33.9 seconds</span> <span>Podcast Word count: 14027</span></p>
 
-<div class="cell-output cell-output-markdown">
-
-Input tokens: 17968
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 406
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.922861099243164 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14027
-
-</div>
+</details>
 
 ```python
 import pandas as pd

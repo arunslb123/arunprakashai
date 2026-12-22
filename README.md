@@ -18,9 +18,9 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
    ---
    ```
 
-3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`.
+3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`. Write a formula between `$$` signs. A code block names its language after the opening backticks; blocks over 20 lines start folded.
 4. Run `npm run dev` and open http://localhost:4321.
-5. Push to `main`. GitHub builds the site and publishes it.
+5. Push to `main`. GitHub builds the site and publishes it. This needs **Settings > Pages > Source** to be set to **GitHub Actions**.
 
 ### Settings
 
@@ -30,6 +30,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
 | `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of `src/lib/motifs.ts`. |
 | `cover.ground` | Optional. `deep` or `light` background. |
+| `cover.count` | Optional, for the `episodes` drawing only. The number of tiles, from 14 to 140. |
 | `note` | Optional. A message above the post, for example when its code no longer runs. |
 | `tags` | Optional. Extra words for the homepage search. |
 | `draft` | Optional. `true` keeps the post out of the published site. It still shows in `npm run dev`. |
@@ -38,7 +39,7 @@ Covers are drawn when the site is built. There are no image files to make.
 
 ### Publish a Jupyter notebook
 
-Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
+Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. Pictures in text cells can be files saved beside the notebook. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
 
 **Check the outputs for API keys and private paths before you push. This repository is public.**
 

@@ -15,7 +15,8 @@ const schema = z.object({
     idea: z.string(),
     motif: z.enum(MOTIF_NAMES).optional(),
     ground: z.enum(['deep', 'light']).optional(),
-    count: z.number().optional(),
+    /** How many tiles the `episodes` drawing shows. */
+    count: z.number().int().min(14).max(140).optional(),
   }),
   tags: z.array(z.string()).default([]),
   /** Shown above the post, for example when its code no longer runs. */

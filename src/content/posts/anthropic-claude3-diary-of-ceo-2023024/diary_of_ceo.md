@@ -115,7 +115,6 @@ df.set_index('date_published', inplace=True)
 ```
 
 ```python
-
 # Duration distribution
 plt.figure(figsize=(8, 6))
 sns.histplot(df['duration_in_minute'], kde=True)
@@ -135,13 +134,13 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-8-output-1.png)
+![Histogram of podcast durations](./cell-8-output-1.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-8-output-2.png)
+![Scatter plot of word count against duration](./cell-8-output-2.png)
 
 </div>
 
@@ -170,6 +169,8 @@ plt.ylabel('Count')
 plt.title('Distribution of Processing Time')
 plt.show()
 
+
+
 # Plot 4: Correlation Heatmap
 plt.figure(figsize=(8, 6))
 corr_matrix = df[['Processing Time (s)', 'Word Count', 'Input Tokens', 'Output Tokens']].corr()
@@ -180,25 +181,25 @@ plt.show()
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-1.png)
+![Scatter plot of processing time against word count](./cell-9-output-1.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-2.png)
+![Scatter plot of input tokens against output tokens](./cell-9-output-2.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-3.png)
+![Histogram of processing times](./cell-9-output-3.png)
 
 </div>
 
 <div class="cell-output cell-output-display">
 
-![](./cell-9-output-4.png)
+![Heatmap showing how processing time, word count, input tokens and output tokens are related](./cell-9-output-4.png)
 
 </div>
 
@@ -252,6 +253,7 @@ def download_playlist_transcripts(playlist_url):
             print(f"An error occurred: {e}")
     
     return podcast_info
+
 
 playlist_url = 'https://www.youtube.com/playlist?list=PL22egh3ok4cP0T7UZRmP6TMLErZYWMN-l'
 podcast_info = download_playlist_transcripts(playlist_url)
@@ -408,6 +410,7 @@ Provide your full response inside <result> tags.
 
 import time
 
+
 # Process each transcript file in the directory
 results = {}
 for i, filename in enumerate(df_2023_2024['File Name']):
@@ -438,21 +441,12 @@ for i, filename in enumerate(df_2023_2024['File Name']):
         display(Markdown(f"Podcast Word count: {word_count}"))
 ```
 
-<div class="cell-output cell-output-markdown">
+## Episode summaries
 
-**Processed 1/126: Doctor Tim Spector: The Shocking New Truth About Weight Loss, Calories & Diets \| E209.txt**
+Select an episode to read its summary.
 
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Doctor Tim Spector: The Shocking New Truth About Weight Loss, Calories &amp; Diets | E209</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Professor Tim Spector is an award-winning scientist, best-selling author, and medical professor ranked in the top 100 of the world’s most cited scientists. He is considered a leading expert on gut health and diet.
 
@@ -466,47 +460,12 @@ Personal stories: • Tim’s father died suddenly of a heart attack when Tim wa
 
 Mindset and success strategies: • Be an “obsessional detective” – dig into research to uncover the truth, even if it goes against conventional wisdom • Make sustainable diet and lifestyle changes that you can maintain long-term, not quick fixes • Broaden your enjoyment and appreciation of a wide variety of healthy foods
 
-</div>
+<p class="stats"><span>Input tokens: 21466</span> <span>Output tokens: 528</span> <span>Processing time: 38.8 seconds</span> <span>Podcast Word count: 16452</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21466
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 528
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.79177403450012 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16452
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 2/126: Davina McCall: How To Overcome ANY Trauma & Live The Life You Deserve \| E210.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Davina McCall: How To Overcome ANY Trauma &amp; Live The Life You Deserve | E210</summary>
 
 Here is my summary of the key points from the conversation:
 
@@ -520,135 +479,30 @@ Personal stories: - McCall spent part of her childhood with her mother in France
 
 Mindset and strategies: - McCall believes in the power of manifestation - knowing clearly what you want and continually taking steps towards it - Helping others is her key mission and what drives her now - Despite immense challenges, she always aims to learn, grow, and maintain a positive outlook on life
 
-</div>
+<p class="stats"><span>Input tokens: 26265</span> <span>Output tokens: 450</span> <span>Processing time: 40.7 seconds</span> <span>Podcast Word count: 20645</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26265
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 450
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.663487911224365 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20645
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 3/126: No.1 Neuroscientist: Age 30 to 50 Will Be Your Unhappiest, Here’s How To FIX IT! - Dr. Tali Sharot.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>No.1 Neuroscientist: Age 30 to 50 Will Be Your Unhappiest, Here’s How To FIX IT! - Dr. Tali Sharot</summary>
 
 Here is my summary of the key points from the transcript: Bio: Dr. Tali Sharot is a leading expert on human decision making, optimism and emotion. She is a cognitive neuroscientist who mixes psychology, neuroscience, and behavioral economics in her work. Main topics discussed: - The three factors that matter for a good life are happiness, meaning, and psychological richness/variety - Optimism bias and how optimism is self-fulfilling and linked to success - How to enhance optimism in yourself and others - The role of stress in decision making and how it makes people more pessimistic - What happens to happiness and optimism over our lifetimes - How to maintain desire and appreciation in relationships Key lessons and advice: - To motivate people and drive action, highlight rewards and the positive outcomes rather than trying to scare them - Simple things like exercise, meditation, being in nature, and social interaction can help reduce stress - Introducing novelty, surprises, and distance can help reignite desire and appreciation in relationships Personal anecdote: Tali shared that contrary to the research that says having children makes people less happy, her own personal experience is that her children make her extremely happy. Mindset for success: Tali emphasized having an optimistic mindset and focusing on the positive. Even if your optimistic expectations don’t come to pass, the optimism itself will make you happier in the present. Optimism is also self-fulfilling, as believing in a positive future will motivate you to take actions that make that future more likely.
 
-</div>
+<p class="stats"><span>Input tokens: 24407</span> <span>Output tokens: 357</span> <span>Processing time: 34.7 seconds</span> <span>Podcast Word count: 19541</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24407
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 357
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.66874718666077 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19541
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 4/126: Derren Brown: UNLOCK The Secret Power Of Your Mind! \| E212.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Derren Brown: UNLOCK The Secret Power Of Your Mind! | E212</summary>
 
 Here is my summary of the key points from the transcript: 1. Darren Brown is a British mentalist, illusionist, painter, and writer who has had a successful 20+ year career performing stage shows and TV programs. He studied law and German in university before becoming a magician. 2. Book recommendation: David Destino’s “Emotional Success” 3. Main topics discussed: - Darren’s childhood as a shy, sensitive, creative only child who was very religious until he became an atheist at 18 - How Darren discovered hypnosis and magic at university and decided to pursue it as a career, spending 10 years practicing and performing before his big break - The role of shame, anxiety, and control issues in driving Darren’s early obsession with magic as a way to impress others and shield insecurities - Darren’s perspective on stoicism, happiness, adversity and how our judgments and stories about events impact our emotional state more than the events themselves - The importance of bringing your other interests and passions to your craft to make it more meaningful 4. Key lessons and insights: - The things in life that feel most isolating, like shame and failure, are actually universal human experiences that connect us - Happiness comes more from living a meaningful life than constantly feeling positive emotions. Anxiety and adversity are important signals that help us grow. 5. Personal anecdotes: - Getting so obsessed with hypnosis and magic that some Christians tried to exorcise demons out of Darren at one of his early shows - Performing a “healing” show where a woman who had been paralyzed on one side since childhood regained use of her arm, demonstrating the psychological component of suffering - Being in a happy long-term relationship with a partner who has a very different personality and outlook 6. Darren’s approach is to focus on doing what he loves day to day and year to year rather than making long-term goals and plans. He’s tried to stay true to himself and his changing interests over his career rather than being constrained by a narrow “brand”.
 
-</div>
+<p class="stats"><span>Input tokens: 24627</span> <span>Output tokens: 470</span> <span>Processing time: 39.1 seconds</span> <span>Podcast Word count: 19157</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24627
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 470
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.08067512512207 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19157
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 5/126: David Moyes Reveals The Truth About Man United, West Ham & His Future \| E213.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>David Moyes Reveals The Truth About Man United, West Ham &amp; His Future | E213</summary>
 
 Here is a summary of the key points from the interview with David Moyes:
 
@@ -660,91 +514,21 @@ Key lessons and advice: - There’s no one guaranteed path to becoming a success
 
 Personal stories: - Getting his first coaching badges at age 20-21 in order to become a better player - Being unexpectedly offered the Manchester United job by Sir Alex Ferguson in person - The difficulty of not being able to share the Man United news with anyone, even his family, for several days - His father having a heart attack shortly after he lost the Man United job - His wife always encouraging him to pursue coaching education and allowing him the freedom to do so
 
-</div>
+<p class="stats"><span>Input tokens: 23096</span> <span>Output tokens: 470</span> <span>Processing time: 39.2 seconds</span> <span>Podcast Word count: 18612</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23096
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 470
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.15990209579468 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18612
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 6/126: Jesse Lingard Reveals The Problem With Man United Today & Why He Moved To Nottingham Forest \| E214.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jesse Lingard Reveals The Problem With Man United Today &amp; Why He Moved To Nottingham Forest | E214</summary>
 
 Here is my summary of the key information from the transcript: 1. The guest is Jesse Lingard, an English professional footballer who played for Manchester United and now plays for Nottingham Forest. 2. No book recommendations were mentioned in the transcript. 3. The main topics discussed include: - Jesse’s early years growing up and joining Manchester United’s youth academy - His family life, especially his close relationship with his grandfather and his mother’s struggle with depression - His career at Manchester United, including the managers he played under and the changing culture at the club - His loan spells at other clubs and ultimate decision to leave Manchester United for Nottingham Forest - His off-the-pitch business ventures and aspirations to get into acting after football 4. Some key lessons and insights shared by Jesse: - The importance of having a strong support system and people who believe in you - How a manager’s man-management style and personal touch can get the best out of players - The mental health challenges that athletes face and the need for more openness and empathy 5. Jesse shared personal stories about: - His grandfather being a tough mentor who pushed him to succeed - His mother’s long battle with depression and how it affected him and his siblings growing up - The emotional final days of his time at Manchester United and the difficult decision to leave the club 6. Jesse mentioned his happiness and mental wellbeing are a priority for him. He tries to stay busy with his various business ventures outside of football. He also emphasized the importance of asking questions and speaking up rather than always staying quiet, which he regrets not doing when he was younger.
 
-</div>
+<p class="stats"><span>Input tokens: 17136</span> <span>Output tokens: 357</span> <span>Processing time: 28.3 seconds</span> <span>Podcast Word count: 13347</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17136
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 357
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 28.30072593688965 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13347
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 7/126: Sadiq Khan: The Dark Side Of The Police. How Safe Are We REALLY? \| E216.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sadiq Khan: The Dark Side Of The Police. How Safe Are We REALLY? | E216</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -756,47 +540,12 @@ Key Lessons and Advice: - The importance of a strong work ethic, which Khan lear
 
 Personal Anecdotes: - Khan’s experience growing up in a working class family on a London council estate - The impact of his father’s death in 2003 and his regret at not getting to spend more quality time with him - Experiencing depression after his father passed away and throwing himself into work as a coping mechanism - Receiving death threats and abuse as Mayor of London because of his Muslim faith
 
-</div>
+<p class="stats"><span>Input tokens: 23264</span> <span>Output tokens: 381</span> <span>Processing time: 32.9 seconds</span> <span>Podcast Word count: 18147</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23264
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 381
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.91018581390381 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18147
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 8/126: Jay Shetty: 8 Rules For Perfect Love & Amazing Sex! \| E217.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jay Shetty: 8 Rules For Perfect Love &amp; Amazing Sex! | E217</summary>
 
 Here is a summary of the key points from the conversation:
 
@@ -810,47 +559,12 @@ Personal stories: • Jay shared that he gets very emotional thinking about the 
 
 Mindset and strategies: • Jay believes self-worth comes from going through and overcoming difficulties, not from superficial things • He stressed the importance of conscious, clear communication in relationships, especially about each person’s goals and visions • Jay aims to approach people with compassion and a desire to understand, not judgement
 
-</div>
+<p class="stats"><span>Input tokens: 31877</span> <span>Output tokens: 477</span> <span>Processing time: 45.1 seconds</span> <span>Podcast Word count: 25006</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 31877
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 477
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.09009099006653 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 25006
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 9/126: The Weight Loss Scientist: You’ve Been LIED To About Calories, Dieting & Losing Weight: Giles Yeo.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Weight Loss Scientist: You’ve Been LIED To About Calories, Dieting &amp; Losing Weight: Giles Yeo</summary>
 
 Here is a summary of the key points from the transcript: Bio: Giles Yeo is a professor at the University of Cambridge who researches obesity and the brain’s control of food intake. He has studied the genetics of body weight for 25 years.
 
@@ -864,47 +578,12 @@ Personal anecdote: - Yeo’s mother suffered a stroke in the past year while he 
 
 Yeo’s mindset and strategies: - Yeo aims to destigmatize obesity so that the issue can be discussed openly and honestly without judgment. This is essential for individuals to get support and for enacting policies that make healthy choices easier. - His mission is to make healthy food cheaper and more accessible for all. He believes this is the most effective way to address obesity on a societal level.
 
-</div>
+<p class="stats"><span>Input tokens: 27866</span> <span>Output tokens: 491</span> <span>Processing time: 44.2 seconds</span> <span>Podcast Word count: 21993</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27866
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 491
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.178096294403076 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21993
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 10/126: The “Happy Life” Scientist: How To FINALLY Beat Stress, Worry & Uncertainty! Dacher Keltner \| E219.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The “Happy Life” Scientist: How To FINALLY Beat Stress, Worry &amp; Uncertainty! Dacher Keltner | E219</summary>
 
 Here is a summary of the key points from the interview: Bio: Dr. Decker Keltner is a renowned expert in the science of human emotion and author of several books including The Power Paradox. He is a professor at UC Berkeley and helped run the Greater Good Science Center for 27 years.
 
@@ -916,47 +595,12 @@ Personal Anecdotes: - After Dr. Keltner’s younger brother died of colon cancer
 
 Mindset and Strategies: - Dr. Keltner emphasizes building more everyday awe, compassion, kindness, and friendly touch into our lives and society to promote individual and collective wellbeing. He sees these “pro-social emotions” as vital to the good life.
 
-</div>
+<p class="stats"><span>Input tokens: 22319</span> <span>Output tokens: 522</span> <span>Processing time: 38.9 seconds</span> <span>Podcast Word count: 17349</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22319
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 522
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.89813995361328 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17349
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 11/126: Romesh Ranganathan: There’s A Dark Voice In My Head That I’ve Learnt To Control \| E220.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Romesh Ranganathan: There’s A Dark Voice In My Head That I’ve Learnt To Control | E220</summary>
 
 Here is my response based on the transcript:
 
@@ -991,47 +635,12 @@ Here is my response based on the transcript:
 - Choosing to pursue what he loves (comedy), even if it’s a risk, rather than chasing money or external markers of success
 - Putting maximum effort into every gig and focusing only on the performance, not the potential opportunities it could lead to
 
-</div>
+<p class="stats"><span>Input tokens: 22587</span> <span>Output tokens: 512</span> <span>Processing time: 40.1 seconds</span> <span>Podcast Word count: 18009</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22587
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 512
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.133488178253174 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18009
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 12/126: Richard Hammond: The Untold Story Of My 320mph Crash & My 1 Minute Memory! \| E221.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Richard Hammond: The Untold Story Of My 320mph Crash &amp; My 1 Minute Memory! | E221</summary>
 
 Here is my summary of the key points from the conversation with Richard Hammond: Bio: Richard Hammond is a presenter on BBC Top Gear and The Grand Tour, some of the biggest TV shows in history. He started his broadcasting career in radio in 1988.
 
@@ -1041,47 +650,12 @@ Key lessons and insights: - Watching people engage with and share their passion 
 
 Personal stories and anecdotes: - Dreaming of walking up a hill toward a crooked tree while in a coma after his car crash, and gaining comfort from that vision - Having a one-minute memory and reading the same newspaper over and over while recovering from brain injury - Regretting being away from his daughters so much over the years in order to work and support them financially - Getting emotional while resigning from a job at Renault early in his career to pursue his TV presenting dreams
 
-</div>
+<p class="stats"><span>Input tokens: 20360</span> <span>Output tokens: 426</span> <span>Processing time: 34.9 seconds</span> <span>Podcast Word count: 15842</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20360
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 426
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.876002073287964 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15842
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 13/126: Behaviour Change Scientist: How I Lost 120lbs With Kindness: Shahroo Izadi \| E222.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Behaviour Change Scientist: How I Lost 120lbs With Kindness: Shahroo Izadi | E222</summary>
 
 Here is a summary of the key points from the interview with Shahroo Izadi: Bio: Shahroo Izadi is an author and behavioral change specialist who has worked in addiction treatment for the UK’s National Health Service. She is the author of the bestselling books The Kindness Method and The Last Diet.
 
@@ -1093,47 +667,12 @@ Personal stories: - Izadi’s struggles with her weight and self-esteem from a y
 
 Mindset and strategies: - Viewing habit change as an opportunity to demonstrate your capacity and strengthen self-trust - Focusing on your assets and positive evidence to update negative self-stories - Accepting that change includes discomfort and committing to being on your own side through it - Separating anxious thoughts from reality and seeing them as the brain trying to keep you safe
 
-</div>
+<p class="stats"><span>Input tokens: 14651</span> <span>Output tokens: 512</span> <span>Processing time: 39.0 seconds</span> <span>Podcast Word count: 11468</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 14651
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 512
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.96768879890442 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11468
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 14/126: The Health Expert: The One Food (WE ALL EAT) That’s Killing Us Slowly: Max Lugavere \| E223.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Health Expert: The One Food (WE ALL EAT) That’s Killing Us Slowly: Max Lugavere | E223</summary>
 
 Here is my summary of the key points from the podcast transcript:
 
@@ -1147,47 +686,12 @@ Personal anecdotes: - Max was motivated to study health and nutrition after his 
 
 Mindset and strategies: - Max is driven by love and wanting to help people thrive - He has an incredibly strong motivation to understand health and help others because of witnessing his mother’s illness - Even without formal medical training, he has educated himself extensively by reading scientific literature - He builds resilience to unavoidable stressors through lifestyle practices like exercise and sauna use - He strives to balance routine and comfort with novel experiences to maximize fulfillment
 
-</div>
+<p class="stats"><span>Input tokens: 25658</span> <span>Output tokens: 473</span> <span>Processing time: 37.9 seconds</span> <span>Podcast Word count: 19638</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25658
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 473
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.898601055145264 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19638
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 15/126: Lucy Hale Opens Up For The First Time About Eating Disorders, Relationships & Addiction \| E224.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Lucy Hale Opens Up For The First Time About Eating Disorders, Relationships &amp; Addiction | E224</summary>
 
 Here is my summary of the key points from the transcript: Bio: Lucy Hale is an actress who started working at a young age and starred in the hit TV show Pretty Little Liars.
 
@@ -1199,47 +703,12 @@ Personal stories: - Lucy’s mom moved with her to LA at age 15 to support her a
 
 Mindset and success strategies: - Lucy believes in manifesting the life you want through your thoughts - She practices positive affirmations and self-love to combat her inner critic - Resilience has helped her bounce back from dark times and “failures” in her career - Leading with kindness, passion and authenticity is important to her
 
-</div>
+<p class="stats"><span>Input tokens: 19523</span> <span>Output tokens: 447</span> <span>Processing time: 41.9 seconds</span> <span>Podcast Word count: 15442</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19523
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.909780979156494 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15442
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 16/126: The Man Who Can Predict How Long You Have Left To Live (To The Nearest Month): Gary Brecka \| E225.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Man Who Can Predict How Long You Have Left To Live (To The Nearest Month): Gary Brecka | E225</summary>
 
 Here is a summary of the key points from the transcript: Bio: Gary Brecka spent 22 years as a mortality expert in the insurance industry, where he could predict people’s lifespan to the month based on their medical records and demographic data. He is now on a mission to use his knowledge to extend people’s lives and improve their health.
 
@@ -1251,47 +720,12 @@ Personal anecdote: Gary shared how he helped UFC president Dana White turn his h
 
 Mindset: Gary believes optimal health is found in the basics like proper nutrition, breath work, sunlight, and cold exposure - not in fancy supplements or biohacks. He struggles with being very hard on himself and feels guilty if he has any marginal enjoyment like a cocktail or cake. He is extremely disciplined and committed to his work.
 
-</div>
+<p class="stats"><span>Input tokens: 24002</span> <span>Output tokens: 473</span> <span>Processing time: 40.6 seconds</span> <span>Podcast Word count: 18382</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24002
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 473
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.56841325759888 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18382
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 17/126: Seth Rogen Opens Up About His Self-Doubts & Struggles That Nobody Sees!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Seth Rogen Opens Up About His Self-Doubts &amp; Struggles That Nobody Sees!</summary>
 
 Here is a summary of the key points from the transcript: Bio: Seth Rogen is a writer, producer, and actor known for films like Pineapple Express, Knocked Up, and Superbad.
 
@@ -1303,91 +737,21 @@ Personal anecdotes: - Seth started doing stand-up comedy at age 12 with the goal
 
 Mindset and success strategies: - Surround yourself with a community of friends and collaborators. Comedy especially is a “team sport”. - Push yourself to make things that are exciting and creatively fulfilling to you personally. Seth gets excited when he makes something he would be jealous of if someone else made it. - Schedule and structure is important. Seth receives a detailed schedule from his assistant each night and sticks to it to get his writing done.
 
-</div>
+<p class="stats"><span>Input tokens: 20431</span> <span>Output tokens: 529</span> <span>Processing time: 43.4 seconds</span> <span>Podcast Word count: 16134</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20431
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 529
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.37472105026245 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16134
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 18/126: The World’s No.1 Sleep Expert: The 6 Sleep Hacks You NEED! Matthew Walker.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The World’s No.1 Sleep Expert: The 6 Sleep Hacks You NEED! Matthew Walker</summary>
 
 Here is a summary of the key points from the transcript: - Guest bio: Matthew Walker is a professor of neuroscience and sleep researcher at the University of California Berkeley. He is the author of the book “Why We Sleep” and one of the world’s leading experts on sleep science. - Main topics discussed: - The importance of sleep for physical and mental health. Getting sufficient sleep is critical for the immune system, regulating blood sugar, heart health, memory and learning, emotional wellbeing, and preventing diseases like Alzheimer’s. - The global sleep loss epidemic, with one-third of people in developed nations not getting the recommended 7-9 hours per night. Modern society and lifestyles make it harder to get enough sleep. - Tips for improving sleep, including having a regular sleep schedule, getting darkness before bed, keeping the bedroom cool, avoiding caffeine late in the day, and not lying in bed awake for too long. - The benefits of naps, meditation, and limiting screen time before bed for sleep. - The link between insufficient sleep and obesity, due to changes in appetite-regulating hormones and cravings for unhealthy foods. - The role of REM sleep and dreaming for creativity, learning, and emotional processing. - Key lessons and advice: - Prioritize getting 7-9 hours of sleep per night as a foundation for health and wellbeing. Sleep deprivation has severe short-term and long-term consequences. - Avoid screens and blue light in the last hour before bed. Dim the lights to help the brain release melatonin. - If struggling to fall back asleep in the middle of the night, get out of bed and do a relaxing activity rather than lying in bed ruminating. Meditation can also help. - While there are benefits to coffee consumption, be mindful of the dose and timing. Stop drinking caffeine at least 10-12 hours before bedtime. - Personal anecdote: Matthew shared that he feels much more confident and comfortable giving talks on stage in front of thousands of people than in social settings with small groups, where he becomes more introverted and insecure. He’s learned many public figures experience a similar paradox.
 
-</div>
+<p class="stats"><span>Input tokens: 28423</span> <span>Output tokens: 503</span> <span>Processing time: 39.0 seconds</span> <span>Podcast Word count: 22083</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28423
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 503
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.97360420227051 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22083
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 19/126: Cole Sprouse: My Narcissistic Mum Sacrificed My Childhood For Fame! \| E229.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Cole Sprouse: My Narcissistic Mum Sacrificed My Childhood For Fame! | E229</summary>
 
 Here is my summary of the key points from the transcript: Bio: Cole Sprouse is an actor best known for his roles on Disney Channel’s The Suite Life of Zack & Cody and Riverdale. He began acting at 8 months old alongside his twin brother Dylan.
 
@@ -1399,91 +763,21 @@ Personal stories: - Cole’s mother was an unfit parent due to her mental illnes
 
 Mindset and strategies: - Cole grounds himself in the present moment using his five senses when struggling with anxiety - He believes it’s crucial to take accountability for yourself and drive your own success rather than just trying to “manifest” things - Cole surrounds himself with people who see him as a complex individual, not just a label or image - He fights against being pigeonholed as one thing and is determined to express all his talents and interests
 
-</div>
+<p class="stats"><span>Input tokens: 19956</span> <span>Output tokens: 475</span> <span>Processing time: 36.4 seconds</span> <span>Podcast Word count: 15641</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19956
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 475
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.39136576652527 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15641
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 20/126: Simon Sinek: “I FEEL LONELY!” How To Deal With Loneliness! \| E230.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Simon Sinek: “I FEEL LONELY!” How To Deal With Loneliness! | E230</summary>
 
 Here is a summary of the key points from the transcript: 1. Guest bio: Simon is a leadership and communication expert, author, and sought-after speaker with unconventional views. 2. Book recommendations: None mentioned. 3. Main topics discussed: - Allowing yourself to feel loneliness and sitting in negative emotions rather than suppressing them - The importance of friends knowing how to support each other emotionally and sit in the mud with you - The challenges with online dating and finding deeper relationships in the modern world - Living a life of purpose by serving those who serve others 4. Key insights and advice: - Relationships require active co-creation and learning how to communicate your needs - When a friend is struggling, don’t try to fix them - just listen and sit in the mud with them - Develop self-awareness by seeking honest feedback from others in your life - Find purpose by serving those who are serving others 5. Personal anecdotes: - Simon’s experience visiting troops in Afghanistan and bringing home a fallen soldier, which taught him that true purpose is serving those who serve others - The story of Simon speaking at an event and losing his train of thought on stage, but being honest about it with the audience 6. Mindset and strategies for success: - Viewing his career like an iceberg, where he focuses on building momentum over the long-term even if progress isn’t always visible - Seeking out situations that are difficult and uncomfortable to keep learning and having an impact
 
-</div>
+<p class="stats"><span>Input tokens: 30477</span> <span>Output tokens: 331</span> <span>Processing time: 37.2 seconds</span> <span>Podcast Word count: 24171</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30477
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 331
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.17680597305298 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24171
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 21/126: The Food Doctor: The 4 Foods You MUST Avoid If You Want To Be Healthy! - Dr. Will Cole\| E231.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Food Doctor: The 4 Foods You MUST Avoid If You Want To Be Healthy! - Dr. Will Cole| E231</summary>
 
 Here is my summary of the key points from the transcript: Bio: Dr. Will Cole is a functional medicine doctor, one of the top 50 functional medicine practitioners, and a health expert for wellness brands such as goop. He was formerly vegan for 10 years.
 
@@ -1495,47 +789,12 @@ Personal anecdotes: - Dr. Cole was vegan for 10 years but experienced fatigue, b
 
 Mindset and strategies: - Dr. Cole maintains his own well-being with a strong support system, grounding practices like meditation and time in nature, and setting boundaries by saying no to opportunities when needed. - His approach is focused on bio-individuality and figuring out what works for each person, rather than being dogmatic about a particular ideology or protocol.
 
-</div>
+<p class="stats"><span>Input tokens: 19879</span> <span>Output tokens: 487</span> <span>Processing time: 37.2 seconds</span> <span>Podcast Word count: 15077</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19879
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 487
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.22628092765808 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15077
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 22/126: Robert Greene: How To Seduce Anyone, Build Confidence & Become Powerful \| E232.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Robert Greene: How To Seduce Anyone, Build Confidence &amp; Become Powerful | E232</summary>
 
 Here is a summary of the key points from the interview with Robert Greene: Guest bio: Robert Greene is one of the best-selling authors in history and an internationally renowned expert on power strategies. He has written six international bestsellers including The 48 Laws of Power, The Art of Seduction, and Mastery.
 
@@ -1547,47 +806,12 @@ Personal anecdotes: - Greene’s happiest moment was when he got the opportunity
 
 Mindset and success strategies: - Be patient and put in the hours of practice to build skill, don’t expect instant results - Learn to read people by paying attention to body language and nonverbal cues more than their words - Turn anger and frustration into motivation to change things - Find ways to be grateful and have empathy for others who have it worse
 
-</div>
+<p class="stats"><span>Input tokens: 26241</span> <span>Output tokens: 481</span> <span>Processing time: 38.7 seconds</span> <span>Podcast Word count: 20541</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26241
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 481
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.69041585922241 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20541
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 23/126: Tony Hawk: The Man With The \$1.4 Billion Name! Burnout, Obsession & Regrets.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Tony Hawk: The Man With The $1.4 Billion Name! Burnout, Obsession &amp; Regrets</summary>
 
 Here is my summary of the transcript: Guest bio: Tony Hawk is a professional skateboarder who began riding at age nine and by age 16 was widely regarded as the best skateboarder in the world. He pioneered many tricks and helped popularize skateboarding.
 
@@ -1599,47 +823,12 @@ Personal stories: - Being bullied as a kid for skateboarding before it was popul
 
 Mindset and success strategies: - Constantly pushing himself to innovate new tricks and take skateboarding to new levels - Focusing intensely and being willing to put in tremendous hours of practice - Staying open to collaborating with others and taking inspiration from a community - Viewing failure and mistakes as part of the process and opportunities to learn and grow
 
-</div>
+<p class="stats"><span>Input tokens: 19342</span> <span>Output tokens: 504</span> <span>Processing time: 39.7 seconds</span> <span>Podcast Word count: 15322</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19342
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 504
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.65448880195618 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15322
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 24/126: Alex Cooper: The World’s No.1 Female Podcaster Finally Opens Up! (Call Her Daddy) \| E234.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Alex Cooper: The World’s No.1 Female Podcaster Finally Opens Up! (Call Her Daddy) | E234</summary>
 
 Here is my attempt at summarizing the key points from the interview transcript:
 
@@ -1651,91 +840,21 @@ Key lessons and advice: - Find what makes you passionate and pursue that relentl
 
 Personal anecdotes: - As a child, Alex would go to the basement and create short films with her friends, like remaking The Devil Wears Prada. Content creation provided an outlet for her. - Alex found an old journal of hers from when she was being severely bullied in school. She had suicidal thoughts and fantasized that her bullies would realize how much they hurt her if she killed herself. - When Call Her Daddy first started, Alex and her co-host were best friends and roommates. But as the show rapidly became successful, their friendship deteriorated behind the scenes, even as publicly they seemed very close. The situation became toxic and took a huge mental toll on Alex.
 
-</div>
+<p class="stats"><span>Input tokens: 21452</span> <span>Output tokens: 559</span> <span>Processing time: 43.3 seconds</span> <span>Podcast Word count: 16992</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21452
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 559
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.337892055511475 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16992
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 25/126: The Man That Makes Millionaires: How To Turn \$1,000 Into \$100 Million!: Alex Hormozi \| E235.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Man That Makes Millionaires: How To Turn $1,000 Into $100 Million!: Alex Hormozi | E235</summary>
 
 Here is my summary of the key points from the transcript: 1. Bio: Alex Hormozi is an entrepreneur, investor, and philanthropist who has built a \$100 million business. He went from being miserable at a consulting job in his early 20s to starting his own fitness gyms, which he eventually turned into a licensing business model that generated \$17 million in EBITDA within 12 months. 2. Book recommendations: None found in the transcript. 3. Main topics: - Alex’s career journey from consulting to entrepreneurship - The importance of having a supportive partner during challenging times - Using pain and negative experiences as motivation to make a change - Skill stacking and how combining various skills makes you more valuable - The concept of leverage and how to get more output from your input - Making compelling offers by maximizing value and minimizing risk, time delay, effort and sacrifice for the customer - Finding where your skills are most valued and can generate the most income 4. Key lessons and advice: - Pain motivates change faster than pleasure. Use anger, sadness, and dissatisfaction to drive you. - To achieve something, make an unreasonable statement that if you do X for Y time period, Z will happen. Commit to the input to get the output. - Stack complementary skills to make yourself more valuable. The more unique skills you combine, the more rare and in-demand you become. - Understand leverage - getting more output from the same input. Use labor, media, capital, and technology as forms of leverage. - Make compelling offers by maximizing the customer’s dream outcome and likelihood of achievement while minimizing time delay, effort and sacrifice required. - Apply your skills where they are most valued and can generate the most income for the same amount of work. - You can find joy and meaning in any kind of work if you strive to do it well. 5. Personal anecdotes: - Alex was miserable working as a consultant after college. He hoped he wouldn’t wake up the next day because he hated his life. This pain eventually drove him to quit and start his own business. - When Alex lost all his money and was broke living at his then-girlfriend’s parents’ house, she told him she believed in him and would sleep under a bridge with him if it came to that. Her support helped him keep going and turn things around. - Alex was able to generate over \$60,000 in one day selling PDF guides of his gym marketing and sales system to other struggling gym owners. This helped him pay off debts and realize the business opportunity in licensing his systems. 6. Mindset and strategies: - Alex defines happiness as doing what you like with people you like as much as possible. For him, that’s working and being engaged in interesting projects. - He doesn’t care what other people think about his lifestyle or choices. He believes you should do what you want and not let others cast judgment on how you live your life. - Alex enjoys the game of business and always strives to learn and combine new skills. He sees it as an infinite game that he plays for the sake of playing, not to reach an end goal. - He thinks about death regularly, which gives him the freedom to take big risks and not be afraid of failure. In the grand scheme of things, he believes no one will remember him after he’s gone anyway.
 
-</div>
+<p class="stats"><span>Input tokens: 30970</span> <span>Output tokens: 740</span> <span>Processing time: 56.4 seconds</span> <span>Podcast Word count: 24675</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30970
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 740
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 56.38107872009277 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24675
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 26/126: Doctor & Therapist To The Worlds Superstars: Justin Bieber, Miley Cyrus, Bella Hadid! - Daniel Amen.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Doctor &amp; Therapist To The Worlds Superstars: Justin Bieber, Miley Cyrus, Bella Hadid! - Daniel Amen</summary>
 
 Here is a summary of the key information from the transcript: 1. Bio: Dr. Daniel Amen is a clinical neuroscientist, New York Times best-selling author, and one of America’s leading psychiatrists and brain health experts.
 
@@ -1772,47 +891,12 @@ Here is a summary of the key information from the transcript: 1. Bio: Dr. Daniel
 - Imagine your mind as separate from you. Distance yourself from unhelpful thoughts.
 - Have empathy and forgiveness for others. Their behavior may come from brain issues.
 
-</div>
+<p class="stats"><span>Input tokens: 21946</span> <span>Output tokens: 697</span> <span>Processing time: 53.0 seconds</span> <span>Podcast Word count: 16695</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21946
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 697
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 52.96358513832092 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16695
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 27/126: Chris Williamson: The Shocking New Research On Why Men And Women Are No Longer Compatible! \| E237.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Chris Williamson: The Shocking New Research On Why Men And Women Are No Longer Compatible! | E237</summary>
 
 Here is a summary of the key points from the podcast transcript: 1. Bio: Chris Williamson is an entrepreneur, former club promoter turned podcaster with more than 70 million downloads on his podcast Modern Wisdom.
 
@@ -1845,47 +929,12 @@ Here is a summary of the key points from the podcast transcript: 1. Bio: Chris W
 - He believes in focusing on principles like discipline, mindfulness, keeping promises to yourself, and telling the truth
 - Chris aims to be more emotionally open and vulnerable to help others feel less alone in their challenges
 
-</div>
+<p class="stats"><span>Input tokens: 30482</span> <span>Output tokens: 434</span> <span>Processing time: 40.8 seconds</span> <span>Podcast Word count: 23857</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30482
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 434
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.83935499191284 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23857
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 28/126: Josh Peck: The Surprising Truth Behind The 127lb Weight Loss \| E238.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Josh Peck: The Surprising Truth Behind The 127lb Weight Loss | E238</summary>
 
 Here is a summary of the key points from the conversation with Josh Peck: Bio: Josh Peck is an actor and comedian best known as one of the stars of the TV show Drake and Josh. He struggled with weight issues and an absent father growing up.
 
@@ -1897,47 +946,12 @@ Personal stories: - Started doing stand-up comedy at age 8 to make his mom happy
 
 Mindset and strategies: - “Action is the magic word” - you have to act your way into right thinking, not the other way around - Serve others and get out of being self-centered - Take advice from people who have the kind of life you want - A good life comes from implementing spiritual principles and surrounding yourself with decent people
 
-</div>
+<p class="stats"><span>Input tokens: 17663</span> <span>Output tokens: 438</span> <span>Processing time: 36.3 seconds</span> <span>Podcast Word count: 13817</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17663
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 438
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.322356939315796 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13817
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 29/126: NastyGal Founder: I Was A Stripper! A Shoplifter! Then Built A \$400m Business! Sophia Amoruso \| E239.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>NastyGal Founder: I Was A Stripper! A Shoplifter! Then Built A $400m Business! Sophia Amoruso | E239</summary>
 
 Here is my summary of the key points from the podcast transcript: Bio: Sophia Amoruso is the founder of Nasty Gal, a best-selling author, and a powerhouse in the entrepreneurial world.
 
@@ -1949,47 +963,12 @@ Personal anecdotes: - Sophia paid off her mom’s mortgage with the first money 
 
 Mindset and strategies: - Sophia believes discomfort and imposter syndrome can be a motivating force - She practices “magical thinking” - believing you can accomplish things beyond your wildest dreams even if you’re unqualified - Sophia is very intentional about designing a life and career on her own terms, optimizing for meaning over money or status
 
-</div>
+<p class="stats"><span>Input tokens: 20978</span> <span>Output tokens: 447</span> <span>Processing time: 34.8 seconds</span> <span>Podcast Word count: 16186</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20978
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 447
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.78870415687561 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16186
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 30/126: No.1 Heart Surgeon: Cardio Is A Waste Of Time For Weight Loss! Philip Ovadia \| E240.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>No.1 Heart Surgeon: Cardio Is A Waste Of Time For Weight Loss! Philip Ovadia | E240</summary>
 
 Here is a summary of the key information from the transcript: Guest bio: Dr. Philip Ovadia is a heart surgeon who has conducted over 3,000 heart surgeries. He came to realize the true root causes of health problems after finding himself morbidly obese and pre-diabetic in his late 30s despite being a heart surgeon.
 
@@ -2001,47 +980,12 @@ Personal anecdotes: - Dr. Ovadia shares the story of a young mother dying on his
 
 Mindset and strategies: - Dr. Ovadia emphasizes having hope and believing that it’s possible to be healthy - He recommends relying on metabolic health measures to understand how your individual body responds to different foods and adjusting accordingly - His mission is to educate people and help them understand the root causes of health problems so they can make sustainable lifestyle changes
 
-</div>
+<p class="stats"><span>Input tokens: 16353</span> <span>Output tokens: 382</span> <span>Processing time: 30.1 seconds</span> <span>Podcast Word count: 12769</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16353
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 382
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.10020399093628 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12769
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 31/126: Deepak Chopra: The 5 Simple Steps That Will Make Your Mind Limitless! \| E241.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Deepak Chopra: The 5 Simple Steps That Will Make Your Mind Limitless! | E241</summary>
 
 Here is a summary of the key points from the conversation with Deepak Chopra: Guest bio: Deepak Chopra is one of the world’s leading experts on health and wellness who has written 93 books. He founded the nonprofit Chopra Foundation with the mission of personal and social transformation.
 
@@ -2055,47 +999,12 @@ Personal anecdotes: - At age 6, Chopra faced an existential crisis when his gran
 
 Mindset and success strategies: - Define success as the progressive realization of worthy goals, the ability to love and have compassion, and always returning to your creative source - Focus on your strengths rather than weaknesses - Embrace joy, wonder, and self-understanding as the fundamental purposes of existence
 
-</div>
+<p class="stats"><span>Input tokens: 16940</span> <span>Output tokens: 430</span> <span>Processing time: 35.9 seconds</span> <span>Podcast Word count: 12777</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16940
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 430
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.89049816131592 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12777
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 32/126: The Surprising & Unbelievable Dark Side Of Open Relationships: Aubrey Marcus \| E242.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Surprising &amp; Unbelievable Dark Side Of Open Relationships: Aubrey Marcus | E242</summary>
 
 Here is a summary of the key points from the conversation with Aubrey Marcus:
 
@@ -2108,47 +1017,12 @@ Key lessons and insights: - Psychedelic medicine can provide powerful self-knowl
 
 Personal stories: - Reacting with anger as a child and making his father’s employee cry made him vow to never lash out like that again - Meeting Joe Rogan for coffee was the pivotal moment that led to them partnering to launch Onnit - A psychedelic medicine journey at age 18 gave him a vision of his limitless soul which set him on a lifelong journey of self-discovery - Going through an 8-year period of polyamory with a former partner taught him about the challenges of jealousy and comparing yourself to others
 
-</div>
+<p class="stats"><span>Input tokens: 24615</span> <span>Output tokens: 501</span> <span>Processing time: 44.1 seconds</span> <span>Podcast Word count: 19349</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24615
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 501
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.12305212020874 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19349
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 33/126: The Scary New Research On Sugar & How They Made You Addicted To It! Jessie Inchauspé \| E243.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Scary New Research On Sugar &amp; How They Made You Addicted To It! Jessie Inchauspé | E243</summary>
 
 Here is a summary of the key points from the transcript: Bio: Jessie Inchauspé (known as the “Glucose Goddess”) is a biochemist and author who teaches people the best hacks to eat right without giving up the foods they love.
 
@@ -2162,47 +1036,12 @@ Personal stories: - At age 19, Jessie broke her back jumping off a waterfall whi
 
 Mindset and strategies: - Learn the glucose hacks, then eat the foods you love - deprivation is not necessary - Pick your battles - you don’t have to follow the hacks perfectly all the time - Make the hacks as well-known and habitual as brushing your teeth
 
-</div>
+<p class="stats"><span>Input tokens: 22829</span> <span>Output tokens: 475</span> <span>Processing time: 38.5 seconds</span> <span>Podcast Word count: 18080</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22829
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 475
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.47882413864136 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18080
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 34/126: Macklemore: How You Can Overcome Your Darkest Days & Hardest Battles!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Macklemore: How You Can Overcome Your Darkest Days &amp; Hardest Battles!</summary>
 
 Here is a summary of the key points from the interview: Bio: Ben is a Grammy Award-winning singer, songwriter, and rapper who has struggled with drug and alcohol addiction throughout his life and career. He has been sober for periods of time but has also relapsed at various points.
 
@@ -2212,47 +1051,12 @@ Key lessons and advice: - Getting outside yourself, serving others, and finding 
 
 Personal stories: - Ben’s father asked if he was happy while he was struggling with addiction, which made him realize he wasn’t and needed help - When his wife became pregnant with their first child, Ben was still using drugs and prayed the pregnancy test would be negative because he wasn’t ready to get sober - His wife kicked him out of the house when he relapsed during Covid, making him fear he would lose his family if he didn’t get sober
 
-</div>
+<p class="stats"><span>Input tokens: 17156</span> <span>Output tokens: 435</span> <span>Processing time: 34.7 seconds</span> <span>Podcast Word count: 13513</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17156
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 435
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.702430963516235 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13513
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 35/126: Shopify President: How To Become A Millionaire For The Price Of A Starbucks Coffee! E245.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Shopify President: How To Become A Millionaire For The Price Of A Starbucks Coffee! E245</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -2267,47 +1071,12 @@ Personal anecdotes: - Finkelstein’s family struggled financially and his dad w
 
 Mindset and strategies: - Writing important things in your calendar, both personal and professional, to prioritize them - Admitting when you’re not in the right role and having the courage to change - Showing vulnerability as a leader to build trust and fight against loneliness - Constantly working hard to improve his craft and storytelling abilities
 
-</div>
+<p class="stats"><span>Input tokens: 30126</span> <span>Output tokens: 524</span> <span>Processing time: 47.7 seconds</span> <span>Podcast Word count: 23791</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 30126
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 524
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.65060997009277 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 23791
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 36/126: 10 Life-changing Lessons From The Longest Ever Study On Human Happiness! Dr. Robert Waldinger \| E246.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>10 Life-changing Lessons From The Longest Ever Study On Human Happiness! Dr. Robert Waldinger | E246</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -2323,47 +1092,12 @@ Personal anecdotes: - Dr. Waldinger started practicing Zen later in life which w
 
 Mindset and strategies for success: - Dr. Waldinger focuses his limited time on activities that serve his mission of bringing the study’s findings to people in accessible ways to relieve suffering. Meaningful work and being with family and friends are his priorities. - He emphasizes normalizing the human experience and emotional struggles for his therapy patients. We often compare our inner experience to other people’s curated outside appearance.
 
-</div>
+<p class="stats"><span>Input tokens: 19623</span> <span>Output tokens: 547</span> <span>Processing time: 46.6 seconds</span> <span>Podcast Word count: 15544</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19623
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 547
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.58689498901367 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15544
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 37/126: The No.1 Sex Expert: How To Have Great Sex EVERY Time! (And Fix Bad Sex): Tracey Cox \| E247.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The No.1 Sex Expert: How To Have Great Sex EVERY Time! (And Fix Bad Sex): Tracey Cox | E247</summary>
 
 Here is my summary of the key points from the transcript: Bio: Tracy Cox is a sex educator and author who has written 17 books on the topic of sex. Her mission is to take academic research about sex and translate it into practical advice for people to improve their sex lives.
 
@@ -2377,135 +1111,30 @@ Personal anecdotes: - Tracy shares how her high spontaneous sex drive declined a
 
 Mindset and success strategies: - Tracy emphasizes the importance of educating yourself about sex through books, research, therapy - She encourages people to seek solutions for sexual issues rather than just accepting them - She notes that sexually confident women tend to have better sex lives, regardless of their body
 
-</div>
+<p class="stats"><span>Input tokens: 26895</span> <span>Output tokens: 445</span> <span>Processing time: 41.1 seconds</span> <span>Podcast Word count: 21286</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26895
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 445
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.11115288734436 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21286
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 38/126: Mia Khalifa Opens Up About The Dark Side Of The Adult Entertainment Industry \| E248.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Mia Khalifa Opens Up About The Dark Side Of The Adult Entertainment Industry | E248</summary>
 
 Here is my summary of the key points from the transcript: 1. Bio of the guest: Mia Khalifa, also known as Sarah Joe, is a former adult film star who is now a business owner with over 50 million social media followers. 2. Book recommendations: No book recommendations were mentioned in the transcript. 3. Main topics discussed: - Mia’s childhood growing up in Lebanon and immigrating to the U.S., where she faced bullying and struggled with self-esteem and confidence - Her brief stint in the adult entertainment industry at age 20 and the challenges and trauma she faced as a result - Her journey to rebuild her life and career after leaving the porn industry, including moving to Austin, going to therapy, and starting her own businesses - The predatory practices of mainstream porn companies and the need for more ethical practices in the industry 4. Key lessons and advice: - The importance of building self-esteem, setting boundaries, and respecting yourself - Therapy can be very helpful for working through trauma and gaining self-awareness - Confidence comes from accomplishing things you set your mind to and being proud of yourself - It’s never too late to change your life and you are not defined solely by your past or your mistakes 5. Personal stories: - Mia shared her experience of being in an abusive relationship at age 16 with an older man who encouraged her to enter the porn industry - She opened up about her struggles with anxiety and depression, especially in 2019-2020 when the porn company was threatening her and re-releasing old videos of her - Mia talked about how accomplishing her goals and starting her own businesses have helped her gain confidence and change how she feels about being recognized in public 6. Mindset and strategies: - Mia emphasized the importance of therapy, medication when needed, and having a strong support system - She said being unapologetic, cautious but not fearless, and having alone time mixed with time with friends are keys to her happiness and success now - Mia said evidence gained from taking risks and trying new things, whether they work out or not, is what helps build real confidence over time
 
-</div>
+<p class="stats"><span>Input tokens: 15074</span> <span>Output tokens: 484</span> <span>Processing time: 36.3 seconds</span> <span>Podcast Word count: 11656</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15074
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 484
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.34067893028259 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 11656
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 39/126: No.1 Habit & Procrastination Expert: We’ve Got ADHD Wrong! Break Any Habit & Never Be Distracted!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>No.1 Habit &amp; Procrastination Expert: We’ve Got ADHD Wrong! Break Any Habit &amp; Never Be Distracted!</summary>
 
 Here is a summary of the key points from the transcript: 1. Guest bio: Nir Eyal is one of the world’s leading experts on habit-forming products and the psychology of procrastination. 2. Book recommendation: Indistractable: How to Control Your Attention and Choose Your Life by Nir Eyal 3. Main topics discussed: - The steps to becoming “indistractable” and living without regret - The role of internal triggers and psychological discomfort in driving distraction and addiction - How to make time for traction and turn your values into time by using time blocking - The traits of an indistractable workplace - Concerns about overdiagnosis of ADHD and the need for “skills before pills” 4. Key insights and advice: - All human behavior is driven by a desire to escape discomfort. Mastering internal triggers is key to overcoming distraction. - Pain management and emotional regulation are at the heart of time management, weight management, and money management. - Scheduling time for relationships, yourself, and reflecting at work is essential. You can’t call something a distraction unless you know what it distracted you from. - An indistractable workplace has psychological safety, forums for employees to discuss problems, and management that exemplifies indistractability. 5. Personal anecdotes: - Nir used to be clinically obese and ate to excess not because of hunger, but because of boredom, loneliness, and guilt. Understanding the root cause helped him change his eating habits. - Nir and his wife used an internet router on a timer to make sure they made time for their relationship and intimacy. 6. Mindset and strategies for success: - Reimagining negative triggers, like interpreting a fast heartbeat before public speaking as a sign that you’re pumped and ready to deliver a great talk. - Believing you have an internal locus of control leads to better life outcomes in wealth, health, and relationships. - Confidence comes from reframing discomfort as something happening for you, not to you. What used to scare you should embolden you.
 
-</div>
+<p class="stats"><span>Input tokens: 26878</span> <span>Output tokens: 489</span> <span>Processing time: 40.0 seconds</span> <span>Podcast Word count: 20923</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26878
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 489
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.026124000549316 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20923
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 40/126: Jack Whitehall’s Emotional Confession About His Dad, His Biggest Fear & His New Life!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jack Whitehall’s Emotional Confession About His Dad, His Biggest Fear &amp; His New Life!</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Jack Whitehall is an award-winning British comedian, actor, and writer.
 
@@ -2517,47 +1146,12 @@ Personal anecdotes: - As a child, Jack auditioned for the role of Harry Potter b
 
 Mindset and strategies: - Jack is extremely driven and has a strong work ethic, constantly seeking new projects and opportunities. He recognizes he needs to scale this back and be more present, especially with a child on the way. - Jack still seeks his father’s approval and validation, though he acknowledges his father is proud of him. This fuels his ambition to succeed so he can share his successes with his father.
 
-</div>
+<p class="stats"><span>Input tokens: 20450</span> <span>Output tokens: 620</span> <span>Processing time: 44.9 seconds</span> <span>Podcast Word count: 16086</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20450
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 620
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.94303917884827 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16086
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 41/126: Editor Of Vogue (Edward Enninful OBE): How To Become No.1 In Your Industry Against All The Odds!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Editor Of Vogue (Edward Enninful OBE): How To Become No.1 In Your Industry Against All The Odds!</summary>
 
 Here is a summary of the key points from the podcast transcript:
 
@@ -2574,47 +1168,12 @@ Personal anecdotes: - Hiding his early fashion work from his strict father who w
 Mindset and success strategies:  
 \- Focusing on the details and having high standards for his work - Pushing forward despite setbacks and people doubting him - Always asking “why” things have to be a certain way and pushing for change - Not taking no for an answer and doing whatever it takes to create the best work possible - Valuing loyalty and nurturing young talent
 
-</div>
+<p class="stats"><span>Input tokens: 17856</span> <span>Output tokens: 505</span> <span>Processing time: 36.0 seconds</span> <span>Podcast Word count: 14171</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17856
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 505
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.973820209503174 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14171
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 42/126: EMERGENCY EPISODE: Ex-Google Officer Finally Speaks Out On The Dangers Of AI! - Mo Gawdat \| E252.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>EMERGENCY EPISODE: Ex-Google Officer Finally Speaks Out On The Dangers Of AI! - Mo Gawdat | E252</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Mo Gawdat is an AI expert, former Chief Business Officer of Google X, best-selling author, and podcaster.
 
@@ -2626,91 +1185,21 @@ Personal anecdotes: - Mo shares that even if he could, he would not bring back h
 
 Mindset and success strategies: - Live an “aligned” life doing what you believe enriches yourself and others - Practice detachment and “die before you die” - engage fully with life without being attached to the physical world or outcomes - Despite an uncertain future, continue to engage positively and do your part while also living the best life you can
 
-</div>
+<p class="stats"><span>Input tokens: 25581</span> <span>Output tokens: 404</span> <span>Processing time: 35.7 seconds</span> <span>Podcast Word count: 20296</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25581
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 404
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.68055081367493 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20296
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 43/126: Billion Dollar NIGHTMARE! The Tragedy Of A Billion \$\$ Beauty Business - Nicola Kilner, The Ordinary.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Billion Dollar NIGHTMARE! The Tragedy Of A Billion $$ Beauty Business - Nicola Kilner, The Ordinary</summary>
 
 Here is my response based on the transcript: 1. Bio: Nicola Kilner is the co-founder and CEO of Deciem, which owns brands like The Ordinary and is valued at over \$2.2 billion. She built the company alongside co-founder Brandon Truaxe, who tragically passed away in 2019. 2. Book recommendations: None mentioned 3. Main topics: - Nicola’s background and early career at Boots - Meeting Brandon and starting Deciem together with a “family culture” - The Ordinary’s explosive growth and success - Brandon’s erratic behavior in 2018 and his removal as CEO - Brandon’s tragic passing in 2019 and the aftermath for Deciem - Nicola taking over as sole CEO and growing the company to 1500 employees today - The importance of kindness and belonging as a leader 4. Key lessons and advice: - Prioritize product quality above all else as a startup - Embrace diversity of viewpoints to drive creativity and innovation - Be kind, do the right thing even when no one is looking, and focus on the small things - Take inspiration from areas outside your own industry 5. Personal stories: - Nicola’s father passed away from alcoholism when she was 20 - Nicola reflects on her close relationship with Brandon and his troubled past - She had her first child shortly before Brandon passed away 6. Mindset and strategies: - Stay calm, find the positive in everything, and believe in the end goal - Nicola focuses on being her authentic self and approaching situations with kindness
 
-</div>
+<p class="stats"><span>Input tokens: 25423</span> <span>Output tokens: 367</span> <span>Processing time: 33.1 seconds</span> <span>Podcast Word count: 20219</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25423
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 367
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.08152103424072 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20219
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 44/126: TRANSFORM Your Life At Any Moment: Alcoholic Lawyer That Became “Fittest Man On The Planet”Rich Roll.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>TRANSFORM Your Life At Any Moment: Alcoholic Lawyer That Became “Fittest Man On The Planet”Rich Roll</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Rich Roll is an ultra-endurance athlete, New York Times bestselling author, and host of the Rich Roll Podcast who transformed himself at age 40 after struggling with alcohol addiction earlier in life.
 
@@ -2722,91 +1211,21 @@ Personal anecdotes: - Rich’s struggles with alcohol addiction, failed first ma
 
 Mindset and success strategies: - Developing conviction, patience and faith in yourself as you pursue a calling, even when the path is long and challenging - Seeking out experiences that test your limits and help you grow. Using physical challenges to build mental and emotional resilience. - Finding ways to be present and enjoy the process itself, not just achievement of the end goal - Letting go of perfectionism and fear of failure. Realizing that growth comes from constantly pushing yourself and being willing to be uncomfortable.
 
-</div>
+<p class="stats"><span>Input tokens: 22876</span> <span>Output tokens: 609</span> <span>Processing time: 46.6 seconds</span> <span>Podcast Word count: 17981</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22876
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 609
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.60123586654663 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17981
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 45/126: Unlock The Secrets Of Your Mind, Boost Productivity & Reduce Stress! - Yung Pueblo \| E255.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Unlock The Secrets Of Your Mind, Boost Productivity &amp; Reduce Stress! - Yung Pueblo | E255</summary>
 
 Here is a summary of the key points from the transcript: 1. Bio: Diego Perez is a meditator and best-selling author who writes under the pen name Yung Pueblo. His work focuses on healing, letting go, and unlocking one’s true potential. 2. Book recommendations: None mentioned. 3. Main topics: - The importance of healing, letting go, and meditating to reduce suffering and anxiety - The need to slow down, reflect, and build self-awareness to grow and evolve - Challenges in dating and relationships, and advice for overcoming relationship difficulties - Concerns about technology addiction and the need to design technology products more compassionately 4. Key lessons and advice: - Meditation is essential for mental health, making better decisions, and reducing stress - Self-awareness through reflection and feeling your emotions is necessary to heal and unlock happiness - Healing requires facing challenges and doing inner work, not running from difficult feelings - Throw out the idea of perfection in relationships and focus on the willingness to grow together - Take time to slow down and honor your own pace, rather than constantly pursuing productivity 5. Personal anecdotes: - Diego’s story of almost losing his life to drug addiction, then turning his life around through meditation and self-reflection - Improving his previously shallow relationship with his father by expressing his love more openly 6. Mindset and strategies: - Setting goals and working towards them calmly, without craving the results - Meditating for two hours daily as an investment in mental health and clarity - Focusing on giving and being of service to others
 
-</div>
+<p class="stats"><span>Input tokens: 22416</span> <span>Output tokens: 364</span> <span>Processing time: 33.8 seconds</span> <span>Podcast Word count: 17749</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22416
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 364
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.83742904663086 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17749
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 46/126: The Miracle Doctor: Get Your Sex Life Back, Melt Belly Fat & Heal Your Injury! Dr. Mindy Pelz \| E256.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Miracle Doctor: Get Your Sex Life Back, Melt Belly Fat &amp; Heal Your Injury! Dr. Mindy Pelz | E256</summary>
 
 Here is a summary of the key points from the interview with Dr. Mindy Pelz in the transcript: Bio: Dr. Mindy Pelz is a renowned functional health expert, bestselling author, and keynote speaker who has spent two decades helping millions worldwide.
 
@@ -2820,47 +1239,12 @@ Personal anecdotes: - Dr. Pelz shares how a 5-day water fast healed her chronic 
 
 Mindset and strategies: - Take ownership of your health - your body has an incredible capacity to heal itself when you remove the physical, emotional and chemical interferences - Women, especially in perimenopause, need to prioritize downtime, say no more often, and put their needs first in order to thrive - Be your own “n of 1” study - find the health and lifestyle approach that works best for you rather than following generic, one-size-fits-all advice
 
-</div>
+<p class="stats"><span>Input tokens: 32020</span> <span>Output tokens: 518</span> <span>Processing time: 46.1 seconds</span> <span>Podcast Word count: 24727</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 32020
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 518
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.05644130706787 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24727
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 47/126: Queer Eye Star Opens Up About Hitting Rock Bottom: Jonathan Van Ness.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Queer Eye Star Opens Up About Hitting Rock Bottom: Jonathan Van Ness</summary>
 
 Here is a summary of the key points from the transcript: Bio: Jonathan Van Ness is a hairdresser, comedian, and TV personality best known for his role on the Netflix show Queer Eye.
 
@@ -2870,47 +1254,12 @@ Key lessons and insights: - Resilience and passion can take you far in pursuing 
 
 Personal anecdotes: - How finding a stray kitten gave Jonathan a reason to stop doing sex work and using drugs - Losing his sister-in-law to a sudden illness two months ago, and grieving that loss together with his family - Getting married to his husband in the middle of the pandemic after only six months of dating
 
-</div>
+<p class="stats"><span>Input tokens: 19548</span> <span>Output tokens: 361</span> <span>Processing time: 32.3 seconds</span> <span>Podcast Word count: 15403</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19548
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 361
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.34506392478943 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15403
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 48/126: The Money Expert: From \$0 to Millions In 2 Years Without Any Hard Work!: Codie Sanchez \| E258.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Money Expert: From $0 to Millions In 2 Years Without Any Hard Work!: Codie Sanchez | E258</summary>
 
 Here is my summary of the key points from the interview: Bio: Cody is the founder of a holding company that does \$70 million in revenue per year and has a \$10 million fund. She previously worked in finance for 15 years on Wall Street.
 
@@ -2920,47 +1269,12 @@ Key lessons and advice: - Take risks and get out of your comfort zone in order t
 
 Personal anecdotes: - Cody shared the story of her difficult divorce which led to her leaving her finance job and completely changing her life trajectory - She described climbing Mount Baker and having the realization that she no longer wanted to pursue goals just to prove herself to others
 
-</div>
+<p class="stats"><span>Input tokens: 25794</span> <span>Output tokens: 354</span> <span>Processing time: 33.7 seconds</span> <span>Podcast Word count: 20635</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25794
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 354
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.73760485649109 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20635
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 49/126: The Memory Expert: Do You Want A Perfect Memory? WATCH..txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Memory Expert: Do You Want A Perfect Memory? WATCH.</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Jim Kwik is a globally recognized leader in memory improvement and brain performance training. He has worked with clients including Google, Virgin, and Nike.
 
@@ -2972,47 +1286,12 @@ Personal anecdotes: • As a child, Jim suffered a traumatic brain injury and st
 
 Mindset and success strategies: • Jim emphasizes the power of belief to shape our reality. Telling yourself you have a bad memory will make it true. With the right mindset, anyone can develop a “limitless” memory and learning capacity. • Making progress on your goals requires examining your mindset (beliefs about what’s possible for you), motivation (emotional purpose, physiological energy, and small actionable steps), and methods (techniques and strategies used). Upgrading any of these areas can help you break through limitations and achieve more.
 
-</div>
+<p class="stats"><span>Input tokens: 24663</span> <span>Output tokens: 486</span> <span>Processing time: 42.3 seconds</span> <span>Podcast Word count: 19428</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24663
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 486
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.254475116729736 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19428
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 50/126: Psychology Expert: How Colours, Your First Name And Your Location Might Be Ruining Your Life!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Psychology Expert: How Colours, Your First Name And Your Location Might Be Ruining Your Life!</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -3026,47 +1305,12 @@ Key insights and advice: - Feeling stuck is very common. Having a variety of pro
 
 Personal anecdotes: - As an actuary early in his career, Adam quickly felt stuck and narrowly pigeonholed, which sparked his interest in the concept of getting unstuck. - Adam analyzes the few key emails over 20 years that changed his life when he said “yes” to exploratory opportunities.
 
-</div>
+<p class="stats"><span>Input tokens: 26167</span> <span>Output tokens: 426</span> <span>Processing time: 37.5 seconds</span> <span>Podcast Word count: 20688</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26167
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 426
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.5312979221344 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20688
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 51/126: Steve-O: Childhood Trauma, Addiction, Mocking Death & Craving Attention!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Steve-O: Childhood Trauma, Addiction, Mocking Death &amp; Craving Attention!</summary>
 
 Here is a summary of the key points from the interview with Stephen Gilchrist Glover AKA Stevo:
 
@@ -3082,47 +1326,12 @@ Personal stories: - As a child, Stevo would do dangerous stunts like diving head
 
 Stevo did not make any book recommendations in this interview.
 
-</div>
+<p class="stats"><span>Input tokens: 18525</span> <span>Output tokens: 529</span> <span>Processing time: 44.3 seconds</span> <span>Podcast Word count: 14218</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18525
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 529
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.30822420120239 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14218
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 52/126: Harvard Professor: REVEALING The 7 Big LIES About Exercise, Sleep, Running, Cancer & Sugar!!!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Harvard Professor: REVEALING The 7 Big LIES About Exercise, Sleep, Running, Cancer &amp; Sugar!!!</summary>
 
 Here is my summary of the key points from the transcript: Bio: Daniel Lieberman is an evolutionary biologist and professor at Harvard University who studies and teaches how humans are supposed to live in terms of exercise, disease, sleep, and nutrition.
 
@@ -3132,91 +1341,21 @@ Key lessons and advice: - Any amount of physical activity is better than none. D
 
 Personal anecdote: Daniel shares that based on his research, he now makes sure to incorporate two strength training workouts per week, even though he doesn’t particularly enjoy it, because he knows it’s important, especially as he gets older.
 
-</div>
+<p class="stats"><span>Input tokens: 22717</span> <span>Output tokens: 425</span> <span>Processing time: 36.4 seconds</span> <span>Podcast Word count: 17835</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22717
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 425
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.36677408218384 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17835
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 53/126: Frank Lampard Finally Speaks Out About What REALLY Happened At Chelsea \| E264.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Frank Lampard Finally Speaks Out About What REALLY Happened At Chelsea | E264</summary>
 
 Here is my summary of the key points from the transcript: 1. Frank Lampard is a former professional soccer player who played for Chelsea and England. He is currently a soccer manager. 2. Main topics discussed: - Lampard’s playing and managing career, including his stints as manager of Derby County, Chelsea, and Everton - The challenges of managing a Premier League club and dealing with a large squad of players - The importance of standards, culture, and work ethic in a successful soccer team - Lampard’s relationship with his father as a youngster and how it pushed him to succeed - The sudden passing of Lampard’s mother when he was 29 and the profound impact it had on him 3. Key lessons and insights: - Having a strong culture and high standards is critical for success, and poor culture is a symptom of deeper issues at a club - Fear of failure can be a powerful driving force to push you to work hard and achieve more - Empathy, humility, and treating each player as an individual are important qualities in a manager - Overcoming grief and personal challenges requires inner strength and supportive people around you 4. Personal stories: - Lampard’s father was a tough taskmaster who pushed him very hard to succeed at soccer from a young age - When Lampard’s mother suddenly passed away, he was devastated and felt like a “zombie” for a year afterwards, but continued to play at a high level - Lampard is a family man who loves to travel with his wife and children when he’s not working as a manager 5. Mindset and strategies: - Lampard has an intense work ethic and has always pushed himself to train harder than anyone else - He tries to be empathetic and understanding with his players while still maintaining high standards - Lampard boxes off criticism and doesn’t get caught up in social media or what pundits are saying - Taking on new challenges, even if daunting, has served Lampard well in his career and he relishes the chance to prove himself
 
-</div>
+<p class="stats"><span>Input tokens: 33649</span> <span>Output tokens: 459</span> <span>Processing time: 41.0 seconds</span> <span>Podcast Word count: 27311</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 33649
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 459
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.02334117889404 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 27311
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 54/126: Rita Ora: “I Lived With Constant Anxiety”…After Being Signed By Jay-Z At 18!!!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Rita Ora: “I Lived With Constant Anxiety”…After Being Signed By Jay-Z At 18!!!</summary>
 
 Here is my analysis of the transcript: 1. Bio: Rita Ora is an international pop star who has had the most solo female UK Top 10 singles in history. She came to the UK as a refugee from Kosovo when she was one year old.
 
@@ -3257,47 +1396,12 @@ Here is my analysis of the transcript: 1. Bio: Rita Ora is an international pop 
 - Wanting people to feel they truly know her and can rely on her to help them escape their problems through her music
 - Seeing herself as “driven” by her strong work ethic and resilience
 
-</div>
+<p class="stats"><span>Input tokens: 18117</span> <span>Output tokens: 505</span> <span>Processing time: 37.4 seconds</span> <span>Podcast Word count: 14409</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18117
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 505
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.363553047180176 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14409
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 55/126: The Money Expert: “Do Not Buy A House!” 10 Ways To Make REAL Money: Ramit Sethi.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Money Expert: “Do Not Buy A House!” 10 Ways To Make REAL Money: Ramit Sethi</summary>
 
 Here is my summary of the key points from the transcript: Bio: Ramit Sethi is a financial expert and New York Times bestselling author who has taught over 20,000 people his approach to living a rich life regardless of their income.
 
@@ -3307,47 +1411,12 @@ Key lessons and advice: - Invest early and often, even with small amounts, in lo
 
 Personal stories: - Ramit shared how he and his wife had very different perspectives on what money meant to them (growth vs safety). They worked through the issues with a therapist to better understand each other. - Growing up, Ramit’s family couldn’t afford to order appetizers at restaurants. Now as an adult, he takes pleasure in always ordering appetizers as part of his rich life.
 
-</div>
+<p class="stats"><span>Input tokens: 23210</span> <span>Output tokens: 421</span> <span>Processing time: 37.8 seconds</span> <span>Podcast Word count: 18309</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23210
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 421
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.78772211074829 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18309
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 56/126: The LIFE-EXTENSION Doctor: “The ONE thing that’s increasing your chance of early-death by 170.8%!”.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The LIFE-EXTENSION Doctor: “The ONE thing that’s increasing your chance of early-death by 170.8%!”</summary>
 
 Here is my summary of the podcast episode: Bio: Dr. Peter Attia is a world-renowned physician who specializes in longevity and peak performance. He is the author of the book Outlive: The Science and Art of Longevity.
 
@@ -3357,47 +1426,12 @@ Key lessons and advice: - Prevention and personalized treatment are key tenets o
 
 Personal anecdotes: - Dr. Attia shared his own journey of realizing he was living an unhealthy, unhappy life despite being very physically fit, which led him to address his emotional health - He attended therapy retreats which helped him identify past trauma and replace his inner critic with self-compassion, which transformed his life and relationships - Changing his approach to fitness over time, he now enjoys hobbies like rucking (walking with a weighted backpack) for the challenge
 
-</div>
+<p class="stats"><span>Input tokens: 27625</span> <span>Output tokens: 410</span> <span>Processing time: 36.0 seconds</span> <span>Podcast Word count: 21389</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27625
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 410
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.96038293838501 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21389
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 57/126: Shocking TRUE Story: “I Lost Both Of My Legs Because Of A Tampon” (Health Warning) - Lauren Wasser.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Shocking TRUE Story: “I Lost Both Of My Legs Because Of A Tampon” (Health Warning) - Lauren Wasser</summary>
 
 Here is my summary of the key points from the transcript: Bio: Lauren Wasser is a model, activist and survivor of toxic shock syndrome (TSS) caused by a tampon, which resulted in her losing both of her legs.
 
@@ -3407,47 +1441,12 @@ Key lessons and insights: - We have to sit with difficult emotions and traumas i
 
 Personal stories: - Lauren recounts the day in 2012 when she was found nearly dead due to TSS and rushed to the hospital. She had to have her right leg amputated to save her life. - After the amputation, Lauren was in a very dark place emotionally. She was depressed and contemplated suicide daily. The thought of her younger brother being the one to find her is part of what prevented her from going through with it. - Lauren’s left leg continued to cause her pain in the years after her right leg amputation. She eventually chose to have the left leg amputated as well to improve her quality of life, even though it was an incredibly difficult decision.
 
-</div>
+<p class="stats"><span>Input tokens: 24203</span> <span>Output tokens: 459</span> <span>Processing time: 37.2 seconds</span> <span>Podcast Word count: 19104</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24203
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 459
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.19579792022705 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19104
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 58/126: will.i.am Opens Up: Depression, Creativity & ADHD!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>will.i.am Opens Up: Depression, Creativity &amp; ADHD!</summary>
 
 Here is my summary of the key points from the transcript:
 
@@ -3461,47 +1460,12 @@ Personal stories: - As a kid, Will.i.am creatively made demos and gave them to f
 
 Mindset and success strategies: - Always thinking 5-10 years in the future and reverse engineering what to do now to make that a reality - Assembling teams and systems so he no longer has to do everything himself - Empathizing with and lifting up others rather than being arrogant about his own success - Seeing his sensitivity and femininity as a creative superpower, not a weakness
 
-</div>
+<p class="stats"><span>Input tokens: 16253</span> <span>Output tokens: 586</span> <span>Processing time: 42.8 seconds</span> <span>Podcast Word count: 12233</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 16253
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 586
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.82177114486694 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12233
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 59/126: The Man Thats Ageing Backwards: “I Was 45, I’m Now 18!” - Bryan Johnson.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Man Thats Ageing Backwards: “I Was 45, I’m Now 18!” - Bryan Johnson</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Brian Johnson is an entrepreneur who sold his company Braintree for \$800 million. He now spends \$2 million per year on a longevity protocol he developed called Blueprint to slow down aging and potentially live to 200 years old.
 
@@ -3513,47 +1477,12 @@ Personal anecdotes: - Johnson’s experiences with his father who struggled with
 
 Mindset and strategies: - Ruthlessly focusing on a single objective of not dying and optimizing every aspect of his life around increasing healthspan - Ceding authority from his mind to the data and algorithms to make the best decisions for his health - Rebelling against societal norms and expectations in the pursuit of his longevity goals - Measuring and tracking everything to quantify his progress and results
 
-</div>
+<p class="stats"><span>Input tokens: 28371</span> <span>Output tokens: 516</span> <span>Processing time: 45.7 seconds</span> <span>Podcast Word count: 22047</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28371
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 516
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.71710014343262 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22047
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 60/126: WARNING: ChatGPT Could Be The Start Of The End! Sam Harris.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>WARNING: ChatGPT Could Be The Start Of The End! Sam Harris</summary>
 
 Here is a summary of the key points from the podcast transcript: Guest bio: Sam Harris is a neuroscientist, philosopher, author, and podcaster.
 
@@ -3563,47 +1492,12 @@ Key insights and advice: - We will likely build AGI that is vastly smarter than 
 
 Personal anecdote: Harris shares how a Stanford course convinced him to never lie, even with white lies, and how this policy improved his life and relationships, though it led to some uncomfortable moments of raw honesty.
 
-</div>
+<p class="stats"><span>Input tokens: 24199</span> <span>Output tokens: 338</span> <span>Processing time: 30.8 seconds</span> <span>Podcast Word count: 18793</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24199
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 338
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 30.75276803970337 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18793
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 61/126: CMO Of Netflix: “Work Life Balance” Is BAD Advice! I Lost My Baby & My Husband!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>CMO Of Netflix: “Work Life Balance” Is BAD Advice! I Lost My Baby &amp; My Husband!</summary>
 
 Here is a summary of the key points from the interview with Bozoma Saint John: Bio: Bozoma Saint John is a marketing and branding executive who has worked at major companies including Apple, Netflix, Pepsi, Endeavor, Uber, and more.
 
@@ -3615,47 +1509,12 @@ Personal stories: • When working as a receptionist for Spike Lee, she boldly a
 
 Mindset: • Has an urgent and “selfish” outlook on life after experiencing loss, and refuses to succumb to anything not part of her destiny for greatness and happiness • Believes you create your own destiny through your actions and movements • Sees challenges as opportunities to “rise” again like a phoenix
 
-</div>
+<p class="stats"><span>Input tokens: 20633</span> <span>Output tokens: 522</span> <span>Processing time: 40.3 seconds</span> <span>Podcast Word count: 16269</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20633
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 522
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.31042790412903 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16269
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 62/126: Dr Joe Dispenza: You MUST Do This Before 10am To Fix It!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dr Joe Dispenza: You MUST Do This Before 10am To Fix It!</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Dr. Joe Dispenza is a researcher and best-selling author who is one of the most sought after speakers in the world, with the aim of helping people better understand and unlock the power of their minds.
 
@@ -3667,47 +1526,12 @@ Personal anecdote: - In 1986, Dr. Dispenza got run over by a truck during a tria
 
 Dr. Dispenza’s advice for success: - Believe in yourself and open your mind to possibility. You are more powerful and unlimited than you think. - Invest in yourself and work on evolving yourself every day. Have a clear vision of your future and live in an elevated emotional state. - Be defined by your vision of the future, not your memories of the past. Romance your future, not your past.
 
-</div>
+<p class="stats"><span>Input tokens: 26916</span> <span>Output tokens: 605</span> <span>Processing time: 47.4 seconds</span> <span>Podcast Word count: 21203</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26916
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 605
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.427297830581665 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21203
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 63/126: “He Put A Gun In My Mouth, Then Beat Me Up!” - Molly Bloom (Molly’s Game).txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>“He Put A Gun In My Mouth, Then Beat Me Up!” - Molly Bloom (Molly’s Game)</summary>
 
 Here is a summary of the key points from the interview with Molly Bloom: Bio: Molly Bloom is an entrepreneur who ran high-stakes underground poker games for celebrities, millionaires, and billionaires. Her story was made into a Hollywood movie called Molly’s Game.
 
@@ -3719,47 +1543,12 @@ Personal anecdotes: - Bloom’s lowest point when the mafia put a gun in her mou
 
 Mindset and success strategies: - Persistence is key - Bloom got Aaron Sorkin to option her movie rights through relentless persistence even after being laughed out of rooms - The world is much more malleable than it seems - success is something you can bend, control and manipulate if you’re willing to do the work - Taking responsibility for your own issues is the most important thing you can do - Self-awareness and being willing to change when you’re out of alignment with your values
 
-</div>
+<p class="stats"><span>Input tokens: 19523</span> <span>Output tokens: 549</span> <span>Processing time: 40.1 seconds</span> <span>Podcast Word count: 15317</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19523
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 549
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.075544118881226 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15317
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 64/126: Ivan Toney Finally Opens Up About His Ban & Reveals His Preferred Future Team!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ivan Toney Finally Opens Up About His Ban &amp; Reveals His Preferred Future Team!</summary>
 
 Here is my summary of the transcript: Bio: Ivan Toney is a Premier League footballer who plays as a striker for Brentford. He is 27 years old and from Northampton.
 
@@ -3771,47 +1560,12 @@ Personal stories: - As a kid, Toney would play football with older boys which to
 
 Toney’s mindset and success strategies: - Toney has a very strong self-belief and always backs himself to score goals and be the best player on the pitch - He uses doubters and criticism as motivation to prove people wrong - Toney emphasized the importance of attitude, staying humble, and being a good teammate
 
-</div>
+<p class="stats"><span>Input tokens: 24259</span> <span>Output tokens: 461</span> <span>Processing time: 37.9 seconds</span> <span>Podcast Word count: 19055</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24259
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 461
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.918437004089355 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19055
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 65/126: The Discipline Expert: 2,000 Years Of Research PROVES Successful People Do One Thing! - Ryan Holiday.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Discipline Expert: 2,000 Years Of Research PROVES Successful People Do One Thing! - Ryan Holiday</summary>
 
 Here is my summary of the key points from the transcript: Bio: Ryan Holiday is a philosopher and author whose books, including on the Stoic philosophy of ancient Greece and Rome, have sold over 4 million copies.
 
@@ -3823,47 +1577,12 @@ Personal anecdotes: - Holiday takes a cold plunge each morning not for the healt
 
 Mindset and strategies: - Focusing only on what is in your control - Doing something physically challenging each day to build discipline and mental resilience - Taking time for walks, reflection, journaling and being in nature - Remembering mortality to maintain urgency and perspective - Pursuing meaning through contribution to others rather than solely external accomplishments
 
-</div>
+<p class="stats"><span>Input tokens: 18479</span> <span>Output tokens: 436</span> <span>Processing time: 33.6 seconds</span> <span>Podcast Word count: 14487</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18479
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 436
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.618207931518555 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14487
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 66/126: Rainn Wilson: “I was so unhappy during The Office!” (Dwight Schrute).txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Rainn Wilson: “I was so unhappy during The Office!” (Dwight Schrute)</summary>
 
 Here is a summary of the key points from the interview with Rainn Wilson: Bio: Rainn Wilson is an actor, writer, and producer best known for playing Dwight Schrute on the TV show The Office.
 
@@ -3873,47 +1592,12 @@ Key lessons and advice: - Pain and suffering in childhood, while traumatic, can 
 
 Personal stories: - Rainn shared anecdotes from his traumatic childhood, including his mother abandoning him at age 1.5 and the dysfunctional household and abuse he experienced - He recounted his first acting class where positive feedback and attention gave him a sense of acceptance and belonging he lacked - Rainn discussed his father’s death and the spiritual realization that we are not just physical bodies but spiritual beings - He opened up about challenges in his marriage and what he’s learned about love and compassion from his wife Holiday
 
-</div>
+<p class="stats"><span>Input tokens: 18388</span> <span>Output tokens: 450</span> <span>Processing time: 34.6 seconds</span> <span>Podcast Word count: 14156</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18388
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 450
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.61461615562439 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14156
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 67/126: The Body Language Expert: 4 Body Language Tricks That Will Make People Love You & Respect You!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Body Language Expert: 4 Body Language Tricks That Will Make People Love You &amp; Respect You!</summary>
 
 Here is a summary of the transcript: Guest bio: Dr. Amy Cuddy is an expert on the behavioral science of power and a Harvard professor who coined the term “power pose”. Her TED Talk on body language is the second most watched TED Talk of all time.
 
@@ -3923,47 +1607,12 @@ Key lessons and advice: - Tiny tweaks to your posture and body language can lead
 
 Personal anecdote: - Dr. Cuddy shared how she was viciously bullied by other academics after her TED Talk went viral. It was extremely traumatic and she felt like she was socially and professionally destroyed. She had to leave her academic job as a result even though she was on track for tenure. She is still grieving this loss years later.
 
-</div>
+<p class="stats"><span>Input tokens: 19077</span> <span>Output tokens: 369</span> <span>Processing time: 32.9 seconds</span> <span>Podcast Word count: 14945</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19077
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 369
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.90936207771301 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14945
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 68/126: Google’s DeepMind Co-founder: AI Is Becoming More Dangerous And Threatening! - Mustafa Suleyman.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Google’s DeepMind Co-founder: AI Is Becoming More Dangerous And Threatening! - Mustafa Suleyman</summary>
 
 Here is my attempt at summarizing the key points from the interview:
 
@@ -3979,47 +1628,12 @@ Personal stories and anecdotes: - Seeing an early image recognition AI generate 
 
 Mustafa’s mindset and approach: - Views working on AI development and safety as a huge responsibility. Feels history has its eyes on the key people working on it. - Believes we must confront the scary potential of AI and work on containment, not succumb to pessimism aversion or assume it will all work out. - Committed to working on AI safety and ethics. Structured his company as a public benefit corporation to balance profit with doing good. - Optimistic that if we succeed at containing AI, it could be the most productive era in human history. But we have to proactively shape that future.
 
-</div>
+<p class="stats"><span>Input tokens: 21969</span> <span>Output tokens: 544</span> <span>Processing time: 42.2 seconds</span> <span>Podcast Word count: 17041</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21969
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 544
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.22924590110779 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17041
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 69/126: The Breathing Expert: Mouth Breathing Linked To ADHD, Diabetes & Child Sickness!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Breathing Expert: Mouth Breathing Linked To ADHD, Diabetes &amp; Child Sickness!</summary>
 
 Here is a summary of the transcript: 1. Guest bio: James Nester is an international bestseller who has spent over a decade researching breathing and how it impacts health and well-being. He wrote the book Breath: The New Science of a Lost Art.
 
@@ -4050,47 +1664,12 @@ Here is a summary of the transcript: 1. Guest bio: James Nester is an internatio
 - Approach breathing with curiosity. Small changes to your breathing habits can have a profound impact.
 - Breathing dysfunctions are at the root of many common health issues. Focus on the fundamentals - how you breathe day and night.
 
-</div>
+<p class="stats"><span>Input tokens: 26389</span> <span>Output tokens: 445</span> <span>Processing time: 38.7 seconds</span> <span>Podcast Word count: 20611</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26389
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 445
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.69537305831909 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20611
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 70/126: Trinny Woodall: How She Went From Drug Addict To \$300m Business Empire!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Trinny Woodall: How She Went From Drug Addict To $300m Business Empire!</summary>
 
 Here is a summary of the key points from the interview with Trinny Woodall: Bio: Trinny Woodall is the founder and CEO of Trinny London, one of the fastest growing companies in Europe. She previously had a 20-year career in media.
 
@@ -4104,47 +1683,12 @@ Personal stories: - Trinny’s battle with drug addiction in her early 20s. She 
 
 Mindset and habits: - Trinny is driven by a passion to help women feel good about themselves. This mission fuels her in building her business. - She is willing to make personal sacrifices for her business and never gave up despite facing many doubters and setbacks while seeking investment. - Trinny talked about the importance of matching your inside to your outside, and that it took her time to get to a place where she could be her authentic self.
 
-</div>
+<p class="stats"><span>Input tokens: 17050</span> <span>Output tokens: 524</span> <span>Processing time: 38.6 seconds</span> <span>Podcast Word count: 13400</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17050
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 524
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.633023262023926 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 13400
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 71/126: Ashley Walters: The Unheard TRUTH About Top Boy! “Me & Kano Didn’t Have The Greatest Time”.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Ashley Walters: The Unheard TRUTH About Top Boy! “Me &amp; Kano Didn’t Have The Greatest Time”</summary>
 
 Here is a summary of the key points from the interview with Ashley Walters: Bio: Ashley Walters is an actor known for his role in the TV show Top Boy. He started acting at a young age and was also part of the music group So Solid Crew.
 
@@ -4154,47 +1698,12 @@ Key insights: - Ashley channeled a lot of his anger and trauma into his work as 
 
 Personal anecdotes: - Ashley spent the last 2 weeks with his father before he passed away from cancer, finally connecting with him - He went through dark times after his father’s death, acting out and hurting people close to him - The pandemic forced him to slow down and face issues in his marriage - Filming the final season of Top Boy was bittersweet and brought the cast closer together
 
-</div>
+<p class="stats"><span>Input tokens: 21624</span> <span>Output tokens: 367</span> <span>Processing time: 34.1 seconds</span> <span>Podcast Word count: 17236</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21624
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 367
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.054707050323486 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17236
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 72/126: The No.1 Celebrity Therapist: The WEIRD Trick To Get Your Sex Life Back! - Marisa Peer.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The No.1 Celebrity Therapist: The WEIRD Trick To Get Your Sex Life Back! - Marisa Peer</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -4208,47 +1717,12 @@ Personal anecdotes: • Guest shared how he struggled with commitment in his 20s
 
 Mindset and success strategies: • Pursuing unavailable people protects against rejection. Improve your own sense of worth to attract healthy relationships. • Business success and achievement boosted the guest’s self-esteem in his late 20s, making him more attractive • Believe “I am enough” - this simple affirmation can be life-changing. Go from “I’m not enough” to knowing your own worth.
 
-</div>
+<p class="stats"><span>Input tokens: 21948</span> <span>Output tokens: 498</span> <span>Processing time: 40.7 seconds</span> <span>Podcast Word count: 17241</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21948
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 498
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 40.69230008125305 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17241
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 73/126: Nick Cannon: How I ACCIDENTALLY Built A \$1.3 Billion Business!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Nick Cannon: How I ACCIDENTALLY Built A $1.3 Billion Business!</summary>
 
 Here is a summary of the key points from the interview with Nick Cannon: Bio: Nick Cannon is a comedian, rapper, television host, and entertainment mogul. He created and hosts the popular MTV show Wild ’N Out.
 
@@ -4258,47 +1732,12 @@ Key lessons and insights: - The importance of having fun and enjoying what you d
 
 Mindset and success strategies: - Embody an attitude of “doing” your craft wholeheartedly, not just “trying” it, in order to achieve mastery and success - Value health, as it is the greatest wealth and enables you to live out your purpose - Build a legacy based on compassion, gratitude, and using your talents to make others smile
 
-</div>
+<p class="stats"><span>Input tokens: 24070</span> <span>Output tokens: 462</span> <span>Processing time: 45.4 seconds</span> <span>Podcast Word count: 18680</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24070
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 462
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.378113985061646 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18680
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 74/126: No.1 Neuroscientist: Stress Leaks Through Skin, Is Contagious & Gives You Belly Fat!- Dr. Tara Swart.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>No.1 Neuroscientist: Stress Leaks Through Skin, Is Contagious &amp; Gives You Belly Fat!- Dr. Tara Swart</summary>
 
 Here is a summary of the key points from the conversation with Dr. Tara Swart: Bio: Dr. Tara Swart is a neuroscientist, medical doctor, executive advisor and best-selling author.
 
@@ -4308,47 +1747,12 @@ Key lessons and insights: - Stress is contagious and a leader’s stress levels 
 
 Personal anecdote: - Dr. Swart shared that her optician told her she would need reading glasses, but she refused to accept that limitation. A year later, her vision had actually improved because she chose not to change her behavior based on her age.
 
-</div>
+<p class="stats"><span>Input tokens: 29104</span> <span>Output tokens: 416</span> <span>Processing time: 36.6 seconds</span> <span>Podcast Word count: 22822</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29104
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 416
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.64861083030701 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22822
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 75/126: Spotify Founder: How A 23 Year Old Introvert Built A \$31 Billion Business!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Spotify Founder: How A 23 Year Old Introvert Built A $31 Billion Business!</summary>
 
 Here is my summary of the key points from the transcript: Bio: Daniel Ek is the founder and CEO of Spotify, the music streaming service. He started the company in 2006 and has grown it into a \$50 billion business with over 550 million users worldwide.
 
@@ -4358,47 +1762,12 @@ Key lessons and insights shared: - Spending thousands of hours deeply learning a
 
 Personal anecdotes: - Daniel shared stories of waiting outside record label offices to pitch Spotify in its early days, even flying to New York for a week with no meetings lined up - He invested a substantial amount of his own money into Spotify in the beginning because he believed in the mission - Daniel has realized that having quiet time alone to think and learn is very important for his personal happiness and creativity
 
-</div>
+<p class="stats"><span>Input tokens: 19629</span> <span>Output tokens: 473</span> <span>Processing time: 38.8 seconds</span> <span>Podcast Word count: 15618</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19629
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 473
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.797919034957886 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15618
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 76/126: “It’s An Emergency!” The Number Of Men Having No Sex Increased 180%! - The Relationships Professor.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>“It’s An Emergency!” The Number Of Men Having No Sex Increased 180%! - The Relationships Professor</summary>
 
 Here is a summary of the key points from the conversation: Bio: Scott Galloway is an entrepreneur, bestselling author, and Professor.
 
@@ -4410,47 +1779,12 @@ Personal anecdotes: - Growing up, Scott had a single mother and benefited from s
 
 Mindset and strategies: - Scott is addicted to other people’s affirmation and still struggles with the desire to flaunt his wealth and success to impress others - He advises auditing your addictions and vices to see if moderate reductions could make you a little more successful - Scott believes investing in community, friendship, and relationships at work is worth it for employee retention and a positive culture
 
-</div>
+<p class="stats"><span>Input tokens: 28575</span> <span>Output tokens: 501</span> <span>Processing time: 45.8 seconds</span> <span>Podcast Word count: 22316</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28575
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 501
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.76088762283325 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22316
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 77/126: The Food Doctor: Extra Protein Is Making You Fatter!? 6 Food Lies Everyone Still Believes!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Food Doctor: Extra Protein Is Making You Fatter!? 6 Food Lies Everyone Still Believes!</summary>
 
 Here is a summary of the key points from the podcast transcript: Bio: Professor Tim Spector is an award-winning scientist, bestselling author and co-founder of the company Zoe, the home kit for personalized nutrition.
 
@@ -4460,47 +1794,12 @@ Key lessons and advice: - Focus on food quality over calories. Avoid ultra-proce
 
 Personal anecdote: Spector shared how his thinking has evolved over time thanks to new research. For example, he used to think coffee was unhealthy and fat should be avoided, but now believes coffee is beneficial and fat restriction is outdated advice.
 
-</div>
+<p class="stats"><span>Input tokens: 23829</span> <span>Output tokens: 458</span> <span>Processing time: 37.6 seconds</span> <span>Podcast Word count: 18403</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23829
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 458
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.55438208580017 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18403
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 78/126: Airbnb CEO: “Airbnb Was Worth \$100 BILLION & I Was Lonely & Deeply Sad!”.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Airbnb CEO: “Airbnb Was Worth $100 BILLION &amp; I Was Lonely &amp; Deeply Sad!”</summary>
 
 Here is my attempt at extracting the key information from the transcript:
 
@@ -4542,47 +1841,12 @@ Here is my attempt at extracting the key information from the transcript:
 - He built an optimistic mindset in crisis by believing it was Airbnb’s defining moment to rebuild the company from the ground up.
 - He stays grounded by remembering his roots and making time for close friends and family who keep him connected to his true self.
 
-</div>
+<p class="stats"><span>Input tokens: 22939</span> <span>Output tokens: 696</span> <span>Processing time: 53.2 seconds</span> <span>Podcast Word count: 18232</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 22939
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 696
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 53.20129990577698 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18232
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 79/126: Doctor Gabor Mate: The Shocking Link Between Kindness & Illness!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Doctor Gabor Mate: The Shocking Link Between Kindness &amp; Illness!</summary>
 
 Here is a summary of the key information from the interview with Dr. Gabor Maté: Bio: Dr. Gabor Maté is a celebrated speaker and best-selling author known for his expertise on addiction, trauma, childhood development and stress.
 
@@ -4596,47 +1860,12 @@ Personal anecdotes: - Dr. Maté shares how his interview with Prince Harry and t
 
 Mindset and strategies: - Dr. Maté emphasizes the importance of getting in touch with one’s authenticity and true self - He recommends observing and accepting one’s thoughts and emotions without identifying with them - Pursuing truth, even when it’s painful, allows for growth and keeps relationships and intentions in integrity
 
-</div>
+<p class="stats"><span>Input tokens: 24119</span> <span>Output tokens: 485</span> <span>Processing time: 38.8 seconds</span> <span>Podcast Word count: 18945</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24119
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 485
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.796496868133545 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18945
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 80/126: Jada Pinkett Smith: “I Just wanted to stay alive until 4pm!”.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jada Pinkett Smith: “I Just wanted to stay alive until 4pm!”</summary>
 
 Here is my summary of the key points from the interview:
 
@@ -4650,47 +1879,12 @@ Personal stories shared: - Having guns pointed at her head at 17 while dealing d
 
 Mindset and strategies: - Letting go of pride and ego to heal relationships before it’s too late - Embracing imperfection and dismantling the need to appear perfect, especially in Hollywood - Turning pain into an opportunity for growth and connection with others - Surrendering to a higher power and everything you think you are
 
-</div>
+<p class="stats"><span>Input tokens: 19256</span> <span>Output tokens: 414</span> <span>Processing time: 34.4 seconds</span> <span>Podcast Word count: 15206</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19256
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 414
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.37603712081909 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15206
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 81/126: Sadhguru PREDICTION: Why We Are Now On “The Brink Of Extinction!”.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Sadhguru PREDICTION: Why We Are Now On “The Brink Of Extinction!”</summary>
 
 Here is a summary of the key points from the interview with Sadhguru:
 
@@ -4704,47 +1898,12 @@ Personal anecdote: • Sadhguru shares how 40 years ago, he was sitting on Chamu
 
 Sadhguru’s mindset and strategies: • Sadhguru does not live by any morality, values or commandments, but simply out of his humanity. He sees his work not as a mission but as an expression of his humanity. • Sadhguru has trained himself so that nothing happens within him unconsciously - he can choose to be loving, joyful or sad. He does not let external events drive him to misery or insanity.
 
-</div>
+<p class="stats"><span>Input tokens: 15914</span> <span>Output tokens: 517</span> <span>Processing time: 41.7 seconds</span> <span>Podcast Word count: 12430</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 15914
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 517
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.719290018081665 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 12430
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 82/126: The Junk Food Doctor: “THIS Food Is Worse Than Smoking!” - Chris Van Tulleken Ultra-Processed People.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Junk Food Doctor: “THIS Food Is Worse Than Smoking!” - Chris Van Tulleken Ultra-Processed People</summary>
 
 Here is a summary of the key points from the conversation: Bio: Dr. Chris van Tulleken is a doctor, researcher, and award-winning broadcaster who forensically examines the effects ultra-processed food have on us all.
 
@@ -4754,47 +1913,12 @@ Key Lessons and Insights: - Ultra-processed foods are engineered to be irresisti
 
 Personal Anecdotes: - Dr. van Tulleken ate an ultra-processed diet for a month as an experiment and saw concerning changes in his body, brain, hormones, and eating behaviors - His relationship with his twin brother, who lived with obesity, improved when he stopped nagging him about his weight
 
-</div>
+<p class="stats"><span>Input tokens: 24439</span> <span>Output tokens: 343</span> <span>Processing time: 32.2 seconds</span> <span>Podcast Word count: 19099</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24439
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 343
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.198988914489746 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19099
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 83/126: The Love Expert: Why Women Are Addicted To Toxic Men,“Have A Boring Relationship Instead!” Logan Ury.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Love Expert: Why Women Are Addicted To Toxic Men,“Have A Boring Relationship Instead!” Logan Ury</summary>
 
 Here is a summary of the key points from the transcript: Bio: Logan Ury is a behavioral scientist turned dating coach who works with people one-on-one to help them find love. She also works as Hinge’s Director of Relationship Science, conducting research to understand what leads to success in dating and relationships. She is the author of the book “How to Not Die Alone”.
 
@@ -4806,47 +1930,12 @@ Personal anecdotes: - Logan shares how working with a dating coach helped her ge
 
 Mindset and strategies: - Logan emphasizes the importance of experiential mindset - tuning into your experience and how you feel around someone - rather than the evaluative mindset of assessing them against a checklist - She recommends the “post-date 8” - 8 questions to ask yourself after a date to train your brain to focus on the right things - Vulnerability is hard but powerful - when you open up and share your real self, imperfections and all, it allows the other person to feel safe doing the same and creates a deeper connection
 
-</div>
+<p class="stats"><span>Input tokens: 28537</span> <span>Output tokens: 688</span> <span>Processing time: 59.0 seconds</span> <span>Podcast Word count: 22763</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28537
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 688
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 58.97675108909607 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22763
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 84/126: The ADHD Doctor: “I’ve Scanned 250,000 Brains” You (Steven Bartlett) Have ADHD!!! Dr Daniel Amen.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The ADHD Doctor: “I’ve Scanned 250,000 Brains” You (Steven Bartlett) Have ADHD!!! Dr Daniel Amen</summary>
 
 Here is a summary of the key information from the interview with Dr. Daniel Amon:
 
@@ -4862,47 +1951,12 @@ Personal anecdotes: - Dr. Amon shared how seeing his own brain scan changed his 
 
 Mindset and success strategies: - Dr. Amon argues that happiness is a moral obligation and habit, not just a feeling. Working on your own happiness influences everyone around you. - He believes in writing down what you want in relationships, work, money, health, etc. and looking at whether your behavior is getting you what you want. - Dr. Amon emphasizes loving your brain and being serious about repairing it if you want to stay mentally sharp into your 60s, 70s and 80s.
 
-</div>
+<p class="stats"><span>Input tokens: 21178</span> <span>Output tokens: 531</span> <span>Processing time: 39.2 seconds</span> <span>Podcast Word count: 16424</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21178
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 531
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.2102370262146 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16424
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 85/126: The Exercise Expert: This Popular Lifestyle Is Killing 1 Person Every 33 Seconds! Michael Easter.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Exercise Expert: This Popular Lifestyle Is Killing 1 Person Every 33 Seconds! Michael Easter</summary>
 
 Here is a summary of the key points from the podcast transcript: Bio: Michael Easter is a bestselling author, journalist, and professor of Psychiatry who writes about how comfortable modern life has become uncomfortable for humans based on our evolutionary past.
 
@@ -4912,47 +1966,12 @@ Key lessons and advice: - Be a “two-percenter” who chooses to do hard but be
 
 Personal anecdotes: - Spending 33 days in the Arctic made Michael deeply appreciate modern comforts like hot running water - Quitting drinking alcohol was an uncomfortable but transformative challenge that improved his life - His childhood as an only child with a single parent who traveled a lot shaped his perspective
 
-</div>
+<p class="stats"><span>Input tokens: 26593</span> <span>Output tokens: 339</span> <span>Processing time: 34.1 seconds</span> <span>Podcast Word count: 21089</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26593
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 339
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 34.06498980522156 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21089
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 86/126: The Savings Expert: “Do Not Buy A House!” Do THIS Instead! - Morgan Housel.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Savings Expert: “Do Not Buy A House!” Do THIS Instead! - Morgan Housel</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -4968,47 +1987,12 @@ Personal anecdotes: - Morgan’s father was able to retire early from a stressfu
 
 Mindset and success strategies: - Maintain humility and avoid overconfidence, especially after experiencing success - Surround yourself with people who will challenge you and point out your flaws - Focus on what you can control, like your savings rate, rather than trying to forecast an unknowable future - Prioritize independence and autonomy over status symbols or material possessions - Find a way to stay hungry and sufficiently challenged even after achieving financial success
 
-</div>
+<p class="stats"><span>Input tokens: 33327</span> <span>Output tokens: 526</span> <span>Processing time: 48.8 seconds</span> <span>Podcast Word count: 26588</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 33327
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 526
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 48.77113604545593 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 26588
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 87/126: I’ve PROVEN This Food Keeps You Young & This Oil Reduces Inflammation by 85%! Bryan Johnson.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>I’ve PROVEN This Food Keeps You Young &amp; This Oil Reduces Inflammation by 85%! Bryan Johnson</summary>
 
 Here is a summary of the key points from the interview with Brian Johnson:
 
@@ -5022,47 +2006,12 @@ Personal anecdotes: - Johnson recounts an existential crisis he had about death 
 
 Mindset and strategies: - Question everything you think you know and want; assume that you are not clear-minded enough to see reality accurately - Use objective data to guide health decisions, not feelings or social pressures - Be thoughtful about how you spend your time and energy; prioritize your health over short-term pleasures
 
-</div>
+<p class="stats"><span>Input tokens: 24295</span> <span>Output tokens: 430</span> <span>Processing time: 38.8 seconds</span> <span>Podcast Word count: 18967</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24295
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 430
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.76799726486206 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18967
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 88/126: No.1 Neuroscientist: NEW RESEARCH Your Life, Your Work & Your Sex Life Will Get Boring! (THE FIX).txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>No.1 Neuroscientist: NEW RESEARCH Your Life, Your Work &amp; Your Sex Life Will Get Boring! (THE FIX)</summary>
 
 Here is my attempt at summarizing the transcript:
 
@@ -5092,47 +2041,12 @@ Here is my attempt at summarizing the transcript:
 - She discusses the importance of having some choice and control in your life, but not so much that it overwhelms you
 - She recommends tracking your progress to stay motivated when pursuing goals
 
-</div>
+<p class="stats"><span>Input tokens: 21490</span> <span>Output tokens: 381</span> <span>Processing time: 32.2 seconds</span> <span>Podcast Word count: 17361</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21490
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 381
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.228689193725586 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17361
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 89/126: The Coffee Expert: The Surprising Link Between Coffee & Your Mental Health! James Hoffmann.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Coffee Expert: The Surprising Link Between Coffee &amp; Your Mental Health! James Hoffmann</summary>
 
 Here is my summary of the James Hoffman interview on the Diary of a CEO podcast: Bio: James Hoffman is a former World Barista Champion. He has close to 2 million YouTube subscribers and produces the most popular coffee broadcasting on the planet.
 
@@ -5146,47 +2060,12 @@ Personal anecdotes: - As a young adult, Hoffman worked various jobs he hated, in
 
 Mindset and success strategies: - Hoffman enjoys the creative process of starting and growing new businesses. Even if he sold all his companies, he would likely start another one because he finds it fun. - Hoffman believes people in their 20s should explore to find what they’re passionate about, then focus on doing that thing really well in their 30s. It’s okay to not have everything figured out right away.
 
-</div>
+<p class="stats"><span>Input tokens: 23079</span> <span>Output tokens: 566</span> <span>Processing time: 43.7 seconds</span> <span>Podcast Word count: 18056</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23079
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 566
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.68919801712036 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18056
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 90/126: Jordan Peterson: STOP LYING TO YOURSELF! How To Turn Your Life Around In 2024!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Jordan Peterson: STOP LYING TO YOURSELF! How To Turn Your Life Around In 2024!</summary>
 
 Here is my summary of the transcript: Bio: Based on the transcript, the guest is Jordan Peterson, a professor, clinical psychologist, author, and creator of Peterson’s Academy, an online interactive learning platform.
 
@@ -5198,47 +2077,12 @@ Personal anecdotes: - Peterson’s journey studying atrocities and evil, which m
 
 Mindset and strategies: - Curiosity and an educator’s drive to make university-level education from top professors available to everyone at low cost - Irritation at how universities mistreat great professors, and wanting to enable them to teach their dream courses to an appreciative audience - Belief that people can completely transform their lives by orienting themselves toward truth and taking on responsibility at all levels
 
-</div>
+<p class="stats"><span>Input tokens: 21345</span> <span>Output tokens: 485</span> <span>Processing time: 41.4 seconds</span> <span>Podcast Word count: 16662</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21345
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 485
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.380067110061646 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16662
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 91/126: Busta Rhymes Finally Opens Up About His Grief, Depression & Recovery!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Busta Rhymes Finally Opens Up About His Grief, Depression &amp; Recovery!</summary>
 
 Here is my summary of the key points from the interview: Bio: Busta Rhymes is a rapper who has been at the peak of his career for 33 years. He started rapping as a teenager and found huge success, overcoming challenges in his personal life along the way.
 
@@ -5248,47 +2092,12 @@ Key lessons and insights: - Find what you love, become one with it, and pursue i
 
 Personal stories: - Busta recounts becoming a rapper by accident at age 12 after beatboxing for another kid who then disrespected him, motivating Busta to write rhymes to come back at him the next day - Shares the devastating story of losing his manager and “brother” Chris in 2012 and his father in 2014, and how this sent him into a dark period of unhealthy habits - His son confronted him after a scary incident where Busta drank so much he couldn’t wake up, pleading with him to stop drinking and smoking and get healthy again - Describes the 30-day fitness transformation he went through to get back in shape physically and mentally after his unhealthy period
 
-</div>
+<p class="stats"><span>Input tokens: 19534</span> <span>Output tokens: 528</span> <span>Processing time: 42.4 seconds</span> <span>Podcast Word count: 15332</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19534
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 528
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.381985902786255 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15332
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 92/126: The Man Who Followed Elon Musk Everywhere: 7 Elon Secrets! Walter Isaacson.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Man Who Followed Elon Musk Everywhere: 7 Elon Secrets! Walter Isaacson</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Walter Isaacson is one of the greatest biography writers ever whose work allows us to learn from some of the greatest minds in history, including Steve Jobs, Elon Musk, and Jennifer Doudna.
 
@@ -5300,47 +2109,12 @@ Personal anecdotes: - Isaacson recalls Musk buying Twitter servers on Christmas 
 
 Mindset and habits: - Musk has an intense work ethic, often sleeping at the factory and working 100+ hour weeks - He is relentlessly focused on the details of engineering and manufacturing - Musk doesn’t prioritize his own health with healthy eating and exercise habits - He thrives on drama and intensity in his work and personal relationships
 
-</div>
+<p class="stats"><span>Input tokens: 19275</span> <span>Output tokens: 527</span> <span>Processing time: 39.5 seconds</span> <span>Podcast Word count: 14854</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19275
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 527
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.49825096130371 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14854
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 93/126: Mel Robbins: “Saying These 2 Words Could Fix Your Anxiety!” (Brand New Trick).txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Mel Robbins: “Saying These 2 Words Could Fix Your Anxiety!” (Brand New Trick)</summary>
 
 Here is a summary of the key points from the interview with Mel Robbins: Bio: Mel Robbins is one of the most trusted experts on confidence and motivation. Her unique brand of raw and relatable advice has made her one of the most sought after speakers in the world.
 
@@ -5350,47 +2124,12 @@ Key lessons and advice: - You can decide to pivot and turn your life in a new di
 
 Personal anecdotes: - Mel shared how her daughter taught her the “Let Them Theory” when Mel was obsessing over her son’s prom night plans. Her daughter said “Let them go to the taco stand in the rain and ruin their dress, it’s their prom not yours.” - Mel found out she had ADHD at age 47 when her son was diagnosed. She realized she had the same symptoms and her pediatrician confirmed she was the “most ADHD parent” in his practice. Getting diagnosed was life-changing for her. - Mel is currently going through menopause and finds it overwhelming and frustrating due to the lack of clear guidance and research on women’s hormone health.
 
-</div>
+<p class="stats"><span>Input tokens: 20391</span> <span>Output tokens: 513</span> <span>Processing time: 39.6 seconds</span> <span>Podcast Word count: 16152</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20391
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 513
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.59837794303894 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16152
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 94/126: Esther Perel: The 3 Attachment Styles & Why You’re Struggling With Love!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Esther Perel: The 3 Attachment Styles &amp; Why You’re Struggling With Love!</summary>
 
 Here is a summary of the key points from the transcript: Bio: Esther Perel is a psychotherapist, author, and one of the most famous relationship therapists in the world. She has studied relationships and sexuality for over 40 years.
 
@@ -5404,47 +2143,12 @@ Personal stories: - Esther traveled extensively as a young person and relied on 
 
 Mindset: - Esther believes that at the heart of infidelity, there is often a longing and desire to recapture a lost part of oneself, not just a desire for another person. - She notes that historically, there was a double standard that justified and tolerated cheating more for men than for women.
 
-</div>
+<p class="stats"><span>Input tokens: 25192</span> <span>Output tokens: 469</span> <span>Processing time: 37.4 seconds</span> <span>Podcast Word count: 20097</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25192
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 469
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.35099172592163 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20097
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 95/126: Casey Neistat: Why I Quit YouTube & What I’m Doing Now!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Casey Neistat: Why I Quit YouTube &amp; What I’m Doing Now!</summary>
 
 Here is my analysis of the podcast transcript:
 
@@ -5483,47 +2187,12 @@ Here is my analysis of the podcast transcript:
 - Focusing on making things he’s proud of creatively rather than metrics like views or money
 - Spending lots of quality time with his kids and wife
 
-</div>
+<p class="stats"><span>Input tokens: 27615</span> <span>Output tokens: 523</span> <span>Processing time: 43.0 seconds</span> <span>Podcast Word count: 21979</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27615
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 523
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.02558898925781 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21979
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 96/126: “Dynamo Is Dead!” The Heartbreaking True Story Of Why Dynamo Vanished For Years!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>“Dynamo Is Dead!” The Heartbreaking True Story Of Why Dynamo Vanished For Years!</summary>
 
 Here is a summary of the key points from the interview with Dynamo: Bio: Dynamo is an illusionist and magician from Bradford, England.
 
@@ -5537,91 +2206,21 @@ Personal stories: - Dynamo’s grandfather teaching him magic tricks as a child 
 
 Mindset and strategies: - Using magic as an escape and to find hope and purpose - Being willing to be vulnerable and ask for help when you’re struggling - Letting go of resentment and trying to understand other people’s perspectives - Realizing that you’re not alone and that there is magic to be found in human connection and kindness
 
-</div>
+<p class="stats"><span>Input tokens: 17930</span> <span>Output tokens: 494</span> <span>Processing time: 37.1 seconds</span> <span>Podcast Word count: 14142</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 17930
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 494
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 37.13042593002319 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14142
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 97/126: The No.1 Menopause Doctor: They’re Lying To You About Menopause! Mary Claire Haver.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The No.1 Menopause Doctor: They’re Lying To You About Menopause! Mary Claire Haver</summary>
 
 Here is my response based on the transcript: 1. Dr. Mary Claire Haver is a renowned menopause expert with more than 2 million followers helping countless women through their menopause experiences. 2. Book recommendations from Dr. Haver: - The Galveston Diet (out now) - The New Menopause (available for pre-order, coming out in 2024) 3. Main topics discussed: - Menopause symptoms, health consequences, and lack of awareness and treatment - The role of estrogen and hormone replacement therapy - Advocating for women’s health and removing stigma around menopause - Dr. Haver’s personal health journey and losing brothers to illnesses 4. Key lessons and advice: - Menopause is inevitable but suffering is not, and there are many things women can do - Focus on strength training to maintain muscle mass and bone density as you age - Nutrition and sleep are critical - focus on anti-inflammatory foods, protein, fiber, and vitamin D 5. Personal stories: - Dr. Haver’s own struggle with menopause and realizing no one was talking about it - The deaths of Dr. Haver’s three brothers - one from leukemia as a child and two as adults from illness and alcoholism, motivating her to prioritize her health 6. Mindset and strategies: - Putting yourself and your health first, especially during menopause - “put your own oxygen mask on first” - Focusing on gratitude and meditation to reduce stress - Strength over skinny - building muscle is key to longevity and health as you age
 
-</div>
+<p class="stats"><span>Input tokens: 20595</span> <span>Output tokens: 369</span> <span>Processing time: 33.9 seconds</span> <span>Podcast Word count: 15724</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20595
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 369
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.917380809783936 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15724
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 98/126: Michael Buble: “I Will NEVER Be Carefree Again!”, Rejection, Cancer & Stealing!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Michael Buble: “I Will NEVER Be Carefree Again!”, Rejection, Cancer &amp; Stealing!</summary>
 
 Here is a summary of the Michael Bublé interview: Bio: Michael Bublé is a successful singer who initially struggled for 10 years to break into the music industry, facing many rejections, before finally getting signed to a record deal at age 26-27.
 
@@ -5633,93 +2232,23 @@ Personal anecdotes: - Michael shared a story of sitting in the hospital stall wh
 
 Mindset and success strategies: - Michael emphasized the importance of humility, kindness and empathy - He said he is not afraid to honestly examine his own flaws and think about how he can improve himself - Michael said one of his core values is to always give the audience good value for their money, a lesson he learned from his father
 
-</div>
+<p class="stats"><span>Input tokens: 21852</span> <span>Output tokens: 526</span> <span>Processing time: 44.3 seconds</span> <span>Podcast Word count: 17358</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21852
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 526
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.3389310836792 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17358
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 99/126: The Top 7 Belly Fat Burning Hacks For 2024 That Are PROVEN To Work!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Top 7 Belly Fat Burning Hacks For 2024 That Are PROVEN To Work!</summary>
 
 Here is a summary of the key points from the transcript: Main topics and interesting points: - How to manage weight and prevent gaining weight as you age through diet and resistance training - Tips for sustainable weight loss including eating 16% protein, 30g fiber, and limiting added sugars to 5% of energy - 5 types of fasting and their benefits: intermittent fasting, autophagy fasting, gut reset fast, fat burner fast, and dopamine reset fast - How to eat and behave to reduce belly fat and improve overall health - The importance of sleep for weight, health, and performance, and tips for better sleep including regularity, darkness, cool temperature, and avoiding caffeine and alcohol - The role of exercise and diet in weight loss; exercise alone is ineffective without diet change - The influence of food corporations on nutrition research and perpetuating the calories in/calories out model - Advice for growing a healthier brain by managing stress, maintaining social connection, eating an anti-inflammatory diet, and optimizing sleep - The brain-body connection and how mental state affects physical health - The physiological basis of stress being contagious, especially from leaders to subordinates
 
 Key lessons and advice: - As you age, maintain resistance training to preserve muscle mass, which is crucial for health - To lose weight, eat adequate protein and fiber while limiting added sugars; diet is more important than exercise - Prioritize sleep by keeping a regular schedule, making your room dark and cool, and avoiding caffeine and alcohol late in the day - Manage your stress through breath work, cold exposure, and maintaining social connections - As a leader, your stress impacts your whole team, so it’s crucial to manage it - The key to happiness is having your expectations match reality
 
-</div>
+<p class="stats"><span>Input tokens: 18078</span> <span>Output tokens: 396</span> <span>Processing time: 35.4 seconds</span> <span>Podcast Word count: 14035</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18078
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 396
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 35.41849112510681 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14035
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 100/126: The Love Expert: The REAL Reason We’re Lonely, Loveless, Depressed - Alain De Botton, School Of Life.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Love Expert: The REAL Reason We’re Lonely, Loveless, Depressed - Alain De Botton, School Of Life</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Alain de Botton is a philosopher and author who aims to look systematically at various causes of unhappiness created by the modern world and how we might steer through them.
 
@@ -5731,91 +2260,21 @@ Personal anecdotes: - De Botton shared a story of overhearing a parent not truly
 
 Mindset and strategies: - Believe you are a lovable idiot, as we all are; have a compassionate relationship to yourself - The capacity to stare at something ordinary intensely, like a Buddhist sage, and draw benefit from it is a skill to dial up - Welcome regression and dark days as belonging to progress, just as seasons change in nature
 
-</div>
+<p class="stats"><span>Input tokens: 21158</span> <span>Output tokens: 479</span> <span>Processing time: 41.9 seconds</span> <span>Podcast Word count: 16624</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21158
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 479
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.868123292922974 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 16624
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 101/126: The No.1 Poo & Gut Scientist: If Your Poo Looks Like This Go To A Doctor! Dr Will Bulsiewicz.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The No.1 Poo &amp; Gut Scientist: If Your Poo Looks Like This Go To A Doctor! Dr Will Bulsiewicz</summary>
 
 Here is a summary of the key information from the transcript: 1. Dr. Will Bulsiewicz is a world-renowned gut health doctor and gastroenterologist who graduated from Vanderbilt University, Georgetown Medical School, and trained at Northwestern. He is the US medical director at Zoe. 2. Dr. Bulsiewicz recommends his book Fiber Fueled for additional information on gut health. 3. Main topics discussed: - The gut microbiome consists of trillions of microbes in our intestines that impact digestion, immunity, metabolism, hormones, mood, and brain health - The microbiome is damaged by the Western diet, alcohol, and antibiotics, which increases risk of many diseases - Gut health can be improved through eating a diverse plant-based high-fiber diet with fermented foods, which feeds beneficial gut bacteria - Processed food and drugs like Ozempic are not long-term solutions compared to improving the microbiome through diet 4. Key lessons and insights: - Improving gut health through diet can reverse and prevent many chronic diseases - Eating 30 different plant foods per week provides the fiber and diversity to optimize the microbiome - Adding fiber and fermented foods can restore gut health but it takes time - start low and go slow 5. Personal anecdote: Dr. Bulsiewicz shared that he eats a very gut-healthy diet but is not perfect, as he still drinks some alcohol which can damage the microbiome 6. Dr. Bulsiewicz’s core message is that by making sustainable dietary changes to support a healthy gut microbiome, people can transform their health and achieve their goals without restriction or relying on drugs. The keys are eating an abundance of diverse plant foods with plenty of fiber and fermented foods.
 
-</div>
+<p class="stats"><span>Input tokens: 29456</span> <span>Output tokens: 403</span> <span>Processing time: 40.0 seconds</span> <span>Podcast Word count: 22873</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 29456
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 403
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.975098848342896 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22873
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 102/126: The Fitness Scientist: “Even A Little Alcohol Is Hurting Your Health!” Kristen Holmes.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Fitness Scientist: “Even A Little Alcohol Is Hurting Your Health!” Kristen Holmes</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -5827,47 +2286,12 @@ Key lessons and advice: - Stabilize your sleep and wake times, even on weekends.
 
 Personal story: Kristen grew up with an alcoholic mother who passed away from cirrhosis. This experience drove Kristen’s passion for understanding how to optimize health and live up to one’s potential. She had to make hard decisions to cut out people and behaviors that didn’t align with her values.
 
-</div>
+<p class="stats"><span>Input tokens: 24888</span> <span>Output tokens: 365</span> <span>Processing time: 33.2 seconds</span> <span>Podcast Word count: 19492</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24888
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 365
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.20598292350769 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19492
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 103/126: Thierry Henry (EXCLUSIVE): I Was Depressed, Crying Every Day, Dealing With Childhood Trauma!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Thierry Henry (EXCLUSIVE): I Was Depressed, Crying Every Day, Dealing With Childhood Trauma!</summary>
 
 Here is a summary of the key points from the interview:
 
@@ -5881,47 +2305,12 @@ Personal stories and anecdotes: - Thierry’s father told everyone as a baby tha
 
 Mindset and success strategies: - Visualizing the path to the goal and taking things one step at a time - Not being afraid of failure, as that’s what shapes you and makes you better - Focusing on transcending your sport to leave a real impact on people’s lives
 
-</div>
+<p class="stats"><span>Input tokens: 23377</span> <span>Output tokens: 398</span> <span>Processing time: 36.3 seconds</span> <span>Podcast Word count: 18820</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23377
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 398
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.33301091194153 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18820
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 104/126: Yuval Noah Harari: An Urgent Warning They Hope You Ignore. More War Is Coming!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Yuval Noah Harari: An Urgent Warning They Hope You Ignore. More War Is Coming!</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -5937,47 +2326,12 @@ Personal anecdotes: - Harari spends two hours a day meditating and takes annual 
 
 Mindset and strategies: - Harari believes it’s crucial to cooperate with others who care about the issues you want to make a difference on, rather than trying to solve everything as an isolated individual. - He cautions against the fantasy of changing the past, and instead uses the study of history to gain perspective on the process of change in the present in order to prevent new catastrophes.
 
-</div>
+<p class="stats"><span>Input tokens: 19430</span> <span>Output tokens: 523</span> <span>Processing time: 43.9 seconds</span> <span>Podcast Word count: 15385</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19430
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 523
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.93792700767517 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15385
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 105/126: The Mental Health Doctor: Your Phone Screen & Sitting Is Destroying Your Brain!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Mental Health Doctor: Your Phone Screen &amp; Sitting Is Destroying Your Brain!</summary>
 
 Here is a summary of the key information from the transcript: Bio: Dr. Aditi Nerurkar is a Harvard physician and nationally recognized stress expert who is understanding and combating modern-day burnout.
 
@@ -5992,47 +2346,12 @@ Personal anecdotes: - As a medical resident, Dr. Nerurkar experienced severe str
 Mindset and strategies for success:  
 \- View breathing as a powerful tool for managing stress since it’s the only physiological mechanism under both voluntary and involuntary control - Reframe the internal dialogue from “what’s the matter with me” to “what matters most to me” to find your motivating objective - Therapeutic writing and journaling can provide a sense of agency in processing emotions and solving your own issues
 
-</div>
+<p class="stats"><span>Input tokens: 28052</span> <span>Output tokens: 584</span> <span>Processing time: 50.5 seconds</span> <span>Podcast Word count: 21850</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28052
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 584
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 50.471518993377686 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21850
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 106/126: The World No.1 Happiness Expert: Single Friends Will Keep You Single & Obesity Is Contagious!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The World No.1 Happiness Expert: Single Friends Will Keep You Single &amp; Obesity Is Contagious!</summary>
 
 Here is a summary of the key points from the transcript: Bio: Arthur Brooks is a professor of leadership and happiness at the Harvard Kennedy School and Harvard Business School who studies the science of happiness.
 
@@ -6042,47 +2361,12 @@ Personal anecdotes: - Brooks is not a naturally happy person and is below averag
 
 Mindset and strategies: - To find more meaning, Brooks recommends: 1) Defining your moral principles, what you think is right and wrong, 2) Having a contemplative practice like mindfulness to get perspective, 3) Gaining wisdom through reading philosophy, religious texts and the “wisdom traditions”. - Use metacognition to manage anxiety by writing down your fears to make them focused and concrete rather than vague and consuming. Keep a running list of what you’re afraid of. - Be compassionate, not just empathetic, to others. Do what will actually help them, not just feel their pain.
 
-</div>
+<p class="stats"><span>Input tokens: 23393</span> <span>Output tokens: 462</span> <span>Processing time: 44.0 seconds</span> <span>Podcast Word count: 18148</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23393
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 462
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.04580807685852 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18148
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 107/126: The Fasting Doctor: “Fasting Can Help To Cure Obesity!” + This Controversial New Drug Melts Fat!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Fasting Doctor: “Fasting Can Help To Cure Obesity!” + This Controversial New Drug Melts Fat!</summary>
 
 Here is a summary of the key points from the interview with Dr. Jason Fung:
 
@@ -6098,47 +2382,12 @@ Personal stories: - As a kidney disease specialist, Dr. Fung initially had a con
 
 Mindset and habits: - Dr. Fung aims to break the stigma around obesity and stimulate new thinking about weight loss beyond the oversimplified “calories in, calories out” model. - He strives to explain health concepts in ways that everybody can understand and to make powerful tools like fasting accessible to all. - Despite facing resistance to his unconventional ideas, Dr. Fung persists in spreading the message because he has seen the good it does for people in his medical practice. Helping people reverse type 2 diabetes drives him.
 
-</div>
+<p class="stats"><span>Input tokens: 20064</span> <span>Output tokens: 664</span> <span>Processing time: 43.8 seconds</span> <span>Podcast Word count: 15428</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 20064
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 664
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 43.82420301437378 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 15428
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 108/126: Harvard Doctor: The HIDDEN Link Between Your Diet ADHD & Autism!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Harvard Doctor: The HIDDEN Link Between Your Diet ADHD &amp; Autism!</summary>
 
 Here is a summary of the key information from the transcript: Bio: Dr. Chris Palmer is a Harvard psychiatrist whose groundbreaking new research suggests mental disorders are metabolic in nature, related to mitochondrial dysfunction. Dr. Palmer struggled with mental illness himself for 20 years and tried to kill himself several times.
 
@@ -6150,47 +2399,12 @@ Key insights: - Mental health disorders may be able to be treated or put into re
 
 Personal anecdotes: - Dr. Palmer’s mother developed psychotic depression which devastated her life, driving Dr. Palmer to become a psychiatrist to help others - As a teen, Dr. Palmer became homeless when trying to care for his delusional mother and this led to his own depression and suicide attempts - Dr. Palmer shares the story of a woman with schizophrenia who experienced complete remission of symptoms after adopting a ketogenic diet
 
-</div>
+<p class="stats"><span>Input tokens: 19501</span> <span>Output tokens: 402</span> <span>Processing time: 32.9 seconds</span> <span>Podcast Word count: 14818</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 19501
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 402
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.891005754470825 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14818
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 109/126: Harvard Professor: They’re Lying To You About Running, Breathing & Sitting! - Daniel Lieberman.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Harvard Professor: They’re Lying To You About Running, Breathing &amp; Sitting! - Daniel Lieberman</summary>
 
 Here is my summary of the key points from the transcript: Guest bio: Daniel Lieberman is a professor of human evolutionary biology at Harvard University who studies how and why the human body is the way it is, and how understanding our evolutionary history is relevant to health and disease today.
 
@@ -6200,47 +2414,12 @@ Key lessons and insights: - Understanding our evolutionary history and adaptatio
 
 Personal anecdote: - Daniel shared how his own back pain is likely caused by sitting in comfortable chairs without engaging his back muscles enough, leading to weak back muscles that are easily strained
 
-</div>
+<p class="stats"><span>Input tokens: 23879</span> <span>Output tokens: 402</span> <span>Processing time: 36.8 seconds</span> <span>Podcast Word count: 18513</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23879
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 402
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.80655002593994 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18513
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 110/126: Paul Brunson: “The 70-30 Body Shape Is Scientifically The Most Sexy” & THIS Predicts Divorce!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Paul Brunson: “The 70-30 Body Shape Is Scientifically The Most Sexy” &amp; THIS Predicts Divorce!</summary>
 
 Here is a summary of the key points from the podcast transcript: Guest bio: Paul Carrick Brunson is a matchmaker, relationship expert, and author. He previously worked in finance and for Oprah Winfrey before starting his own matchmaking business, which he later sold.
 
@@ -6252,47 +2431,12 @@ Personal anecdote: Paul knew his wife was “the one” when his grandfather pas
 
 Mindset: Paul believes in continually learning and nerding out on relationship science. He’s driven to spread wisdom about the importance of choosing the right partner and putting effort into relationships. Even as a relationship expert, he acknowledges his own insecurities and areas he’s working to improve.
 
-</div>
+<p class="stats"><span>Input tokens: 28766</span> <span>Output tokens: 475</span> <span>Processing time: 41.6 seconds</span> <span>Podcast Word count: 22692</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28766
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 475
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 41.62030792236328 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22692
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 111/126: The Brain Doctor: “Popular Treat Now Considered Deadlier Than Smoking!” - David Raichlen.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Brain Doctor: “Popular Treat Now Considered Deadlier Than Smoking!” - David Raichlen</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: David reand is a professor of human evolutionary biology, exercise physiology and Neuroscience at the University of Southern California.
 
@@ -6302,47 +2446,12 @@ Key lessons and advice: - Aim to sit less and move more throughout the day. Brea
 
 Personal anecdote: David shares that noticing how much better he felt after exercising is what got him interested in studying the effects of physical activity on the brain. His wife can tell if he missed his morning run that day based on his mood and behavior.
 
-</div>
+<p class="stats"><span>Input tokens: 18617</span> <span>Output tokens: 412</span> <span>Processing time: 32.9 seconds</span> <span>Podcast Word count: 14748</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 18617
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 412
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 32.921706199645996 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 14748
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 112/126: Adam Grant: The Science-Based Research on Why Only 2% of the Population Becomes Successful!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Adam Grant: The Science-Based Research on Why Only 2% of the Population Becomes Successful!</summary>
 
 Here is a summary of the key points from the conversation with Adam Grant: Guest bio: Adam Grant is an organizational psychologist, a professor, and the author of books including Originals, Think Again, and his latest book The Hidden Potential. His job is to study how to make work “not suck” and help people become better versions of themselves.
 
@@ -6354,47 +2463,12 @@ Personal stories: - Standing on the diving board for 45 minutes, afraid to attem
 
 Mindset and strategies: - Disagreeable givers who challenge you to improve are vital for growth and success - Unlock your hidden potential by being uncomfortably excited, putting in the hard work where you have unusual motivation - You can’t judge someone’s potential just from where they start. Child prodigies rarely become adult geniuses. It’s more about grit and character skills. - Later-born children tend to be more original and risk-taking, while first-borns score slightly higher on IQ tests on average
 
-</div>
+<p class="stats"><span>Input tokens: 27297</span> <span>Output tokens: 595</span> <span>Processing time: 51.9 seconds</span> <span>Podcast Word count: 21512</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27297
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 595
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 51.91153693199158 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21512
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 113/126: Hinge CEO: Everyone Told Me Hinge Was A Horrible Idea! Building A \$0-400 Million Company.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Hinge CEO: Everyone Told Me Hinge Was A Horrible Idea! Building A $0-400 Million Company</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -6408,47 +2482,12 @@ Personal anecdotes: • Justin’s struggles with alcohol addiction in college a
 
 Mindset and strategies: • Always reflect on what’s working and what’s not, put it into principles, and use those to guide decision-making • Have a deep understanding of the problem you’re trying to solve and conviction in your approach • Be willing to make big innovation leaps and suffer through failure to reach success • Hire people whose values align with the company’s core values
 
-</div>
+<p class="stats"><span>Input tokens: 21996</span> <span>Output tokens: 417</span> <span>Processing time: 36.1 seconds</span> <span>Podcast Word count: 17658</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 21996
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 417
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 36.0926878452301 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 17658
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 114/126: The Orgasm Expert: THIS Is How Often You Should Be Having Sex & Stop Inviting Pets Into The Bedroom!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Orgasm Expert: THIS Is How Often You Should Be Having Sex &amp; Stop Inviting Pets Into The Bedroom!</summary>
 
 Here is my summary of the key points from the transcript: Bio: Dr. Karen gurny is a clinical psychologist and psycho sexologist who has been helping individuals and couples overcome sexual problems for 20 years. She is the lead psychologist in an award-winning NHS sex clinic.
 
@@ -6458,47 +2497,12 @@ Key lessons and advice: - Focus on quality over quantity when it comes to sex. S
 
 Personal anecdotes: - Steven shared that in past relationships, stress and worry made it difficult for him to get an erection with a partner, which was embarrassing. Dr. gurny normalized this experience. - Steven’s dog gets upset and pees himself when he sees Steven and his partner being intimate. Dr. gurny said pets interfering with a couple’s sex life is a surprisingly common issue.
 
-</div>
+<p class="stats"><span>Input tokens: 23126</span> <span>Output tokens: 459</span> <span>Processing time: 39.6 seconds</span> <span>Podcast Word count: 18440</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 23126
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 459
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 39.614760875701904 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 18440
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 115/126: The Money Making Expert: The Exact Formula For Turning \$100 into \$100k Per Month! - Daniel Priestley.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Money Making Expert: The Exact Formula For Turning $100 into $100k Per Month! - Daniel Priestley</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
 
@@ -6533,47 +2537,12 @@ Here is my attempt at summarizing the key points from the transcript:
 - Bringing “vital life force energy” and passion to your business vs. just functional execution
 - Hiring “overlings” who are better than you in their roles, not underlings
 
-</div>
+<p class="stats"><span>Input tokens: 32660</span> <span>Output tokens: 466</span> <span>Processing time: 45.9 seconds</span> <span>Podcast Word count: 24245</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 32660
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 466
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.94954490661621 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 24245
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 116/126: The Muscle Growth Doctor: Exercise At Night Is A Terrible Idea! Grip Strength = Disease! Andy Galpin.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Muscle Growth Doctor: Exercise At Night Is A Terrible Idea! Grip Strength = Disease! Andy Galpin</summary>
 
 Here is a summary of the key information from the interview with Dr. Andy Galpin: Bio: Dr. Andy Galpin is one of the most highly respected exercise physiologists in the field today. He is the director of the Center for Sports Performance and a coach to many professional athletes.
 
@@ -6585,47 +2554,12 @@ Personal Anecdote: Dr. Galpin opened up about challenges in his childhood, inclu
 
 Success Mindset: Dr. Galpin emphasized the importance of adherence and consistency over time. Results come from sustainable changes maintained long-term, not short-term diets or training programs.
 
-</div>
+<p class="stats"><span>Input tokens: 37134</span> <span>Output tokens: 420</span> <span>Processing time: 42.2 seconds</span> <span>Podcast Word count: 29021</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 37134
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 420
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 42.212409257888794 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 29021
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 117/126: The Narcissism Doctor: “1 In 6 People Are Narcissists!” How To Spot Them & Can They Change?.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Narcissism Doctor: “1 In 6 People Are Narcissists!” How To Spot Them &amp; Can They Change?</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Dr. Ramani Durvasula is a licensed clinical psychologist and professor of psychology. She is a leading expert on narcissism and has written multiple books on the topic.
 
@@ -6635,47 +2569,12 @@ Key lessons and insights: - Narcissists are skilled at being charming and charis
 
 Personal anecdote: - Dr. Ramani shared that when she was younger, she was stalked and sexually assaulted by someone which was a very dark and terrible experience. There were no support systems to help her at the time. She compartmentalized the trauma for years. This experience shaped her path to want to help others dealing with abusive situations.
 
-</div>
+<p class="stats"><span>Input tokens: 25929</span> <span>Output tokens: 465</span> <span>Processing time: 44.6 seconds</span> <span>Podcast Word count: 19690</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25929
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 465
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 44.6220760345459 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19690
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 118/126: CIA Spy: “Leave The USA Before 2030!” Why You Shouldn’t Trust Your Gut! - Andrew Bustamante.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>CIA Spy: “Leave The USA Before 2030!” Why You Shouldn’t Trust Your Gut! - Andrew Bustamante</summary>
 
 Here is my summary of the key points from the podcast transcript:
 
@@ -6689,47 +2588,12 @@ Personal anecdotes: - As a child, he felt unloved by his cold, career-focused mo
 
 Mindset: - He used to believe people could be equal but now believes inequality is human nature, as people always strive to gain an advantage over others. Politicians who claim to want equality are not being truthful.
 
-</div>
+<p class="stats"><span>Input tokens: 28832</span> <span>Output tokens: 493</span> <span>Processing time: 46.8 seconds</span> <span>Podcast Word count: 22950</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 28832
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 493
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 46.82080268859863 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22950
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 119/126: Dr K: “There Is A Crisis Going On With Men!”, “We’ve Produced Millions Of Lonely, Addicted Males!”.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>Dr K: “There Is A Crisis Going On With Men!”, “We’ve Produced Millions Of Lonely, Addicted Males!”</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Dr. Alo kenoia is a psychiatrist, Harvard Medical School instructor, and former monk who struggled with video game addiction in his youth and now helps others with mental health and addiction.
 
@@ -6741,47 +2605,12 @@ Personal anecdotes: - Dr. K failed out of college and struggled with video game 
 
 Mindset and strategies: - Dr. K doesn’t set big long-term goals, instead focusing on doing his very best each day. Chasing huge goals can actually hinder motivation. - He believes you can’t cure someone else’s addiction for them. They have to want to stop for themselves. Approach them with understanding rather than judgment.
 
-</div>
+<p class="stats"><span>Input tokens: 24261</span> <span>Output tokens: 436</span> <span>Processing time: 38.1 seconds</span> <span>Podcast Word count: 19217</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24261
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 436
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.07519316673279 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19217
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 120/126: This Statistically Is The Best Age To Get Married So You Don’t Get A Divorce!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>This Statistically Is The Best Age To Get Married So You Don’t Get A Divorce!</summary>
 
 Here is my summary of the key points from the interview: Guest bio: Lor goly is a renowned psychotherapist, bestselling author, and couples counselor who’s helped thousands of people find or save their relationships.
 
@@ -6791,91 +2620,21 @@ Key lessons and advice: - Focus on the character qualities that really matter fo
 
 Personal anecdote: - The therapist shared that she went to therapy herself after going through a painful breakup. The heartbreak was a wakeup call that made her realize she wasn’t living her life how she really wanted. Therapy helped her learn about herself, heal and move forward.
 
-</div>
+<p class="stats"><span>Input tokens: 27036</span> <span>Output tokens: 534</span> <span>Processing time: 47.7 seconds</span> <span>Podcast Word count: 21750</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27036
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 534
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 47.71324968338013 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21750
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 121/126: The Calories Expert: Health Experts Are Wrong About Calories & Diet Coke! Layne Norton.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Calories Expert: Health Experts Are Wrong About Calories &amp; Diet Coke! Layne Norton</summary>
 
 Here is my summary of the transcript: 1. Bio: Lane Norton is a scientist, record-setting bodybuilder and one of the most respected voices in the health and nutrition space who debunks different fitness and nutrition myths. 2. Book recommendations: None provided. 3. Main topics discussed: - The science around calories, weight loss, and body composition - Misconceptions about dieting, including the keto diet and intermittent fasting - The psychology and mindset needed for successful weight loss - The benefits of resistance training - Personal stories from Lane’s life, including being bullied as a kid and his powerlifting career 4. Key lessons and insights: - Consistency is the most important factor for successful weight loss. The best diet is the one you can stick to long-term. - Exercise helps with weight loss mainly by improving appetite regulation and the retention of lean mass, not just from burning calories. - Having a strong reason why you want to lose weight and focusing on small, achievable goals is critical for staying motivated. - Resistance training has major health benefits including decreased risk of cancer, heart disease, sarcopenia, and osteoporosis. You can build muscle at any age. 5. Personal anecdotes: - Lane was bullied a lot as a skinny kid growing up. He started lifting weights at age 15 to gain confidence. - Lane won the Teen Division in his first bodybuilding show. He later went on to win the Master World Championship in powerlifting in 2022 after overcoming several injuries. - Lane was diagnosed with PTSD from the sustained emotional bullying he experienced as a child. This trauma still impacts him today in his personal relationships. 6. Mindset and success strategies: - Detach your feelings from the process of achieving your goals. Don’t rely on motivation alone; develop discipline to do what needs to be done even when you don’t feel like it. - Build confidence through repetition and making incremental progress over time. Set goals you can consistently achieve. - Failure is a normal part of the journey. Learn from your mistakes and stay on the path even when things get hard. Inaction is worse than failure.
 
-</div>
+<p class="stats"><span>Input tokens: 34645</span> <span>Output tokens: 488</span> <span>Processing time: 48.5 seconds</span> <span>Podcast Word count: 27045</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 34645
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 488
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 48.498281955718994 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 27045
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 122/126: The Manipulation Expert: You’re Being Manipulated! Use Jealousy To Manipulate People! Robert Greene.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Manipulation Expert: You’re Being Manipulated! Use Jealousy To Manipulate People! Robert Greene</summary>
 
 Here is my attempt at summarizing the key information from the transcript:
 
@@ -6889,47 +2648,12 @@ Personal Anecdotes: - Greene shares how The 48 Laws of Power led to him becoming
 
 Mindset and Success Strategies: - Resist taking things at face value and seek the reality behind appearances - Develop self-awareness and confront your own flaws and weaknesses - Lean into pain and frustration as catalysts for change - Let go of resistance, be vulnerable, and allow yourself to fall in love fully - Acknowledge death and use it to motivate you and add urgency to life
 
-</div>
+<p class="stats"><span>Input tokens: 27219</span> <span>Output tokens: 462</span> <span>Processing time: 39.0 seconds</span> <span>Podcast Word count: 21441</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 27219
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 462
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.971571922302246 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21441
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 123/126: The Childhood Trauma Doctor: Childhood Trauma Causes Parkinson’s! Don’t Ruin Your Kids! Paul Conti.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Childhood Trauma Doctor: Childhood Trauma Causes Parkinson’s! Don’t Ruin Your Kids! Paul Conti</summary>
 
 Here is a summary of the key information from the transcript: Bio: Dr. Paul Conti is a psychiatrist and expert in treating trauma who has been in clinical practice for over two decades.
 
@@ -6941,47 +2665,12 @@ Personal anecdotes: - Dr. Conti’s youngest brother died by suicide at age 20, 
 
 Mindset and strategies: - Dr. Conti believes in the power of knowledge and information to help people understand themselves and see that change is possible. - He tries to help patients build a narrative of their life and traumas to understand how it has affected them. - When patients say they cannot change, he gives them examples and evidence of how change is possible with trauma treatment.
 
-</div>
+<p class="stats"><span>Input tokens: 25917</span> <span>Output tokens: 500</span> <span>Processing time: 45.9 seconds</span> <span>Podcast Word count: 20554</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 25917
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 500
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 45.94595408439636 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 20554
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 124/126: From My Garden Shed To \$100m Business Empire! “That Letter Was The End Of Represent” - George Heaton.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>From My Garden Shed To $100m Business Empire! “That Letter Was The End Of Represent” - George Heaton</summary>
 
 Here is my summary of the main points from the interview: Bio: George Heeton is the founder of global fashion brand Represent, worn by celebrities like The Weeknd, Post Malone, and Justin Bieber. Represent is one of the most popular luxury streetwear brands in the world, doing about \$100 million in annual revenue.
 
@@ -6993,47 +2682,12 @@ Personal anecdotes: - George’s parents, especially his father, had a big influ
 
 Mindset and success strategies: - George is very disciplined and driven to prove people wrong and exceed expectations - He has an “innate desire to be the best” in everything Represent does - He’s not motivated by money itself, but by the challenge of building Represent into the best brand possible - George believes you need to go “all-in” on your business and that it needs to be more than just a job or side project to be highly successful
 
-</div>
+<p class="stats"><span>Input tokens: 26268</span> <span>Output tokens: 577</span> <span>Processing time: 50.3 seconds</span> <span>Podcast Word count: 21018</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 26268
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 577
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 50.269903898239136 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 21018
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 125/126: The Gottman Doctors: Women Tend to Be More Unhappily Married & Non-Cuddlers Have an Awful Sex Life!.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Gottman Doctors: Women Tend to Be More Unhappily Married &amp; Non-Cuddlers Have an Awful Sex Life!</summary>
 
 Here is my attempt at summarizing the key points from the interview:
 
@@ -7049,47 +2703,12 @@ Personal anecdotes: - Julie shared how her mother was critical and contemptuous 
 
 Mindsets and strategies: - John keeps a notebook during difficult conversations to take notes and stay calm - They have an annual honeymoon to reflect on the year and relationship - Expressing appreciation, gratitude and affection is key to their relationship
 
-</div>
+<p class="stats"><span>Input tokens: 24763</span> <span>Output tokens: 455</span> <span>Processing time: 38.9 seconds</span> <span>Podcast Word count: 19542</span></p>
 
-<div class="cell-output cell-output-markdown">
+</details>
 
-Input tokens: 24763
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 455
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 38.893003940582275 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 19542
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-**Processed 126/126: The Better-Sex Doctor: The Link Between Masturbating & Prostate Cancer! Dr Rena Malik.txt**
-
-</div>
-
-<div class="cell-output cell-output-display">
-
-```text
-'****************************************************************************************************'
-```
-
-</div>
-
-<div class="cell-output cell-output-markdown">
+<details class="episode">
+<summary>The Better-Sex Doctor: The Link Between Masturbating &amp; Prostate Cancer! Dr Rena Malik</summary>
 
 Here is a summary of the key information from the transcript: Guest bio: Dr. Reena Malik is a board certified urologist and expert on sexual health who educates the public on the facts and myths of sex.
 
@@ -7099,31 +2718,9 @@ Key lessons and advice shared: - Focus on quality over quantity when it comes to
 
 Personal anecdotes: - Dr. Malik mentors young medical students and always advises young women that choosing the right life partner is the most important decision they’ll make for their personal and professional success
 
-</div>
+<p class="stats"><span>Input tokens: 29603</span> <span>Output tokens: 318</span> <span>Processing time: 33.3 seconds</span> <span>Podcast Word count: 22895</span></p>
 
-<div class="cell-output cell-output-markdown">
-
-Input tokens: 29603
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Output tokens: 318
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Processing time: 33.2652542591095 seconds
-
-</div>
-
-<div class="cell-output cell-output-markdown">
-
-Podcast Word count: 22895
-
-</div>
+</details>
 
 ```python
 import pandas as pd

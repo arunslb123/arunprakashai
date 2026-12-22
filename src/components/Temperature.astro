@@ -9,7 +9,7 @@ const TOP = 0.65;
 ---
 <section class="demo" aria-labelledby="demo-title" data-odds={JSON.stringify(ODDS)} data-top={TOP}>
   <h2 id="demo-title">Why does the same prompt get different answers?</h2>
-  <p class="sentence">I would like a cup of <span class="blank marked" aria-live="polite">coffee</span></p>
+  <p class="sentence">I would like a cup of <span class="blank marked">coffee</span></p>
   <div class="chart" aria-hidden="true">
     {WORDS.map((word, i) => (
       <div class:list={['col', i === 0 && 'on']} data-word={word}>
@@ -24,6 +24,7 @@ const TOP = 0.65;
     <button type="button">Pick the next word</button>
   </div>
   <p class="says">At 1.0, the model picks “coffee” about 19 times in 100.</p>
+  <p class="picks" aria-live="polite">Press the button a few times to see how often the answer changes.</p>
   <p class="source">Example words, with the odds from <a href="/posts/understanding-openai-chatcompletion-model-parameters/llm_temperature.html">Understanding OpenAI ChatCompletion Model Parameters</a></p>
 </section>
 
@@ -34,7 +35,8 @@ const TOP = 0.65;
     const words = cols.map(col => col.dataset.word!);
     const slider = demo.querySelector('input')!, shown = demo.querySelector('output')!;
     const blank = demo.querySelector<HTMLElement>('.blank')!, says = demo.querySelector<HTMLElement>('.says')!;
-    let now = odds;
+    const picks = demo.querySelector<HTMLElement>('.picks')!, invite = picks.textContent!;
+    let now = odds, picked: string[] = [];
 
     const draw = () => {
       const t = +slider.value, raw = odds.map(p => p ** (1 / t)), sum = raw.reduce((a, b) => a + b);
@@ -51,10 +53,13 @@ const TOP = 0.65;
       cols.forEach((col, i) => col.classList.toggle('on', i === index));
       blank.textContent = words[index];
     };
-    slider.addEventListener('input', draw);
+    slider.addEventListener('input', () => { picked = []; picks.textContent = invite; draw(); });
     demo.querySelector('button')!.addEventListener('click', () => {
       let left = Math.random();
-      choose(Math.max(0, now.findIndex(p => (left -= p) <= 0)));
+      const index = Math.max(0, now.findIndex(p => (left -= p) <= 0));
+      choose(index);
+      picked = [...picked, words[index]].slice(-8);
+      picks.textContent = `Your picks: ${picked.join(', ')}`;
     });
     draw();
   }
@@ -86,7 +91,8 @@ const TOP = 0.65;
   button { background: var(--ink); color: #fff; border: 0; padding: 0.6rem 1.1rem; font-weight: 600; }
   button:hover { background: #263678; }
   .says { margin-top: 0.75rem; font-weight: 600; }
+  .picks { margin-top: 0.15rem; min-height: 1.6em; }
   .source { margin-top: 0.15rem; font-size: 0.9375rem; }
-  @media (max-width: 34rem) { .controls { grid-template-columns: auto 1fr; } button { grid-column: 1 / -1; } }
+  @media (max-width: 34rem) { .controls { grid-template-columns: auto 1fr; } button { grid-column: 1 / -1; } .picks { min-height: 3.2em; } }
   @media (prefers-reduced-motion: no-preference) { .fill { transition: height 0.25s ease-out; } }
 </style>

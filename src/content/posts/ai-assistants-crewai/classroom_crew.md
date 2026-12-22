@@ -7,7 +7,7 @@ cover:
   motif: crew
   idea: "Each agent has one job"
 tags: ["llm","openai","agents"]
-note: "The code uses an early version of CrewAI and GPT-4 Turbo preview, which OpenAI shut down on 26 March 2026. It needs changes to run today."
+note: "The code uses an early version of CrewAI and gpt-4-turbo-preview, a model that OpenAI shut down on 26 March 2026. It needs changes to run today."
 ---
 
 I’ve developed several AI Assistants using OpenAI’s API. In one project, I created an assistant that sifts through my social media and a few other websites, capturing screenshots, analyzing content, and preparing personalized news. Every morning, it sends me a voice message and a report on Telegram. In another project, I built a personalized travel planner. This assistant, upon receiving a city I plan to visit, checks its weather, creates a color-coded map, devises a personalized itinerary with an optimized travel path, and compiles a travel guide complete with cultural insights.
@@ -79,7 +79,6 @@ from langchain_openai.chat_models import ChatOpenAI
 ```
 
 ```python
-
 model = ChatOpenAI(model_name="gpt-4-turbo-preview")
 ```
 
@@ -88,7 +87,6 @@ topic = "Deep Learning"
 ```
 
 ```python
-
 # Create a classroom with a teacher and 5 students
 teacher = Agent(
     role=f'{topic} Teacher',

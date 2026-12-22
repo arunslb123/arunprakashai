@@ -5,7 +5,7 @@ date: 2024-07-10
 topic: tools
 cover:
   motif: candles
-  idea: "Claude reads the chart and the news"
+  idea: "Claude reads the price chart"
 tags: ["claude3.5","genai","finance","sonnet"]
 note: "The code uses Claude 3.5 Sonnet, which Anthropic retired on 28 October 2025. It needs a current model and small changes to run today."
 ---
@@ -21,13 +21,13 @@ We’re building a smart stock market analyzer that combines the analytical prow
 
 Let’s dive into the code and see how we can create this intelligent stock analysis assistant using Python, the Anthropic API, and some handy financial libraries.
 
-![](./cell-2-1-image-2.png)
+![Messages API parameters: model, messages and max_tokens are required and nine others are optional](./cell-2-1-image-2.png)
 
-![](./cell-3-1-image-2.png)
+![Messages API with images: the image block, the supported types and key limits](./cell-3-1-image-2.png)
 
-![](./cell-4-1-image.png)
+![Messages API with tools: a tool definition, a tool use block and key points](./cell-4-1-image.png)
 
-![](./cell-5-1-image.png)
+![Hand-drawn diagram: a user asks whether to invest in Microsoft, and Claude 3.5 uses live news and stock price history to answer](./cell-5-1-image.png)
 
 ```python
 # !pip install yfinance
@@ -195,6 +195,7 @@ tools = [
         }
     }
 ]
+
 
 def process_tool_call(tool_name, tool_input):
     """Processes tool calls and returns the result."""
@@ -399,7 +400,7 @@ following the steps you've outlined. Let's begin by gathering the necessary data
 
 <div class="cell-output cell-output-display">
 
-![](./cell-10-output-4.png)
+![Line chart of Amazon’s closing share price over 61 days, ending near its highest point](./cell-10-output-4.png)
 
 </div>
 
@@ -517,7 +518,7 @@ I understand. I’ll provide an analysis based on the information given without 
 
 Based on the graph and the information provided:
 
-1.  Technical Analysis:
+a) Technical Analysis:
 
 The graph shows Amazon’s (AMZN) stock price over the last 61 days. Key observations include:
 
@@ -528,49 +529,31 @@ The graph shows Amazon’s (AMZN) stock price over the last 61 days. Key observa
 5.  Support levels: The stock seems to have found support around the \$175-\$180 range.
 6.  Resistance levels: The stock has recently broken through previous resistance levels, reaching new highs above \$195.
 
-<!-- -->
-
-2.  Fundamental Analysis:
-
-<!-- -->
+b) Fundamental Analysis:
 
 1.  Amazon’s price-to-sales ratio is reported as 3.5, which is lower compared to Apple’s 9.3, suggesting potential undervaluation.
 2.  The company is making major investments in AI, which could be a significant growth driver.
 3.  Amazon reported high sales growth and massive profit growth in its first-quarter report.
 
-<!-- -->
-
-3.  News Impact:
-
-<!-- -->
+c) News Impact:
 
 1.  Jeff Bezos, Amazon’s founder, has been selling significant amounts of stock (25 million shares worth \$5 billion), which could impact investor sentiment.
 2.  Amazon Prime Day is mentioned as a significant event for the company, potentially impacting sales and stock performance.
 3.  There’s positive sentiment around Amazon’s stock, with some analysts considering it a better buy compared to other tech giants like Apple.
 
-<!-- -->
-
-4.  Risk Assessment:
-
-<!-- -->
+d) Risk Assessment:
 
 1.  The recent sharp increase in stock price might lead to a short-term correction.
 2.  Large-scale stock selling by the founder could potentially create downward pressure on the stock price.
 3.  The company’s heavy investment in AI, while potentially beneficial, also carries risks associated with new technology adoption.
 
-<!-- -->
-
-5.  Future Outlook:
-
-<!-- -->
+e) Future Outlook:
 
 1.  Wall Street expectations for Amazon’s stock are generally optimistic, especially in the short term.
 2.  The company’s investments in AI and other growth drivers in its regular businesses are seen as positive factors for future growth.
 3.  Amazon’s diverse business model (e-commerce, cloud computing, advertising) provides multiple avenues for potential growth.
 
-<!-- -->
-
-6.  Short-term Price Prediction:
+f) Short-term Price Prediction:
 
 Given the recent strong performance and positive sentiment, but also considering the potential for a short-term correction after the sharp rise, a conservative estimate for the next 3 trading days might be:
 

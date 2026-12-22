@@ -169,7 +169,7 @@ display_images_side_by_side(image_paths)
 
 <div class="cell-output cell-output-display">
 
-![](./front_view.webp)![](./side_view.webp)
+![Front of a two-storey modern house with a pool](./front_view.webp)![Side of a modern house at dusk, with a pool and a fire pit](./side_view.webp)
 
 </div>
 
@@ -232,6 +232,8 @@ This property is a modern, two-story residential home located in a quiet, suburb
  Built in 2015, it features 4 bedrooms, 2 bathrooms, and an open-plan living area.
  The 180 sq. m. house sits on a 600 sq. m. lot with a landscaped garden, a patio, and a single-car garage.
 """
+
+
 
 image_paths = [
     "front_view.webp","side_view.webp"
@@ -357,6 +359,7 @@ import io
 load_dotenv()
 anthropic.api_key = os.getenv("ANTHROPIC_API_KEY")
 
+
 def summarize_text(text):
     import anthropic
 
@@ -372,6 +375,7 @@ def summarize_text(text):
     )
     # Assuming the response structure contains a 'text' field with the summary
     return response
+
 
 def appraise_property(description, image_paths):
     # Read and encode the images
@@ -415,6 +419,7 @@ def appraise_property(description, image_paths):
     )
     return response.content[0].text
 
+
 def create_event_newsletter(event, properties):
     # Construct the prompt with event and property details
     prompt = f"Create a newsletter for the {event} event, featuring the following properties:\n\n"
@@ -432,6 +437,7 @@ def create_event_newsletter(event, properties):
         messages=[{"role": "user", "content": prompt}],
     )
     return response.content[0].text
+
 
 def main():
     st.set_page_config(layout="wide")
@@ -496,6 +502,7 @@ The house sits on a lot with a garden, a deck, and a garage."""
         if st.button("Generate Newsletter"):
             newsletter = create_event_newsletter(event, properties)
             st.markdown(newsletter)
+
 
 if __name__ == "__main__":
     main()

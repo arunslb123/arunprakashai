@@ -7,7 +7,7 @@ cover:
   motif: split
   idea: "Who keeps the memory?"
 tags: ["llm","openai","openai_assistants_api","chat_completions","handson"]
-note: "This post compares Chat Completions with OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it."
+note: "This post compares Chat Completions with OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
 ```python

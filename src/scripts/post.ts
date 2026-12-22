@@ -1,63 +1,75 @@
 // Small helpers for a post. The page reads fine without any of them.
 
-for (const block of document.querySelectorAll<HTMLElement>('.prose > .astro-code')) {
-  const box = document.createElement('div'), button = document.createElement('button');
-  box.className = 'code';
+const COPY = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 5.5h8v8h-8z"/><path d="M10.5 5.5v-3h-8v8h3"/></svg>';
+
+/** A button under long code or output that shows the rest of it, or folds it again. */
+function foldable(box: HTMLElement, body: HTMLElement, more: string, less: string) {
+  const button = document.createElement('button');
+  button.className = 'fold';
+  button.type = 'button';
+  const set = (open: boolean) => {
+    box.classList.toggle('open', open);
+    button.textContent = open ? less : more;
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.addEventListener('click', () => {
+    const open = !box.classList.contains('open');
+    body.scrollTop = 0;
+    set(open);
+    if (!open && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
+  });
+  // "Find in page" and the keyboard can move folded text, so open it when that happens.
+  body.addEventListener('scroll', () => { if (body.scrollTop > 0) set(true); });
+  box.classList.add('folds');
+  set(false);
+  box.append(button);
+}
+
+for (const box of document.querySelectorAll<HTMLElement>('.code')) {
+  const pre = box.querySelector<HTMLElement>('pre')!, button = document.createElement('button');
   button.className = 'copy';
   button.type = 'button';
-  button.textContent = 'Copy';
+  const label = (text: string) => { button.innerHTML = COPY; button.append(text); };
+  label('Copy');
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(block.innerText);
-      button.textContent = 'Copied';
+      await navigator.clipboard.writeText(pre.textContent!);
+      label('Copied');
     } catch {
-      button.textContent = 'Press Ctrl or Cmd + C';
-      getSelection()?.selectAllChildren(block);
+      label('Press Ctrl or Cmd + C');
+      getSelection()?.selectAllChildren(pre);
     }
-    setTimeout(() => (button.textContent = 'Copy'), 2000);
+    setTimeout(() => label('Copy'), 2000);
   });
-  block.replaceWith(box);
-  box.append(block, button);
+  box.querySelector('.code-bar')!.append(button);
+  if (box.classList.contains('long')) foldable(box, pre, `Show all ${box.dataset.lines} lines`, 'Show fewer lines');
 }
 
 for (const output of document.querySelectorAll<HTMLElement>('.output')) {
   const body = output.querySelector<HTMLElement>('.output-body')!;
-  if (body.scrollHeight <= body.clientHeight + 40) {
-    output.classList.add('open');
-    continue;
-  }
-  body.tabIndex = 0;
-  const button = document.createElement('button');
-  button.className = 'more-output';
-  button.type = 'button';
-  const label = () => {
-    const open = output.classList.contains('open');
-    button.textContent = open ? 'Show less output' : 'Show all output';
-    button.setAttribute('aria-expanded', String(open));
-  };
-  button.addEventListener('click', () => {
-    const closing = output.classList.contains('open');
-    output.classList.toggle('open');
-    label();
-    if (closing) output.scrollIntoView({ block: 'nearest' });
-  });
-  label();
-  output.append(button);
+  // Folding is only worth a button when it hides a fair amount.
+  if (body.scrollHeight <= body.clientHeight + 160) output.classList.add('open');
+  else foldable(output, body, 'Show all output', 'Show less output');
 }
 
 const contents = document.querySelector<HTMLElement>('.contents');
 if (contents) {
-  if (matchMedia('(max-width: 60rem)').matches) contents.querySelector('details')!.open = false;
+  // On a wide screen the list is always open; on a small one it starts closed.
+  const small = matchMedia('(max-width: 60rem)'), fit = () => { contents.querySelector('details')!.open = !small.matches; };
+  fit();
+  small.addEventListener('change', fit);
   const links = [...contents.querySelectorAll<HTMLAnchorElement>('a')];
   const places = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
   let current: HTMLAnchorElement | undefined, waiting = false;
   const mark = () => {
     waiting = false;
     const passed = places.filter(place => place.getBoundingClientRect().top < innerHeight * 0.25).length;
-    const next = links[Math.max(0, passed - 1)];
+    const next = passed ? links[passed - 1] : undefined; // nothing is marked before the first section
     if (next === current) return;
     current?.removeAttribute('aria-current');
-    (current = next).setAttribute('aria-current', 'true');
+    current = next;
+    if (!next) return;
+    next.setAttribute('aria-current', 'true');
     const top = next.offsetTop - contents.clientHeight / 2;
     if (contents.scrollHeight > contents.clientHeight) contents.scrollTo({ top });
   };

@@ -7,10 +7,10 @@ cover:
   motif: hub
   idea: "Many feeds, one morning briefing"
 tags: ["llm","openai","function_calling","openai_assistants_api","handson"]
-note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it."
+note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
-![Voyage Vista](./0_0.webp)
+![Illustration of a robot reading the news on several screens](./0_0.webp)
 
 ```python
 # !pip install selenium
@@ -36,7 +36,7 @@ In this blog post, I go through the different components and technologies I used
 - **EditThisCookie**: This browser extension is used to extract cookies from the browser, enabling the tool to log into your social media accounts.
 - **OpenAI Assistants API**: This API is used to create a personalized chatbot, enhancing the tool’s ability to interact with users and provide customized content.
 
-![](./cell-6-1-image.png)
+![Mind map of the Morning BrewMate project: Selenium, a Telegram bot, language models and turning screenshots into text](./cell-6-1-image.png)
 
 ## Download Screenshots
 
@@ -76,6 +76,8 @@ def setup_headless_driver():
     chrome_options.add_argument("--disable-dev-shm-usage")  # Overcome limited resource problems
     chrome_options.add_argument("--window-size=1920,1080")  # Specify the window size
     chrome_options.add_argument("--disable-notifications") # Disable notifications
+
+
 
     return webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
 
@@ -155,6 +157,7 @@ def get_content():
 
     driver.quit()
 
+
 get_content()
 ```
 
@@ -198,7 +201,7 @@ twitter_files
 
 </div>
 
-![](./openai_screenshot_2.png)
+![Screenshot of topics on the OpenAI developer forum](./openai_screenshot_2.png)
 
 ```python
 from PIL import Image
@@ -239,7 +242,6 @@ twitter_files
 </div>
 
 ```python
-
 def extract_text_from_images(file_paths, folder='screenshots'):
     """
     Extracts text from a list of image file paths using OCR.
@@ -272,6 +274,7 @@ def combine_texts_from_sources(*args):
         all_texts.extend(texts)
     return '\n'.join(all_texts)
 
+
 # Extract and combine texts
 combined_text = combine_texts_from_sources(twitter_files, reddit_files, openai_files, github_files, hackernews_files)
 ```
@@ -290,6 +293,8 @@ combined_text[:1000]
 
 ```python
 prompt = """
+
+
 
 Task: As an adept assistant, your objective is to craft a news article focused on OpenAI, Large Language Models, Generative AI, drawing from textual content sourced via OCR from Twitter, Reddit, and the OpenAI community forums.
 
@@ -314,6 +319,7 @@ Guidelines:
 Objective: Transform social media discourse into a structured, polished, and informative news piece that reflects journalistic standards and provides a comprehensive overview of OpenAI's impact and initiatives as perceived through social media lenses.
 
 Do not miss any important details, as information can be at the end of the article too. Aim for 1500-2000 words
+
 
 """
 ```
@@ -351,7 +357,6 @@ client = OpenAI()
 ```
 
 ```python
-
 response = client.chat.completions.create(
   model="gpt-4-1106-preview",
   messages=[
@@ -526,6 +531,7 @@ async def send_file(bot_token, chat_id, file_path, method):
             except Exception as exc:
                 raise Exception("Failed to send the file") from exc
 
+
 def send_telegram_audio(audio_file_path):
     """
     Sends an audio file to a Telegram chat.
@@ -545,7 +551,6 @@ def send_telegram_document(word_file_path):
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
     chat_id = os.getenv("TELEGRAM_CHAT_ID")
     asyncio.run(send_file(bot_token, chat_id, word_file_path, 'sendDocument'))
-
 ```
 
 First, we’re using the `asyncio` library, which allows us to write asynchronous functions. This is important because it lets our bot perform tasks like sending files without blocking other operations; the bot can keep running and responding to other users or commands while it handles file transfers.
@@ -566,7 +571,7 @@ This code is a simple yet powerful example of how bots can automate the process 
 
 Thanks Meri Nova for the idea on extracting url for the news. This is a very useful feature for the news curation.
 
-![](./twitter_search.png)
+![Screenshot of a post on X about the news agent, with replies](./twitter_search.png)
 
 Extracting URLs from screenshots, especially when they are not fully visible on social media feeds, can be quite challenging. A potential solution to this problem is to leverage DuckDuckGo’s News API to search for the content and extract the URL. In this blog post, I will guide you through creating a simple function that accepts a search query and returns the top URL from the search results.
 
@@ -612,6 +617,7 @@ def get_ddg_news_urls(keywords):
         ddgs_news = list(ddgs_news_gen)
 
     return [news_result['url'] for news_result in ddgs_news]
+
 
 keywords = 'chatgpt military ban'
 news_urls = get_ddg_news_urls(keywords)
@@ -790,7 +796,6 @@ Assistant(id='asst_3DC1J7HuUMQmf4sj5PL9a2pz', created_at=1705168872, description
 </div>
 
 ```python
-
 def run_assistant(assistant_id, thread_id):
     run = client.beta.threads.runs.create(
         thread_id=thread_id,
@@ -1191,7 +1196,7 @@ write_file_to_temp_dir(file_id, news_file)
 
 ## Display the news document
 
-![](./s1.PNG) ![](./s2.PNG) ![](./s3.PNG)
+![First page of the generated news briefing](./s1.PNG) ![Second page of the generated news briefing](./s2.PNG) ![Third page of the generated news briefing](./s3.PNG)
 
 ## Message 3: Send Telegram Message
 
@@ -1252,7 +1257,11 @@ messages = run_assistant(news_assistant.id, thread.id)
 
 </div>
 
-![](./telegram.PNG)
+<div class="narrow">
+
+![Telegram chat with the audio file and Word document sent by the bot](./telegram.PNG)
+
+</div>
 
 Yes, I have received it successfully. Yayy!
 

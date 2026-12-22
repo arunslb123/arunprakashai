@@ -7,7 +7,7 @@ cover:
   motif: lanes
   idea: "Several calls in one turn"
 tags: ["llm","openai","function_calling"]
-note: "The code uses GPT-4 Turbo preview, which OpenAI shut down on 23 October 2026. It needs a current model to run today."
+note: "The code uses gpt-4-1106-preview, which OpenAI shut down on 23 October 2026. It needs a current model to run today."
 ---
 
 This blog post introduces “MoodCast,” a project that leverages OpenAI’s function calling feature to create real-time, weather-based music playlists. By integrating the OpenWeather and Spotify APIs, MoodCast demonstrates the power and flexibility of OpenAI’s function calling in a practical, engaging application.
@@ -18,7 +18,7 @@ In the context of MoodCast, this feature is used to interact with the OpenWeathe
 
 This blog post will focus on how to use function calling for OpenAI’s chat completion endpoints. It will provide a detailed guide on how to leverage this feature for your applications, with MoodCast serving as a real-world example. Whether you’re a seasoned developer or a beginner in the field of AI, this post aims to provide valuable insights into the potential of OpenAI’s function calling feature.
 
-![Logo](./music.png)
+![Illustration of headphones, musical notes, the sun and clouds](./music.png)
 
 ```python
 import json
@@ -78,7 +78,6 @@ You can signup here to get your api key https://openweathermap.org/api
 I have stored all the api key infomration in a .env file. You can create your own .env file and store your api key there.
 
 ```bash
-
 # .env file
 
 OPENWEATHER_API_KEY=your_api_key
@@ -203,7 +202,7 @@ print(song_details_json["album"])
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b2737bbef42d34fd25b14b2a54ea)
+<img src="https://i.scdn.co/image/ab67616d0000b2737bbef42d34fd25b14b2a54ea" alt="Album cover" width="100" height="100">
 
 </div>
 
@@ -736,7 +735,7 @@ for song in song_details_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b2735234d8419de0ffdccc8c27a7)
+<img src="https://i.scdn.co/image/ab67616d0000b2735234d8419de0ffdccc8c27a7" alt="Album cover: Chekka Chivantha Vaanam (Original Motion Picture Soundtrack)" width="200" height="200">
 
 </div>
 
@@ -778,7 +777,7 @@ for song in song_details_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b273d3d692e38621d741606588e7)
+<img src="https://i.scdn.co/image/ab67616d0000b273d3d692e38621d741606588e7" alt="Album cover: Kadal (Original Motion Picture Soundtrack)" width="200" height="200">
 
 </div>
 
@@ -820,7 +819,7 @@ for song in song_details_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b2738b895bdb8ccefee6ab65114b)
+<img src="https://i.scdn.co/image/ab67616d0000b2738b895bdb8ccefee6ab65114b" alt="Album cover: Bombay (Original Motion Picture Soundtrack)" width="200" height="200">
 
 </div>
 
@@ -862,7 +861,7 @@ for song in song_details_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b273102f02fa7e7ded2bc5f65653)
+<img src="https://i.scdn.co/image/ab67616d0000b273102f02fa7e7ded2bc5f65653" alt="Album cover: Minnalae (Original Motion Picture Soundtrack)" width="200" height="200">
 
 </div>
 
@@ -904,7 +903,7 @@ for song in song_details_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b27397838a7eeb5f477cfc6707a5)
+<img src="https://i.scdn.co/image/ab67616d0000b27397838a7eeb5f477cfc6707a5" alt="Album cover: Vinnaithaandi Varuvaayaa (Original Motion Picture Soundtrack)" width="200" height="200">
 
 </div>
 
@@ -1006,7 +1005,7 @@ def generate_weather_music(city):
             return third_response
 ```
 
-![](./cell-57-1-image.png)
+![Sequence diagram of a user, system, tool, function and client passing weather and song requests between them](./cell-57-1-image.png)
 
 ```python
 result = generate_weather_music("Sydney")
@@ -1104,7 +1103,7 @@ for song in song_suggestions_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b27356c868c8c85e7e4e62bd9ec1)
+<img src="https://i.scdn.co/image/ab67616d0000b27356c868c8c85e7e4e62bd9ec1" alt="Album cover: Alone In Iz World" width="200" height="200">
 
 </div>
 
@@ -1146,7 +1145,7 @@ for song in song_suggestions_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b2738265a736a1eb838ad5a0b921)
+<img src="https://i.scdn.co/image/ab67616d0000b2738265a736a1eb838ad5a0b921" alt="Album cover: I Love You." width="200" height="200">
 
 </div>
 
@@ -1188,7 +1187,7 @@ for song in song_suggestions_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b2732118bf9b198b05a95ded6300)
+<img src="https://i.scdn.co/image/ab67616d0000b2732118bf9b198b05a95ded6300" alt="Album cover: 21" width="200" height="200">
 
 </div>
 
@@ -1230,7 +1229,7 @@ for song in song_suggestions_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b273d2cf6639f08099bdb14e388d)
+<img src="https://i.scdn.co/image/ab67616d0000b273d2cf6639f08099bdb14e388d" alt="Album cover: Cloudy Day" width="200" height="200">
 
 </div>
 
@@ -1272,7 +1271,7 @@ for song in song_suggestions_json["song_suggestions"]:
 
 <div class="cell-output cell-output-display">
 
-![](https://i.scdn.co/image/ab67616d0000b273ad08f4b38efbff0c0da0f252)
+<img src="https://i.scdn.co/image/ab67616d0000b273ad08f4b38efbff0c0da0f252" alt="Album cover: Hounds Of Love" width="200" height="200">
 
 </div>
 

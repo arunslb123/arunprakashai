@@ -7,7 +7,7 @@ cover:
   motif: bubbles
   idea: "Every call resends the chat"
 tags: ["llm","claude3","messages-api"]
-note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. Current Claude models also no longer accept the temperature, top_p and top_k settings shown here."
+note: "The code uses Claude 3 Opus and Claude 3 Sonnet, which Anthropic has retired. The newest Claude models also no longer accept the temperature, top_p and top_k settings shown here."
 ---
 
 The Claude 3 family represents Anthropic’s latest, most advanced AI models, offering state-of-the-art performance, versatility, and ease of use for open-ended conversation, idea collaboration, coding, and text processing.
@@ -29,7 +29,7 @@ The Claude 3 family represents Anthropic’s latest, most advanced AI models, of
 
 - Claude 3 models are designed to be easy to use and steer, providing developers with more control to achieve high-quality, predictable results. Model updates will be version-controlled to ensure existing workflows aren’t disrupted.
 
-### Installation
+## Installation
 
 ```python
 # !pip install anthropic --upgrade
@@ -119,7 +119,7 @@ Here are some of the top places to visit in Sydney, Australia:
 
 </div>
 
-![](./cell-10-1-image.png)
+![Model names: Claude 3 Opus is claude-3-opus-20240229, Claude 3 Sonnet is claude-3-sonnet-20240229 and Claude 3 Haiku is coming soon](./cell-10-1-image.png)
 
 ## Claude 3 Sonnet
 
@@ -175,21 +175,38 @@ Here are some of the top places to visit in Sydney, Australia:
 
 </div>
 
-![](./cell-14-1-image.png)
+![Comparison of Claude 3 Opus, Sonnet and Haiku: strengths, speed, context window and cost](./cell-14-1-image.png)
 
-![](./cell-15-1-image.png)
+![Chart of intelligence against cost: Haiku is lowest on both, Sonnet is in the middle and Opus is highest](./cell-15-1-image.png)
 
 https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf
 
 ## Messages API Parameters
 
-Create a Message - Send a list of input messages with text and/or image content in a specific format - The model will generate the next message in the conversation based on the input - The Messages API is suitable for single queries or multi-turn conversations without maintaining state
+Create a Message
 
-Required Body Parameters - `model`: A string specifying the AI model that will process your prompt - `messages`: An array of message objects representing the conversation history - `max_tokens`: An integer specifying the maximum number of tokens to generate in the response
+- Send a list of input messages with text and/or image content in a specific format
+- The model will generate the next message in the conversation based on the input
+- The Messages API is suitable for single queries or multi-turn conversations without maintaining state
 
-Message Format - Each input message must have a `role` (either `"user"` or `"assistant"`) and `content` - You can send a single `"user"` message or multiple alternating `"user"` and `"assistant"` messages - The first message must always have the `"user"` role - If the last message has the `"assistant"` role, the model will continue directly from the content in that message
+Required Body Parameters
 
-Content Format - Message `content` can be a simple string or an array of content blocks - Each content block must have a `type` (e.g., `"text"` or `"image"`) - Using a string for `content` is the same as using an array with one `"text"` content block
+- `model`: A string specifying the AI model that will process your prompt
+- `messages`: An array of message objects representing the conversation history
+- `max_tokens`: An integer specifying the maximum number of tokens to generate in the response
+
+Message Format
+
+- Each input message must have a `role` (either `"user"` or `"assistant"`) and `content`
+- You can send a single `"user"` message or multiple alternating `"user"` and `"assistant"` messages
+- The first message must always have the `"user"` role
+- If the last message has the `"assistant"` role, the model will continue directly from the content in that message
+
+Content Format
+
+- Message `content` can be a simple string or an array of content blocks
+- Each content block must have a `type` (e.g., `"text"` or `"image"`)
+- Using a string for `content` is the same as using an array with one `"text"` content block
 
 Examples Single `"user"` message:
 
