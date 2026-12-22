@@ -1,0 +1,16 @@
+---
+import { shortDate, slugOf, urlOf, type Post } from '../lib/posts';
+import { TOPICS } from '../lib/topics';
+
+interface Props { post: Post; level?: 'h2' | 'h3'; eager?: boolean; class?: string }
+const { post, level: Heading = 'h3', eager = false, class: className } = Astro.props;
+const { title, date, topic, cover, tags, description } = post.data;
+---
+<article class:list={['card', className]} data-topic={topic} data-text={[title, description, cover.idea, TOPICS[topic].name, ...tags].join(' ').toLowerCase()}>
+  <div class="card-cover">
+    <img src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <Heading><a href={urlOf(post)}>{title}</a></Heading>
+  <slot />
+  <p class="card-meta"><span>{TOPICS[topic].name}</span><time datetime={date.toISOString().slice(0, 10)}>{shortDate(date)}</time></p>
+</article>

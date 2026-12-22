@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Temperature from '../components/Temperature.astro';
+import { allPosts, slugOf } from '../lib/posts';
+import { TOPICS, TOPIC_KEYS } from '../lib/topics';
+
+const posts = await allPosts();
+const topics = TOPIC_KEYS.map(key => ({ key, ...TOPICS[key], count: posts.filter(post => post.data.topic === key).length })).filter(topic => topic.count);
+---
+<Base image={`/covers/${slugOf(posts[0])}.png`}>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Generative AI, explained until it clicks</h1>
+      <p>Hands-on posts about building with language models, by Arun Prakash. Every cover is a small diagram of the one idea to take away.</p>
+    </div>
+    <Temperature />
+  </div>
+
+  <div class="wrap browse">
+    <form class="find" role="search">
+      <div class="field">
+        <label for="search">Find a post</label>
+        <input id="search" type="search" autocomplete="off" />
+      </div>
+      <fieldset>
+        <legend>Topic</legend>
+        <label><input type="radio" name="topic" value="" checked /><span><b>All posts</b> <i>{posts.length}</i></span></label>
+        {topics.map(topic => (
+          <label><input type="radio" name="topic" value={topic.key} /><span><b>{topic.name}</b> <i>{topic.count}</i></span></label>
+        ))}
+      </fieldset>
+      <p class="status" role="status"></p>
+    </form>
+
+    <section class="posts" aria-label="Posts">
+      {posts.map((post, i) => (
+        <Card post={post} level="h2" eager={i < 4} class={i === 0 ? 'lead' : undefined}>
+          {i === 0 && <p class="summary">{post.data.description}</p>}
+        </Card>
+      ))}
+      <p class="none" hidden>No posts match. <button type="button">Show all posts</button></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.find')!;
+  const search = form.querySelector<HTMLInputElement>('#search')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.posts .card')];
+  const none = document.querySelector<HTMLElement>('.none')!, status = form.querySelector('.status')!;
+
+  const show = () => {
+    const topic = (form.elements.namedItem('topic') as RadioNodeList).value;
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const card of cards) {
+      const match = (!topic || card.dataset.topic === topic) && words.every(word => card.dataset.text!.includes(word));
+      card.hidden = !match;
+      if (match) count++;
+    }
+    const filtered = Boolean(topic || words.length);
+    document.querySelector('.posts')!.classList.toggle('filtered', filtered);
+    none.hidden = count > 0;
+    status.textContent = filtered ? `Showing ${count} of ${cards.length} posts` : '';
+    // The filter lives in the address, so it survives the Back button and can be shared.
+    const query = new URLSearchParams({ ...(topic && { topic }), ...(search.value.trim() && { q: search.value.trim() }) }).toString();
+    history.replaceState(null, '', query ? `?${query}` : location.pathname);
+  };
+
+  const start = new URLSearchParams(location.search);
+  search.value = start.get('q') ?? '';
+  const chosen = [...form.querySelectorAll<HTMLInputElement>('[name=topic]')].find(input => input.value === (start.get('topic') ?? ''));
+  if (chosen) chosen.checked = true;
+  form.addEventListener('input', show);
+  form.addEventListener('submit', event => event.preventDefault());
+  none.querySelector('button')!.addEventListener('click', () => { form.reset(); search.value = ''; show(); search.focus(); });
+  if (start.has('q') || start.has('topic')) show();
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap) calc(var(--gap) * 2); padding-block: clamp(1rem, 2.5vw, 2.25rem) clamp(3rem, 6vw, 5.5rem); }
+  .intro { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  h1 { font-size: clamp(2.75rem, 6.1vw, 5.75rem); line-height: 0.96; letter-spacing: -0.035em; }
+  .intro p { max-width: 30rem; font-size: 1.1875rem; line-height: 1.5; }
+
+  .browse { display: grid; grid-template-columns: minmax(12rem, 3fr) minmax(0, 11fr); gap: calc(var(--gap) * 2); align-items: start; }
+  .find { position: sticky; top: 1.5rem; }
+  .field label, legend { font: 600 1.1875rem/1.2 var(--display); padding: 0; }
+  #search { display: block; width: 100%; margin-top: 0.6rem; padding: 0.6rem 0.75rem; border: 2px solid var(--ink); border-radius: 0; background: #fff; }
+  fieldset { border: 0; margin: 1.75rem 0 0; padding: 0; min-width: 0; }
+  legend { margin-bottom: 0.45rem; }
+  fieldset label { display: block; position: relative; cursor: pointer; }
+  fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  fieldset span { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--rule); }
+  b { font-weight: 400; }
+  i { font-style: normal; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  fieldset label:hover b { text-decoration: underline; }
+  input:checked + span b { background: var(--mark); box-shadow: 0 0 0 0.2em var(--mark); font-weight: 600; }
+  input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .status { margin-top: 0.9rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3.4vw, 3rem) var(--gap); }
+  .posts :global(.card[hidden]) { display: none; }
+  .posts :global(.lead) { grid-column: span 2; grid-row: span 2; }
+  .posts :global(.lead h2) { font-size: clamp(1.75rem, 2.7vw, 2.5rem); }
+  .posts.filtered :global(.lead) { grid-area: auto; }
+  .posts.filtered :global(.lead h2) { font-size: 1.375rem; }
+  .posts.filtered .summary { display: none; }
+  .summary { margin-top: 0.6rem; max-width: 42rem; }
+  .none { grid-column: 1 / -1; font-size: 1.1875rem; }
+  .none button { background: none; border: 0; padding: 0; text-decoration: underline; }
+
+  @media (max-width: 68rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .intro { gap: 1.25rem; }
+    .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 52rem) {
+    .browse { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .find { position: static; }
+    fieldset { margin-top: 1.25rem; }
+    fieldset label { display: inline-block; margin: 0 1.1rem 0.35rem 0; }
+    fieldset span { gap: 0.4rem; border: 0; }
+  }
+  @media (max-width: 38rem) {
+    .posts { grid-template-columns: minmax(0, 1fr); }
+    .posts :global(.lead) { grid-area: auto; }
+  }
+</style>

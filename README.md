@@ -1,0 +1,53 @@
+# arunprakash.ai
+
+The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro](https://astro.build) and hosted on GitHub Pages.
+
+## Write a post
+
+1. Add a file at `src/content/posts/<folder>/<file>.md`. It is published at `/posts/<folder>/<file>.html`.
+2. Start it with these settings:
+
+   ```yaml
+   ---
+   title: "Prompt caching in five minutes"
+   description: "One or two sentences for the post header, search results and link previews."
+   date: 2026-12-22
+   topic: api
+   cover:
+     idea: "Pay once, reuse the prefix"
+   ---
+   ```
+
+3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`.
+4. Run `npm run dev` and open http://localhost:4321.
+5. Push to `main`. GitHub builds the site and publishes it.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| `topic` | `tools`, `api`, `models`, `podcasts` or `applied`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
+| `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
+| `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of `src/lib/motifs.ts`. |
+| `cover.ground` | Optional. `deep` or `light` background. |
+| `note` | Optional. A message above the post, for example when its code no longer runs. |
+| `tags` | Optional. Extra words for the homepage search. |
+| `draft` | Optional. `true` keeps the post out of the published site. It still shows in `npm run dev`. |
+
+Covers are drawn when the site is built. There are no image files to make.
+
+### Publish a Jupyter notebook
+
+Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
+
+**Check the outputs for API keys and private paths before you push. This repository is public.**
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm install` | Installs what the site needs. Requires Node 22.23.4 or later. |
+| `npm run dev` | Runs the site on your computer and updates as you edit. |
+| `npm run check` | Checks the code for errors. |
+| `npm run build` | Builds the site into `dist/`. |
+| `npm run preview` | Shows the built site. |

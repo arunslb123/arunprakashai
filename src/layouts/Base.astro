@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/familjen-grotesk/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+
+interface Props { title?: string; description?: string; image?: string; imageAlt?: string; published?: Date; noindex?: boolean }
+const { title, description = SITE.description, image, imageAlt, published, noindex } = Astro.props;
+const heading = title ? `${title} | ${SITE.name}` : SITE.name;
+const here = Astro.url.pathname.replace(/\/index(\.html)?$/, '/').replace(/^(\/about)$/, '$1.html');
+const canonical = new URL(here, Astro.site);
+const nav = [{ name: 'Posts', url: '/' }, { name: 'About', url: '/about.html' }];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/index.xml" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:creator" content="@arunprakashml" />
+    {import.meta.env.PROD && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analytics}`}></script>}
+    {import.meta.env.PROD && <script is:inline define:vars={{ id: SITE.analytics }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      // Only the real site is counted, not previews on your own computer.
+      if (location.hostname === 'arunprakash.ai') { gtag('js', new Date()); gtag('config', id); }
+    </script>}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="wrap site-header">
+      <a class="site-name" href="/">{SITE.name}</a>
+      <nav class="site-nav" aria-label="Main">
+        {nav.map(item => <a href={item.url} aria-current={here === item.url ? 'page' : undefined}>{item.name}</a>)}
+        {SITE.links.slice(0, 2).map(link => <a href={link.url}>{link.name}</a>)}
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Written by {SITE.author}</p>
+        <nav aria-label="Elsewhere">
+          {SITE.links.map(link => <a href={link.url}>{link.name}</a>)}
+          <a href="/index.xml">RSS feed</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
