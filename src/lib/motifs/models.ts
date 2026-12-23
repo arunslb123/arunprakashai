@@ -213,4 +213,13 @@ const nudge: Motif = ({ line, tint, rand }) => {
   return { art: art + poly([[x0 - 32, y], [1200 - x0 + 32, y]], line, 7), lead: [[x0 + hot * (w + gap) + w / 2, y - 34]], edge: y };
 };
 
-export const models = { nudge, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** A wall of everything read so far. Only the last few tiles, in the yellow part, are still held. */
+const window: Motif = ({ tint, rand }) => {
+  const rows = 7, cols = 19, held = 4, step = 56, size = 42, x0 = 600 - (cols * step - (step - size)) / 2, y0 = 68;
+  const wall = range(rows * cols - held).map(i => bar(x0 + (i % cols) * step, y0 + Math.floor(i / cols) * step, size, size, tint)).join('');
+  const fx = x0 + (cols - held) * step - 9, fy = y0 + (rows - 1) * step - 9, fw = held * step + 4, fh = size + 18;
+  const kept = range(held).map(i => box(fx + 9 + i * step, fy + 9, size, size, WHITE, INK, 3) + text(fx + 18 + i * step, fy + 19, 24, 2, INK, rand, 14)).join('');
+  return { art: wall + box(fx, fy, fw, fh, YELLOW) + kept, lead: [[fx + 2 * step + 2, fy + fh / 2]], edge: fy + fh };
+};
+
+export const models = { nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
