@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { CoverSpec } from './cover';
-import { OLD_BLOG } from './site';
 
 export type Post = CollectionEntry<'markdown'> | CollectionEntry<'notebooks'>;
 
@@ -24,8 +23,6 @@ export async function allPosts(): Promise<Post[]> {
 
 export const urlOf = (post: Post) => `/posts/${post.id}.html`;
 export const yearOf = (post: Post) => post.data.date.getUTCFullYear();
-/** Posts that first appeared on the old blog. */
-export const isOld = (post: Post) => post.data.date < OLD_BLOG.ended;
 /** The name of a post's cover files. */
 export const slugOf = (post: Post) => post.id.replace('/', '--');
 export const coverOf = (post: Post): CoverSpec => ({ slug: slugOf(post), topic: post.data.topic, ...post.data.cover });
@@ -37,5 +34,5 @@ export const shorten = (text: string, limit = 230) =>
 export const longDate = (date: Date) => date.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const dayAndMonth = (date: Date) => date.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 export const shortDate = (date: Date) => date.toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-/** A title like "Data Visualisation - Subplots" never starts a line with its dash. */
+/** A title like "Part 1 - Book Recommendations" never starts a line with its dash. */
 export const keepDash = (title: string) => title.replace(/ - /g, '\u00a0- ');

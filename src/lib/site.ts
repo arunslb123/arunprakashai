@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Explained Intuitively',
   author: 'Arun Prakash',
-  description: 'Hands-on posts about language models, machine learning, data and Python, since 2014',
+  description: 'Hands-on posts about how language models work and how to build with them',
   analytics: 'G-71NZ7KQLWE',
   links: [
     { name: 'GitHub', url: 'https://github.com/arunslb123' },
@@ -9,6 +9,3 @@ export const SITE = {
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/arunprakashtce/' },
   ],
 };
-
-/** Posts dated before `ended` came from this blog. Their pages say so, and the RSS feed leaves them out. */
-export const OLD_BLOG = { name: 'My Academic Journal', ended: new Date('2020-01-01') };

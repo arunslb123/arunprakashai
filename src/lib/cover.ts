@@ -22,7 +22,7 @@ export function cover({ slug, topic, idea, motif, ground, count }: CoverSpec): s
   const colours = TOPICS[topic], [folder, file] = slug.split('--'), rand = seeded(/^\d{4}$/.test(folder) ? file : folder);
   const deep = (ground ?? (rand() < 0.5 ? 'deep' : 'light')) === 'deep';
   const line = deep ? WHITE : INK;
-  const { art, lead, edge } = MOTIFS[motif ?? colours.motif]({ line, tint: colours.tint, strong: colours.deep, rand, count });
+  const { art, lead, edge } = MOTIFS[motif ?? colours.motif]({ line, tint: colours.tint, rand, count });
 
   const label = outline(idea), width = label.width + PAD * 2;
   if (width > W - EDGE * 2) throw new Error(`Cover caption is too long (${slug}): "${idea}". Shorten it to about 45 characters.`);
