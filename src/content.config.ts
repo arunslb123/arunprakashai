@@ -18,8 +18,8 @@ const schema = z.object({
     idea: words(),
     motif: z.enum(MOTIF_NAMES).optional(),
     ground: z.enum(['deep', 'light']).optional(),
-    /** How many tiles the `episodes` drawing shows (14 or more), or steps the `ladder` drawing. */
-    count: z.number().int().min(5).max(140).optional(),
+    /** How many tiles the `episodes` drawing shows. */
+    count: z.number().int().min(14).max(140).optional(),
   }),
   tags: z.array(z.string()).default([]),
   /** Shown above the post, for example when its code no longer runs. */

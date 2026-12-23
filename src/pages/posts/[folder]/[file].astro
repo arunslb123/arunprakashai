@@ -4,8 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Card from '../../../components/Card.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
-import { allPosts, isOld, keepDash, longDate, shorten, slugOf, type Post } from '../../../lib/posts';
-import { OLD_BLOG } from '../../../lib/site';
+import { allPosts, keepDash, longDate, shorten, slugOf, type Post } from '../../../lib/posts';
 import { TOPICS } from '../../../lib/topics';
 
 export const getStaticPaths = (async () => {
@@ -41,17 +40,12 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
         <nav class="contents" aria-label="On this page">
           <details open>
             <summary>On this page</summary>
-            <ol>{sections.map(({ depth, slug, text }) => <li class:list={{ sub: depth > 2 }}><a href={`#${slug}`}><span>{text.split(/(''|"")/).map(part => (/^(''|"")$/.test(part) ? <code>{part}</code> : part))}</span></a></li>)}</ol>
+            <ol>{sections.map(({ depth, slug, text }) => <li class:list={{ sub: depth > 2 }}><a href={`#${slug}`}><span>{text}</span></a></li>)}</ol>
           </details>
         </nav>
       )}
       <div class="prose">
-        {(note || isOld(post)) && (
-          <aside class="note" aria-label="About this post">
-            {isOld(post) && <p>First published in {date.getUTCFullYear()} on {OLD_BLOG.name}, my old blog.</p>}
-            {note && <p>{note}</p>}
-          </aside>
-        )}
+        {note && <aside class="note" aria-label="About this post"><p>{note}</p></aside>}
         <Content />
         {post.body?.includes('data-chart="') && <ForecastCharts />}
       </div>
@@ -85,7 +79,6 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
   ol { list-style: none; margin: 0.75rem 0 0; padding: 0; font-size: 0.9375rem; line-height: 1.35; }
   li a { display: block; padding: 0.32rem 0; text-decoration: none; overflow-wrap: anywhere; }
   li a:hover { text-decoration: underline; }
-  li a code { font: 0.9em var(--code); }
   .sub { padding-left: 1rem; color: var(--ink-soft); }
   li a[aria-current] { font-weight: 600; color: var(--ink); }
   li a[aria-current] span { background: var(--mark); box-shadow: 0 0 0 0.2em var(--mark); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -121,7 +114,6 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
   .prose li > ul, .prose li > ol { margin-top: 0.4rem; }
   .prose li::marker { color: var(--ink-soft); }
   .prose :is(li, blockquote) > p + p { margin-top: 0.75rem; }
-  .prose .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
   .prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 4px solid var(--rule); }
   .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5rem; }
   .prose img { background: #fff; }
@@ -130,7 +122,6 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
   .prose math[display='block'] { overflow-x: auto; overflow-y: hidden; padding-block: 0.5rem; font-size: 1.15em; }
   .prose > .katex:has(> math[display='block']) { display: block; }
 
-  .note p + p { margin-top: 0.5rem; }
   .note { border: 2px solid var(--ink); padding: 1rem 1.25rem; font-size: 1rem; line-height: 1.5; }
 
   .prose pre { margin: 0; font: 0.8125rem/1.65 var(--code); font-variant-ligatures: none; tab-size: 4; }
@@ -180,7 +171,6 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
   .output:has(> .output-body > p > img:only-child, > .output-body > img:only-child, > .output-body > .pair, > .output-body > .map) .output-body { max-height: none; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .prose .narrow { max-width: 19rem; }
-  @media (max-width: 44rem) { .strip img { max-width: none; width: 46rem; } }
 
   /* the shadow at an edge shows only while there is more of the table to scroll to */
   .table { overflow-x: auto; background: linear-gradient(to right, var(--paper) 40%, transparent) left / 2.5rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local, linear-gradient(to right, rgb(20 32 74 / 0.24), transparent) left / 1rem 100% no-repeat scroll, linear-gradient(to left, rgb(20 32 74 / 0.24), transparent) right / 1rem 100% no-repeat scroll; }

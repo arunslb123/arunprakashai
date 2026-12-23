@@ -3,7 +3,7 @@ export const INK = '#14204A';
 export const YELLOW = '#FFE24A';
 export const WHITE = '#FFFFFF';
 
-export type Pen = { line: string; tint: string; strong: string; rand: () => number; count?: number };
+export type Pen = { line: string; tint: string; rand: () => number; count?: number };
 export type Point = [number, number];
 /** `edge` is where the line leaves the yellow part (or the white shape around it). */
 export type Drawing = { art: string; lead: Point[]; edge?: number };

@@ -27,11 +27,11 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 | Setting | What it does |
 | --- | --- |
 | `date` | Also places the post under its year on the homepage. Posts from the same day keep their order if you add a time: `2026-12-22T09:30:00Z`. |
-| `topic` | `tools`, `api`, `models`, `podcasts`, `applied`, `ml`, `data`, `python` or `reading`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
+| `topic` | `tools`, `api`, `models`, `podcasts` or `applied`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
-| `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of each file in `src/lib/motifs/`. |
+| `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of `src/lib/motifs/models.ts`. |
 | `cover.ground` | Optional. `deep` or `light` background. |
-| `cover.count` | Optional. The number of tiles in the `episodes` drawing (14 to 140) or of steps in the `ladder` drawing (5 to 8). |
+| `cover.count` | Optional. The number of tiles in the `episodes` drawing (14 to 140). |
 | `note` | Optional. A message above the post, for example when its code no longer runs. |
 | `tags` | Optional. Extra words for the homepage search. |
 | `draft` | Optional. `true` keeps the post out of the published site. It still shows in `npm run dev`. |
@@ -45,10 +45,6 @@ Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`.
 The charts in `2026/forecast-own-learning.ipynb` are the one exception. An empty `<div data-chart="name">` in a text cell is drawn by `src/scripts/forecast/charts.ts` from `data.json` beside it, and `src/components/ForecastCharts.astro` holds the styles.
 
 **Check the outputs for API keys and private paths before you push. This repository is public.**
-
-## The old blog
-
-The 85 posts from 2014 to 2019 in the year folders came from My Academic Journal, an earlier blog on Blogger. They keep their text, code, results and dates. Their pages say where they first appeared, and the RSS feed leaves them out, so subscribers are not sent ten-year-old posts. That is decided by date; see `OLD_BLOG` in `src/lib/site.ts`.
 
 ## Commands
 
