@@ -1,0 +1,27 @@
+---
+// The script of the charts in "Can a 7 MB cache remember 4 million tokens?". Only that post loads it.
+// The look of its figures comes from ForecastCharts.astro; this file adds what that post did not need.
+---
+<script>
+  import '../scripts/kv-cache/charts';
+</script>
+
+<style is:global>
+  .steps.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .figure .steps + .key { margin-top: 1.5rem; }
+  .key .first { background: var(--ink); }
+  .key .picked { background: var(--gradient); }
+  .key .blended { background: #a78bf5; }
+  .key .dropped { background: #e9e1ff; }
+  .key .sharp { background: var(--gained); border-radius: 50%; }
+  .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 2px dashed var(--ink); align-self: center; }
+  .track .bad { background: var(--lost); }
+  .verdicts .yes::before { background: #2f4fe6; }
+  .prose .matrix .zero { background: #d23b25; color: #fff; }
+  .lead .stat b { white-space: nowrap; }
+  .figure .chart-title + .table { margin-top: 0.75rem; }
+
+  @container (max-width: 42rem) {
+    .steps.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
