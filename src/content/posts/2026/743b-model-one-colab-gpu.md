@@ -1,20 +1,20 @@
 ---
 title: "Can one Colab GPU run a 743B model, and fine-tune it?"
-description: "Yes to both. With the card cut down to 16 GiB it wrote about 7 tokens per second, with 162 GiB of RAM behind it. Fine-tuning took the whole 96 GB card and raised a banking test from 76% to 87%."
+description: "Yes to both. With the card cut down to 16 GiB it wrote about 7 tokens per second, with 162 GiB of RAM behind it. Fine-tuning took the whole 96 GB card and raised the model’s score on customer messages from 76% to 87%."
 date: 2026-12-24T05:30:00Z
 topic: models
 cover:
   idea: "The experts wait in RAM"
   motif: slots
   ground: deep
-tags: ["GLM-5.4", "mixture of experts", "llama.cpp", "GGUF", "LoRA", "fine-tuning", "Unsloth", "Google Colab", "GPU memory", "quantization", "Banking77", "hosting cost"]
+tags: ["GLM-5.4", "mixture of experts", "llama.cpp", "GGUF", "LoRA", "fine-tuning", "Unsloth", "Google Colab", "GPU memory", "quantization", "text classification", "hosting cost"]
 ---
 
 **Yes to both.** We ran a 185 GB copy of GLM-5.4 on one Google Colab GPU, first with the card cut down to 16 GiB of memory and then with all of it. Then we fine-tuned the model on the same machine.
 
 - **On 16 GiB, it is usable for short chats.** It wrote about 7 tokens per second on automatic settings and almost 10 after we tuned it by hand. The question and the answer together were limited to 4,096 tokens, or very roughly 3,000 words. We simulated the small card, so a real one may differ.
 - **The catch is ordinary RAM.** Most of the model sits there, so about 162 GiB has to be free. With only 64 GiB free and a slow disk, each token took about 14 seconds.
-- **Fine-tuning worked, but it took a 96 GB card.** It also needed a small add-on we wrote for Unsloth, a free training tool. After 43 minutes of training, the model sorted bank customers’ messages correctly 87% of the time, up from 76%.
+- **Fine-tuning worked, but it took a 96 GB card.** It also needed a small add-on we wrote for Unsloth, a free training tool. After 43 minutes of training, the model sorted customer messages correctly 87% of the time, up from 76%.
 
 ## What was claimed
 
@@ -219,26 +219,13 @@ These questions only show that the model is not broken. We did not compare it wi
 
 Retraining all 743 billion weights is far beyond one card. A LoRA is the cheap route. The model stays frozen, and we train a small set of extra numbers beside its attention layers. Ours had 69.7 million of them, one for every 10,000 or so in the model.
 
-The job came from [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets): read a bank customer’s message and pick what they want from 77 names, called intents. We trained on 1,232 messages and tested on 308 others. We also asked 200 general-knowledge questions from [MMLU](https://huggingface.co/datasets/cais/mmlu), to see if training did any harm.
+The job was to read a customer’s message and pick what they want from 77 names, called intents. The messages come from a public dataset, [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets). We trained on 1,232 messages and tested on 308 others. We also asked 200 general-knowledge questions from [MMLU](https://huggingface.co/datasets/cais/mmlu), to see if training did any harm.
 
-Every message was sent like this, with all 77 names in the list:
-
-```text
-Which banking intent does this customer message express? Reply with
-exactly one intent name from the list and nothing else.
-
-Intents:
-- card_arrival
-- card_linking
-- exchange_rate
-  ... 74 more
-
-Message: What do i have to do to change my name?
-```
+Every message was sent with the list of all 77 names and one rule: reply with exactly one name from the list and nothing else. The full prompt is in the notebooks linked at the end.
 
 GLM-5.4 can think before it answers. We turned that off, both before and after training, so it had to answer straight away. Only the exact name counted as right.
 
-**Pass mark, set before the run:** the banking score rises by at least 5 points, and by more than luck would usually give (p below 0.05). The general-knowledge score falls by no more than 3 points.
+**Pass mark, set before the run:** the score on customer messages rises by at least 5 points, and by more than luck would usually give (p below 0.05). The general-knowledge score falls by no more than 3 points.
 
 Training has to split the model in another way. llama.cpp let the processor run the experts in RAM. Here the GPU does all the work, so whole layers wait in RAM and are copied over when needed.
 
@@ -346,37 +333,30 @@ model = FastLanguageModel.get_peft_model(
 
 ## Before and after
 
-It passed. The banking score went from 76% to 87%, and general knowledge did not drop.
+It passed. The score on customer messages went from 76% to 87%, and general knowledge did not drop.
 
 <figure class="figure wide" data-glm="score">
-<p class="chart-title">The banking score rose 11 points and general knowledge did not fall</p>
+<p class="chart-title">The customer-message score rose 11 points and general knowledge did not fall</p>
 <p class="key"><span>Share answered correctly.</span> <span><i class="open"></i>Before training</span> <span><i class="gradient"></i>After</span> <span><i class="dash"></i>Pass mark or lowest allowed</span></p>
 <ul class="dots">
-<li class="hot"><p>Bank messages <span class="small">235 of 308 before, 269 of 308 after</span></p><p class="says">pass mark 81.3%</p><div class="scale"><s style="left:45.19%"></s><u style="left:25.19%;width:44.16%"></u><i class="from" style="left:25.19%"><em>76.3%</em></i><i style="left:69.35%"><em>87.3%</em></i></div></li>
+<li class="hot"><p>Customer messages <span class="small">235 of 308 before, 269 of 308 after</span></p><p class="says">pass mark 81.3%</p><div class="scale"><s style="left:45.19%"></s><u style="left:25.19%;width:44.16%"></u><i class="from" style="left:25.19%"><em>76.3%</em></i><i style="left:69.35%"><em>87.3%</em></i></div></li>
 <li><p>General knowledge <span class="small">170 of 200 before, 180 of 200 after</span></p><p class="says">lowest allowed 82.0%</p><div class="scale"><s style="left:48%"></s><u style="left:60%;width:20%"></u><i class="from" style="left:60%"><em>85.0%</em></i><i style="left:80%"><em>90.0%</em></i></div></li>
 </ul>
 <p class="axis" aria-hidden="true"><span>70%</span><span>75%</span><span>80%</span><span>85%</span><span>90%</span><span>95%</span></p>
 <figcaption>The same questions before and after training, 24 December 2026.</figcaption>
 </figure>
 
-Of the 308 bank messages, training fixed 40 and broke 6. A gap that lopsided would almost never happen by chance (p = 0.0000003). The real gain is probably between 7 and 15 points.
+Of the 308 customer messages, training fixed 40 and broke 6. A gap that lopsided would almost never happen by chance (p = 0.0000003). The real gain is probably between 7 and 15 points.
 
 The general-knowledge score rose too (p = 0.02). We did not expect that and can’t explain it. Those questions were only there to check for harm, so we don’t count the rise as an improvement.
 
-Mostly, the model learned where this dataset draws its lines. Its old answer was usually a neighbouring intent, not a wild guess. The last row is one that training broke.
-
-| Message | Right answer | Before | After |
-| --- | --- | --- | --- |
-| Can I get paid in another currency? | `receiving_money` | `fiat_currency_support` | right |
-| What do you need to verify my identity? | `verify_my_identity` | `why_verify_identity` | right |
-| I broke my card | `card_not_working` | `lost_or_stolen_card` | right |
-| I want to order a card. Where do you deliver to? | `order_physical_card` | right | `card_arrival` |
+Mostly, the model learned where this dataset draws its lines. Its old answer was usually a neighbouring intent, not a wild guess.
 
 Training took 43 minutes, at about 17 seconds a step. With loading and scoring, the whole run took 80 minutes. The card had up to 89 GiB in use.
 
 ![Terminal log of training steps 5 to 60 of 154 with loss and seconds per step, and the GPU at 100 percent](./743b-model-one-colab-gpu/training-steps.png)
 
-*The score before training (235 of 308), then the first 60 of 154 training steps.*
+*The first 60 of 154 training steps. The last two lines show the GPU at 100%.*
 
 <figure class="figure wide" data-glm="loss">
 <p class="chart-title">Loss on 77 messages kept out of training fell from 0.35 to 0.12</p>
@@ -401,7 +381,7 @@ We trained in Unsloth, but you would probably serve the model with llama.cpp. So
 --lora /content/glm54_lora/adapter.gguf
 ```
 
-Then we sent the same 308 bank messages again. The model got 77% right with the LoRA off and 88% with it on, and almost every answer matched the Unsloth run. Keep thinking off here too, because that is how the LoRA was trained.
+Then we sent the same 308 customer messages again. The model got 77% right with the LoRA off and 88% with it on, and almost every answer matched the Unsloth run. Keep thinking off here too, because that is how the LoRA was trained.
 
 ![Colab log of the llama.cpp check: 271 of 308 right with the adapter on, 238 of 308 with it off](./743b-model-one-colab-gpu/llama-cpp-check.png)
 
@@ -430,7 +410,7 @@ Loading the model takes around 10 minutes, so it can’t start up fresh for each
 - **The quality check was light.** It shows the model works, not how much it lost by being compressed.
 - **The GLM-5.4 code isn’t final.** The llama.cpp and Transformers support we used was still waiting to be merged, so results may change.
 - **We turned the model’s thinking off for the before and after test.** With it on, the untrained model might have scored higher.
-- **We did one training run on one task.** Banking77 is public, so GLM-5.4 may have seen some of it before.
+- **We did one training run on one task.** The dataset is public, so GLM-5.4 may have seen some of it before.
 - **We scored the LoRA on the whole 96 GB card only.** We have not tried it with the card cut down to 16 GiB.
 - **We didn’t try the cheaper options.** Putting a few examples in the prompt, or training a smaller model, might do the same job. Try both before renting a card this big.
 
