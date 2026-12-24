@@ -7,7 +7,7 @@ topic: tools
 cover:
   motif: crew
   idea: "Each agent has one job"
-tags: ["llm","openai","agents"]
+tags: ["llm","openai","agents","students","teachers"]
 note: "The code uses an early version of CrewAI and gpt-4-turbo-preview, a model that OpenAI shut down on 26 March 2026. It needs changes to run today."
 ---
 

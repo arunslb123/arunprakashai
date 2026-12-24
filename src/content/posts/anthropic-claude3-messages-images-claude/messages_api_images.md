@@ -7,7 +7,7 @@ topic: api
 cover:
   motif: parts
   idea: "Pictures go inside the message"
-tags: ["llm","claude3","messages-api","image-analysis"]
+tags: ["llm","claude3","messages-api","image-analysis","anthropic","jpeg","png","webp","gif"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The image limits and token formula shown here have also changed."
 ---
 

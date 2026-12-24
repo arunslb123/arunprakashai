@@ -7,7 +7,7 @@ topic: tools
 cover:
   motif: lanes
   idea: "Several calls in one turn"
-tags: ["llm","openai","function_calling"]
+tags: ["llm","openai","function_calling","json"]
 note: "The code uses gpt-4-1106-preview, which OpenAI shut down on 23 October 2026. It needs a current model to run today."
 ---
 
@@ -17,7 +17,7 @@ OpenAI’s function calling feature allows developers to describe a function, an
 
 In the context of MoodCast, this feature is used to interact with the OpenWeather and Spotify APIs, creating a unique blend of AI, weather data, and music. The project serves as a practical example of how OpenAI’s function calling can be used to solve complex problems and create innovative applications.
 
-This blog post will focus on how to use function calling for OpenAI’s chat completion endpoints. For the Assistants API, see [this beginner example](/posts/master-the-art-of-function-calling-in-openai-assistants-api-a-comprehensive-guide-for-beginners/assistants_function_calling.html). It will provide a detailed guide on how to leverage this feature for your applications, with MoodCast serving as a real-world example. Whether you’re a seasoned developer or a beginner in the field of AI, this post aims to provide valuable insights into the potential of OpenAI’s function calling feature.
+This blog post will focus on how to use function calling for OpenAI’s chat completion endpoints. It will provide a detailed guide on how to leverage this feature for your applications, with MoodCast serving as a real-world example. Whether you’re a seasoned developer or a beginner in the field of AI, this post aims to provide valuable insights into the potential of OpenAI’s function calling feature. For the Assistants API, see [this beginner example](/posts/master-the-art-of-function-calling-in-openai-assistants-api-a-comprehensive-guide-for-beginners/assistants_function_calling.html).
 
 ![Illustration of headphones, musical notes, the sun and clouds](./music.png)
 

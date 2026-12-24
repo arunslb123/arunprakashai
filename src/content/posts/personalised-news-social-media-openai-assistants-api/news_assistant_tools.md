@@ -7,7 +7,7 @@ topic: tools
 cover:
   motif: hub
   idea: "Many feeds, one morning briefing"
-tags: ["llm","openai","function_calling","openai_assistants_api","handson","DuckDuckGo","text to speech","social media"]
+tags: ["llm","openai","function_calling","openai_assistants_api","handson","DuckDuckGo","text to speech","social media","personalized","audio"]
 note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 

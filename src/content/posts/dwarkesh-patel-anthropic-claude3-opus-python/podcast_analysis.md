@@ -7,7 +7,7 @@ topic: podcasts
 cover:
   motif: transcript
   idea: "Which books do guests name?"
-tags: ["ai","nlp","data-analysis","visualization"]
+tags: ["ai","nlp","data-analysis","visualization","claude3","anthropic","transcripts"]
 note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes."
 ---
 

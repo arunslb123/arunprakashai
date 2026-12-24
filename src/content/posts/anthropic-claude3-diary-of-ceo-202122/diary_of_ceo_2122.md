@@ -8,7 +8,7 @@ cover:
   motif: episodes
   idea: "140 episodes, one prompt"
   count: 140
-tags: ["claude3","genai"]
+tags: ["claude3","genai","anthropic","transcripts"]
 note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes."
 ---
 

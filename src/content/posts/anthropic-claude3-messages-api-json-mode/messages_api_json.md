@@ -7,7 +7,7 @@ topic: api
 cover:
   motif: braces
   idea: "Give the answer a shape"
-tags: ["llm","claude3","messages-api","anthropic","structured output"]
+tags: ["llm","claude3","messages-api","anthropic","structured output","xml"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The Claude API now has structured outputs, which replace the technique shown here."
 ---
 

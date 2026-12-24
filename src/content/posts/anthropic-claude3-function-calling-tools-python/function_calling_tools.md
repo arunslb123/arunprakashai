@@ -7,7 +7,7 @@ topic: tools
 cover:
   motif: slots
   idea: "Claude asks, your code runs"
-tags: ["llm","claude3","function-calling","python"]
+tags: ["llm","claude3","function-calling","python","anthropic"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026, and a tools package that is no longer maintained. The Claude API now supports tools directly."
 ---
 

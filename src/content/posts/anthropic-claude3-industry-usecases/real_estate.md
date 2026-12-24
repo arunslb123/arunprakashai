@@ -8,7 +8,7 @@ cover:
   motif: house
   idea: "Photos in, draft appraisal out"
   ground: light
-tags: ["ai","real-estate","property-appraisal","newsletter-generation","streamlit"]
+tags: ["ai","real-estate","property-appraisal","newsletter-generation","streamlit","claude3","anthropic","personalized"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. It needs a current model and small changes to run today."
 ---
 

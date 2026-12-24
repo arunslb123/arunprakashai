@@ -1,7 +1,7 @@
 ---
 title: "OpenAI ChatCompletions vs OpenAI Assistants API: A Hands-on Comparison"
 searchTitle: "Hands-on: OpenAI Chat Completions vs Assistants API"
-description: "Chat Completions kept no history and got a string reversal wrong. The Assistants API kept the thread and ran code. Python examples from January 2024."
+description: "Chat Completions kept no history and reversed a string wrongly. The Assistants API, with its code tool, kept the thread and got it right. With Python code."
 date: 2024-01-20
 topic: api
 cover:

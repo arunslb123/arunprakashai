@@ -7,7 +7,7 @@ topic: api
 cover:
   motif: stream
   idea: "Words arrive as they are made"
-tags: ["llm","claude3","messages-api","anthropic","server-sent events","SSE"]
+tags: ["llm","claude3","messages-api","anthropic","server-sent events","SSE","sdk","conversational"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. To run it today, use a current model, remove the temperature setting and pick out the text block by its type."
 ---
 

@@ -7,7 +7,7 @@ topic: api
 cover:
   motif: bubbles
   idea: "Every call resends the chat"
-tags: ["llm","claude3","messages-api","anthropic","system prompt"]
+tags: ["llm","claude3","messages-api","anthropic","system prompt","images","multi-turn conversations"]
 note: "The code uses Claude 3 Opus and Claude 3 Sonnet, which Anthropic has retired. The newest Claude models also no longer accept the temperature, top_p and top_k settings shown here."
 ---
 

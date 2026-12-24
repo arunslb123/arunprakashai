@@ -7,7 +7,7 @@ topic: models
 cover:
   motif: curve
   idea: "Temperature reshapes the odds"
-tags: ["llm","openai"]
+tags: ["llm","openai","log_probs","logprobs","token probabilities"]
 note: "The code uses GPT-3.5 Turbo, which OpenAI shut down on 23 October 2026. The ideas still hold, but some reasoning models no longer accept these settings."
 ---
 
