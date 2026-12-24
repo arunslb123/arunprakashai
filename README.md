@@ -26,6 +26,8 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 
 | Setting | What it does |
 | --- | --- |
+| `searchTitle` | Optional. A title of up to 60 characters for search results and link previews, when `title` is longer. |
+| `description` | Shown under the title, in search results and in link previews. Search results cut it after about 155 characters. |
 | `date` | Also places the post under its year on the homepage. Posts from the same day keep their order if you add a time: `2026-12-22T09:30:00Z`. |
 | `topic` | `tools`, `api`, `models`, `podcasts` or `applied`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
@@ -36,7 +38,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 | `tags` | Optional. Extra words for the homepage search. |
 | `draft` | Optional. `true` keeps the post out of the published site. It still shows in `npm run dev`. |
 
-Covers are drawn when the site is built. There are no image files to make.
+Covers are drawn when the site is built. There are no image files to make. Pictures in a post are saved in several widths, so a phone loads a small one.
 
 ### Publish a Jupyter notebook
 

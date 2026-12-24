@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Temperature from '../components/Temperature.astro';
-import { allPosts, shorten, slugOf, yearOf } from '../lib/posts';
+import { allPosts, shorten, yearOf } from '../lib/posts';
+import { SITE } from '../lib/site';
 import { TOPICS, TOPIC_KEYS } from '../lib/topics';
 
 const posts = await allPosts();
@@ -10,7 +11,7 @@ const topics = TOPIC_KEYS.map(key => ({ key, ...TOPICS[key], count: posts.filter
 // Newest first, like the posts themselves.
 const sections = [...new Set(posts.map(yearOf))].map(year => ({ year, posts: posts.filter(post => yearOf(post) === year) }));
 ---
-<Base image={`/covers/${slugOf(posts[0])}.png`}>
+<Base image="/covers/home.png" imageAlt={SITE.name} schema={{ '@type': 'WebSite', name: SITE.name, alternateName: Astro.site!.hostname, url: Astro.site }}>
   <div class="wrap hero">
     <div class="intro">
       <h1>AI and machine learning, explained until it clicks</h1>

@@ -1,13 +1,14 @@
 ---
 title: "Transform Your Travel: How to Build a Personalised Planner with OpenAI Assistants API"
-description: "In this article, we will build a personalised travel planner using OpenAI Assistants API. We will explore multiple parallel function calling, creating multiple assistants each focuses on a specific task, and we create a thread that interacts with multiple assistants. We create a fun project that does interactive maps, a personalised travel guide with real time weather updates, and a personalised travel planner."
+searchTitle: "Build a Travel Planner with the OpenAI Assistants API"
+description: "Two OpenAI assistants share one thread. One maps Kyoto’s sights, coloured by the weather, and the other writes a Word travel guide. Python code included."
 date: 2024-01-10
 topic: tools
 cover:
   motif: route
   idea: "Places, weather, one map"
   ground: light
-tags: ["llm","openai","function_calling","openai_assistants_api","handson"]
+tags: ["llm","openai","function_calling","openai_assistants_api","handson","parallel function calling","personalised","interactive map","real time weather"]
 note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
@@ -17,22 +18,22 @@ note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 Aug
 
 Welcome to our tutorial on “Building a Personalised Travel Planner using OpenAI Assistants APIs”. In this blog post, we will guide you through the process of creating “Voyage Vista”, a travel planning tool that uses OpenAI Assistants APIs to bring your dream vacation to life.
 
-### Voyage Vista: Your Personal Travel Planner
+## Voyage Vista: Your Personal Travel Planner
 
 Voyage Vista is designed to make travel planning an immersive and enjoyable experience. It provides real-time weather updates, lists top tourist attractions, and offers customized travel guides, all with the aim of helping you create unforgettable memories.
 
-#### Key Features
+### Key Features
 
 - **Interactive Map:** Voyage Vista’s map provides real-time weather updates with intuitive color-coded indicators, making it easy to plan your day.
 - **Customized Itineraries:** Voyage Vista generates a detailed Word document that serves as your travel guide, filled with historical and cultural insights about your destination.
 - **Real-Time Weather Forecasts:** Weather forecasts are displayed on an interactive map, helping you plan your day perfectly.
 - **Top Tourist Attractions:** Voyage Vista ensures you don’t miss out on any highlights by listing the must-see spots of your chosen destination.
 
-### Leveraging OpenAI Assistants APIs
+## Leveraging OpenAI Assistants APIs
 
 In the development of Voyage Vista, we will be using several features of the OpenAI Assistants APIs:
 
-- **Parallel Function Calling:** This feature allows us to execute multiple functions simultaneously, improving the efficiency of our application.
+- **[Parallel Function Calling](/posts/openai-parallel-function-calling-handson-tools/function_calling.html):** This feature allows us to execute multiple functions simultaneously, improving the efficiency of our application.
 - **Code Interpreter:** The Code Interpreter feature will be instrumental in processing and interpreting the data and generate word documents and other processing data.
 - **Threads:** Threads allow us to manage multiple conversations or tasks concurrently, which is useful for handling multiple user requests at the same time.
 - **Messages:** The Messages feature will be used to communicate with users, providing them with real-time updates and responses to their queries.
@@ -185,7 +186,7 @@ def get_weather(location, date, unit="metric", use_coordinates=False):
     else:
         endpoint = "forecast"  # Future weather (limited to 5-16 days based on API plan)
 
-    base_url = f"http://api.openweathermap.org/data/2.5/{endpoint}"
+    base_url = f"https://api.openweathermap.org/data/2.5/{endpoint}"
 
     if use_coordinates:
         params = {

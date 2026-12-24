@@ -1,6 +1,7 @@
 ---
 title: "Enhancing Claude 3.5 Sonnet with External Reasoning Capabilities"
-description: "Learn how to augment Claude 3.5 Sonnet’s capabilities by incorporating reasoning steps from DeepSeek Reasoner and Gemini 2.0 Flash Thinking models, creating a more powerful reasoning system."
+searchTitle: "Pass DeepSeek and Gemini Reasoning to Claude 3.5 Sonnet"
+description: "Give Claude 3.5 Sonnet the thinking steps of DeepSeek Reasoner and Gemini 2.0 Flash Thinking, in Python. The test question: which is greater, 9.11 or 9.8?"
 date: 2025-01-26
 topic: models
 cover:

@@ -34,5 +34,5 @@ export const shorten = (text: string, limit = 230) =>
 export const longDate = (date: Date) => date.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const dayAndMonth = (date: Date) => date.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 export const shortDate = (date: Date) => date.toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-/** A title like "Part 1 - Book Recommendations" never starts a line with its dash. */
-export const keepDash = (title: string) => title.replace(/ - /g, '\u00a0- ');
+/** A title like "Part 1 - Book Recommendations" never starts a line with its dash, or "Claude 3" with its number. */
+export const keepDash = (title: string) => title.replace(/ - /g, '\u00a0- ').replace(/(?<=Claude) (?=\d)/g, '\u00a0');

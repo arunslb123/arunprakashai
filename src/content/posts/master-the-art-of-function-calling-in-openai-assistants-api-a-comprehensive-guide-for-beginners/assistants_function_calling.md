@@ -1,6 +1,7 @@
 ---
 title: "Master the Art of Function Calling in OpenAI Assistants API: A Comprehensive Guide for Beginners"
-description: "Discover how to leverage function calling in the OpenAI Assistant API with our comprehensive guide. This tutorial, suitable for both seasoned developers and beginners, covers the basics of function calling, creating an assistant, initiating a thread, and more. Learn how to identify when a message requires a function call, determine which function to call and what arguments to pass, and retrieve the response from a function call. We illustrate these concepts with a simple demo of reversing a string using a function integrated with the assistant. Enhance your AI applications with a clear, practical understanding of function calling in the OpenAI Assistant API"
+searchTitle: "Function Calling in the OpenAI Assistants API for Beginners"
+description: "Create an OpenAI assistant, see when a run asks for your function, reverse a string in Python and send the result back. A beginner example from 2024."
 date: 2024-01-05
 topic: tools
 cover:

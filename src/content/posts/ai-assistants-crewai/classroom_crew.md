@@ -1,16 +1,17 @@
 ---
 title: "crewAI: Simulating a Classroom with CrewAI Agents"
-description: "We use crewAI library to develop many agents and make them work together. We build a project where we simulate a classroom with students and teachers. Teacher agent teach a topic, student agents ask questions, then teacher agents incorporate the questions into the topic and teach again."
+searchTitle: "Simulating a Classroom with CrewAI Agents in Python"
+description: "Build a CrewAI crew in Python: a teacher agent writes a deep learning lesson, five student agents ask questions, and the teacher adds the answers."
 date: 2024-02-02
 topic: tools
 cover:
   motif: crew
   idea: "Each agent has one job"
-tags: ["llm","openai","agents"]
+tags: ["llm","openai","agents","students","teachers"]
 note: "The code uses an early version of CrewAI and gpt-4-turbo-preview, a model that OpenAI shut down on 26 March 2026. It needs changes to run today."
 ---
 
-I’ve developed several AI Assistants using OpenAI’s API. In one project, I created an assistant that sifts through my social media and a few other websites, capturing screenshots, analyzing content, and preparing personalized news. Every morning, it sends me a voice message and a report on Telegram. In another project, I built a personalized travel planner. This assistant, upon receiving a city I plan to visit, checks its weather, creates a color-coded map, devises a personalized itinerary with an optimized travel path, and compiles a travel guide complete with cultural insights.
+I’ve developed several AI Assistants using OpenAI’s API. In one project, I created an assistant that sifts through my social media and a few other websites, capturing screenshots, analyzing content, and [preparing personalized news](/posts/personalised-news-social-media-openai-assistants-api/news_assistant_tools.html). Every morning, it sends me a voice message and a report on Telegram. In another project, I built [a personalized travel planner](/posts/building_a_personalised_travel_planner_using_openai_assistants_api/tourist_assistant_tools.html). This assistant, upon receiving a city I plan to visit, checks its weather, creates a color-coded map, devises a personalized itinerary with an optimized travel path, and compiles a travel guide complete with cultural insights.
 
 A recurring challenge in these projects was that a single assistant couldn’t handle all the tasks. I had to design specialized assistants: one excelled at creating Word documents, another was adept at recommending places, and so on.
 

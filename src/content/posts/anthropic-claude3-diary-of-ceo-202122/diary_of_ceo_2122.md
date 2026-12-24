@@ -1,13 +1,14 @@
 ---
 title: "Part 2 - Book Recommendations, Interesting Advice, Key Lessons and Career Tips from Steven Bartlett’s Diary of a CEO Podcast using Anthropic’s Claude API"
-description: "Discover the most recommended books and intriguing ideas from guests on Steven Bartlett’s Diary of a CEO podcast. This project analyzes 140 podcast transcripts from 2021-2022 using Anthropic’s Claude API, extracts guest bios and key insights, visualizes metrics, and estimates the total cost based on token usage."
+searchTitle: "Diary of a CEO: Books and Key Lessons, Part 2 (2021-2022)"
+description: "Claude 3 Opus summaries of 140 Diary of a CEO episodes from 2021 and 2022: guest bios, key lessons and the books some guests name, plus code and cost."
 date: 2024-04-06
 topic: podcasts
 cover:
   motif: episodes
   idea: "140 episodes, one prompt"
   count: 140
-tags: ["claude3","genai"]
+tags: ["claude3","genai","anthropic","transcripts"]
 note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes."
 ---
 
@@ -19,6 +20,8 @@ note: "The summaries below were written by Claude 3 Opus, which Anthropic retire
 - Visualized relationships between word count, processing time, input tokens and output tokens using matplotlib and seaborn
 - Estimated the total cost of the project at around \$52 based on Anthropic’s Claude 3 Opus pricing for input and output tokens
 - Extracted and summarized the top books and ideas discussed across all the podcasts analyzed, spanning nearly 212 hours of content
+
+[Part 1](/posts/anthropic-claude3-diary-of-ceo-2023024/diary_of_ceo.html) covers 126 more episodes, from 2023 and 2024.
 
 ```python
 import pandas as pd

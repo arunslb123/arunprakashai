@@ -1,12 +1,13 @@
 ---
 title: "Understanding OpenAI ChatCompletion Model Parameters"
-description: "Dive into the intricacies of LLM token generation with our insightful notebook. We cover key parameters like temperature, top_p, frequency_penalty, and presence_penalty, examining their value ranges and OpenAI’s defaults. We highlight the generation probability using log_probs. Our comprehensive guide includes real examples to demonstrate how these settings impact the token generation process, providing a valuable resource for developers and AI enthusiasts alike"
+searchTitle: "OpenAI Temperature, Top-p and Penalty Settings Explained"
+description: "See how temperature, top_p, frequency_penalty and presence_penalty change GPT-3.5 Turbo answers, with the range, default and suggested values of each."
 date: 2023-12-17
 topic: models
 cover:
   motif: curve
   idea: "Temperature reshapes the odds"
-tags: ["llm","openai"]
+tags: ["llm","openai","log_probs","logprobs","token probabilities"]
 note: "The code uses GPT-3.5 Turbo, which OpenAI shut down on 23 October 2026. The ideas still hold, but some reasoning models no longer accept these settings."
 ---
 
@@ -301,7 +302,7 @@ plt.show()
 
 </div>
 
-#### Temperature : 0( Deterministic)
+### Temperature : 0( Deterministic)
 
 ```python
 response = client.chat.completions.create(
@@ -380,7 +381,7 @@ highlight_openai_response(response)
 
 </div>
 
-## High Temperature ( More Randomness)
+### High Temperature ( More Randomness)
 
 ```python
 response = client.chat.completions.create(
@@ -422,7 +423,7 @@ plt.show()
 
 </div>
 
-## Temperature : 1 ( Default)
+### Temperature : 1 ( Default)
 
 ```python
 response = client.chat.completions.create(
@@ -674,7 +675,7 @@ df_p["base_probability"].sum()
 
 </div>
 
-#### High Top-P ( Includes more tokens to sample)
+### High Top-P ( Includes more tokens to sample)
 
 ```python
 response = client.chat.completions.create(
@@ -744,7 +745,7 @@ plt.show()
 
 </div>
 
-## Low Top-P ( More Deterministic)
+### Low Top-P ( More Deterministic)
 
 ```python
 response = client.chat.completions.create(
@@ -801,7 +802,7 @@ Let’s experiment the interactions between temperature and top-p
 - Low Temperature and High Top-P
 - Low Temperature and Low Top-P
 
-#### High Temperature, High Top-P
+### High Temperature, High Top-P
 
 ```python
 response = client.chat.completions.create(
@@ -824,7 +825,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### High Temperature, Low Top-P
+### High Temperature, Low Top-P
 
 ```python
 response = client.chat.completions.create(
@@ -849,7 +850,7 @@ Machine learning is like having a super smart robot friend that can learn things
 
 </div>
 
-#### Low Temperature, High Top-P
+### Low Temperature, High Top-P
 
 ```python
 response = client.chat.completions.create(
@@ -872,7 +873,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### Low Temperature, Low Top-P
+### Low Temperature, Low Top-P
 
 ```python
 response = client.chat.completions.create(
@@ -935,7 +936,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### High Frequency Penalty
+### High Frequency Penalty
 
 ```python
 response = client.chat.completions.create(
@@ -958,7 +959,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### Low Frequency Penalty
+### Low Frequency Penalty
 
 ```python
 response = client.chat.completions.create(
@@ -1009,7 +1010,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### High Presence Penalty
+### High Presence Penalty
 
 ```python
 response = client.chat.completions.create(
@@ -1032,7 +1033,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### Low Presence Penalty
+### Low Presence Penalty
 
 ```python
 response = client.chat.completions.create(
@@ -1061,7 +1062,7 @@ highlight_openai_response(response)
 
 ## Interaction between Frequency Penalty and Presence Penalty
 
-#### High Frequency Penalty and High Presence Penalty
+### High Frequency Penalty and High Presence Penalty
 
 ```python
 response = client.chat.completions.create(
@@ -1085,7 +1086,7 @@ highlight_openai_response(response)
 
 </div>
 
-#### Low Frequency Penalty and Low Presence Penalty
+### Low Frequency Penalty and Low Presence Penalty
 
 ```python
 response = client.chat.completions.create(
@@ -1111,21 +1112,21 @@ highlight_openai_response(response)
 
 ## Practical Use Cases
 
-#### Industry 1: Creative Writing (e.g., Novels, Short Stories)
+### Industry 1: Creative Writing (e.g., Novels, Short Stories)
 
 1.  **Temperature**: Set to 0.8-0.9. Higher temperature encourages more creative and unexpected turns of phrase, enhancing the storytelling with originality.
 2.  **Top P (Nucleus Sampling)**: Set around 0.9. Allows for a good range of probable words while still fostering creativity, which is vital in creative writing.
 3.  **Frequency Penalty**: Set to a moderate value (e.g., 0.5). Helps avoid excessive repetition of words/phrases, maintaining a fresh and engaging narrative.
 4.  **Presence Penalty**: Set to a lower value (e.g., 0.3-0.4). Encourages some repetition of key themes or phrases, which can be a powerful tool in storytelling.
 
-#### Industry 2: Customer Support (e.g., Chatbots for Service Queries)
+### Industry 2: Customer Support (e.g., Chatbots for Service Queries)
 
 1.  **Temperature**: Set lower, around 0.3-0.4. Ensures more predictable and relevant responses, crucial for accurate customer support.
 2.  **Top P (Nucleus Sampling)**: Set around 0.8. Balances the need for coherent, relevant responses while allowing for some variability to better match customer queries.
 3.  **Frequency Penalty**: Moderate to high (e.g., 0.6-0.8). In customer support, avoiding repetitive phrases can enhance clarity and professionalism in responses.
 4.  **Presence Penalty**: Moderate (e.g., 0.5). Helps ensure a variety of information is provided, which can be crucial in addressing diverse customer queries comprehensively.
 
-##### Explanation:
+#### Explanation:
 
 - **Creative Writing**: The settings are designed to maximize creativity and originality, ensuring a rich and engaging narrative.
 - **Customer Support**: The focus here is on accuracy, relevance, and clarity in responses, which are essential in a customer support context.

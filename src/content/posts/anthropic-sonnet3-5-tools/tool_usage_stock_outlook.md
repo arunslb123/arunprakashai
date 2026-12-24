@@ -1,6 +1,7 @@
 ---
 title: "Building a Smart Stock Market Analyzer with Anthropic Claude 3.5"
-description: "Explore how to create an intelligent stock analysis assistant using Python, the Anthropic API, and financial libraries. This project fetches real-time stock data, visualizes trends, analyzes performance, gathers relevant news, and provides AI-powered insights and short-term price predictions."
+searchTitle: "Building a Stock Market Analyzer with Claude 3.5 Sonnet"
+description: "Give Claude 3.5 Sonnet three Python tools, for the latest price, a 90-day chart and recent news, and it writes a stock analysis. The example is Amazon."
 date: 2024-07-10
 topic: tools
 cover:

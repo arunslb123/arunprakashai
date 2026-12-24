@@ -1,12 +1,13 @@
 ---
-title: "Anthropic Claude3: Messages API with Multimodal Input"
-description: "Anthropic’s Messages API enables creating sophisticated conversational AI experiences with text and image inputs. Customize model behavior using system prompts, fine-tune randomness with temperature, and stream responses. The API supports single queries and multi-turn conversations, making it versatile for various applications."
+title: "Anthropic Claude 3: Messages API with Multimodal Input"
+searchTitle: "Claude 3 Messages API in Python: Parameters Explained"
+description: "Call Claude 3 Opus and Sonnet with the Messages API in Python, and see what max_tokens, stop_sequences, temperature, top_p and top_k do to the answers."
 date: 2024-03-22
 topic: api
 cover:
   motif: bubbles
   idea: "Every call resends the chat"
-tags: ["llm","claude3","messages-api"]
+tags: ["llm","claude3","messages-api","anthropic","system prompt","images","multi-turn conversations"]
 note: "The code uses Claude 3 Opus and Claude 3 Sonnet, which Anthropic has retired. The newest Claude models also no longer accept the temperature, top_p and top_k settings shown here."
 ---
 
@@ -28,6 +29,8 @@ The Claude 3 family represents Anthropic’s latest, most advanced AI models, of
 - The visual processing capabilities allow extracting insights from docs, analyzing charts/graphs/photos, generating image metadata and more.
 
 - Claude 3 models are designed to be easy to use and steer, providing developers with more control to achieve high-quality, predictable results. Model updates will be version-controlled to ensure existing workflows aren’t disrupted.
+
+Three shorter posts go further: [streaming](/posts/anthropic-claude3-messages-api-streaming-python/messages_api_streaming.html), [images](/posts/anthropic-claude3-messages-images-claude/messages_api_images.html) and [JSON output](/posts/anthropic-claude3-messages-api-json-mode/messages_api_json.html).
 
 ## Installation
 
@@ -313,6 +316,8 @@ Here are the top 10 places to visit in Sydney, Australia:
 - Defaults to 1.0. Ranges from 0.0 to 1.0. Use temperature closer to 0.0 for analytical / multiple choice, and closer to 1.0 for creative and generative tasks.
 
 - Note that even with temperature of 0.0, the results will not be fully deterministic.
+
+- [Understanding OpenAI ChatCompletion Model Parameters](/posts/understanding-openai-chatcompletion-model-parameters/llm_temperature.html) shows what temperature and top_p do to the odds of each word.
 
 ```python
 message = client.messages.create(

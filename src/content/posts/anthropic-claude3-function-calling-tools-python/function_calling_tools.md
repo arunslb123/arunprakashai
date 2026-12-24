@@ -1,12 +1,13 @@
 ---
-title: "Anthropic Claude3: Function Calling Tools in Python"
-description: "Function calling tools in Python allow extending Claude’s capabilities by integrating external functions or APIs. Define functions, create tool descriptions, construct system prompts, and process user messages to generate responses with function calls. This powerful technique enables Claude to perform tasks beyond its built-in knowledge."
+title: "Anthropic Claude 3: Function Calling Tools in Python"
+searchTitle: "Claude 3 Function Calling in Python, Step by Step"
+description: "Claude 3 Opus reverses a string wrongly, so we give it a Python function. See how to describe the tool, read the call, run it and return the result."
 date: 2024-03-22
 topic: tools
 cover:
   motif: slots
   idea: "Claude asks, your code runs"
-tags: ["llm","claude3","function-calling","python"]
+tags: ["llm","claude3","function-calling","python","anthropic"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026, and a tools package that is no longer maintained. The Claude API now supports tools directly."
 ---
 

@@ -1,12 +1,13 @@
 ---
 title: "MoodCast: Leveraging OpenAI Parallel Function Calling for Real-Time Weather-Based Music Playlists"
-description: "The blog post introduces MoodCast, a project that uses OpenAI’s parallel function calling feature to create real-time, weather-based music playlists. It integrates OpenWeather and Spotify APIs, demonstrating the power and flexibility of OpenAI’s function calling. This feature allows developers to describe a function, and the model generates a JSON output containing arguments. It doesn’t call any function itself, but generates the JSON that can be used to call a function from your code. This is a significant advancement as it allows developers to interact with AI in a more structured and systematic way, overcoming the challenges of dealing with unstructured data outputs. The blog post provides a detailed guide on how to use function calling for OpenAI’s chat completion endpoints, with MoodCast serving as a real-world example. It aims to provide valuable insights into the potential of OpenAI’s function calling feature for both seasoned developers and beginners in the field of AI"
+searchTitle: "MoodCast: Weather Playlists with OpenAI Function Calling"
+description: "An OpenAI model checks a city’s weather with OpenWeather, picks five songs to suit it and looks them up on Spotify with parallel function calls in Python."
 date: 2024-01-03
 topic: tools
 cover:
   motif: lanes
   idea: "Several calls in one turn"
-tags: ["llm","openai","function_calling"]
+tags: ["llm","openai","function_calling","json"]
 note: "The code uses gpt-4-1106-preview, which OpenAI shut down on 23 October 2026. It needs a current model to run today."
 ---
 
@@ -16,7 +17,7 @@ OpenAI’s function calling feature allows developers to describe a function, an
 
 In the context of MoodCast, this feature is used to interact with the OpenWeather and Spotify APIs, creating a unique blend of AI, weather data, and music. The project serves as a practical example of how OpenAI’s function calling can be used to solve complex problems and create innovative applications.
 
-This blog post will focus on how to use function calling for OpenAI’s chat completion endpoints. It will provide a detailed guide on how to leverage this feature for your applications, with MoodCast serving as a real-world example. Whether you’re a seasoned developer or a beginner in the field of AI, this post aims to provide valuable insights into the potential of OpenAI’s function calling feature.
+This blog post will focus on how to use function calling for OpenAI’s chat completion endpoints. It will provide a detailed guide on how to leverage this feature for your applications, with MoodCast serving as a real-world example. Whether you’re a seasoned developer or a beginner in the field of AI, this post aims to provide valuable insights into the potential of OpenAI’s function calling feature. For the Assistants API, see [this beginner example](/posts/master-the-art-of-function-calling-in-openai-assistants-api-a-comprehensive-guide-for-beginners/assistants_function_calling.html).
 
 ![Illustration of headphones, musical notes, the sun and clouds](./music.png)
 
@@ -91,7 +92,7 @@ import requests
 
 def get_current_weather(city, api_key=os.getenv("OPENWEATHER_API_KEY"), unit="metric"):
     """Get the current weather for a given city using OpenWeather API."""
-    base_url = "http://api.openweathermap.org/data/2.5/weather"
+    base_url = "https://api.openweathermap.org/data/2.5/weather"
     params = {
         "q": city,
         "appid": api_key,
@@ -347,7 +348,7 @@ response_message.tool_calls
 
 </div>
 
-#### Tool Calls
+### Tool Calls
 
 ```python
 for tool in tool_calls:
@@ -449,7 +450,7 @@ messages
 
 </div>
 
-#### Appending Tool Call Responses to the Message History
+### Appending Tool Call Responses to the Message History
 
 ```python
 messages.append(
@@ -479,7 +480,7 @@ messages
 
 </div>
 
-#### Second Call to get Song Details
+### Second Call to get Song Details
 
 ```python
 second_response = client.chat.completions.create(
@@ -549,7 +550,7 @@ Parameters: {"song_name": "Aaromale"}
 messages.append(second_response.choices[0].message)
 ```
 
-#### Call the function and append the results to the message history
+### Call the function and append the results to the message history
 
 ```python
 for tool in tool_calls:
@@ -621,7 +622,7 @@ messages
 
 </div>
 
-#### Third Response to get the final results as JSON Object
+### Third Response to get the final results as JSON Object
 
 ```python
 third_response = client.chat.completions.create(

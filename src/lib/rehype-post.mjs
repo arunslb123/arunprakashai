@@ -88,13 +88,15 @@ export function rehypePost() {
     let top = false;
     visit(tree, 'element', node => { if (node.tagName === 'h1') top = true; });
     if (top) visit(tree, 'element', node => { if (/^h[1-5]$/.test(node.tagName)) node.tagName = `h${+node.tagName[1] + 1}`; });
+    // Before the tables are wrapped, because their contents are skipped below.
+    visit(tree, 'element', node => { if (node.tagName === 'img' && /^https?:/.test(node.properties.src ?? '')) Object.assign(node.properties, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); });
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName === 'table' && !(parent.type === 'element' && has(parent, 'table'))) {
         // A table of short values, such as df.head(), stays compact with one line per row.
         let short = true;
         visit(node, 'element', cell => { if (/^t[hd]$/.test(cell.tagName) && textOf(cell).length > 60) short = false; });
         if (short) markNumbers(node);
-        parent.children[index] = wrap(short && node.children.length ? 'table data' : 'table', [node], { tabIndex: 0, role: 'region', ariaLabel: 'Table' });
+        parent.children[index] = wrap(short && node.children.length ? 'table data' : 'table', [node], { tabIndex: 0, role: 'group', ariaLabel: 'Table' });
         return SKIP;
       }
       if (node.tagName === 'a' && /^https?:\/\//.test(textOf(node))) { address(node); return SKIP; }
@@ -112,7 +114,8 @@ export function rehypePost() {
         const places = JSON.parse(node.properties.dataPoints);
         parent.children.splice(index + 1, 0, { type: 'element', tagName: 'ol', properties: { className: ['places'] }, children: places.map(({ name }) => ({ type: 'element', tagName: 'li', properties: {}, children: [{ type: 'text', value: name }] })) });
       }
-      if (node.tagName === 'img' && /^https?:/.test(node.properties.src ?? '')) Object.assign(node.properties, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+      // The width of the text column, so the browser can pick the right file.
+      if (node.tagName === 'img' && !/^(https?:|\/)/.test(node.properties.src ?? '')) node.properties.sizes = '(min-width: 49rem) 46rem, calc(100vw - 2.5rem)';
       if (node.tagName === 'img' && node.properties.src === 'None') { parent.children[index] = { type: 'text', value: '' }; return SKIP; }
     });
     frame(tree);

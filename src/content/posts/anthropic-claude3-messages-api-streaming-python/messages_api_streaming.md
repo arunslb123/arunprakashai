@@ -1,12 +1,13 @@
 ---
-title: "Anthropic Claude3: Messages API with Streaming"
-description: "Anthropic’s Messages API supports streaming mode for real-time conversational AI responses. Using server-sent events (SSE), the API incrementally streams message content, allowing for dynamic user experiences. SDKs simplify implementation, while raw HTTP streaming is available for custom integrations. Developers can handle various event types and gracefully process unknown events."
+title: "Anthropic Claude 3: Messages API with Streaming"
+searchTitle: "Claude 3 Streaming in Python with the Anthropic API"
+description: "Print Claude 3’s answer as it is written instead of waiting about 22 seconds for all of it. Python code, plus the order in which stream events arrive."
 date: 2024-03-22
 topic: api
 cover:
   motif: stream
   idea: "Words arrive as they are made"
-tags: ["llm","claude3","messages-api"]
+tags: ["llm","claude3","messages-api","anthropic","server-sent events","SSE","sdk","conversational"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. To run it today, use a current model, remove the temperature setting and pick out the text block by its type."
 ---
 

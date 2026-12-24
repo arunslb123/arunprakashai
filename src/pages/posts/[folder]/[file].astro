@@ -6,35 +6,42 @@ import Card from '../../../components/Card.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
-import { allPosts, keepDash, longDate, shorten, slugOf, type Post } from '../../../lib/posts';
+import { allPosts, keepDash, longDate, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
+import { SITE } from '../../../lib/site';
 import { TOPICS } from '../../../lib/topics';
 
 export const getStaticPaths = (async () => {
   const posts = await allPosts();
   return posts.map((post, i) => {
     const [folder, file] = post.id.split('/');
-    // Same topic first, then the nearest posts by date.
-    const others = posts.map((other, j) => ({ other, away: Math.abs(i - j) + (other.data.topic === post.data.topic ? 0 : 100) }));
+    // Same topic first, going on to the next older post and round again to the newest, so every post is linked from others.
+    const others = posts.map((other, j) => ({ other, away: (j - i + posts.length) % posts.length + (other.data.topic === post.data.topic ? 0 : 100) }));
     const more = others.filter(({ other }) => other !== post).sort((a, b) => a.away - b.away).slice(0, 3).map(({ other }) => other);
     return { params: { folder, file }, props: { post, more } };
   });
 }) satisfies GetStaticPaths;
 
 const { post, more } = Astro.props as { post: Post; more: Post[] };
-const { title, description, date, topic, cover, note } = post.data;
+const { title, searchTitle, description, date, topic, cover, note } = post.data;
 const { Content, headings } = await render(post);
 const contents = headings.filter(heading => heading.depth <= 3);
 const sections = contents.some(heading => heading.depth === 2) ? contents : contents.map(heading => ({ ...heading, depth: 2 }));
+const image = `/covers/${slugOf(post)}.png`, absolute = (path: string) => new URL(path, Astro.site).href;
+/** Tells search engines the date and author, see https://developers.google.com/search/docs/appearance/structured-data/article */
+const schema = {
+  '@type': 'BlogPosting', headline: title, description, image: absolute(image), datePublished: date, mainEntityOfPage: absolute(urlOf(post)),
+  author: { '@type': 'Person', name: SITE.author, url: absolute('/about.html'), sameAs: SITE.links.map(link => link.url) },
+};
 ---
-<Base title={title} description={description} image={`/covers/${slugOf(post)}.png`} imageAlt={cover.idea} published={date}>
+<Base title={searchTitle ?? title} description={description} image={image} imageAlt={cover.idea} published={date} schema={schema}>
   <article>
     <header class="wrap top">
+      <img src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" />
       <div class="about">
         <h1 class:list={{ long: title.length > 75 }}>{keepDash(title)}</h1>
         <p class="description">{shorten(description)}</p>
         <p class="meta"><a href={`/?topic=${topic}`}>{TOPICS[topic].name}</a><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time></p>
       </div>
-      <img src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" />
     </header>
 
     <div class:list={['wrap', 'body', { plain: sections.length < 2 }]}>
@@ -44,6 +51,7 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
             <summary>On this page</summary>
             <ol>{sections.map(({ depth, slug, text }) => <li class:list={{ sub: depth > 2 }}><a href={`#${slug}`}><span>{text}</span></a></li>)}</ol>
           </details>
+          <script is:inline>if (matchMedia('(max-width: 60rem)').matches) document.currentScript.previousElementSibling.open = false;</script>
         </nav>
       )}
       <div class="prose">
@@ -68,6 +76,7 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
 
 <style>
   .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: calc(var(--gap) * 2); align-items: center; padding-block: clamp(1rem, 2.5vw, 2.25rem) clamp(2.5rem, 5vw, 4.5rem); }
+  @media (min-width: 60.01rem) { .top .about { grid-area: 1 / 1; } .top img { grid-area: 1 / 2; } }
   h1 { font-size: clamp(2.25rem, 4.2vw, 3.875rem); line-height: 1; letter-spacing: -0.03em; }
   h1.long { font-size: clamp(1.75rem, 2.9vw, 2.75rem); line-height: 1.06; letter-spacing: -0.02em; }
   .description { margin-top: 1.25rem; max-width: 38rem; font-size: 1.125rem; line-height: 1.5; }
@@ -93,7 +102,6 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
 
   @media (max-width: 60rem) {
     .top, .body { grid-template-columns: minmax(0, 1fr); }
-    .top img { order: -1; }
     .contents { position: static; max-height: none; border: 2px solid var(--ink); padding: 0.75rem 1rem; margin: 0; max-width: 46rem; }
     .plain .prose { margin-inline: 0; }
     summary { display: flex; justify-content: space-between; align-items: baseline; }
