@@ -42,7 +42,7 @@ Covers are drawn when the site is built. There are no image files to make.
 
 Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. Pictures in text cells can be files saved beside the notebook. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
 
-Two posts have charts of their own. In `2026/forecast-own-learning.ipynb`, an empty `<div data-chart="name">` in a text cell is drawn by `src/scripts/forecast/charts.ts` from `data.json` beside it, and `src/components/ForecastCharts.astro` holds the styles. `2026/7mb-cache-4m-tokens.ipynb` works the same way with `data-kv="name"`, `src/scripts/kv-cache/` and `src/components/KvCacheCharts.astro`, and borrows the styles of the first.
+Three posts have charts of their own. In `2026/forecast-own-learning.ipynb`, an empty `<div data-chart="name">` in a text cell is drawn by `src/scripts/forecast/charts.ts` from `data.json` beside it, and `src/components/ForecastCharts.astro` holds the styles. `2026/7mb-cache-4m-tokens.ipynb` works the same way with `data-kv="name"`, `src/scripts/kv-cache/` and `src/components/KvCacheCharts.astro`, and borrows the styles of the first. The charts of `2026/743b-model-one-colab-gpu.md` are plain HTML in the post and need no script; `src/components/GlmColabCharts.astro` holds their styles.
 
 **Check the outputs for API keys and private paths before you push. This repository is public.**
 
