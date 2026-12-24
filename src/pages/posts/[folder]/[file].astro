@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Card from '../../../components/Card.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
+import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import { allPosts, keepDash, longDate, shorten, slugOf, type Post } from '../../../lib/posts';
 import { TOPICS } from '../../../lib/topics';
@@ -50,6 +51,7 @@ const sections = contents.some(heading => heading.depth === 2) ? contents : cont
         <Content />
         {post.body?.includes('data-chart="') && <ForecastCharts />}
         {post.body?.includes('data-kv="') && <KvCacheCharts />}
+        {post.body?.includes('data-glm="') && <GlmColabCharts />}
       </div>
     </div>
   </article>
