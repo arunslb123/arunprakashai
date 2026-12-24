@@ -5,9 +5,9 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 
-interface Props { title?: string; description?: string; image?: string; imageAlt?: string; published?: Date; noindex?: boolean }
-const { title, description = SITE.description, image, imageAlt, published, noindex } = Astro.props;
-const heading = title ? `${title} | ${SITE.name}` : SITE.name;
+interface Props { title?: string; description?: string; image?: string; imageAlt?: string; published?: Date; noindex?: boolean; schema?: object }
+const { title, description = SITE.description, image, imageAlt, published, noindex, schema } = Astro.props;
+const heading = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
 const here = Astro.url.pathname.replace(/\/index(\.html)?$/, '/').replace(/^(\/about)$/, '$1.html');
 const canonical = new URL(here, Astro.site);
 const nav = [{ name: 'Posts', url: '/' }, { name: 'About', url: '/about.html' }];
@@ -20,8 +20,11 @@ const nav = [{ name: 'Posts', url: '/' }, { name: 'About', url: '/about.html' }]
     <title>{heading}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="max-image-preview:large" /><link rel="canonical" href={canonical} /></>}
+    {/* Google Search does not read SVG icons, so it gets the PNG. */}
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/index.xml" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title ?? SITE.name} />
@@ -35,6 +38,7 @@ const nav = [{ name: 'Posts', url: '/' }, { name: 'About', url: '/about.html' }]
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:creator" content="@arunprakashml" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')} />}
     {import.meta.env.PROD && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analytics}`}></script>}
     {import.meta.env.PROD && <script is:inline define:vars={{ id: SITE.analytics }}>
       window.dataLayer = window.dataLayer || [];

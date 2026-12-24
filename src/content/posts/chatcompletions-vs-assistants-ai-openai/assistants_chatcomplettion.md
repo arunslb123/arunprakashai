@@ -1,6 +1,7 @@
 ---
 title: "OpenAI ChatCompletions vs OpenAI Assistants API: A Hands-on Comparison"
-description: "Assistants API offers advanced features like conversation threading, code execution, and data retrieval, ideal for complex AI applications. In contrast, Chat Completion Models are lightweight and efficient, ideal for simple AI applications."
+searchTitle: "Hands-on: OpenAI Chat Completions vs Assistants API"
+description: "Chat Completions kept no history and got a string reversal wrong. The Assistants API kept the thread and ran code. Python examples from January 2024."
 date: 2024-01-20
 topic: api
 cover:
@@ -24,7 +25,7 @@ openai.api_key = OPENAI_API_KEY
 from IPython.display import display, Markdown
 ```
 
-###### API Keys: https://platform.openai.com/api-keys
+API Keys: https://platform.openai.com/api-keys
 
 ## Chat Completions API
 

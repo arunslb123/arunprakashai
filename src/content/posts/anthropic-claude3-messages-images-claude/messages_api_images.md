@@ -1,6 +1,7 @@
 ---
-title: "Anthropic Claude3: Messages API with Images"
-description: "Anthropic’s Claude 3 models can understand and analyze images, allowing for conversations that include both text and visuals. Supported image formats include JPEG, PNG, GIF, and WebP. Multiple images can be included in a single request for analysis. Image analysis counts towards token usage. Claude has some limitations in image understanding but provides valuable interpretations."
+title: "Anthropic Claude 3: Messages API with Images"
+searchTitle: "Claude 3 Vision: Send Images to the Anthropic API in Python"
+description: "Send images to Claude 3 Opus from Python: get chart code from a benchmark table, a recipe from a picture and advice on shoes for a blue suit."
 date: 2024-03-22
 topic: api
 cover:

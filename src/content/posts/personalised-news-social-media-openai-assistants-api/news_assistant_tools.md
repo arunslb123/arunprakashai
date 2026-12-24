@@ -1,12 +1,13 @@
 ---
 title: "Morning with Jarvis: Craft Your Own News Universe from Social Media and News Digests"
-description: "Revolutionize your morning routine with an AI-powered tool that delivers personalized audio news briefings on your topic of interest directly to your telegram. This project uses openai assistants API, Selenium, telegram API, openai text to speech models, DuckDuckGo for search, and many more."
+searchTitle: "Morning with Jarvis: Build Your Own AI News Briefing"
+description: "Capture Twitter, Reddit and GitHub with Selenium, read the screenshots with Tesseract, and have OpenAI write and voice a briefing sent to Telegram."
 date: 2024-01-14
 topic: tools
 cover:
   motif: hub
   idea: "Many feeds, one morning briefing"
-tags: ["llm","openai","function_calling","openai_assistants_api","handson"]
+tags: ["llm","openai","function_calling","openai_assistants_api","handson","DuckDuckGo","text to speech","social media"]
 note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
@@ -1174,7 +1175,7 @@ messages = run_assistant(assistant_doc.id, thread.id)
 
 <span style="color: green;">The news content has been compiled into a Word document, and the file `news.docx` has been saved. You can download it from the link below:</span>
 
-[Download news.docx](sandbox:/mnt/data/news.docx)
+Download news.docx
 
 </div>
 

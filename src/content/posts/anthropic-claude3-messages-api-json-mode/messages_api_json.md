@@ -1,12 +1,13 @@
 ---
-title: "Anthropic Claude3: Messages API with JSON Mode"
-description: "Anthropic’s Claude AI model can generate structured JSON data by following specific techniques. By providing clear instructions and examples, developers can extract JSON from Claude’s responses using string parsing, partial responses, stop sequences, or XML-like tags. The JSON can then be easily parsed and integrated into applications or workflows."
+title: "Anthropic Claude 3: Messages API with JSON Mode"
+searchTitle: "Claude 3 JSON Mode: How to Get JSON from the Anthropic API"
+description: "Claude 3 has no built-in JSON mode. Start its answer with an opening brace and parse the rest in Python, with a recipe and month names as examples."
 date: 2024-03-22
 topic: api
 cover:
   motif: braces
   idea: "Give the answer a shape"
-tags: ["llm","claude3","messages-api"]
+tags: ["llm","claude3","messages-api","anthropic","structured output"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The Claude API now has structured outputs, which replace the technique shown here."
 ---
 

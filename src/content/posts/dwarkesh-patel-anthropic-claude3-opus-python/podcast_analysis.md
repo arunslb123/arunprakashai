@@ -1,6 +1,7 @@
 ---
-title: "Book Recommendations, Interesting Advices, Career Tips from Dwarkesh Patel’s Podcasts using Anthropic’s Claude 3 API"
-description: "Discover the most recommended books and intriguing ideas from Dwarkesh Patel’s podcast guests. This project analyzes 63 podcast transcripts using Anthropic’s Claude 3 API, visualizes key metrics, and estimates the total cost based on token usage."
+title: "Book Recommendations, Interesting Advice, Career Tips from Dwarkesh Patel’s Podcasts using Anthropic’s Claude 3 API"
+searchTitle: "Dwarkesh Patel Podcast: Book Recommendations and Career Tips"
+description: "Claude 3 Opus summaries of 63 Dwarkesh Patel podcast episodes: guest bios, books they suggest, ideas and career advice, plus the Python code and the cost."
 date: 2024-04-01
 topic: podcasts
 cover:
@@ -14,9 +15,9 @@ note: "The summaries below were written by Claude 3 Opus, which Anthropic retire
 
 - Analysed data from Dwarkesh Patel’s podcasts to extract key details like author names, bios, book recommendations, and interesting ideas discussed
 - Processed a total of 63 podcast transcripts, spending over 30 minutes of processing time
-- Used over 1.5 million input tokens and generated over 20,000 output tokens from Antropic’s Claude 3 API
+- Used nearly 1.5 million input tokens and generated over 20,000 output tokens from Anthropic’s Claude 3 API
 - Visualized relationships between word count, processing time, input tokens and output tokens using matplotlib and seaborn
-- Estimated the total cost of the project based on Anthropic’s Cluade 3 Opus pricing for input and output tokens
+- Estimated the total cost of the project based on Anthropic’s Claude 3 Opus pricing for input and output tokens
 - Extracted and summarized the top books and ideas discussed across all the podcasts analyzed
 
 ```python

@@ -10,6 +10,8 @@ const words = () => z.string().transform(text => text.replace(/(?<=\p{L})'(?=\p{
 
 const schema = z.object({
   title: z.string(),
+  /** A shorter title for search results and link previews, when the title of the post is long. */
+  searchTitle: z.string().optional(),
   description: words(),
   date: z.coerce.date(),
   topic: z.enum(TOPIC_KEYS),

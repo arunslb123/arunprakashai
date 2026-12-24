@@ -1,6 +1,7 @@
 ---
-title: "Claude3 + Python: Automate Real Industry Workflows Like a Pro"
-description: "Explore how AI can revolutionize the real estate industry through automated property appraisals and personalized event newsletters. Learn to leverage Anthropic’s Claude model to generate comprehensive appraisals and engaging newsletters, and build an interactive Streamlit app to showcase these AI-powered functionalities."
+title: "Claude 3 + Python: Automate Real Industry Workflows Like a Pro"
+searchTitle: "Claude 3 + Python: Real Estate Appraisals and Newsletters"
+description: "Use Claude 3 Opus to draft property appraisals from text and photos and to write event newsletters, then put both in a Streamlit app. With Python code."
 date: 2024-03-28
 topic: applied
 cover:

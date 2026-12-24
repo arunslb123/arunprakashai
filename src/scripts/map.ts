@@ -1,9 +1,11 @@
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import leafletCss from 'leaflet/dist/leaflet.css?inline';
 
 type Place = { name: string; lat: number; lon: number; color: string };
 
 export function drawMap(element: HTMLElement) {
+  // Added here, so that only a post with a map carries these styles. First in the page, so the site's own rules win.
+  if (!document.querySelector('#leaflet-css')) document.head.prepend(Object.assign(document.createElement('style'), { id: 'leaflet-css', textContent: leafletCss }));
   const places: Place[] = JSON.parse(element.dataset.points!);
   const map = L.map(element, { scrollWheelZoom: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);

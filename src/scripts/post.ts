@@ -47,6 +47,8 @@ for (const box of document.querySelectorAll<HTMLElement>('.code')) {
 
 for (const output of document.querySelectorAll<HTMLElement>('.output')) {
   const body = output.querySelector<HTMLElement>('.output-body')!;
+  // Output that does not scroll sideways needs no Tab stop, and must not be a scroller: the browser gives those one too.
+  for (const pre of output.querySelectorAll<HTMLElement>('pre')) if (pre.scrollWidth <= pre.clientWidth + 1) { pre.removeAttribute('tabindex'); pre.style.overflow = 'visible'; }
   // Folding is only worth a button when it hides a fair amount.
   if (body.scrollHeight <= body.clientHeight + 160) output.classList.add('open');
   else foldable(output, body, 'Show all output', 'Show less output');
@@ -88,4 +90,13 @@ if (maps.length) {
     }
   }, { rootMargin: '400px' });
   maps.forEach(map => near.observe(map));
+}
+
+// A wide picture is hard to read on a phone, so it opens at full size. This runs last: folding looks for pictures that stand on their own.
+for (const img of document.querySelectorAll<HTMLImageElement>('.prose img[srcset]')) {
+  if (img.closest('a, .pair') || Number(img.getAttribute('width')) <= 2.5 * img.clientWidth) continue;
+  const link = document.createElement('a');
+  link.href = img.src;
+  img.replaceWith(link);
+  link.append(img);
 }

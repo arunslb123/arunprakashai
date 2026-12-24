@@ -1,3 +1,6 @@
+/* Sized like the web fonts, so the text does not move when they arrive. */
+@font-face { font-family: 'Familjen Fallback'; font-weight: 600; src: local('HelveticaNeue-Bold'), local('Arial-BoldMT'), local('Arial Bold'), local('Roboto-Bold'), local('Roboto Bold'), local('Liberation Sans Bold'); size-adjust: 91%; }
+@font-face { font-family: 'Instrument Fallback'; src: local('HelveticaNeue'), local('ArialMT'), local('Arial'), local('Roboto-Regular'), local('Roboto'), local('Liberation Sans'); size-adjust: 101%; }
 :root {
   --ink: #14204a;
   --ink-soft: #4d5a86;
@@ -9,8 +12,8 @@
   --code-text: #14204a;
   --code-soft: #4d5a86;
   --code-rule: #d3dbf2;
-  --display: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
-  --text: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Familjen Grotesk Variable', 'Familjen Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Instrument Sans Variable', 'Instrument Fallback', 'Helvetica Neue', Arial, sans-serif;
   --code: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
   --gutter: clamp(1.25rem, 3.2vw, 2.75rem);
   --gap: clamp(1rem, 1.6vw, 1.5rem);
