@@ -12,8 +12,8 @@
   :is([data-glm='split'], [data-glm='layers']) .key .gradient { border-radius: 0; }
   .verdicts .yes::before { background: #2f4fe6; }
   .verdicts [data-label='What we found'] b { font-weight: 600; }
-  /* the flags and intent names in this post are short, so they stay in one piece */
-  .prose:has([data-glm]) :is(p, td) > code { white-space: nowrap; }
+  /* the flags in this post are short, so they stay in one piece */
+  .prose:has([data-glm]) p > code { white-space: nowrap; }
 
   .prose [data-glm] .rows { margin-top: 0.6rem; }
   [data-glm] .rows li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.35; }
@@ -78,5 +78,4 @@
     [data-glm] .axis { margin-inline: 1rem; }
     [data-glm] .loss { height: 14rem; margin-right: 2.5rem; }
   }
-  @media (max-width: 44rem) { .prose:has([data-glm]) .data td:first-child { min-width: 9rem; } }
 </style>
