@@ -14,7 +14,7 @@ note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. T
 
 **To print Claude 3’s answer while it is still being written, call `client.messages.stream()` instead of `client.messages.create()` and loop over `stream.text_stream`.** Without streaming, a list of ten places to visit in Sydney took about 22 seconds, and nothing showed until the end. With streaming, the words appear as Claude writes them.
 
-We start with what streaming changes, then ask the same question both ways. After that we look inside the stream: which events the API sends, and what else the Python object can do with them.
+Below, we ask the same question both ways. Then we look inside the stream: which events the API sends, and what else the Python object can do with them.
 
 ## What streaming changes
 

@@ -28,7 +28,7 @@ Three shorter posts go further: [streaming](/posts/anthropic-claude3-messages-ap
 
 `content` is a list, because a message can have several blocks. This answer has one, so its text is at `message.content[0].text`.
 
-Lengths are counted in **tokens**, which are pieces of text about as long as a short word. [](#table-settings) lists the settings that we use. Only the first three are required.
+Lengths are counted in **tokens**. A token is a word or a piece of one. [](#table-settings) lists the settings that we use. Only the first three are required.
 
 <figure class="figure tabular" id="table-settings">
 <table>

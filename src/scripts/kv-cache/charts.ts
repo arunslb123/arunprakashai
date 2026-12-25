@@ -133,7 +133,7 @@ function explorer(figure: HTMLElement) {
       const at = (i: number) => left + (i + 0.5) * step;
       parts.push(`<line x1="${at(0)}" x2="${at(hits.length - 1)}" y1="${y(dist.n)}" y2="${y(dist.n)}" stroke="${LOOKS.hollow.line}" stroke-width="2"/>`, ...hits.map((_, i) => mark('hollow', at(i), y(dist.full[i]))));
     }
-    parts.push(`<line x1="${edge}" x2="${edge}" y1="8" y2="${y(0)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${edge + 9}" y="17">7 MB holds 256 tokens</text><text x="${(left + width - right) / 2}" y="${height - 3}" text-anchor="middle">Tokens between the fact and the question</text>`);
+    parts.push(`<line x1="${edge}" x2="${edge}" y1="8" y2="${y(0)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${edge + 9}" y="17">7 MB holds 256 tokens</text><text x="${(left + width - right) / 2}" y="${height - 3}" text-anchor="middle">${width < 300 ? 'Tokens from fact to question' : 'Tokens between the fact and the question'}</text>`);
     return {
       svg: parts.join(''),
       tip: px => {
@@ -150,7 +150,7 @@ function explorer(figure: HTMLElement) {
     find('.old-after').textContent = cache === 'full' ? 'old facts recalled after 524k tokens' : 'old facts recalled after 4M tokens';
     find('.reach').textContent = tokens(reach);
     find('.reach-note').textContent = all ? 'tokens back, as far as we tested' : 'tokens back, as far as it sees';
-    find('.after').textContent = cache === 'full' ? 'Old facts recalled from Wikipedia' : 'After 4 million tokens';
+    find('.after').textContent = cache === 'full' ? 'Old facts recalled, 24 hidden in one text' : 'After 4 million tokens';
     find('.got').innerHTML = list(cache === 'full'
       ? long.tokens.map((read, i) => [`After ${tokens(read)} tokens`, `${long.full15[i]} of ${long.n}`])
       : [['Old facts hidden in Wikipedia', `${end.old_wiki[cache][LAST]} of ${end.n_old}`], ['Old facts hidden in repeated filler', `${end.old_filler[cache][LAST]} of ${end.n_old}`], ['A fact from about 60 tokens ago', `${end.fresh[cache][LAST]} of ${end.n_fresh}`], ['General knowledge', `${end.know[cache][LAST]} of ${end.n_know}`]]);

@@ -126,7 +126,7 @@ export const order: Drawing = {
 export const files: Drawing = {
   alt: 'The map Kyoto.png is saved on our computer. We upload it with client.files.create and OpenAI gives it a file id. The code interpreter runs Python in a sandbox at OpenAI and puts the map in the Word guide. We copy the guide back with openai.files.content and save it as Kyoto.docx.',
   draw(s) {
-    const narrow = s.narrow, a = s.pick(168, 124), b = s.pick(210, 148), x2 = s.W - b, mid1 = a / 2, mid2 = x2 + b / 2;
+    const narrow = s.narrow, a = s.pick(168, 124), b = s.pick(210, 148), x2 = s.W - b, mid2 = x2 + b / 2;
     s.text(0, 8, 'Our computer', { anchor: 'start', weight: 600, size: 13.5 });
     s.text(x2, 8, 'OpenAI', { anchor: 'start', weight: 600, size: 13.5 });
     const y1 = 28, y2 = s.pick(100, 114), y3 = s.pick(172, 200), h = 48;

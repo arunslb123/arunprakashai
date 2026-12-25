@@ -47,7 +47,7 @@ The other 14 have a book by somebody else, and [](#table-books) lists those. Cla
 | [Casey Neistat](#ep-casey-neistat) | *Hatching Twitter*, Nick Bilton |
 | [Dynamo](#ep-dynamo) | *Alcoholics Anonymous*, also called the Big Book |
 
-*Table: Books the summaries list as recommendations, leaving out the guest’s own. A name takes you to the episode. We corrected the names that Claude got wrong. “Sex Smart” is in quotation marks because the summary doesn’t say who wrote it. {#table-books}*
+*Table: Books the summaries list as recommendations, leaving out the guest’s own. A name takes you to the episode. We corrected the names that Claude got wrong and added the authors it left out. “Sex Smart” is in quotation marks because we couldn’t tell which book is meant. {#table-books}*
 
 <details class="numbers">
 <summary>The guests’ own books (19 guests)</summary>

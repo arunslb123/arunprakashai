@@ -1,11 +1,11 @@
 # House style
 
-How a post on arunprakash.ai looks and reads. `src/content/posts/2026/glm-5-4-loop.md` is the example to copy. The bar is a good research lab's blog: the reader sees the idea before the numbers, and every figure earns its place.
+How a post on arunprakash.ai looks and reads. `src/content/posts/2026/glm-5-4-loop.md` is the example to copy. The bar is a good research lab's blog: the reader sees the idea before the numbers, and no figure only repeats the text.
 
 ## The shape of a post
 
 1. **The answer first.** The opening paragraph says what we found or what the reader will be able to do, in bold if it is one sentence. A few bullets can follow, each one finding with its number.
-2. **Why it matters now**, and one or two sentences that say how the post goes: “We start with how the loop works. Then we take the second pass away…”
+2. **Why it matters now**, and one or two sentences that say how the post goes: “We start with how the loop works. Then we take the second pass away…” Word them differently in each post.
 3. **How it works, before any results.** Explain the idea with a drawing. Put each new term in bold where it first appears, and say what it means in the same sentence.
 4. **One worked example with real numbers**, small enough to follow by hand.
 5. **The results**, one question per section. The heading says the finding or asks the question. It does not say “Results”.
@@ -39,10 +39,11 @@ The page adds the numbers. Never type one.
 | A drawing | `<figure class="figure" id="fig-trip" data-draw="loop/trip"><figcaption>…</figcaption></figure>` |
 | A chart in HTML | `<figure class="figure" id="fig-…"><p class="chart-title">…</p>…<figcaption>…</figcaption></figure>` |
 | A picture or screenshot | `![What it shows](./image.png)`, then a paragraph all in italics: `*The caption. {#fig-name}*` |
+| Two pictures side by side | `<figure class="figure shot" id="fig-name">`, an empty line, both pictures on one line, an empty line, then `<figcaption>The caption.</figcaption></figure>` |
 | A numbered table | The Markdown table, then `*Table: The caption. {#table-name}*` |
 | A numbered table in HTML | `<figure class="figure tabular" id="table-…"><table>…</table><figcaption>…</figcaption></figure>` |
 
-In HTML, leave no empty line inside a `<figure>`, or Markdown cuts it in two. Add `class="full"` to a table with five columns or more. A table with `class="verdicts"` compares claims with findings; copy the one in the example post.
+In HTML, leave no other empty line inside a `<figure>`, or Markdown cuts it in two. Add `class="full"` to a table with five columns or more. A table with `class="verdicts"` compares claims with findings; copy the one in the example post.
 
 `updated: 2026-12-25` in the settings shows when a post was last revised.
 
@@ -70,6 +71,7 @@ export const ask: Drawing = {
 - `s.box`, `s.cells`, `s.text`, `s.arrow`, `s.line`, `s.bracket`, `s.brace`, `s.sign`, `s.mark`, `s.dot`, `s.key`, `s.rule`, `s.raw`. `s.W` is the width, `s.narrow` is true on the small sheet, and `s.pick(wide, narrow)` chooses between two values.
 - Text sizes: 14 for labels, 13.5 at weight 600 for small headings, 12.5 to 13 for notes. Never under 12.
 - The build stops if a label overlaps another, crosses the edge of a box, has a line through it or runs off the sheet. Move things until it passes; do not shrink the type.
+- `npm run dev` does not notice a change to a drawing. Stop it and start it again to see the change.
 - Leave about 6 between an arrow and what it points at, and line things up on a grid.
 - Few words. A box holds one to four words and at most one softer line under them.
 

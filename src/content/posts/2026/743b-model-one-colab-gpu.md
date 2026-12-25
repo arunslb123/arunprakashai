@@ -23,7 +23,7 @@ The [Atomic Chat post](https://x.com/atomic_chat_hq/status/2135871422903824740) 
 
 If that holds, a model this big doesn’t need a rack of graphics cards. It needs one, and a lot of ordinary RAM.
 
-We start with why that could work at all. Then we fit the model on a card cut down to 16 GiB, time it and check its answers. After that we fine-tune it on the whole card and look at what changed.
+The next section explains why that could work at all. After it we fit the model on a card cut down to 16 GiB, time it and check its answers. The second half is the fine-tuning, on the whole card, and what it changed.
 
 ## Why a 16 GB card can be enough
 
@@ -210,7 +210,7 @@ At 7 to 10 tokens per second, the 16 GiB card writes very roughly 5 to 7 words a
 <figcaption>Our Colab run, 24 December 2026. A bar shows the middle one of three answers. Each answer was 128 tokens long, except in the disk run, where it was 32. The whole-card runs had an 8,192-token context and the others 4,096. The disk run used the hand-tuned settings without <code>-lm none</code>.</figcaption>
 </figure>
 
-Writing speed is not the whole story. [](#table-setups) adds how long each setup takes to read a long prompt before it starts to answer, and how much RAM it needs.
+[](#table-setups) also shows how long each setup takes to read a long prompt before it starts to answer, and how much RAM it needs.
 
 | Setup | Tokens written per second | Seconds to read 1,589 tokens | RAM it needs, in GiB |
 | --- | --- | --- | --- |
@@ -289,7 +289,7 @@ R(r"\.ffn_down_exps\.weight", ".mlp.experts.down_proj"),
 
 Two problems were harder to spot.
 
-### Gradients that were quietly wrong
+### Gradients that came out wrong <span id="gradients-that-were-quietly-wrong"></span>
 
 Training runs the model forward, measures the error, and then works backward from it. What it carries back are the **gradients**, which tell training what to change.
 
@@ -310,7 +310,7 @@ With that line in, they were within 0.3% of the right ones.
 
 ### A compiler that got stuck
 
-Our first real run loaded the model for 11 minutes, then did nothing. The GPU sat at 0% for almost five minutes before we stopped it. A trace of the stuck program showed PyTorch’s compiler working on GLM-5.4’s sparse attention.
+Our first real run loaded the model for 11 minutes, then did nothing. The GPU sat at 0% for almost five minutes before we stopped it. A trace of the stuck program showed PyTorch’s compiler working on GLM-5.4’s sparse attention, the part that picks which earlier tokens to look back at.
 
 <details class="numbers">
 <summary>Show the trace: PyTorch’s compiler, stuck inside GLM-5.4’s GlmLoopIndexer</summary>
@@ -448,7 +448,7 @@ Loading the model takes around 10 minutes, so it can’t start up fresh for each
 - **The processor was a server chip.** It was an AMD EPYC with 24 cores and fast server memory. A desktop will probably be slower.
 - **The low-RAM test was simulated too.** We filled most of the server’s RAM and used Colab’s slow disk. A fast SSD should do better.
 - **The quality check was light.** It shows the model works, not how much it lost by being compressed.
-- **The GLM-5.4 code isn’t final.** The llama.cpp and Transformers support we used was still waiting to be merged, so results may change.
+- **The GLM-5.4 code wasn’t final.** The llama.cpp and Transformers support we used was still waiting to be merged, so results may change. llama.cpp has since merged it.
 - **We turned the model’s thinking off for the before and after test.** With it on, the untrained model might have scored higher.
 - **We did one training run on one task.** The dataset is public, so GLM-5.4 may have seen some of it before.
 - **We scored the LoRA on the whole 96 GB card only.** We have not tried it with the card cut down to 16 GiB.

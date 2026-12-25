@@ -24,10 +24,10 @@ We need three things from CrewAI:
 - **A task** is a piece of work in words, given to one agent.
 - **A crew** is a list of agents and a list of tasks. We use the sequential process, which runs the tasks in the order of the list.
 
-[](#fig-relay) shows our seven tasks. In the CrewAI of that time, each task was given the output of the task just before it, and nothing from the earlier ones. An agent also kept a summary of its own earlier work, but the agents had no memory in common. So the class is a relay, in which every student hears only the one who spoke last. You can check this in the source code of [version 0.1.32](https://pypi.org/project/crewai/0.1.32/), the newest release when I wrote this post.
+[](#fig-relay) shows our seven tasks. In CrewAI as it was then, each task was given the output of the task just before it, and nothing from the earlier ones. An agent also kept a summary of its own earlier work, but the agents had no memory in common. So the class is a relay, in which every student hears only the one who spoke last. You can check this in the source code of [version 0.1.32](https://pypi.org/project/crewai/0.1.32/), the newest release when I wrote this post.
 
 <figure class="figure" id="fig-relay" data-draw="crew/relay">
-<figcaption>The seven tasks in the order they run, with the names from the code. The words at the arrows say what was handed on in our run.</figcaption>
+<figcaption>The seven tasks in the order they run, with the names from the code. The words beside the arrows say what was handed on in our run.</figcaption>
 </figure>
 
 ## Set up

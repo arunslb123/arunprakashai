@@ -18,7 +18,7 @@ The [books](#books) are collected in one list, and every guest has a place in th
 
 ## Books that come up <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-dwarkesh-patels-podcasts"></span>
 
-Of the 63 summaries, 50 list at least one title. A few books come up in more than one episode, and [](#fig-shared) shows them. Robert Caro’s *The Power Broker* is in three.
+Of the 63 summaries, 50 list at least one title. A few books come up with more than one guest, and [](#fig-shared) shows them. Robert Caro’s *The Power Broker* comes up with three.
 
 <figure class="figure" id="fig-shared" data-draw="dwarkesh/shared">
 <figcaption>Books in the summaries of more than one guest, not counting the author’s own episodes.</figcaption>
@@ -45,7 +45,7 @@ Some of these authors are guests themselves. David Deutsch’s books are in the 
 | [Dominic Cummings](#ep-dominic-cummings) | *Breaking History*, Jared Kushner; *Now It Can Be Told*, Leslie Groves; *The Kill Chain*, Christian Brose; *Bismarck and the Development of Germany* (three volumes), Otto Pflanze |
 | [Byrne Hobart, on stagnation](#ep-byrne-hobart-stagnation) | *Where Is My Flying Car?*, J. Storrs Hall; *The Money Game*, Adam Smith (a pseudonym); *The Looming Tower*, Lawrence Wright; *How Asia Works*, Joe Studwell |
 | [Carl Shulman](#ep-carl-shulman) | *Mind Children*, Hans Moravec; the books of Vaclav Smil; Joel Mokyr’s work on the scientific revolution |
-| [Austin Vernon](#ep-austin-vernon) | *The Goal*, Eliyahu Goldratt and Jeff Cox; *Toyota Production System*, Taiichi Ohno; “The Machine” |
+| [Austin Vernon](#ep-austin-vernon) | *The Goal*, Eliyahu Goldratt and Jeff Cox; *The Machine That Changed the World*, James Womack, Daniel Jones and Daniel Roos; *Toyota Production System*, Taiichi Ohno |
 | [Agustin Lebron](#ep-agustin-lebron) | *A Deepness in the Sky*, Vernor Vinge; *Red-Blooded Risk* and *The Poker Face of Wall Street*, Aaron Brown; *Kolyma Stories*, Varlam Shalamov |
 | [Charles C. Mann](#ep-charles-c-mann) | *Civilizations*, Laurent Binet; *The Anarchy*, William Dalrymple; *Against the Grain*, James Scott; *The Dawn of Everything*, David Graeber and David Wengrow; *Termination Shock*, Neal Stephenson |
 | [Andrew Roberts](#ep-andrew-roberts) | *Marlborough: His Life and Times* and *Savrola*, Winston Churchill; *Clisson and Eugénie*, Napoleon |

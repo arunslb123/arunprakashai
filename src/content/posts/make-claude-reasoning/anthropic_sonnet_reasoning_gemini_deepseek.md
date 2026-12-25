@@ -24,7 +24,7 @@ Claude 3.5 Sonnet has no thinking step of its own. DeepSeek Reasoner and Gemini 
 
 The question is “9.11 and 9.8, which is greater?” It looks too easy for a model that thinks. But when [Transluce](https://transluce.org/observability-interface) gave Llama 3.1 a set of 1,280 comparisons like it, the model got only 55% right.
 
-Their guess is that the model takes such numbers for Bible verses, and there 9:11 comes after 9:8. When they switched off the neurons that react to Bible verses, it got 76% right. [](#fig-trap) shows how the two readings give opposite answers.
+One possible reason, they say, is that the model takes such numbers for Bible verses, and there 9:11 comes after 9:8. When they switched off the neurons that react to Bible verses, it got 76% right. [](#fig-trap) shows how the two readings give opposite answers.
 
 <figure class="figure" id="fig-trap" data-draw="reasoning/trap">
 <figcaption>As numbers, 9.8 is 8 tenths past 9 and 9.11 is only a little over 1 tenth. As verses, 9:11 is three places after 9:8.</figcaption>

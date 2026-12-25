@@ -419,7 +419,7 @@ function_args
 
 </div>
 
-The name is only a string too. A dictionary leads from each name to the real function, and nothing outside the dictionary can be called.
+The name is only a string too. A dictionary maps each name to the real function, and nothing outside the dictionary can be called.
 
 ```python
 available_functions = {

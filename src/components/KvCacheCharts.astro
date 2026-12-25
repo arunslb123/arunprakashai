@@ -23,6 +23,8 @@
   /* room for the longest text and list of any cache, so that the page doesn't jump when a button is pressed */
   .explorer .sentence { min-height: 2.4em; }
   .explorer .facts .holds { min-height: calc(3 * (1.98125rem + 1px)); }
+  /* the forecast post keeps more room in its lists than this one needs */
+  #fig-reach .facts, #fig-reach .facts li { min-height: 0; }
   /* two charts side by side stand on one line, also when one key is longer */
   .two > div:has(> [data-kv]) { display: flex; flex-direction: column; }
   .two .key + [data-kv] { flex: none; margin-top: auto; }

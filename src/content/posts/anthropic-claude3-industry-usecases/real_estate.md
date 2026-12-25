@@ -376,7 +376,7 @@ Don’t wait – make this Summer Festival one to remember by choosing one of th
 
 </div>
 
-Every property got a slogan and a tie to the summer. The texts are shorter than we asked, with 155 to 183 words each. And since one line says little about a house, Claude added the rest: 456 Oak Ave is “surrounded by mature oak trees”, and 789 Elm Rd has “high ceilings” and a “sprawling terrace”. Check these before you send anything out, or put more facts into the descriptions.
+Every property got a slogan and a tie to the summer. The texts are shorter than we asked for, with 155 to 183 words each. And since one line says little about a house, Claude added the rest: 456 Oak Ave is “surrounded by mature oak trees”, and 789 Elm Rd has “high ceilings” and a “sprawling terrace”. Check these before you send anything out, or put more facts into the descriptions.
 
 ## One app for all three <span id="streamlit-app"></span>
 

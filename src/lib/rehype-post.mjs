@@ -171,7 +171,7 @@ export function rehypePost() {
     await figures(tree);
     // Before the tables are wrapped, because their contents are skipped below.
     visit(tree, 'element', node => { if (node.tagName === 'img' && /^https?:/.test(node.properties.src ?? '')) Object.assign(node.properties, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); });
-    visit(tree, 'element', node => { if (node.tagName === 'th' && !textOf(node).trim()) node.tagName = 'td'; }); // the empty corner of a table heads nothing
+    visit(tree, 'element', node => { if (node.tagName === 'th' && !textOf(node).trim()) { node.tagName = 'td'; delete node.properties.scope; } }); // the empty corner of a table heads nothing
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName === 'table' && !(parent.type === 'element' && has(parent, 'table'))) {
         // A table of short values, such as df.head(), stays compact with one line per row.

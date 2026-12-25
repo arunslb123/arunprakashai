@@ -160,7 +160,7 @@ function_json = {'type':'function',
 }
 ```
 
-The model will answer with the name of a function, which is only text. This dictionary leads from the name to the real function. The block after it makes the client again; the one from before would do as well.
+The model will answer with the name of a function, which is only text. This dictionary maps the name to the real function. The block after it makes the client again; the one from before would do as well.
 
 ```python
 available_functions = {

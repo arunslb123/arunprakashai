@@ -19,6 +19,7 @@
   .verdicts [data-label='What we found'] b { font-weight: 600; }
   /* the flags in this post are short, so they stay in one piece */
   .prose:has([data-glm]) :is(p, td:first-child) > code { white-space: nowrap; }
+  @media (max-width: 22rem) { .prose #table-flags code { white-space: normal; } .prose .figure#table-flags .table td:last-child { min-width: 9rem; } }
 
 
   [data-glm='memory'] .bars .value { text-align: right; }

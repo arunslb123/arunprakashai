@@ -14,7 +14,7 @@ note: "The code uses GPT-3.5 Turbo, which OpenAI shut down on 23 October 2026. T
 
 Ask a language model the same question twice and you can get two different answers. Four settings of OpenAI’s Chat Completions API control how different they are: `temperature`, `top_p`, `frequency_penalty` and `presence_penalty`. We work out the first two by hand, on a list of 20 words. Then we try all four on GPT-3.5 Turbo and shade every word of the answer by how likely it was.
 
-- **Temperature changes the odds of every token.** In our list, the likeliest word goes from 19% to 49% at a temperature of 0.4, and down to 11% at 1.9.
+- **Temperature changes the odds of every token** (a word or a piece of one). In our list, the likeliest word goes from 19% to 49% at a temperature of 0.4, and down to 11% at 1.9.
 - **top_p throws the unlikely tokens away.** At 0.2 it gave the same answer as temperature 0, word for word, even with the temperature turned up to 1.5.
 - **The frequency penalty grows with every use.** At 2, the model wrote “ChatGPT” in six slogans and then never again.
 - **The presence penalty is charged once.** At 1.5, all ten slogans still said “ChatGPT”.
@@ -186,7 +186,7 @@ seed = 42
 
 A model first gives every token a score. Its probability comes from that score, and **temperature** is the number the score is divided by on the way. Dividing by a small number pulls the scores apart, and the favourite wins almost every time. Dividing by a large one pushes them together, and long shots get a chance.
 
-We can follow this with real numbers. After “Machine learning is”, GPT-3.5 Turbo gave “like” a logprob of −0.31 and “when” one of −1.79. We can use the logprobs as scores, because a token’s logprob is its score minus a number that is the same for every token. [](#fig-worked) divides both by three temperatures.
+We can follow this with real numbers. After “Machine learning is”, GPT-3.5 Turbo gave “like” a logprob of −0.31 and “when” one of −1.79. We can use the logprobs as scores, because a token’s logprob is its score minus a number that is the same for every token. [](#fig-worked) divides the two logprobs by three temperatures.
 
 <figure class="figure" id="fig-worked" data-draw="temperature/worked">
 <figcaption>Two candidates for the fourth word. The logprobs come from the outputs further down, and we rounded only at the end. We have them for these two alone, so the shares leave out every other token.</figcaption>
@@ -591,7 +591,7 @@ df_p
 
 </div>
 
-With a `top_p` of 0.8, the words marked in yellow stay. They are the first nine, `word0` to `word8`. The line of code fits here because the ninth word lands exactly on 0.8. At 0.2 it would mark only `word0`, while `top_p` also keeps the word that takes the sum past the limit, as in [](#fig-cut).
+With a `top_p` of 0.8, the words marked in yellow stay. They are the first nine, `word0` to `word8`. The next line of code marks them by checking for sums of 0.8 or less. That works here because the ninth word lands exactly on 0.8. At 0.2 it would mark only `word0`, while `top_p` also keeps the word that takes the sum past the limit, as in [](#fig-cut).
 
 ```python
 df_p.style.apply(lambda x: ['background: yellow' if x.cumulative_probability <= 0.8 else '' for i in x], axis=1)

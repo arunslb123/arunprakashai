@@ -14,7 +14,7 @@ note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 Aug
 
 **Every morning, Jarvis goes through my feeds and sends me the news.** It opens Twitter, Reddit, GitHub and two more sites, takes screenshots, and turns them into one article about OpenAI and language models. The article reaches my phone through Telegram in two forms: an audio file to listen to over coffee, and a Word document with a link for every story.
 
-I built it because I didn’t want to sift through all those accounts by hand. This post has the whole program and the output of one run. It also shows two places where the briefing falls short: the audio stops before the end, and some links don’t fit their story.
+It saves sifting through all those accounts by hand. This post has the whole program and the output of one run. It also shows three places where the briefing falls short: the audio stops before the end, some links don’t fit their story, and the document leaves out the opening and the conclusion.
 
 ## What happens each morning<span id="tools-and-technologies"></span>
 
@@ -788,7 +788,7 @@ ddg_search_json = {
 }
 ```
 
-This dictionary leads from the name to the function.
+This dictionary maps each name to its function.
 
 ```python
 available_functions = {

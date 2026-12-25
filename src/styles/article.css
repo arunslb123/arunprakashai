@@ -23,7 +23,7 @@
   --grey-fill: #e3e8f5; --grey-line: #aab6d8;
 
   /* the names the charts of older posts use */
-  --lost: var(--coral); --gained: var(--blue); --gradient: var(--violet);
+  --lost: var(--coral); --gradient: var(--violet);
 }
 
 /* columns: the text, figures a little wider than it, and a margin for captions */
@@ -34,7 +34,7 @@
   .page-grid { grid-template-columns: [bleed-start] 2.5rem [text-start] minmax(0, 41rem) [text-end] 2.5rem [bleed-end note-start note-end]; }
 }
 @media (min-width: 78rem) {
-  .page-grid { grid-template-columns: [bleed-start] 2.5rem [text-start] minmax(0, 41rem) [text-end] 2.5rem [bleed-end] clamp(1.5rem, 2.4vw, 2.5rem) [note-start] minmax(11rem, 15rem) [note-end]; }
+  .page-grid { grid-template-columns: [bleed-start] 2.5rem [text-start] minmax(0, 41rem) [text-end] 2.5rem [bleed-end] clamp(1.5rem, 2.4vw, 2.5rem) [note-start] clamp(12.5rem, 100% - 48.5rem, 15rem) [note-end]; }
 }
 
 /* text */
@@ -61,6 +61,7 @@
 .prose :is(li, blockquote) > p + p, .prose blockquote > * + :is(p, ul, ol, .table) { margin-top: 0.75rem; }
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote { margin-inline: 0; padding: 0.15rem 0 0.15rem 1.25rem; border-left: 2px solid var(--violet-line); color: var(--ink); }
+.prose :is(sup, sub) { font-size: 0.72em; line-height: 0; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5rem; }
 .prose img { background: #fff; }
 .prose .caption { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
@@ -69,7 +70,7 @@
 .prose math[display='block'] { overflow-x: auto; overflow-y: hidden; padding-block: 0.5rem; font-size: 1.15em; }
 .prose > .katex:has(> math[display='block']) { display: block; }
 .prose .ref { white-space: nowrap; }
-.prose .narrow { max-width: 19rem; }
+.prose div.narrow { max-width: 19rem; }
 
 /* sections are numbered, with the number in the margin beside the text */
 .prose { counter-reset: section; }
@@ -89,6 +90,7 @@
 .prose > .figure + * { margin-top: 2.5rem; }
 .prose > .figure + h2 { margin-top: 4.25rem; }
 .figure .panel { container-type: inline-size; position: relative; padding: clamp(1rem, 2.4vw, 1.75rem); border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); font-size: 0.9375rem; line-height: 1.5; }
+@media (max-width: 22rem) { .figure .panel:has(.drawing) { padding-inline: 0.5rem; } }
 .figure figcaption { margin-top: 0.75rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.5; text-wrap: pretty; }
 .figure figcaption .no { display: block; margin-bottom: 0.15rem; font-size: 0.8125rem; }
 .figure figcaption a { white-space: nowrap; }
@@ -103,10 +105,9 @@
 .prose .figure :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .prose .figure li + li { margin-top: 0; }
 .figure p { margin: 0; }
-.shot .panel { padding: 0; overflow: hidden; background: #fff; }
-.shot img { width: 100%; }
-.prose > details:not([class]) > :not(summary) { margin-top: 0.75rem; }
-.prose > details:not([class]) img { display: block; width: 100%; border-radius: 3px; }
+.shot .panel { padding: 0; background: #fff; }
+.shot img { width: 100%; border-radius: 2px; }
+.prose a:has(> img) { display: block; }
 
 /* drawings, made by src/lib/figures */
 .drawing { margin-inline: auto; }
@@ -188,7 +189,7 @@
 .split i:last-child { border-radius: 0 2px 2px 0; }
 
 .numbers { margin-top: 1.1rem; font-size: 0.875rem; }
-:is(.numbers, .prose > details:not([class])) > summary { width: fit-content; cursor: pointer; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
+.numbers > summary { width: fit-content; cursor: pointer; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
 .numbers .table { margin-top: 0.6rem; }
 .prose .numbers :is(th, td) { min-width: 0; padding: 0.35rem 1.25rem 0.35rem 0; background: none; font-variant-numeric: tabular-nums; }
 
@@ -200,10 +201,6 @@
 .sentence { display: block; margin-top: 0.3rem; color: var(--ink); font: 600 clamp(1.25rem, 2vw, 1.5rem)/1.2 var(--display); letter-spacing: -0.012em; text-wrap: balance; }
 .stat { max-width: 8.5rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.3; }
 .stat b { display: block; font: 600 1.75rem/1.15 var(--display); letter-spacing: -0.02em; }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
-.steps svg { width: 100%; height: 7.5rem; padding: 1rem; border: 1px solid var(--violet-line); border-radius: 3px; background: var(--violet-fill); }
-.steps .chart-title { margin-top: 0.75rem; }
-.steps p + p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-soft); }
 .chart-tip { position: fixed; z-index: 9; max-width: min(19rem, calc(100vw - 1rem)); border-radius: 3px; background: var(--ink); color: #fff; padding: 0.5rem 0.7rem; font: 400 0.8125rem/1.45 var(--text); pointer-events: none; }
 .chart-tip b { color: inherit; }
 
@@ -229,7 +226,6 @@
 .prose .figure:not(.tabular) .panel .table { background: none; }
 .prose .figure:not(.tabular) .panel thead :is(th, td) { background: none; }
 .prose .figure:not(.tabular) .panel :is(th, td):first-child { padding-left: 0; }
-.prose > .table:has(.verdicts) { grid-column: bleed; margin-top: 2rem; }
 .prose .verdicts :is(th, td) { padding-block: 0.75rem; }
 .prose .verdicts tbody th { width: 32%; }
 .prose .verdicts:has(td + td) tbody th { width: auto; }
@@ -320,12 +316,9 @@
   .two { grid-template-columns: minmax(0, 1fr); }
   .lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead > :first-child { grid-column: 1 / -1; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plot.tall { height: 17rem; }
 }
 @container (max-width: 24rem) {
-  .steps { gap: 1.25rem 0.9rem; }
-  .steps svg { height: 6.5rem; padding: 0.6rem; }
   .bars .range { display: none; }
 }
 @media (max-width: 44rem) {
@@ -339,4 +332,10 @@
   .prose .verdicts tbody :is(th, td) { min-width: 0; padding: 0.1rem 0; border: 0; }
   .verdicts td::before { content: attr(data-label) ': '; color: var(--ink-soft); }
 }
-@media print { .choices, .numbers summary { display: none; } .figure { break-inside: avoid; } }
+@media print {
+  .choices, .numbers summary { display: none; }
+  .figure { break-inside: avoid; }
+  .prose :is(h2, h3, h4) { break-after: avoid; }
+  /* bars, keys and dots are backgrounds, which a browser leaves out of a print unless it is told not to */
+  .prose { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

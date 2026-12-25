@@ -52,7 +52,7 @@ This is the prompt, word for word:
 
 ## The report <span id="openai-deep-research-output"></span>
 
-**Deep Research wrote everything with a line beside it, and all of [](#table-moments).** We haven’t changed a word, only the layout. [](#fig-moments) is ours. It sorts the 11 scenes in the table by the four principles in the prompt.
+**Everything with a line beside it is Deep Research’s own text, and so is all of [](#table-moments).** We haven’t changed a word, only the layout. [](#fig-moments) is ours. It sorts the 11 scenes in the table by the four principles in the prompt.
 
 <figure class="figure" id="fig-moments" data-draw="deep-research/moments">
 <figcaption>We went by the “core principle” that the report gives each scene. Doctor Strange has two, creative problem-solving and persistence. Iron Man stands for purpose, which was not one of the four.</figcaption>
@@ -156,4 +156,4 @@ The report ends there, and from here on the words are ours. It reads well, which
 <figcaption>Three claims from the report, compared with the sources.</figcaption>
 </figure>
 
-Two more things to know before you reuse it. The text names a source for only a few of its claims, and the report marks two of its own references as “not directly cited”. I had also asked for the sample size of each study, and the report gives one only for that survey of more than 1,000 executives.
+Two more things to know before you reuse it. In this copy, the text names a source for only a few of its claims, and the report marks two of its own references as “not directly cited”. I had also asked for the sample size of each study, and the report gives one only for that survey of more than 1,000 executives.

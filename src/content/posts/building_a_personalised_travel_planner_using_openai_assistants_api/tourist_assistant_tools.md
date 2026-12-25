@@ -34,7 +34,7 @@ One assistant [couldn’t handle every task well](/posts/ai-assistants-crewai/cl
 
 ## Set up
 
-We need an OpenAI key and an OpenWeather key, both kept in a `.env` file. The code was run with version 1.7.0 of the `openai` package.
+We need an OpenAI key and an OpenWeather key, both kept in a `.env` file. `OpenAI()` looks for its key in the environment as soon as you call it, so move `load_dotenv()` above `client = OpenAI()`. In the order below, the block stops with an error if the key is only in the file. The code was run with version 1.7.0 of the `openai` package.
 
 ```python
 import json

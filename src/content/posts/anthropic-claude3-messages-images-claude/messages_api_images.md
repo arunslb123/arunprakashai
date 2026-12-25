@@ -24,7 +24,7 @@ A message can hold a list of **content blocks**. Each block has a `type`, and on
 <figcaption>The first picture in this post on its way into the request. <strong>Base64</strong> is a way to write any file with 64 plain letters, digits and signs. It makes the file a third longer.</figcaption>
 </figure>
 
-The picture can be a JPEG, PNG, GIF or WebP file, and `media_type` has to say which. With Claude 3, one request could hold up to 20 pictures.
+The picture can be a JPEG, PNG, GIF or WebP file, and `media_type` has to say which. When we wrote this, one request could hold up to 20 pictures.
 
 Claude 3 only reads pictures. It can’t make or change them.
 
@@ -224,7 +224,7 @@ Message(id='msg_01Xd14cQdncxYH1Cqt7ULGte', content=[ContentBlock(text='This imag
 
 </div>
 
-Claude names all seven models and all ten tests, though it writes GPQA as GQPA. We print the answer once more as Markdown. The words differ from the ones above, so this text is from another run of the same call.
+Claude finds all seven models and all ten tests. It doesn’t say which two versions of Gemini 1.0 they are, and it writes GPQA as GQPA. We print the answer once more as Markdown. The words differ from the ones above, so this text is from another run of the same call.
 
 ```python
 display(Markdown(message.content[0].text))

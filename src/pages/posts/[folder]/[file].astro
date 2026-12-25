@@ -65,7 +65,7 @@ const schema = {
         <p class="description">{shorten(description)}</p>
         <div class="byline">
           <img src={face.src} alt="" width="44" height="44" />
-          <p><a href="/about.html">{SITE.author}</a><span><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>{updated && <Fragment>, updated <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></Fragment>}</span><span>{minutesOf(post)} min read</span></p>
+          <p><a href="/about.html">{SITE.author}</a><span><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>{updated && <Fragment>, <span class="late">updated <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></span></Fragment>}</span><span>{minutesOf(post)} min read</span></p>
         </div>
       </div>
       <img class="cover" src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" />
@@ -114,6 +114,7 @@ const schema = {
   .byline p { display: flex; flex-wrap: wrap; column-gap: 1.1rem; color: var(--ink-soft); }
   .byline a { color: var(--ink); font-weight: 600; text-decoration: none; }
   .byline a:hover { text-decoration: underline; }
+  .late { white-space: nowrap; }
   .cover { grid-column: text; width: 100%; margin-top: 1.75rem; }
   .top { padding-bottom: clamp(2rem, 4vw, 3.25rem); }
 
@@ -157,6 +158,8 @@ const schema = {
     details[open] summary::after { content: 'Hide'; }
     .contents li ol { padding-left: 1rem; }
   }
+  /* in line with the text, which has a margin for wide figures here */
+  @media (min-width: 50rem) and (max-width: 64rem) { .contents { margin-left: 2.5rem; } }
   /* captions and the cover stand in the margin once there is room for it */
   @media (min-width: 78rem) {
     .cover { grid-column: note; grid-row: 1; margin: 2.35rem 0 0; }

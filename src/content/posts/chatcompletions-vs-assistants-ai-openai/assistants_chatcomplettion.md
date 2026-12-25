@@ -38,7 +38,7 @@ Memory is the largest difference, but not the only one. [](#table-compare) has t
 
 ## Set up
 
-All the tests use the `openai` package and a key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+All the tests use the `openai` package and a key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys). `OpenAI()` looks for the key in the environment as soon as you call it. If yours is only in a `.env` file, move `load_dotenv()` above `client = OpenAI()`, or the block stops with an error.
 
 ```python
 import json
