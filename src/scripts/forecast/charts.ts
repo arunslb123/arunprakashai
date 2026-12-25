@@ -6,12 +6,12 @@ type Tip = (x: number, y: number) => string;
 type Drawing = { svg: string; tip: Tip };
 type Series = { name: string; look: 'gradient' | 'plain' | 'mix' | 'forecaster' | 'learned' | 'lost'; values: number[]; low?: number[]; high?: number[] };
 
-const LOST = '#d23b25', GAINED = '#2f4fe6', GRADIENT = '#5a37c8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', NEUTRAL = '#eef0f5';
+const LOST = '#e2553d', GAINED = '#3f63ea', GRADIENT = '#6a4fd8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', NEUTRAL = '#eef0f5', SHEET = '#f7f9ff';
 const LOOKS = {
   gradient: { line: GRADIENT, fill: GRADIENT, shape: 'circle' },
-  plain: { line: '#a78bf5', fill: '#ffffff', shape: 'circle' },
-  mix: { line: '#a78bf5', fill: '#ffffff', shape: 'circle' },
-  forecaster: { line: INK, fill: '#ffe24a', shape: 'square' },
+  plain: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
+  mix: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
+  forecaster: { line: '#c98a00', fill: '#c98a00', shape: 'square' },
   learned: { line: INK, fill: INK, shape: 'circle' },
   lost: { line: LOST, fill: LOST, shape: 'square' },
 } as const;
@@ -68,8 +68,8 @@ function plot(box: HTMLElement, draw: (width: number, height: number) => Drawing
 }
 
 const mark = (look: Series['look'], x: number, y: number) => {
-  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${fill === '#ffffff' ? line : INK}" stroke-width="${fill === '#ffffff' ? 2 : 1.5}"`;
-  return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="5" ${paint}/>` : `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" ${paint}/>`;
+  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${fill === '#ffffff' ? line : SHEET}" stroke-width="${fill === '#ffffff' ? 2 : 1.5}"`;
+  return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="4.5" ${paint}/>` : `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1" ${paint}/>`;
 };
 
 /** Lines over steps that are named, not measured, so the steps sit at equal distances. */
@@ -82,7 +82,7 @@ function lines(steps: string[], unit: (step: string) => string, series: Series[]
     steps.forEach((step, i) => parts.push(`<text x="${x(i)}" y="${height - 6}" text-anchor="middle">${step}</text>`));
     if (target) parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(target.value)}" y2="${y(target.value)}" stroke="${GRADIENT}" stroke-width="2" stroke-dasharray="6 5"/><text x="${left + 6}" y="${y(target.value) - 10}" class="strong">${target.name}</text>`);
     for (const { look, values, low, high } of series) {
-      parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2.5" stroke-linejoin="round" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
+      parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
       values.forEach((value, i) => {
         if (low && high) parts.push(`<line x1="${x(i)}" x2="${x(i)}" y1="${y(low[i])}" y2="${y(high[i])}" stroke="${LOOKS[look].line}" stroke-width="2"/>`);
         parts.push(mark(look, x(i), y(value)));
@@ -165,7 +165,7 @@ function explorer(figure: HTMLElement) {
   choices.setAttribute('role', 'group');
   choices.setAttribute('aria-label', 'Choose a sentence to teach');
   choices.append(...buttons);
-  figure.prepend(choices);
+  (figure.querySelector('.panel') ?? figure).prepend(choices);
 }
 
 /* A table coloured by its values, so it can also be read as a table. */

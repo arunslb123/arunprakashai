@@ -1,123 +1,31 @@
 ---
-// The look and the script of the charts in "Forecasting what training breaks". Only that post loads the script.
+// The script of the charts in "Forecasting what training breaks", and the few styles only they need.
+// The shared look of figures and charts is in src/styles/article.css.
 ---
 <script>
   import '../scripts/forecast/charts';
 </script>
 
 <style is:global>
-  /* wide figures use the full column; the text beside them keeps its reading width */
-  .prose:has(> .wide) { max-width: none; }
-  .prose:has(> .wide) > :not(.wide, .table:has(.verdicts)) { max-width: 46rem; }
-
-  .figure { --lost: #d23b25; --gained: #2f4fe6; --gradient: #5a37c8; container-type: inline-size; margin: 2rem 0 0; border: 2px solid var(--ink); padding: clamp(1rem, 2.2vw, 1.75rem); font-size: 1rem; line-height: 1.5; }
-  .prose > .figure { margin-top: 2rem; }
-  .prose > .figure + * { margin-top: 3.25rem; }
-  .figure figcaption { margin-top: 1.1rem; max-width: 46rem; color: var(--ink-soft); font-size: 0.9375rem; }
-  .figure figcaption a { color: var(--ink); white-space: nowrap; }
-  .prose .figure :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
-  .prose .figure li + li { margin-top: 0; }
-  .chart-title { font: 600 1.1875rem/1.25 var(--display); letter-spacing: -0.01em; }
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.75rem); }
-
-  .plot { height: 15.5rem; margin-top: 0.75rem; touch-action: pan-y; }
-  .plot.tall { height: 21rem; margin-top: 1.25rem; }
-  .plot.square { height: auto; aspect-ratio: 1; }
-  .plot svg { overflow: visible; }
-  .plot text { font: 400 0.8125rem var(--text); fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
-  .plot .strong { fill: var(--ink); font-weight: 600; }
-
-  .key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.35rem; margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.4; }
-  .key span { display: inline-flex; align-items: baseline; gap: 0.5rem; }
-  .key i { flex: none; width: 0.75rem; height: 0.75rem; border: 1.5px solid var(--ink); }
-  .key .gradient { background: var(--gradient); border-radius: 50%; }
-  .key .plain { border: 2px solid #a78bf5; border-radius: 50%; }
-  .key .forecaster { background: var(--mark); }
-  .key .learned { background: var(--ink); border-radius: 50%; }
-  .key .lost { background: var(--lost); }
-  .key .gained { background: var(--gained); }
-  .key .shade { width: 2.25rem; background: linear-gradient(90deg, var(--gradient), #f4f2fb); }
-
-  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-  .choices button { min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 2px solid var(--ink); background: var(--paper); font-size: 0.9375rem; font-weight: 600; text-align: left; line-height: 1.25; }
-  .choices button:hover { background: var(--panel); }
-  .choices button[aria-pressed='true'] { background: var(--mark); }
-  .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem 2.25rem; align-items: end; }
-  .lead p { margin: 0; }
-  .figure .small { display: block; color: var(--ink-soft); font-size: 0.9375rem; }
-  .sentence { display: block; margin-top: 0.3rem; font: 600 clamp(1.5rem, 2.5vw, 2.125rem)/1.15 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
-  .stat { max-width: 9.5rem; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.3; }
-  .stat b { display: block; color: var(--ink); font: 600 2.125rem/1.1 var(--display); letter-spacing: -0.02em; }
-  .facts { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.75rem); margin-top: 1.5rem; }
-  .facts li { display: flex; justify-content: space-between; gap: 1.25rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.35; }
+  .facts { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.25rem); margin-top: 1.5rem; }
+  .facts li { display: flex; justify-content: space-between; gap: 1.25rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.35; }
   .prose .figure .facts ul { margin-top: 0.5rem; }
   .facts li span:last-child { flex: none; font-variant-numeric: tabular-nums; }
 
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
-  .steps svg { width: 100%; height: 9rem; padding: 1.25rem; background: #d3c4ff; }
-  .steps .chart-title { margin-top: 0.9rem; }
-  .steps p + p { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--ink-soft); }
-
-  .prose .figure .bars { margin-top: 1rem; display: grid; gap: 0.95rem; }
-  .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; }
-  .bars .value { font-variant-numeric: tabular-nums; }
-  .bars .range { display: inline-block; min-width: 6.6rem; margin-left: 0.4rem; color: var(--ink-soft); font-size: 0.875rem; text-align: right; }
-  .track { position: relative; grid-column: 1 / -1; height: 1.25rem; background: linear-gradient(var(--ink), var(--ink)) left / 2px 100% no-repeat; }
-  .track i { position: absolute; inset: 0 auto 0 0; border: 2px solid var(--ink); background: #d3c4ff; }
-  .track .gradient { background: var(--gradient); }
-  .track .forecaster { background: var(--mark); }
-  .track u { position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
-  .track s { position: absolute; top: -4px; width: 2px; height: 28px; background: repeating-linear-gradient(var(--ink) 0 4px, transparent 4px 8px); }
-
-  .numbers { margin-top: 1.1rem; font-size: 0.9375rem; }
-  .numbers summary { width: fit-content; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  .numbers .table { margin-top: 0.6rem; }
-  .prose .numbers :is(th, td) { min-width: 0; padding: 0.4rem 1.5rem 0.4rem 0; font-variant-numeric: tabular-nums; }
-
-  .prose .table:has(.verdicts) { margin-top: 2rem; }
-  .prose .verdicts { width: 100%; font-size: 1rem; }
-  .prose .verdicts :is(th, td) { padding-block: 0.8rem; }
-  .prose .verdicts tbody th { border-bottom: 1px solid var(--rule); width: 32%; }
-  .verdicts td span { font-weight: 600; white-space: nowrap; }
-  .verdicts td span::before { content: ''; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; border: 1.5px solid var(--ink); }
-  .verdicts .no::before { background: #d23b25; }
-
-  .prose .matrix { width: 100%; margin-top: 0.9rem; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
-  .prose .matrix :is(th, td) { min-width: 0; padding: 0.25rem 0.75rem 0.25rem 0; border: 0; vertical-align: middle; font-size: 0.9375rem; }
-  .prose .matrix thead td { color: var(--ink-soft); font-size: 0.875rem; line-height: 1.35; }
-  .prose .matrix tbody td { height: 7rem; padding: 0; background: #d3c4ff; text-align: center; font: 600 clamp(1.6rem, 3vw, 2.25rem)/1 var(--display); }
-  .prose .matrix .self { background: var(--mark); }
+  .prose .matrix { width: 100%; margin-top: 0.9rem; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+  .prose .matrix :is(th, td) { min-width: 0; padding: 0.25rem 0.75rem 0.25rem 0; border: 0; vertical-align: middle; font-size: 0.875rem; }
+  .prose .matrix thead td { color: var(--ink-soft); font-size: 0.8125rem; font-weight: 400; line-height: 1.35; }
+  .prose .figure .matrix tbody td { height: 6rem; padding: 0; background: var(--violet-fill); color: var(--ink); text-align: center; font: 600 clamp(1.5rem, 2.6vw, 1.875rem)/1 var(--display); }
+  .prose .figure .matrix .self { background: var(--amber-fill); }
 
   .topics { overflow-x: auto; margin-top: 1.1rem; min-height: 49.5rem; }
   .prose .heat { width: 100%; min-width: 40rem; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-size: 0.8125rem; line-height: 1; }
   .prose .heat :is(th, td) { min-width: 0; padding: 0; border: 0; height: 1.25rem; vertical-align: middle; }
   .prose .heat thead :is(th, td) { height: 8.25rem; vertical-align: bottom; }
-  .prose .heat tr > :first-child { position: sticky; left: 0; z-index: 1; width: 8.25rem; background: var(--paper); }
-  .prose .heat :is(th) { font-weight: 400; color: var(--ink-soft); }
+  .prose .heat tr > :first-child { position: sticky; left: 0; z-index: 1; width: 8.25rem; background: var(--sheet); }
+  .prose .heat th { font-weight: 400; color: var(--ink-soft); }
   .heat thead span { writing-mode: vertical-rl; transform: rotate(180deg); display: block; margin: 0 auto 0.35rem; white-space: nowrap; line-height: 1.1; }
   .heat td span { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .heat .own { box-shadow: inset 0 0 0 2px var(--ink); }
-
-  .chart-tip { position: fixed; z-index: 9; max-width: min(19rem, calc(100vw - 1rem)); background: var(--ink); color: #fff; padding: 0.55rem 0.75rem; font: 400 0.875rem/1.45 var(--text); pointer-events: none; }
-
-  @container (max-width: 42rem) {
-    .two, .facts { grid-template-columns: minmax(0, 1fr); }
-    .lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .lead > :first-child { grid-column: 1 / -1; }
-    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .plot.tall { height: 17rem; }
-  }
-  @container (max-width: 24rem) {
-    .steps svg { height: 7rem; padding: 0.75rem; }
-    .steps { gap: 1.5rem 1rem; }
-    .bars .range { display: none; }
-  }
-  @media (max-width: 44rem) {
-    .prose .verdicts, .verdicts tbody, .verdicts tr, .prose .verdicts tbody :is(th, td) { display: block; width: auto; }
-    .verdicts thead { display: none; }
-    .verdicts tr { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
-    .prose .verdicts tbody :is(th, td) { padding: 0.1rem 0; border: 0; }
-    .verdicts td::before { content: attr(data-label) ': '; color: var(--ink-soft); }
-  }
-  @media print { .choices, .numbers summary { display: none; } .figure { break-inside: avoid; } }
+  .heat .own { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  @container (max-width: 34rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
 </style>

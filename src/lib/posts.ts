@@ -36,3 +36,15 @@ export const dayAndMonth = (date: Date) => date.toLocaleDateString('en-AU', { da
 export const shortDate = (date: Date) => date.toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 /** A title like "Part 1 - Book Recommendations" never starts a line with its dash, or "Claude 3" with its number. */
 export const keepDash = (title: string) => title.replace(/ - /g, '\u00a0- ').replace(/(?<=Claude) (?=\d)/g, '\u00a0');
+
+/** How long the text takes to read, without code, what it printed, drawings and what starts folded. */
+export function minutesOf(post: Post) {
+  const words = (post.body ?? '').replace(/<div class="cell-output[\s\S]*?\n\n<\/div>/g, ' ').replace(/^(`{3,})[^\n]*\n[\s\S]*?^\1\s*$/gm, ' ').replace(/<(svg|style|script|details)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+  return Math.max(1, Math.round(words / 230));
+}
+
+/** A BibTeX entry for the post. */
+export function citeOf(post: Post, url: string) {
+  const { title, date } = post.data, word = post.id.split('/')[1].replace(/[^a-z0-9]/gi, '');
+  return `@misc{prakash${yearOf(post)}${word},\n  title  = {${title}},\n  author = {Prakash, Arun},\n  year   = {${yearOf(post)}},\n  month  = {${date.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' })}},\n  url    = {${url}},\n}`;
+}

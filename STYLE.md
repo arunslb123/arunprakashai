@@ -1,0 +1,106 @@
+# House style
+
+How a post on arunprakash.ai looks and reads. `src/content/posts/2026/glm-5-4-loop.md` is the example to copy. The bar is a good research lab's blog: the reader sees the idea before the numbers, and every figure earns its place.
+
+## The shape of a post
+
+1. **The answer first.** The opening paragraph says what we found or what the reader will be able to do, in bold if it is one sentence. A few bullets can follow, each one finding with its number.
+2. **Why it matters now**, and one or two sentences that say how the post goes: “We start with how the loop works. Then we take the second pass away…”
+3. **How it works, before any results.** Explain the idea with a drawing. Put each new term in bold where it first appears, and say what it means in the same sentence.
+4. **One worked example with real numbers**, small enough to follow by hand.
+5. **The results**, one question per section. The heading says the finding or asks the question. It does not say “Results”.
+6. **What we can't say yet.** Limits, as bullets with a bold first sentence.
+7. **Run it yourself.** Links, hardware, time.
+
+The last line of a section can lead to the next one, when there is a real link between them: “Taking a pass away breaks the model. What if we add one?” Leave it out when it would be filler.
+
+A tutorial keeps the same order: what you will build, a drawing of how its parts talk to each other, then the code in steps. Each step says why it is there before the code, and what to look at in the output after it.
+
+## Writing
+
+- “We”, short plain sentences, common words. Say the thing and stop.
+- No hype, no staged drama, no “In this section we will”, no summary that repeats the post, no emoji.
+- Every number comes from the run or a linked source. Round in the text, and keep exact values in a table.
+- Sentence case in headings. Two to seven words. Not a question if the answer fits.
+- Text between two figures says what to see in the next one.
+- Use examples that anyone can follow, from everyday life, books, sport, travel or software.
+
+## Sections, figures and tables
+
+The page adds the numbers. Never type one.
+
+- `##` starts a numbered section. `###` is a part of it. For a section that should not count, write `<h2 class="bare">`.
+- Refer to a figure or table with an empty link: `[](#fig-trip)` becomes “Figure 1” and `[](#table-claims)` becomes “Table 1”. Ids start with `fig-` or `table-`. The build stops if the id does not exist. Every figure and table that has an id is mentioned in the text before it appears.
+- A caption adds what the picture can't say: what was measured, on how many examples, what the dashed line is. One to three short sentences. It stands in the margin on a wide screen.
+- Leave a sentence or more of text between two figures if you can.
+
+| You want | Write this |
+| --- | --- |
+| A drawing | `<figure class="figure" id="fig-trip" data-draw="loop/trip"><figcaption>…</figcaption></figure>` |
+| A chart in HTML | `<figure class="figure" id="fig-…"><p class="chart-title">…</p>…<figcaption>…</figcaption></figure>` |
+| A picture or screenshot | `![What it shows](./image.png)`, then a paragraph all in italics: `*The caption. {#fig-name}*` |
+| A numbered table | The Markdown table, then `*Table: The caption. {#table-name}*` |
+| A numbered table in HTML | `<figure class="figure tabular" id="table-…"><table>…</table><figcaption>…</figcaption></figure>` |
+
+In HTML, leave no empty line inside a `<figure>`, or Markdown cuts it in two. Add `class="full"` to a table with five columns or more. A table with `class="verdicts"` compares claims with findings; copy the one in the example post.
+
+`updated: 2026-12-25` in the settings shows when a post was last revised.
+
+## Drawings
+
+A drawing explains how something works: what goes where, what is kept, what happens first. Most posts need two to seven. If it only repeats the sentence above it, leave it out.
+
+Drawings are code, in `src/lib/figures/<post>.ts`, made with the kit in `src/lib/figures/kit.ts`. The kit gives all of them one look. Each is drawn twice, 672 wide and 312 wide for phones, and the narrow one is usually laid out from top to bottom instead of left to right.
+
+```ts
+import type { Drawing } from './kit.ts';
+
+export const ask: Drawing = {
+  alt: 'The app sends a question to the model, and the model sends an answer back.',
+  draw(s) {
+    const w = s.pick(150, 100), y = 10;
+    const app = s.box(0, y, w, 48, { fill: 'violet', label: 'your app' });
+    const model = s.box(s.W - w, y, w, 48, { fill: 'amber', label: 'model', sub: 'Claude' });
+    s.arrow([[app.right[0] + 6, app.right[1]], [model.left[0] - 6, model.left[1]]], { label: 'question' });
+    return y + 52; // the height of the drawing
+  },
+};
+```
+
+- `s.box`, `s.cells`, `s.text`, `s.arrow`, `s.line`, `s.bracket`, `s.brace`, `s.sign`, `s.mark`, `s.dot`, `s.key`, `s.rule`, `s.raw`. `s.W` is the width, `s.narrow` is true on the small sheet, and `s.pick(wide, narrow)` chooses between two values.
+- Text sizes: 14 for labels, 13.5 at weight 600 for small headings, 12.5 to 13 for notes. Never under 12.
+- The build stops if a label overlaps another, crosses the edge of a box, has a line through it or runs off the sheet. Move things until it passes; do not shrink the type.
+- Leave about 6 between an arrow and what it points at, and line things up on a grid.
+- Few words. A box holds one to four words and at most one softer line under them.
+
+### Colours
+
+One colour means one thing for a whole post, in the drawings and the charts.
+
+| Colour | Use it for |
+| --- | --- |
+| violet | the main thing: our method, the released model, your own code |
+| amber | the part the post is about: the looped layers, the model being called |
+| green | a result, an answer, a thing that works |
+| coral | what is lost or wrong |
+| blue | a second method, or something new |
+| grey, white | everything else |
+| deep | one element at most: the thing we follow |
+
+## Charts
+
+- The bars, tracks, keys and two-column layout are in `src/styles/article.css`. Use its colour names, such as `var(--violet)`. Never a new hex value.
+- A title says what is measured. A key comes under it when there is more than one colour. Put values at the end of bars.
+- One scale per chart. Say so in the caption if it does not start at zero.
+- Keep the numbers behind a chart in `<details class="numbers">` under it when they are not all on it.
+
+## Older posts
+
+Code and saved output stay exactly as they were run. Text around them can be rewritten. If the code no longer runs, `note` says so at the top and says what changed.
+
+## Before you publish
+
+1. `npm run check` and `npm run build` pass.
+2. Look at the whole page at 1440 and 390 pixels wide. Nothing scrolls sideways except code and wide tables.
+3. Read every number once more against its source.
+4. Check the outputs for API keys and private paths. This repository is public.

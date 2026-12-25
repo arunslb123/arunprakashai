@@ -7,7 +7,7 @@ type Look = 'purple' | 'hollow' | 'red' | 'ink' | 'blue' | 'dashed';
 type Series = { name: string; look: Look; values: number[]; say: (i: number) => string };
 type Cache = 'recent' | 'sinks' | 'h2o' | 'sharp' | 'novel' | 'cluster';
 
-const PURPLE = '#5a37c8', LIGHT = '#a78bf5', RED = '#d23b25', BLUE = '#2f4fe6', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2';
+const PURPLE = '#6a4fd8', LIGHT = '#8369e0', RED = '#e2553d', BLUE = '#3f63ea', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', SHEET = '#f7f9ff';
 const LOOKS = {
   purple: { line: PURPLE, fill: PURPLE, shape: 'circle' },
   hollow: { line: LIGHT, fill: '#ffffff', shape: 'circle' },
@@ -63,8 +63,8 @@ function plot(box: HTMLElement, draw: (width: number, height: number) => Drawing
 }
 
 const mark = (look: Look, x: number, y: number) => {
-  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${look === 'hollow' ? line : INK}" stroke-width="${look === 'hollow' ? 2 : 1.5}"`;
-  return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="5" ${paint}/>` : shape === 'square' ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" ${paint}/>` : '';
+  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${look === 'hollow' ? line : SHEET}" stroke-width="${look === 'hollow' ? 2 : 1.5}"`;
+  return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="4.5" ${paint}/>` : shape === 'square' ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1" ${paint}/>` : '';
 };
 
 type Lines = { steps: string[]; unit: (step: string) => string; across?: string; series: Series[]; max?: number; ticks?: number[]; format?: (value: number) => string; left?: number; guess?: number; note?: string; edge?: { after: number; name: string } };
@@ -79,10 +79,10 @@ function lines({ steps, unit, across, series, max = 100, ticks = [0, 25, 50, 75,
     // Where the labels would touch, only every second or third step is named. The last one always is.
     steps.forEach((step, i) => { if ((steps.length - 1 - i) % every === 0) parts.push(`<text x="${x(i)}" y="${height - bottom + 24}" text-anchor="middle">${step}</text>`); });
     if (across) parts.push(`<text x="${middle}" y="${height - 3}" text-anchor="middle">${across}</text>`);
-    if (edge) parts.push(`<line x1="${x(edge.after)}" x2="${x(edge.after)}" y1="${top - 6}" y2="${y(0)}" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/><text class="strong" x="${x(edge.after) + 9}" y="${y(max * 0.56)}">${edge.name}</text>`);
-    if (guess) parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(guess)}" y2="${y(guess)}" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/><text class="strong" x="${left + 6}" y="${y(guess) - 8}">Guessing</text>`);
+    if (edge) parts.push(`<line x1="${x(edge.after)}" x2="${x(edge.after)}" y1="${top - 6}" y2="${y(0)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${x(edge.after) + 9}" y="${y(max * 0.56)}">${edge.name}</text>`);
+    if (guess) parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(guess)}" y2="${y(guess)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${left + 6}" y="${y(guess) - 8}">Guessing</text>`);
     if (note) parts.push(`<text class="strong" x="${middle}" y="${y(max * 0.1)}" text-anchor="middle">${note}</text>`);
-    for (const { look, values } of series) parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2.5" stroke-linejoin="round"${look === 'dashed' ? ' stroke-dasharray="7 5"' : ''} points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
+    for (const { look, values } of series) parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${look === 'dashed' ? ' stroke-dasharray="7 5"' : ''} points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
     for (const { look, values } of series) values.forEach((value, i) => parts.push(mark(look, x(i), y(value))));
     return {
       svg: parts.join(''),
@@ -125,7 +125,7 @@ function explorer(figure: HTMLElement) {
       parts.push(hit ? `<rect x="${x}" y="${y(hit)}" width="${wide}" height="${y(0) - y(hit)}" fill="${PURPLE}"/>` : `<rect x="${x}" y="${y(0) - 4}" width="${wide}" height="4" fill="${RED}"/>`);
       if ((hits.length - 1 - i) % every === 0) parts.push(`<text x="${x + wide / 2}" y="${height - bottom + 22}" text-anchor="middle">${tokens(dist.d[i])}</text>`);
     });
-    parts.push(`<line x1="${edge}" x2="${edge}" y1="8" y2="${y(0)}" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/><text class="strong" x="${edge + 9}" y="17">7 MB holds 256 tokens</text><text x="${(left + width - right) / 2}" y="${height - 3}" text-anchor="middle">Tokens between the fact and the question</text>`);
+    parts.push(`<line x1="${edge}" x2="${edge}" y1="8" y2="${y(0)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${edge + 9}" y="17">7 MB holds 256 tokens</text><text x="${(left + width - right) / 2}" y="${height - 3}" text-anchor="middle">Tokens between the fact and the question</text>`);
     return {
       svg: parts.join(''),
       tip: px => {
@@ -167,7 +167,7 @@ function explorer(figure: HTMLElement) {
   choices.setAttribute('role', 'group');
   choices.setAttribute('aria-label', 'Choose a cache');
   choices.append(...buttons);
-  figure.prepend(choices);
+  (figure.querySelector('.panel') ?? figure).prepend(choices);
 }
 
 const small: Cache[] = ['recent', 'sinks', 'h2o', 'sharp', 'novel', 'cluster'];

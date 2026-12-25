@@ -11,7 +11,7 @@ cover:
 tags: ["GLM-5.4", "looped transformer", "recurrent depth", "Grok", "Elon Musk", "mixture of experts", "Google Colab", "interpretability", "implicit reasoning", "llama.cpp"]
 ---
 
-**Running the loop more times helps GLM-5.4 do a step or two in its head more reliably. It doesn’t help it know more facts.** GLM-5.4 is a language model from Z.ai. It is a stack of 78 layers that text goes through one after another, and it sends the text through the middle 28 twice. Each trip through those 28 is a pass. We ran the model on Google Colab, changed the loop in dozens of ways and measured what each change did.
+**Running the loop more times helps GLM-5.4 do a step or two in its head more reliably. It doesn’t help it know more facts.** GLM-5.4 is a language model from Z.ai. It is a stack of 78 layers that text goes through one after another, and it sends the text through the middle 28 twice. Each trip through those 28 is a **pass**. We ran the model on Google Colab, changed the loop in dozens of ways and measured what each change did.
 
 - **The model can’t do without its second pass.** With only one, its first guess for the next token (a word or a piece of one) is right 50% of the time, down from 64%.
 - **A third and a fourth pass help it do sums in its head.** With four, it got 95% of one-step sums right with no written working, up from 64%. On questions about facts, they made no difference.
@@ -27,28 +27,38 @@ On 22 December, Elon Musk [wrote on X](https://x.com/elonmusk/status/21352464889
 
 GLM-5.4 is a looped model we can already open up. Its weights came out on 23 December, and [Z.ai’s launch post](https://z.ai/blog/glm-5.4) explains what the loop is for. We looked for anyone who had measured how far its gates open on real text, or tested the released model with its loop switched off, and found nobody. So we did both.
 
+We start with how the loop works. Then we take the second pass away, add more passes, fix the gates and look at what the second pass does differently. At the end we let the model write its steps down, and that beats every change to the loop.
+
 ## How the loop works
 
 Inside a language model, each token is a long list of numbers, and every layer changes that list a little. After the last layer, the model reads the next word off it. A looped model sends the token through some of its layers more than once. It does more work without storing more weights.
 
-GLM-5.4 stores 78 layers and runs the 28 in the middle twice, so each token goes through 106 layer runs.
+GLM-5.4 stores 78 layers and runs the 28 in the middle twice, so each token goes through 106 layer runs, as [](#fig-trip) shows.
 
-<figure class="figure wide" data-loop="trip">
-<p class="chart-title">One token’s trip: 78 stored layers, 106 layer runs</p>
-<p class="key"><span><i class="once"></i>runs once</span> <span><i class="twice"></i>runs twice</span> <span><i class="gradient"></i>how far the gate opens on average</span></p>
-<div class="trip-line" role="img" aria-label="26 layers run once, then 28 layers run twice with a gate after each run, then 24 layers run once"><span style="flex:26"><b class="cells" aria-hidden="true"><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i></b><em>layers 0–25</em></span><span style="flex:28"><b class="cells" aria-hidden="true"><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i></b><em>layers 26–53, pass 1</em></span><span class="gate"><b aria-hidden="true"><u style="height:10.2%"></u></b><em>gate<br>10%</em></span><span style="flex:28"><b class="cells" aria-hidden="true"><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i><i class="twice"></i></b><em>the same layers, pass 2</em></span><span class="gate"><b aria-hidden="true"><u style="height:52.5%"></u></b><em>gate<br>53%</em></span><span style="flex:24"><b class="cells" aria-hidden="true"><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i><i class="once"></i></b><em>layers 54–77</em></span></div>
-<figcaption>The gates are averages over 102,200 tokens of text. The first gate lets through about a tenth of the first pass, the second about half of the second.</figcaption>
+<figure class="figure" id="fig-trip" data-draw="loop/trip">
+<figcaption>One token’s trip through GLM-5.4. The gates are averages over 102,200 tokens of text. The first gate lets through about a tenth of the first pass, the second about half of the second.</figcaption>
 </figure>
 
-Each pass has a gate. For every token it sets one number between 0% and 100%, which says how much of that pass’s changes to keep. We read the code that adds GLM-5.4 to [Transformers](https://github.com/huggingface/transformers/pull/52355) and [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35707), two programs for running models. This is how it works:
+Each pass has a **gate**. For every token it sets one number between 0% and 100%, which says how much of that pass’s changes to keep. [](#fig-gate) follows one token through the first pass.
+
+<figure class="figure" id="fig-gate" data-draw="loop/gate">
+<figcaption>What a gate does on the first pass. The layers work out a change to the token’s numbers. The gate lets a share of that change through, and it is added to the numbers the token came in with.</figcaption>
+</figure>
+
+We read the code that adds GLM-5.4 to [Transformers](https://github.com/huggingface/transformers/pull/52355) and [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35707), two programs for running models. This is how the loop works in detail:
 
 - **The gate is set before the pass runs and applied after it.** It looks at the token on the way in and never sees what comes out. So it can’t spot a bad result and throw it away.
-- **The second pass reads the first pass’s notes.** A model keeps notes on every token it has read, and later tokens look back at them. This looking back is called attention. The second pass can use the first pass’s notes from anywhere in the text, but its own only for the last 128 tokens. That keeps the extra memory small.
+- **The second pass reads the first pass’s notes.** A model keeps notes on every token it has read, and later tokens look back at them. This looking back is called **attention**. The second pass can use the first pass’s notes from anywhere in the text, but its own only for the last 128 tokens ([](#fig-notes)). That keeps the extra memory small.
 - **The second pass reuses the first pass’s picks.** In a long text GLM-5.4 doesn’t look back at everything. A small part of the model picks 2,048 earlier tokens to look at, and the second pass uses the same ones as the first.
 - **The loop adds almost nothing to store.** The two gates are 12,290 numbers in a model with 743 billion in its text part. The rest of the second pass uses the same weights as the first.
 
-Here is how Z.ai’s account of the loop compares with what we found.
+<figure class="figure" id="fig-notes" data-draw="loop/notes">
+<figcaption>What a token can look back at on its second pass. The strips are shortened: 128 tokens are a small part of a long text.</figcaption>
+</figure>
 
+[](#table-claims) compares Z.ai’s account of the loop with what we found.
+
+<figure class="figure tabular" id="table-claims">
 <table class="verdicts">
 <thead><tr><th>What Z.ai says</th><th>What we found</th></tr></thead>
 <tbody>
@@ -58,12 +68,20 @@ Here is how Z.ai’s account of the loop compares with what we found.
 <tr><th scope="row">Some reasoning moves out of the written answer and into the loop</th><td data-label="What we found"><span class="part">Fits</span><b>, but we can’t prove it.</b> Extra passes make the model better at short problems it solves in its head. Z.ai compared a smaller model, with 30 billion weights, with and without the loop, and reports answers 10 to 14% shorter. GLM-5.4 has no version without the loop to compare with.</td></tr>
 </tbody>
 </table>
+<figcaption>Four claims about the loop. The rest of the post has the tests behind the last column.</figcaption>
+</figure>
+
+So the loop mostly works the way Z.ai describes it. The next question is how much the model needs it.
 
 ## What happens without the second pass
 
-We gave the model 200 texts: encyclopedia articles in English and Chinese, new research abstracts, Python code and worked maths. At every token we checked whether its first guess for the next one was right. Then we changed the loop and ran the same texts again.
+We gave the model 200 texts: encyclopedia articles in English and Chinese, new research abstracts, Python code and worked maths. At every token we checked whether its first guess for the next one was right. Then we changed the loop and ran the same texts again. [](#fig-variants) shows the main changes and [](#fig-changes) what they cost.
 
-<figure class="figure wide" data-loop="changes">
+<figure class="figure" id="fig-variants" data-draw="loop/variants">
+<figcaption>The main versions of the loop we compared. The white tanks are gates, filled as far as they open on average.</figcaption>
+</figure>
+
+<figure class="figure" id="fig-changes" data-loop="changes">
 <p class="chart-title">How often the first guess for the next token is right</p>
 <p class="key"><span><i class="gradient"></i>as released</span> <span><i class="change"></i>loop changed</span></p>
 <ul class="bars ">
@@ -80,11 +98,10 @@ We gave the model 200 texts: encyclopedia articles in English and Chinese, new r
 
 One pass instead of two costs 14 points, and every one of the 200 texts got worse. Part of the reason is the first gate, which still lets only about a tenth of that one pass through. Open it fully and one pass costs 8 points.
 
-To see how bad that is, we compared it with a different kind of damage. Leaving out the first 14 of the 24 layers that come after the loop costs about as much, 15 points against 14. Then we asked every version the same questions: facts about people and places, exam questions, one-step sums, and trails of links such as “h = H, H = S, S = 7: what is h?”. The next section says more about them.
+To see how bad that is, we compared it with a different kind of damage. Leaving out the first 14 of the 24 layers that come after the loop costs about as much, 15 points against 14. Then we asked every version the same questions ([](#table-damage)): facts about people and places, exam questions, one-step sums, and trails of links such as “h = H, H = S, S = 7: what is h?”. The next section says more about them.
 
-<figure class="figure wide" data-loop="damage">
-<p class="chart-title">What is left after each kind of damage</p>
-<table>
+<figure class="figure tabular" id="table-damage" data-loop="damage">
+<table class="full">
 <thead><tr><th scope="col">Share right</th><th scope="col">As released</th><th scope="col">One pass</th><th scope="col">First 14 later layers left out</th><th scope="col">One pass, gate fully open</th><th scope="col">Blind guess</th></tr></thead>
 <tbody>
 <tr><th scope="row">Facts</th><td>84%</td><td>29%</td><td>80%</td><td>67%</td><td>10%</td></tr>
@@ -94,12 +111,14 @@ To see how bad that is, we compared it with a different kind of damage. Leaving 
 <tr><th scope="row">One-step sums</th><td>64%</td><td>5%</td><td>8%</td><td>4%</td><td>10%</td></tr>
 </tbody>
 </table>
-<figcaption>500 facts from PopQA, 1,210 exam questions from MMLU-Pro, 960 link questions and 120 one-step sums, each answered with a single letter or digit. For the links, a blind guess means picking one of the five digits on the page.</figcaption>
+<figcaption>What is left after each kind of damage. 500 facts from PopQA, 1,210 exam questions from MMLU-Pro, 960 link questions and 120 one-step sums, each answered with a single letter or digit. For the links, a blind guess means picking one of the five digits on the page.</figcaption>
 </figure>
 
 Without the later layers, the model still knows most of its facts and still follows links, but it can no longer do sums. Without the second pass it does badly on everything. Facts fall from 84% to 29%, and its scores on links and sums are no better than guessing. Opening the first gate fully brings back most of the facts, but not the sums.
 
 That isn’t a fair picture of a model built without a loop. GLM-5.4 learned to hand over a half-finished result after the first pass, and we cut it off there. So this shows how much the model relies on its second pass. It doesn’t show that a looped model beats a normal one of the same size.
+
+Taking a pass away breaks the model. What if we add one?
 
 ## What happens with extra passes
 
@@ -109,9 +128,9 @@ We asked it 3,630 questions. The facts and the exam questions are multiple choic
 
 > Start with 8. Multiply by 9. What digit do you end with?
 
-Only the last digit counts, so the answer is 2. As released, GLM-5.4 gets 77 of 120 one-step sums right. When it is wrong, it usually hands back the number it started with, here 8, as if it had read the question and never done the sum. With one pass it does that on 90 of the 120.
+Only the last digit counts, so the answer is 2. As released, GLM-5.4 gets 77 of 120 one-step sums right. When it is wrong, it usually hands back the number it started with, here 8, as if it had read the question and never done the sum. With one pass it does that on 90 of the 120. [](#fig-stopped) shows what more passes do about it.
 
-<figure class="figure wide" data-loop="stopped">
+<figure class="figure" id="fig-stopped" data-loop="stopped">
 <p class="chart-title">One-step sums: does the model do the step, or hand back the number it started with?</p>
 <p class="key"><span><i class="gradient"></i>right</span> <span><i class="lost"></i>gives back the starting number</span> <span><i class="other"></i>another wrong digit</span></p>
 <ul class="bars">
@@ -125,9 +144,15 @@ Only the last digit counts, so the answer is 2. As released, GLM-5.4 gets 77 of 
 <figcaption>120 questions such as “Start with 8. Multiply by 9. What digit do you end with?”, where only the last digit is kept. No written working allowed.</figcaption>
 </figure>
 
-A third and a fourth pass each turn more of those into right answers. They also help the model follow links. Each of those questions shows 40 shuffled lines, such as h = H, H = S and S = 7. The lines form five separate trails that end in five different digits, and the model has to say which digit one letter leads to. Extra passes help on trails of two or three links, but hardly on longer ones.
+A third and a fourth pass each turn more of those into right answers. They also help the model follow links. Each of those questions shows 40 shuffled lines, such as h = H, H = S and S = 7. The lines form five separate trails that end in five different digits, and the model has to say which digit one letter leads to. [](#fig-trail) has an example with three links.
 
-<figure class="figure wide" data-loop="hops">
+<figure class="figure" id="fig-trail" data-draw="loop/trail">
+<figcaption>A question of the kind we asked. The three lines that matter are marked here; the model has to find them itself. The other lines belong to the rest of this trail and to four others.</figcaption>
+</figure>
+
+Extra passes help on trails of two or three links, but hardly on longer ones ([](#fig-hops)).
+
+<figure class="figure" id="fig-hops" data-loop="hops">
 <p class="chart-title">Four passes get further than two, up to a point</p>
 <p class="key"><span><i class="c"></i>one pass</span> <span><i class="a"></i>two passes, as released</span> <span><i class="b"></i>four passes</span></p>
 <div class="two">
@@ -142,7 +167,7 @@ A third and a fourth pass each turn more of those into right answers. They also 
 </div>
 <div>
 <p class="chart-title">Do the sums</p>
-<p class="small">Start with 4, add 3, multiply by 9: what is the last digit?</p>
+<p class="small">Start with 4, add 3, times 9: last digit?</p>
 <div class="lines " role="img" aria-label="Do the sums: share right by number of steps, with one, two and four passes">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 100.00H100M0 75.00H100M0 50.00H100M0 25.00H100M0 0.00H100"/><path class="c" d="M0.00 95.00L14.29 80.00L28.57 88.33L42.86 90.83L57.14 89.17L71.43 92.50L85.71 91.67L100.00 89.17"/><path class="a" d="M0.00 35.83L14.29 26.67L28.57 70.00L42.86 86.67L57.14 89.17L71.43 92.50L85.71 95.00L100.00 92.50"/><path class="b" d="M0.00 5.00L14.29 18.33L28.57 66.67L42.86 81.67L57.14 88.33L71.43 87.50L85.71 89.17L100.00 90.00"/></svg>
 <i class="c" style="left:0.00%;top:95.00%"></i><i class="c" style="left:14.29%;top:80.00%"></i><i class="c" style="left:28.57%;top:88.33%"></i><i class="c" style="left:42.86%;top:90.83%"></i><i class="c" style="left:57.14%;top:89.17%"></i><i class="c" style="left:71.43%;top:92.50%"></i><i class="c" style="left:85.71%;top:91.67%"></i><i class="c" style="left:100.00%;top:89.17%"></i><i class="a" style="left:0.00%;top:35.83%"></i><i class="a" style="left:14.29%;top:26.67%"></i><i class="a" style="left:28.57%;top:70.00%"></i><i class="a" style="left:42.86%;top:86.67%"></i><i class="a" style="left:57.14%;top:89.17%"></i><i class="a" style="left:71.43%;top:92.50%"></i><i class="a" style="left:85.71%;top:95.00%"></i><i class="a" style="left:100.00%;top:92.50%"></i><i class="b" style="left:0.00%;top:5.00%"></i><i class="b" style="left:14.29%;top:18.33%"></i><i class="b" style="left:28.57%;top:66.67%"></i><i class="b" style="left:42.86%;top:81.67%"></i><i class="b" style="left:57.14%;top:88.33%"></i><i class="b" style="left:71.43%;top:87.50%"></i><i class="b" style="left:85.71%;top:89.17%"></i><i class="b" style="left:100.00%;top:90.00%"></i><span class="y" style="top:100.00%">0%</span><span class="y" style="top:75.00%">25%</span><span class="y" style="top:50.00%">50%</span><span class="y" style="top:25.00%">75%</span><span class="y" style="top:0.00%">100%</span><span class="x" style="left:0.00%">1</span><span class="x" style="left:14.29%">2</span><span class="x" style="left:28.57%">3</span><span class="x" style="left:42.86%">4</span><span class="x" style="left:57.14%">5</span><span class="x" style="left:71.43%">6</span><span class="x" style="left:85.71%">7</span><span class="x" style="left:100.00%">8</span>
@@ -176,10 +201,9 @@ A third and a fourth pass each turn more of those into right answers. They also 
 <figcaption>120 questions for each point. A blind guess is right 10% of the time on the sums, and 20% on the links if it picks a digit from the page. Just repeating the starting number is right on 22% of the two-step sums and only 4% of the one-step sums, which is part of why two passes do better on two steps than on one.</figcaption>
 </figure>
 
-We asked the one-step and two-step sums, the trails of two links and 100 of the facts again in llama.cpp, a separate program that runs the same model. It agreed with our first run:
+We asked the one-step and two-step sums, the trails of two links and 100 of the facts again in llama.cpp, a separate program that runs the same model. It agreed with our first run, as [](#table-again) shows.
 
-<figure class="figure wide" data-loop="again">
-<p class="chart-title">The same questions in a second program</p>
+<figure class="figure tabular" id="table-again" data-loop="again">
 <table>
 <thead><tr><th scope="col">Right answers</th><th scope="col">One pass</th><th scope="col">Two</th><th scope="col">Three</th><th scope="col">Four</th></tr></thead>
 <tbody>
@@ -189,10 +213,12 @@ We asked the one-step and two-step sums, the trails of two links and 100 of the 
 <tr><th scope="row">Facts</th><td>29 (28)</td><td>81 (81)</td><td>84 (82)</td><td>82 (82)</td></tr>
 </tbody>
 </table>
-<figcaption>Out of 120 questions in each row, or 100 for the facts. In brackets: the same questions in our first run, which used Transformers.</figcaption>
+<figcaption>The same questions in a second program. Out of 120 questions in each row, or 100 for the facts. In brackets: our first run, which used Transformers.</figcaption>
 </figure>
 
-<figure class="figure wide" data-loop="passes">
+[](#fig-passes) puts all the questions side by side, with up to eight passes.
+
+<figure class="figure" id="fig-passes" data-loop="passes">
 <p class="chart-title">What each extra pass changes</p>
 <div class="two">
 <div>
@@ -238,11 +264,13 @@ Thinking Machines, another AI company, [saw the same pattern](https://thinkingma
 
 Extra passes can also go wrong. The company’s Inkling 2 Mini is built for three, and in [one outside test](https://huggingface.co/Ex0bit/Inkblot-2-mini) it got stuck repeating itself when it wrote out maths with a fourth.
 
+So how often the loop runs matters. We looked next at the other part of it, the gates.
+
 ## Fixed gates work almost as well
 
-Z.ai says the gates adjust to each token, and they do. Across 98% of the tokens, the widest setting of each gate is about twice the narrowest. For the first gate, though, that only means going from 7% to 14%.
+Z.ai says the gates adjust to each token, and they do. Across 98% of the tokens, the widest setting of each gate is about twice the narrowest. For the first gate, though, that only means going from 7% to 14% ([](#fig-gates)).
 
-<figure class="figure wide" data-loop="gates">
+<figure class="figure" id="fig-gates" data-loop="gates">
 <p class="chart-title">Where the two gates sit</p>
 <div class="two">
 <div>
@@ -275,9 +303,9 @@ Two kinds of token do open the first gate wide. The very first token of a text o
 
 The second gate follows the kind of token. It opens widest on words like “such”, “value”, “where” and “find”, and least on code symbols and spaces.
 
-To test whether each token needs its own setting, we replaced the settings with fixed ones, the same for every token.
+To test whether each token needs its own setting, we replaced the settings with fixed ones, the same for every token. [](#fig-sweep) shows how well each setting does.
 
-<figure class="figure wide" data-loop="sweep">
+<figure class="figure" id="fig-sweep" data-loop="sweep">
 <p class="chart-title">The same setting for every token</p>
 <div class="two">
 <div>
@@ -308,11 +336,17 @@ The gates are also a poor guide to which tokens could skip the second pass. A go
 
 A small gate can still mean a big change. The first pass works out a change about 12 times the size of the token’s own numbers. A tenth of that is still bigger than what the token came in with.
 
+That raises the question of what the second pass adds, when the first has already written so much.
+
 ## The second pass does different work
 
-Each looped layer holds 256 experts, which are small networks that each do part of the work. A router picks 8 of them for every token. By the second pass the token’s numbers have changed, so the router picks again.
+Each looped layer holds 256 **experts**, which are small networks that each do part of the work. A **router** picks 8 of them for every token. By the second pass the token’s numbers have changed, so the router picks again ([](#fig-experts)).
 
-<figure class="figure wide" data-loop="experts">
+<figure class="figure" id="fig-experts" data-draw="loop/experts">
+<figcaption>One looped layer and one token, as an example. Four of the eight experts are the same on both passes here, which is close to the average.</figcaption>
+</figure>
+
+<figure class="figure" id="fig-same" data-loop="experts">
 <p class="chart-title">How often the same experts are picked</p>
 <ul class="bars ">
 <li><p>The same token, first and second pass</p><p class="value">57%</p><div class="track"><i class="gradient" style="left:0.00%;width:56.66%"></i></div></li>
@@ -322,19 +356,27 @@ Each looped layer holds 256 experts, which are small networks that each do part 
 <figcaption>Averages over the 28 looped layers and 40 texts.</figcaption>
 </figure>
 
-On average, 4 or 5 of the 8 stay the same. When we forced the second pass to use the first pass’s experts, the model lost 0.7 points, against 14 for losing the whole pass. So picking new experts helps, but it is a small part of what the second pass does.
+On average, 4 or 5 of the 8 stay the same, as [](#fig-same) shows. When we forced the second pass to use the first pass’s experts, the model lost 0.7 points, against 14 for losing the whole pass. So picking new experts helps, but it is a small part of what the second pass does.
 
 When the second pass looks back at earlier tokens, about three quarters of its attention goes to the first pass’s notes and a quarter to its own. Its own notes still matter: without them the model loses 2.3 points. Keeping them for the last 32 tokens is nearly enough, so Z.ai’s 128 leaves plenty of room.
 
+All of this happens inside the model, before it has written a word. That is not how it normally answers.
+
 ## Writing the steps down helps far more
 
-GLM-5.4 normally writes its reasoning down before it answers. So we took 40 of the longest sums and 40 of the longest trails of links, with eight steps each, and let it write, with its reasoning effort set to low. This is all the reasoning it wrote for one of the sums:
+GLM-5.4 normally writes its reasoning down before it answers. Every token it writes gets a trip through all 106 layer runs, and later tokens can read what is already there ([](#fig-written)).
+
+<figure class="figure" id="fig-written" data-draw="loop/written">
+<figcaption>The same sum done in two ways. The steps are the first three of the example below.</figcaption>
+</figure>
+
+So we took 40 of the longest sums and 40 of the longest trails of links, with eight steps each, and let it write, with its reasoning effort set to low. This is all the reasoning it wrote for one of the sums:
 
 > 9-4=5, +3=8, +3=11→1, ×7=7, +4=11→1, -2=-1→9, ×9=81→1, -5=-4→6.
 
-The arrow keeps the last digit. The question also says to add 10 when a result falls below zero, so -1 becomes 9 and -4 becomes 6.
+The arrow keeps the last digit. The question also says to add 10 when a result falls below zero, so -1 becomes 9 and -4 becomes 6. [](#fig-scores) has the scores.
 
-<figure class="figure wide" data-loop="written">
+<figure class="figure" id="fig-scores" data-loop="written">
 <p class="chart-title">Eighty problems with eight steps: in its head or written down</p>
 <div class="two">
 <div>

@@ -18,7 +18,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
    ---
    ```
 
-3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`. Write a formula between `$$` signs. A code block names its language after the opening backticks; blocks over 20 lines start folded.
+3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`; they are numbered for you. Write a formula between `$$` signs. A code block names its language after the opening backticks; blocks over 20 lines start folded.
 4. Run `npm run dev` and open http://localhost:4321.
 5. Push to `main`. GitHub builds the site and publishes it. This needs **Settings > Pages > Source** to be set to **GitHub Actions**.
 
@@ -29,6 +29,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
 | `searchTitle` | Optional. A title of up to 60 characters for search results and link previews, when `title` is longer. |
 | `description` | Shown under the title, in search results and in link previews. Search results cut it after about 155 characters. |
 | `date` | Also places the post under its year on the homepage. Posts from the same day keep their order if you add a time: `2026-12-22T09:30:00Z`. |
+| `updated` | Optional. The day of the last real revision. It shows beside the date. |
 | `topic` | `tools`, `api`, `models`, `podcasts` or `applied`. Sets the cover colour and the homepage filter. Topics are defined in `src/lib/topics.ts`. |
 | `cover.idea` | The one idea to take away, in about 30 characters. It is written on the cover. |
 | `cover.motif` | Optional. The cover drawing; each topic has a default. The names are at the end of `src/lib/motifs/models.ts`. |
@@ -44,7 +45,12 @@ Covers are drawn when the site is built. There are no image files to make. Pictu
 
 Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`. Make its first cell a **raw** cell that holds the settings above, including both `---` lines. Pictures in text cells can be files saved beside the notebook. The site shows the saved outputs and never runs the code. Interactive widgets are not supported.
 
-Four posts have charts of their own. In `2026/forecast-own-learning.ipynb`, an empty `<div data-chart="name">` in a text cell is drawn by `src/scripts/forecast/charts.ts` from `data.json` beside it, and `src/components/ForecastCharts.astro` holds the styles. `2026/7mb-cache-4m-tokens.ipynb` works the same way with `data-kv="name"`, `src/scripts/kv-cache/` and `src/components/KvCacheCharts.astro`, and borrows the styles of the first. The charts of `2026/743b-model-one-colab-gpu.md` are plain HTML in the post and need no script; `src/components/GlmColabCharts.astro` holds their styles. `2026/glm-5-4-loop.md` does the same, with its styles in `src/components/LoopCharts.astro`.
+### Figures, tables and charts
+
+[STYLE.md](./STYLE.md) says how a post should look and read, and how to add numbered figures, tables and drawings.
+
+- **Drawings** are code in `src/lib/figures/`, one file for each post, made with the kit in `kit.ts`. `<figure class="figure" id="fig-name" data-draw="file/name">` puts one in a post.
+- **Charts** use the shared styles in `src/styles/article.css`. Four posts add some of their own, in `src/components/`: `ForecastCharts`, `KvCacheCharts`, `GlmColabCharts` and `LoopCharts`. The last two are plain HTML in the post. The first two are drawn from `data.json` beside the post, by `src/scripts/forecast/` and `src/scripts/kv-cache/`, wherever a text cell has an empty `<div data-chart="name">` or `<div data-kv="name">`.
 
 **Check the outputs for API keys and private paths before you push. This repository is public.**
 
