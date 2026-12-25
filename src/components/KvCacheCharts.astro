@@ -1,27 +1,33 @@
 ---
 // The script of the charts in "Can a 7 MB cache remember 4 million tokens?". Only that post loads it.
-// The look of its figures comes from ForecastCharts.astro; this file adds what that post did not need.
+// The shared look of figures and charts is in src/styles/article.css; this file adds what only this post needs.
 ---
 <script>
   import '../scripts/kv-cache/charts';
 </script>
 
 <style is:global>
-  .steps.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .figure .steps + .key { margin-top: 1.5rem; }
-  .key .first { background: var(--ink); }
-  .key .picked { background: var(--gradient); }
-  .key .blended { background: #a78bf5; }
-  .key .dropped { background: #e9e1ff; }
-  .key .sharp { background: var(--gained); border-radius: 50%; }
-  .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 2px dashed var(--ink); align-self: center; }
-  .track .bad { background: var(--lost); }
-  .verdicts .yes::before { background: #2f4fe6; }
-  .prose .matrix .zero { background: #d23b25; color: #fff; }
+  /* the same colours as in the charts: see src/scripts/kv-cache/charts.ts */
+  .key .right { background: var(--green); }
+  .key .surprise { background: var(--amber); }
+  .key .surprise-ring { border: 2px solid var(--amber); border-radius: 50%; background: #fff; }
+  .key .anchors { background: var(--ink); }
+  .key .attended { background: var(--blue); }
+  .key .sharpest { border: 2px solid var(--blue); border-radius: 50%; background: #fff; }
+  .key .five { background: var(--ink-soft); }
+  .key .dash { width: 1.2rem; height: 0; border-top: 1.5px dashed var(--ink-soft); border-radius: 0; align-self: center; }
+  .track .bad { background: var(--coral); }
+  .track .right { background: var(--green); }
+  .prose .figure .matrix .zero { background: var(--coral-fill); }
   .lead .stat b { white-space: nowrap; }
+  /* room for the longest text and list of any cache, so that the page doesn't jump when a button is pressed */
+  .explorer .sentence { min-height: 2.4em; }
+  .explorer .facts .holds { min-height: calc(3 * (1.98125rem + 1px)); }
+  /* the forecast post keeps more room in its lists than this one needs */
+  #fig-reach .facts, #fig-reach .facts li { min-height: 0; }
+  /* two charts side by side stand on one line, also when one key is longer */
+  .two > div:has(> [data-kv]) { display: flex; flex-direction: column; }
+  .two .key + [data-kv] { flex: none; margin-top: auto; }
+  .two .key:has(+ [data-kv]) { margin-bottom: 0.75rem; }
   .figure .chart-title + .table { margin-top: 0.75rem; }
-
-  @container (max-width: 42rem) {
-    .steps.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 </style>

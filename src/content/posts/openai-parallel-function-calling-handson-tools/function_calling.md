@@ -1,8 +1,9 @@
 ---
-title: "MoodCast: Leveraging OpenAI Parallel Function Calling for Real-Time Weather-Based Music Playlists"
+title: "MoodCast: Weather-Based Music Playlists with OpenAI Parallel Function Calling"
 searchTitle: "MoodCast: Weather Playlists with OpenAI Function Calling"
 description: "An OpenAI model checks a city’s weather with OpenWeather, picks five songs to suit it and looks them up on Spotify with parallel function calls in Python."
 date: 2024-01-03
+updated: 2026-12-25
 topic: tools
 cover:
   motif: lanes
@@ -11,15 +12,29 @@ tags: ["llm","openai","function_calling","json"]
 note: "The code uses gpt-4-1106-preview, which OpenAI shut down on 23 October 2026. It needs a current model to run today."
 ---
 
-This blog post introduces “MoodCast,” a project that leverages OpenAI’s function calling feature to create real-time, weather-based music playlists. By integrating the OpenWeather and Spotify APIs, MoodCast demonstrates the power and flexibility of OpenAI’s function calling in a practical, engaging application.
+**MoodCast takes the name of a city and gives back five songs that suit its weather, in the local language.** The model picks the songs. It gets the weather from OpenWeather and the song details from Spotify, through two Python functions that we write.
 
-OpenAI’s function calling feature allows developers to describe a function, and the model generates a JSON output containing arguments. This feature doesn’t call any function itself, but it generates the JSON that can be used to call a function from your code. This is a significant advancement as it allows developers to interact with AI in a more structured and systematic way, overcoming the challenges of dealing with unstructured data outputs.
+The model never calls these functions itself. With **function calling**, we describe a function to it, and it answers with JSON that names the function and its arguments. Our code makes the call. When the model needs several results that don’t depend on each other, it can ask for all of them in one reply. That is **parallel function calling**, and MoodCast uses it to look up five songs at once.
 
-In the context of MoodCast, this feature is used to interact with the OpenWeather and Spotify APIs, creating a unique blend of AI, weather data, and music. The project serves as a practical example of how OpenAI’s function calling can be used to solve complex problems and create innovative applications.
+We use the Chat Completions API here. For the Assistants API, see [this beginner example](/posts/master-the-art-of-function-calling-in-openai-assistants-api-a-comprehensive-guide-for-beginners/assistants_function_calling.html).
 
-This blog post will focus on how to use function calling for OpenAI’s chat completion endpoints. It will provide a detailed guide on how to leverage this feature for your applications, with MoodCast serving as a real-world example. Whether you’re a seasoned developer or a beginner in the field of AI, this post aims to provide valuable insights into the potential of OpenAI’s function calling feature. For the Assistants API, see [this beginner example](/posts/master-the-art-of-function-calling-in-openai-assistants-api-a-comprehensive-guide-for-beginners/assistants_function_calling.html).
+## How MoodCast works
 
-![Illustration of headphones, musical notes, the sun and clouds](./music.png)
+One playlist takes three requests to the model ([](#fig-moodcast)). The first ends in a call for the weather, because the choice of songs depends on it. The second ends in five calls, one for each song, because the songs don’t depend on each other. The third puts everything together.
+
+<figure class="figure" id="fig-moodcast" data-draw="parallel-calls/moodcast">
+<figcaption>The run for Nagercoil, a city in the south of India. Every request sends the whole conversation so far, so the results of one round are there in the next.</figcaption>
+</figure>
+
+If the model could only ask for one function in each reply, the five songs would take five replies, and the playlist would take seven requests instead of three. [](#fig-turns) shows the difference, and where there is still time to save. The calls arrive together, but our code runs them one after another in a loop. As no search needs the result of another, they could also run at the same time.
+
+<figure class="figure" id="fig-turns" data-draw="parallel-calls/turns">
+<figcaption>Requests and function calls for one playlist, on a time axis. The lengths are not measured; every box of one kind has the same width.</figcaption>
+</figure>
+
+## The model alone can’t see the weather
+
+We start by asking the model for the weather with no functions at all. `OpenAI()` looks for the key in the environment as soon as you call it. If yours is only in a `.env` file, move `load_dotenv()` above `client = OpenAI()`, or the block stops with an error.
 
 ```python
 import json
@@ -34,8 +49,6 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 openai.api_key = OPENAI_API_KEY
 from IPython.display import display, Markdown
 ```
-
-First let’s check what openai chat completion say about current weather
 
 ```python
 response = client.chat.completions.create(
@@ -70,13 +83,13 @@ I’m sorry, but I cannot provide real-time data such as the current weather. To
 
 </div>
 
-As we can see openai does not have any information about the current weather. So we will use openweather api to get the current weather and then use openai chat completion to generate a response.
+The model says that it has no live data and points us to a weather service. So we give it one.
 
-## Live Data using OpenWeatherMap API
+## Write the two functions
 
-You can signup here to get your api key https://openweathermap.org/api
+### Weather from OpenWeather <span id="live-data-using-openweathermap-api"></span>
 
-I have stored all the api key infomration in a .env file. You can create your own .env file and store your api key there.
+[OpenWeather](https://openweathermap.org/api) gives you an API key when you sign up. We keep all our keys in a `.env` file:
 
 ```bash
 # .env file
@@ -86,6 +99,8 @@ OPENAI_API_KEY = sk-key
 SPOTIFY_CLIENT_ID = 4444633gfdggdggdgdgdg
 SPOTIFY_CLIENT_SECRET = 23rtrrgrdgdr5353terg
 ```
+
+The function asks for the current weather in a city and returns the four values we need: the place, the temperature, the kind of weather and the unit.
 
 ```python
 import requests
@@ -125,6 +140,8 @@ print(weather_info)
 
 </div>
 
+It returns a string of JSON. A result goes back to the model as text, so a string is what we want.
+
 ```python
 type(weather_info)
 ```
@@ -137,15 +154,15 @@ str
 
 </div>
 
-## Spotify Music
+### Songs from Spotify <span id="spotify-music"></span>
 
-We can create an application on spotify and get the client id and client secret. We can use these credentials to get the access token and then use the access token to get the current weather based playlist.
-
-https://developer.spotify.com/
+Create an app on [Spotify for Developers](https://developer.spotify.com/) to get a client ID and a client secret. The `spotipy` package turns them into an access token.
 
 ```python
 # !pip3 install spotipy
 ```
+
+`search_song` looks for a title and returns the first match, with its artist, album, cover and a link to a preview. In November 2024 Spotify [stopped giving preview links to new apps](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api), so that field can be empty today.
 
 ```python
 import spotipy
@@ -193,6 +210,8 @@ print(song_details)
 
 </div>
 
+A quick look at the result, with the cover and the preview link:
+
 ```python
 # display song details
 song_details_json = json.loads(song_details)
@@ -221,7 +240,9 @@ Ghilli (Original Motion Picture Soundtrack)
 
 </div>
 
-## Creating Tools
+## Describe them to the model <span id="creating-tools"></span>
+
+The model never sees the Python code. It only sees this list, which gives each function a name, a description and a JSON schema of its parameters. A clear description helps the model choose the right function and fill in the right arguments.
 
 ```python
 available_tools = [
@@ -267,17 +288,13 @@ available_tools = [
     ]
 ```
 
-In the MoodCast project, JSON is utilized to define tools for function descriptions, which are essential for the OpenAI function calling feature. This feature enables the AI to generate structured data outputs, specifically JSON objects containing arguments for functions described in the API call. For instance, the `get_current_weather` function is defined to fetch current weather data for a specified city, while the `search_song` function is designed to search for songs on Spotify. These function descriptions are crucial as they guide the AI in generating the correct JSON output that can be used to call functions from the code, thereby facilitating the integration with OpenWeather and Spotify APIs.
-
-To effectively use function calling with OpenAI, developers must clearly define their functions, including the name, description, and parameters, in a JSON format. This structured approach allows the AI to understand the context and generate the appropriate JSON output. The OpenAI API documentation provides guidelines on how to describe functions for function calling, emphasizing the importance of a clear and detailed function schema to ensure accurate and useful responses from the AI model.
-
-For MoodCast, this means that by defining functions like `get_current_weather` and `search_song` with precise parameters and descriptions, the AI can produce JSON outputs that correspond to these functions. These outputs can then be used to make API calls to OpenWeather and Spotify, respectively, to create a music playlist that matches the current weather conditions, showcasing a practical application of OpenAI’s function calling capability in a real-world project.
-
 ```python
 city = "Nagercoil"
 ```
 
-## Openai Chat Completion Function Calling
+## Request 1: the weather <span id="openai-chat-completion-function-calling"></span>
+
+The system message says what the assistant is for, and the user message asks for five songs and names the JSON fields we want back. We pass the list of functions as `tools`. With `tool_choice="auto"` the model decides for itself if it needs one.
 
 ```python
 messages = [
@@ -308,7 +325,7 @@ response_message = response.choices[0].message
 tool_calls = response_message.tool_calls
 ```
 
-We can also force the model to use some particular function by using `tool_choice = {"type": "function", "function": {"name": "my_function"}}` forces the model to call that function.
+You can also force a certain function, with `tool_choice={"type": "function", "function": {"name": "my_function"}}`.
 
 ```python
 response
@@ -322,7 +339,7 @@ ChatCompletion(id='chatcmpl-8dISaihzl1Q2k7S09VBau44EwlMMv', choices=[Choice(fini
 
 </div>
 
-As when openai gonna use function calling, you can see the `finish_reason` in the response, which indicates we have to call the function with the given arguments and get the results, and pass it to the model again
+The `finish_reason` is `tool_calls`, and the message has no text. The model has stopped to wait for us. The call is in `tool_calls`:
 
 ```python
 response_message
@@ -348,7 +365,9 @@ response_message.tool_calls
 
 </div>
 
-### Tool Calls
+### Read the call and run it <span id="tool-calls"></span>
+
+Each call has an id, the name of a function, and its arguments.
 
 ```python
 for tool in tool_calls:
@@ -369,6 +388,8 @@ Parameters: {
 ```
 
 </div>
+
+The arguments come as a string of JSON, so we parse them first.
 
 ```python
 function_name = tool_calls[0].function.name
@@ -398,6 +419,8 @@ function_args
 
 </div>
 
+The name is only a string too. A dictionary maps each name to the real function, and nothing outside the dictionary can be called.
+
 ```python
 available_functions = {
         "get_current_weather": get_current_weather,
@@ -418,6 +441,10 @@ print(function_response)
 
 </div>
 
+### Send the result back <span id="appending-tool-call-responses-to-the-message-history"></span>
+
+So far the conversation holds two messages.
+
 ```python
 messages
 ```
@@ -432,6 +459,8 @@ messages
 ```
 
 </div>
+
+We add two more. The first is the model’s own message with the call in it.
 
 ```python
 messages.append(response_message)
@@ -450,7 +479,7 @@ messages
 
 </div>
 
-### Appending Tool Call Responses to the Message History
+The second is the result, in a message with the role `tool`. Its `tool_call_id` says which call it answers.
 
 ```python
 messages.append(
@@ -480,7 +509,9 @@ messages
 
 </div>
 
-### Second Call to get Song Details
+## Request 2: five songs at once <span id="second-call-to-get-song-details"></span>
+
+We send all four messages. The model now knows the weather and can pick songs.
 
 ```python
 second_response = client.chat.completions.create(
@@ -501,6 +532,8 @@ ChatCompletion(id='chatcmpl-8dISdx8ctxPgd8bD3BDnYCEOmialh', choices=[Choice(fini
 
 </div>
 
+This time the reply has text as well. The model says what it is looking for: calm Tamil songs for a cloudy day.
+
 ```python
 display(Markdown(second_response.choices[0].message.content))
 ```
@@ -512,6 +545,8 @@ The current weather in Nagercoil is 26 degrees Celsius with clouds. Based on thi
 I will now search for suitable Tamil songs and provide their details. Please wait a moment while I process this information.
 
 </div>
+
+The five calls are in the same reply, each with its own id:
 
 ```python
 tool_calls = second_response.choices[0].message.tool_calls
@@ -546,11 +581,19 @@ Parameters: {"song_name": "Aaromale"}
 
 </div>
 
+### Run all five and match the ids <span id="call-the-function-and-append-the-results-to-the-message-history"></span>
+
+One message holds the five calls, but every result goes back in a message of its own ([](#fig-ids)). The id ties each result to its call.
+
+<figure class="figure" id="fig-ids" data-draw="parallel-calls/ids">
+<figcaption>Both rounds of calls in this run. The ids are shortened, and only the artist is shown from each Spotify result.</figcaption>
+</figure>
+
+We add the model’s message first, then go through its calls and add one `tool` message for each.
+
 ```python
 messages.append(second_response.choices[0].message)
 ```
-
-### Call the function and append the results to the message history
 
 ```python
 for tool in tool_calls:
@@ -580,6 +623,8 @@ for tool in tool_calls:
 ```
 
 </div>
+
+The conversation has grown to ten messages:
 
 ```python
 messages
@@ -622,7 +667,9 @@ messages
 
 </div>
 
-### Third Response to get the final results as JSON Object
+## Request 3: the playlist as JSON <span id="third-response-to-get-the-final-results-as-json-object"></span>
+
+The last request has no `tools`, so the model can only answer. `response_format` tells it to write a JSON object.
 
 ```python
 third_response = client.chat.completions.create(
@@ -643,6 +690,8 @@ third_response.choices[0].message.content
 ```
 
 </div>
+
+We parse the string into a dictionary.
 
 ```python
 # display song details
@@ -702,7 +751,9 @@ dict
 
 </div>
 
-## Display Model Outputs
+### Show the songs <span id="display-model-outputs"></span>
+
+With the data in a dictionary, a short loop shows each song with its cover, preview link and reason.
 
 ```python
 # Displaying each song suggestion with its details
@@ -926,7 +977,21 @@ for song in song_details_json["song_suggestions"]:
 
 </div>
 
-## Putting it all together
+Compare this with what Spotify returned, and three of the five songs have a different artist or album ([](#table-changed)). The covers and preview links are still the ones from Spotify. So for “Nenjukulle” and “Uyire Uyire”, the page names one recording and links to another.
+
+| Song | Spotify returned | The playlist says |
+| --- | --- | --- |
+| Nenjukulle | Ashbel Peter, Theertha, from *Nenjukulle* | A.R. Rahman, Shakthisree Gopalan, from *Kadal* |
+| Uyire Uyire | Saagar, Na.Muthukumar, from *Santhosh Subramaniyam* | Hariharan, Bombay Jayashri, from *Bombay* |
+| Aaromale | A.R. Rahman, Alphons Joseph | Alphons Joseph |
+
+*Table: Artists and albums that the model rewrote in the last step. {#table-changed}*
+
+A model that copies a result can also change it. Where the details matter, take them from the function’s result in your own code, and use the model only for the part it has to write, which here is the reason.
+
+## All three requests in one function <span id="putting-it-all-together"></span>
+
+`generate_weather_music` does the same for any city. The three requests come in a fixed order, so if the model skips a call, the function returns nothing.
 
 ```python
 def generate_weather_music(city):
@@ -1006,7 +1071,7 @@ def generate_weather_music(city):
             return third_response
 ```
 
-![Sequence diagram of a user, system, tool, function and client passing weather and song requests between them](./cell-57-1-image.png)
+We try it on Sydney.
 
 ```python
 result = generate_weather_music("Sydney")
@@ -1072,6 +1137,8 @@ song_suggestions_json
 ```
 
 </div>
+
+The language follows the city as well. All five songs are in English, and the reasons speak of cloudy skies.
 
 ```python
 for song in song_suggestions_json["song_suggestions"]:

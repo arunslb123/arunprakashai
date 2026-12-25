@@ -6,12 +6,12 @@ type Tip = (x: number, y: number) => string;
 type Drawing = { svg: string; tip: Tip };
 type Series = { name: string; look: 'gradient' | 'plain' | 'mix' | 'forecaster' | 'learned' | 'lost'; values: number[]; low?: number[]; high?: number[] };
 
-const LOST = '#d23b25', GAINED = '#2f4fe6', GRADIENT = '#5a37c8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', NEUTRAL = '#eef0f5';
+const LOST = '#e2553d', GAINED = '#3f63ea', GRADIENT = '#6a4fd8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', NEUTRAL = '#eef0f5', SHEET = '#f7f9ff';
 const LOOKS = {
   gradient: { line: GRADIENT, fill: GRADIENT, shape: 'circle' },
-  plain: { line: '#a78bf5', fill: '#ffffff', shape: 'circle' },
-  mix: { line: '#a78bf5', fill: '#ffffff', shape: 'circle' },
-  forecaster: { line: INK, fill: '#ffe24a', shape: 'square' },
+  plain: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
+  mix: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
+  forecaster: { line: '#c98a00', fill: '#c98a00', shape: 'square' },
   learned: { line: INK, fill: INK, shape: 'circle' },
   lost: { line: LOST, fill: LOST, shape: 'square' },
 } as const;
@@ -25,7 +25,9 @@ const clamp = (value: number, low: number, high: number) => Math.max(low, Math.m
 function times(change: number) {
   const factor = Math.exp(Math.abs(change) / 100);
   if (factor < 1.05) return 'barely changed';
-  return `${factor < 10 ? factor.toFixed(1) : Math.round(factor)}× ${change < 0 ? 'less' : 'more'} likely`;
+  // Two figures are enough for a big factor: 36,316 reads as 36,000.
+  const round = factor < 10 ? factor.toFixed(1) : (factor < 100 ? Math.round(factor) : Number(factor.toPrecision(2))).toLocaleString('en');
+  return `${round}× ${change < 0 ? 'less' : 'more'} likely`;
 }
 
 /* One label that follows the pointer. */
@@ -68,8 +70,8 @@ function plot(box: HTMLElement, draw: (width: number, height: number) => Drawing
 }
 
 const mark = (look: Series['look'], x: number, y: number) => {
-  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${fill === '#ffffff' ? line : INK}" stroke-width="${fill === '#ffffff' ? 2 : 1.5}"`;
-  return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="5" ${paint}/>` : `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" ${paint}/>`;
+  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${fill === '#ffffff' ? line : SHEET}" stroke-width="${fill === '#ffffff' ? 2 : 1.5}"`;
+  return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="4.5" ${paint}/>` : `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1" ${paint}/>`;
 };
 
 /** Lines over steps that are named, not measured, so the steps sit at equal distances. */
@@ -82,7 +84,7 @@ function lines(steps: string[], unit: (step: string) => string, series: Series[]
     steps.forEach((step, i) => parts.push(`<text x="${x(i)}" y="${height - 6}" text-anchor="middle">${step}</text>`));
     if (target) parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(target.value)}" y2="${y(target.value)}" stroke="${GRADIENT}" stroke-width="2" stroke-dasharray="6 5"/><text x="${left + 6}" y="${y(target.value) - 10}" class="strong">${target.name}</text>`);
     for (const { look, values, low, high } of series) {
-      parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2.5" stroke-linejoin="round" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
+      parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
       values.forEach((value, i) => {
         if (low && high) parts.push(`<line x1="${x(i)}" x2="${x(i)}" y1="${y(low[i])}" y2="${y(high[i])}" stroke="${LOOKS[look].line}" stroke-width="2"/>`);
         parts.push(mark(look, x(i), y(value)));
@@ -165,7 +167,7 @@ function explorer(figure: HTMLElement) {
   choices.setAttribute('role', 'group');
   choices.setAttribute('aria-label', 'Choose a sentence to teach');
   choices.append(...buttons);
-  figure.prepend(choices);
+  (figure.querySelector('.panel') ?? figure).prepend(choices);
 }
 
 /* A table coloured by its values, so it can also be read as a table. */
@@ -197,7 +199,7 @@ const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
   'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'New fact learned', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
   'size-score': lines(size, step => `${step} model`, forecasts(sizes), whole, score),
   'size-cost': lines(size, step => `${step} model`, [{ name: 'Known facts lost', look: 'lost', values: sizes.map(row => row.lost) }], { min: 0, max: 0.15, ticks: [0, 0.05, 0.1, 0.15] }, percent),
-  'more-examples': lines(curve.map(row => row.n.toLocaleString('en')), step => `${step} measured updates`, [trained('Tuned mix', 'mix', 'mix'), trained('Trained forecaster', 'forecaster', 'forecaster')], whole, score, { value: data.bestGradient, name: 'Best gradient, no training needed' }),
+  'more-examples': lines(curve.map(row => row.n.toLocaleString('en')), step => `${step} measured sentences`, [trained('Tuned mix', 'mix', 'mix'), trained('Trained forecaster', 'forecaster', 'forecaster')], whole, score, { value: data.bestGradient, name: 'Best gradient, no training needed' }),
   'stacked-score': lines(depth, step => (step === '1' ? '1 sentence' : `${step} sentences in a row`), [{ name: 'Tuned mix', look: 'mix', values: stacked.mix }, { name: 'Gradient', look: 'gradient', values: stacked.gradient }, { name: 'Trained forecaster', look: 'forecaster', values: stacked.forecaster }], { min: -0.25, max: 1, ticks: [-0.25, 0, 0.25, 0.5, 0.75, 1] }, score),
   'stacked-cost': lines(depth, step => (step === '1' ? '1 sentence' : `${step} sentences in a row`), [{ name: 'Known facts lost', look: 'lost', values: stacked.lost }], half, percent),
 };

@@ -3,6 +3,7 @@ title: "Building a Smart Stock Market Analyzer with Anthropic Claude 3.5"
 searchTitle: "Building a Stock Market Analyzer with Claude 3.5 Sonnet"
 description: "Give Claude 3.5 Sonnet three Python tools, for the latest price, a 90-day chart and recent news, and it writes a stock analysis. The example is Amazon."
 date: 2024-07-10
+updated: 2026-12-25
 topic: tools
 cover:
   motif: candles
@@ -11,24 +12,47 @@ tags: ["claude3.5","genai","finance","sonnet"]
 note: "The code uses Claude 3.5 Sonnet, which Anthropic retired on 28 October 2025. It needs a current model and small changes to run today."
 ---
 
-In today’s fast-paced financial world, staying on top of market trends and making informed investment decisions is crucial. What if we could harness the power of artificial intelligence to analyze stocks, provide insights, and even predict future prices? That’s exactly what we’re going to explore in this exciting project!
+We give Claude 3.5 Sonnet three Python functions and ask it to analyze a stock. One function returns the latest price, one draws a chart of the past 90 days, and one collects recent news. Claude decides which of them to call, looks at the chart as an image, and writes an analysis with a short-term price prediction. The example is Amazon.
 
-We’re building a smart stock market analyzer that combines the analytical prowess of Claude AI with real-time financial data and news. This powerful tool will:
+[](#fig-plan) is the plan we started from. First we look at the loop that makes it work, then we write the functions, and at the end we run the whole thing once.
 
-1.  Fetch and visualize historical stock data
-2.  Analyze stock performance trends
-3.  Gather relevant news articles
-4.  Provide AI-powered insights and short-term price predictions
+![Hand-drawn diagram: a user asks whether to invest in Microsoft, and Claude 3.5 uses live news and stock price history to answer](./cell-5-1-image.png)
 
-Let’s dive into the code and see how we can create this intelligent stock analysis assistant using Python, the Anthropic API, and some handy financial libraries.
+*The plan has two tools. In the code, the price history became two functions, one for the latest price and one for the chart. {#fig-plan}*
+
+## How the tool loop works
+
+Claude can’t run a function. It can only ask for one, and our code does the rest. Every reply has a `stop_reason` that says why Claude stopped writing, and that one field drives the loop in [](#fig-loop). If it is `tool_use`, Claude is waiting for a result. We run the tool, add the result to the conversation and ask again. In our code, anything else ends the loop, and the reply is the answer.
+
+<figure class="figure" id="fig-loop" data-draw="tool-loop/loop">
+<figcaption>The loop after one trip round, with a weather tool as the example. The result goes back in a <code>user</code> message, with the <code>id</code> of the request it answers.</figcaption>
+</figure>
+
+Claude keeps no memory between two requests. That is why the list holds everything so far, and why we send all of it each time.
+
+## The parts of the Messages API we use
+
+The next three pictures are short reference cards from July 2024. [](#fig-parameters) lists the parameters of the Messages API. We use the three required ones and `tools`.
 
 ![Messages API parameters: model, messages and max_tokens are required and nine others are optional](./cell-2-1-image-2.png)
 
+*The parameters of a request, and the fields of one message. The card has one mistake: a message has a `role` and `content`, but no `name`. {#fig-parameters}*
+
+A message can hold images as well as text. That is how Claude gets to see the chart. [](#fig-images) shows the format.
+
 ![Messages API with images: the image block, the supported types and key limits](./cell-3-1-image-2.png)
+
+*An image goes into a message as base64 text with its media type. {#fig-images}*
+
+A tool is described by its name, a sentence on what it does, and a schema of its inputs. When Claude wants to use it, the reply holds a `tool_use` block with the inputs filled in ([](#fig-tools)).
 
 ![Messages API with tools: a tool definition, a tool use block and key points](./cell-4-1-image.png)
 
-![Hand-drawn diagram: a user asks whether to invest in Microsoft, and Claude 3.5 uses live news and stock price history to answer](./cell-5-1-image.png)
+*A tool as we describe it, on the left, and a request for it as Claude writes it, on the right. {#fig-tools}*
+
+## Set up
+
+We use `yfinance` for the prices and `duckduckgo_search` for the news. The API key comes from a `.env` file.
 
 ```python
 # !pip install yfinance
@@ -72,6 +96,16 @@ client = anthropic.Anthropic(api_key=api_key)
 ```python
 from rich import print as rprint
 ```
+
+## Write the three tools
+
+This block has three parts:
+
+- **The functions that do the work.** `get_stock_data` downloads prices, `get_news_summary` searches for articles, and `generate_stock_graph` draws the chart and returns it as base64 text.
+- **The `tools` list**, which is all Claude knows about them.
+- **`process_tool_call`**, which takes the name and inputs from Claude’s request, calls the right function and returns its result.
+
+The tool names in the last two have to match, but they don’t have to be the names of the functions. Claude asks for `get_stock_price`, and `process_tool_call` answers with the last price from `get_stock_data`.
 
 ```python
 import base64
@@ -219,6 +253,10 @@ def process_tool_call(tool_name, tool_input):
         return "Unknown function"
 ```
 
+## Put the loop around Claude
+
+`analyze_stock` writes the instructions and then runs the loop from [](#fig-loop). Claude can ask for several tools in one reply, so the code goes through all the `tool_use` blocks and collects one `tool_result` for each. The chart gets an extra step. After the results, the code adds it to the same message as an image, so that Claude can look at it.
+
 ```python
 def analyze_stock(stock_code):
     """Main function to analyze a stock."""
@@ -332,6 +370,10 @@ Ensure that your analysis is well-structured, data-driven, and provides actionab
 
     return final_response
 ```
+
+## Run it for Amazon
+
+One call starts the analysis.
 
 ```python
 company_name = "Amazon"
@@ -563,3 +605,7 @@ Day 1: \$196 - \$200 Day 2: \$195 - \$201 Day 3: \$194 - \$202
 These predictions are based on the current trend and recent news, but it’s important to note that stock prices can be highly volatile and influenced by many unpredictable factors.
 
 </div>
+
+The two `Message` objects in the output are the two trips round the loop. The first has `stop_reason='tool_use'` and asks for all three tools at once. The second has `stop_reason='end_turn'` and holds the analysis, which is printed again at the end as formatted text.
+
+Look at `usage` too. The first request had 999 input tokens and the second had 62,662. Most of that is the chart, because our code sends it twice. As an image of 1,000 by 600 pixels it counts as [about 800 tokens](https://platform.claude.com/docs/en/build-with-claude/vision). The `tool_result` holds the same chart again, as 70,196 characters of base64 text. A short sentence there, such as “The chart is attached”, would take far fewer tokens.

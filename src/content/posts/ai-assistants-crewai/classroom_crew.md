@@ -1,8 +1,9 @@
 ---
-title: "crewAI: Simulating a Classroom with CrewAI Agents"
+title: "Simulating a classroom with CrewAI agents"
 searchTitle: "Simulating a Classroom with CrewAI Agents in Python"
 description: "Build a CrewAI crew in Python: a teacher agent writes a deep learning lesson, five student agents ask questions, and the teacher adds the answers."
 date: 2024-02-02
+updated: 2026-12-25
 topic: tools
 cover:
   motif: crew
@@ -11,27 +12,27 @@ tags: ["llm","openai","agents","students","teachers"]
 note: "The code uses an early version of CrewAI and gpt-4-turbo-preview, a model that OpenAI shut down on 26 March 2026. It needs changes to run today."
 ---
 
-I’ve developed several AI Assistants using OpenAI’s API. In one project, I created an assistant that sifts through my social media and a few other websites, capturing screenshots, analyzing content, and [preparing personalized news](/posts/personalised-news-social-media-openai-assistants-api/news_assistant_tools.html). Every morning, it sends me a voice message and a report on Telegram. In another project, I built [a personalized travel planner](/posts/building_a_personalised_travel_planner_using_openai_assistants_api/tourist_assistant_tools.html). This assistant, upon receiving a city I plan to visit, checks its weather, creates a color-coded map, devises a personalized itinerary with an optimized travel path, and compiles a travel guide complete with cultural insights.
+**A teacher writes a lesson, five students ask questions about it, and the teacher writes the lesson again with the answers in it.** All six are AI agents. We build the class with CrewAI, a Python library that lets several agents work on one job, and then read what they said to each other. The class works, with one surprise: only one of the five students reaches the teacher.
 
-A recurring challenge in these projects was that a single assistant couldn’t handle all the tasks. I had to design specialized assistants: one excelled at creating Word documents, another was adept at recommending places, and so on.
+The idea came from two assistants I had built with OpenAI’s API. One goes through my social media every morning and [sends me the news](/posts/personalised-news-social-media-openai-assistants-api/news_assistant_tools.html). The other [plans a trip](/posts/building_a_personalised_travel_planner_using_openai_assistants_api/tourist_assistant_tools.html) to a city, with the weather, a map and a travel guide. Both times, one assistant couldn’t handle all the tasks. I had to make several, one that was good at Word documents, another that was good at recommending places, and so on. CrewAI is made for that kind of team.
 
-Upon exploring the Crew Library, I realized that it enables the creation of multiple agents, each with specialized skills, roles, and tools. Importantly, these agents can share a common memory, allowing each to be aware of the others’ actions and progress.
+## How the class works
 
-In this blog post, let’s construct an AI Assistant/Agent to simulate a classroom setting. One agent will act as a teacher, instructing on a topic, while other agents will play the role of students, asking questions. The teacher agent will then incorporate these questions to make the class more engaging and interactive.
+We need three things from CrewAI:
 
-**Introduction:** The realm of AI development is constantly evolving, offering innovative ways to utilize technology in everyday tasks. In a recent project, we explored the capabilities of the Crew Library, a powerful tool for creating multiple AI agents, each with specialized skills. This article delves into a fascinating application of the Crew Library: simulating a classroom environment with AI agents.
+- **An agent** is a language model with a role, a goal, a backstory and, if it needs them, some tools.
+- **A task** is a piece of work in words, given to one agent.
+- **A crew** is a list of agents and a list of tasks. We use the sequential process, which runs the tasks in the order of the list.
 
-**Project Overview:** The project aimed to simulate a classroom setting with AI agents acting as a teacher and students. Using the Crew Library, we developed a teacher agent specialized in deep learning and multiple student agents at different comprehension levels: beginner, intermediate, and advanced. This setup allowed for an interactive and engaging educational experience, mimicking a real classroom.
+[](#fig-relay) shows our seven tasks. In CrewAI as it was then, each task was given the output of the task just before it, and nothing from the earlier ones. An agent also kept a summary of its own earlier work, but the agents had no memory in common. So the class is a relay, in which every student hears only the one who spoke last. You can check this in the source code of [version 0.1.32](https://pypi.org/project/crewai/0.1.32/), the newest release when I wrote this post.
 
-**Implementation:** 1. **Agent Creation:** We began by creating a teacher agent with a role as a deep learning instructor, equipped with goals, a backstory, and the ability to search the internet. The teacher’s primary goal was to teach deep learning to a diverse group of students. Similarly, student agents were created, each with their own goals and backstories corresponding to their understanding levels.
+<figure class="figure" id="fig-relay" data-draw="crew/relay">
+<figcaption>The seven tasks in the order they run, with the names from the code. The words beside the arrows say what was handed on in our run.</figcaption>
+</figure>
 
-2.  **Tasks and Classroom Crew:** We defined tasks for each agent. The student agents were tasked with asking questions based on their understanding levels, while the teacher agent’s task was to incorporate these questions into a more comprehensive teaching script. We then integrated these agents and tasks into a ‘classroom crew’ using the Crew Library, enabling sequential processing of tasks.
+## Set up
 
-3.  **Execution and Results:** The classroom simulation was executed, where initially the teacher taught a topic in deep learning. Then, student agents asked questions according to their levels, which the teacher later integrated into a revised teaching script. The Crew Library’s sequential task processing allowed for a smooth flow of the classroom simulation.
-
-4.  **Display and Analysis:** We utilized IPython’s display and markdown features to present the results. The final output showcased the teacher’s initial lecture, the students’ questions, and the final, enriched teaching script that included answers to these questions.
-
-**Conclusion:** This project demonstrated the versatility and potential of the Crew Library in creating interactive and dynamic AI-driven environments. The successful simulation of a classroom setting not only underscores the importance of specialized AI agents in handling diverse tasks but also opens up new possibilities for AI-assisted learning and other applications.
+We load the OpenAI key and install the packages.
 
 ```python
 import json
@@ -59,6 +60,8 @@ client.api_key = OPENAI_API_KEY
 # !pip install duckduckgo-search
 ```
 
+The teacher may search the web with DuckDuckGo. All six agents use the same model, `gpt-4-turbo-preview`.
+
 ```python
 from langchain.tools import DuckDuckGoSearchRun
 search_tool = DuckDuckGoSearchRun()
@@ -83,9 +86,26 @@ from langchain_openai.chat_models import ChatOpenAI
 model = ChatOpenAI(model_name="gpt-4-turbo-preview")
 ```
 
+The subject is a variable, so you can teach the class something else.
+
 ```python
 topic = "Deep Learning"
 ```
+
+## Create the teacher and five students
+
+The role, the goal and the backstory tell the model who it is. The teacher has a class of mixed levels. The students have the same model and no tools, so only the words make one of them advanced and another a beginner. [](#table-agents) has the main points.
+
+| Agent | Its goal | What its backstory asks for |
+|---|---|---|
+| Teacher | Teach the subject to a diverse group | Make complex concepts accessible, answer questions |
+| Two advanced students | Understand advanced concepts | Challenging questions |
+| Two intermediate students | Grasp fundamental concepts | Questions that clarify the fundamentals |
+| Beginner student | Understand basic concepts | More basic questions |
+
+*Table: The six agents. The full texts are in the code below. {#table-agents}*
+
+`allow_delegation=False` keeps an agent from passing its work to another one. With `verbose=True` we can follow what it does. One slip to repair if you copy the code: the beginner’s `backstory` has no `f` before the quotes, so the model reads the letters `{topic}` and not the subject.
 
 ```python
 # Create a classroom with a teacher and 5 students
@@ -162,6 +182,10 @@ beginner_student = Agent(
 
 ```
 
+## Give each one a task
+
+Each student gets a task that asks for one question, at its own level, about what the teacher taught. The teacher gets two: `teach1` asks for a script of 1,000 to 1,200 words, and `teach2` asks for the same script again, with the students’ questions and the answers in it.
+
 ```python
 # Create tasks for the students to ask questions
 question1 = Task(
@@ -199,6 +223,10 @@ teach2 = Task(
     agent=teacher
 )
 ```
+
+## Run the class
+
+The order of the `tasks` list is the order of the class: first the lesson, then the five questions, then the new script. `kickoff` starts it and returns the output of the last task.
 
 ```python
 # Instantiate the crew with a sequential process
@@ -568,6 +596,24 @@ This script integrates the essence of deep learning with answers to students' qu
 
 </div>
 
+The log is long, partly because the lesson is in it three times. The teacher’s first answer wasn’t in the format that CrewAI expects, so it had to give it again, and then the finished output is printed once more. For each task you also see the line “Do I need to use a tool? No”. The teacher never used the search.
+
+### What the students asked
+
+[](#table-questions) has the five outputs. The first student asked how to train large models with less harm to the environment. The second asked the same question, word for word. The next two stay on that subject as well, although the lesson hardly touches it. That is the relay at work: the second student saw the first question and not the lesson, and so on down the line. The beginner was handed a question, and answered it.
+
+| Student | What came out |
+|---|---|
+| Advanced student 1 | “how can we design more efficient algorithms […] that not only reduce computational resources and time but also minimize the environmental impact […]?” |
+| Advanced student 2 | The same question |
+| Intermediate student 1 | “What are some of the emerging techniques […] aimed at reducing the computational intensity and, consequently, the carbon footprint of training these models […]?” |
+| Intermediate student 2 | “what are some of the innovative approaches being adopted to minimize computational demands and carbon emissions […]?” |
+| Beginner | No question, but an answer of 135 words: “several innovative approaches are being adopted. […]” |
+
+*Table: What each student handed on, shortened. The full texts are in the log. {#table-questions}*
+
+The result is the teacher’s last script, as one long string.
+
 ```python
 classroom_result
 ```
@@ -579,6 +625,10 @@ classroom_result
 ```
 
 </div>
+
+## The first lesson
+
+CrewAI keeps the output of every task, so we can go back and read the lesson as it was before the questions.
 
 ```python
 from IPython.display import display, Markdown
@@ -636,6 +686,12 @@ Your journey into deep learning starts now. Embrace the challenges, and let’s 
 
 </div>
 
+It covers the basics, the parts of a neural network, the usual problems and the ethics. At 648 words it is shorter than we asked for.
+
+## The lesson with questions
+
+Shown as Markdown, the final script is easier to read.
+
 ```python
 display(Markdown(f"{classroom_result}"))
 ```
@@ -677,6 +733,18 @@ Remember, the journey into deep learning is one of continuous learning and disco
 This script integrates the essence of deep learning with answers to students’ queries, aiming to foster an engaging and informative learning environment. By addressing real-world concerns and emphasizing continuous exploration, we prepare students for the dynamic and evolving field of deep learning.
 
 </div>
+
+It has two questions from “a student” in it. One is “How does deep learning impact the environment?”, a short version of what the students talked about. The other is “Why do we need multiple layers in neural networks?”. No student asked that. The teacher made it up.
+
+[](#fig-sources) shows where the rest comes from. Four of the five sections follow the first lesson. The new one is about the environment, and it makes the same points as the beginner’s answer, because that was the only text from the students that the teacher was given.
+
+<figure class="figure" id="fig-sources" data-draw="crew/sources">
+<figcaption>The five sections of the final script, matched by subject with the first lesson and with what the students handed on.</figcaption>
+</figure>
+
+So one agent for each role is not enough. We also have to say who hears whom. Two days after this post, [CrewAI 0.5.0](https://pypi.org/project/crewai/0.5.0/) gave tasks a `context` setting for this: a list of the earlier tasks whose output they should get. With `teach1` in the `context` of every question, each student would hear the lesson. With all five questions in the `context` of `teach2`, the teacher would see every one of them.
+
+The last two lines are for looking further. Without the `#`, they show everything CrewAI stores about a task.
 
 ```python
 # classroom_crew.tasks[0]

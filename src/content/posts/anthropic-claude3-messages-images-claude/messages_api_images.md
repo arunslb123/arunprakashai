@@ -3,27 +3,34 @@ title: "Anthropic Claude 3: Messages API with Images"
 searchTitle: "Claude 3 Vision: Send Images to the Anthropic API in Python"
 description: "Send images to Claude 3 Opus from Python: get chart code from a benchmark table, a recipe from a picture and advice on shoes for a blue suit."
 date: 2024-03-22
+updated: 2026-12-25
 topic: api
 cover:
   motif: parts
   idea: "Pictures go inside the message"
 tags: ["llm","claude3","messages-api","image-analysis","anthropic","jpeg","png","webp","gif"]
-note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The image limits and token formula shown here have also changed."
+note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The image limits and token formula shown here have also changed, and you can now send a picture as a URL too."
 ---
 
-## Claude Vision
+**To show Claude 3 a picture, turn the file into base64 text and put that text in your message as an `image` block, next to a `text` block with your question.**
 
-- Claude 3 models can understand and analyze images, allowing for conversations that include both text and visuals.
+We do this with five pictures. Claude describes a table of test scores and writes the code to plot it, writes a recipe for an éclair, and picks the shoes that go with a blue suit.
 
-- Supported image formats include JPEG, PNG, GIF, and WebP. For optimal performance, resize images to no more than 1.15 megapixels and 1568 pixels in both dimensions.
+## How a picture gets into a message <span id="claude-vision"></span>
 
-- You can include multiple images in a single request (up to 20 for API requests) for analysis
+A message can hold a list of **content blocks**. Each block has a `type`, and one message can mix pictures and text. The request itself is plain text (JSON), so the bytes of the picture have to be written as letters first. [](#fig-inside) shows the way from the file to the message.
 
-- Each image counts towards your token usage. Approximate cost per image can be calculated using the formula: tokens = (width px \* height px) / 750.
+<figure class="figure" id="fig-inside" data-draw="images/inside">
+<figcaption>The first picture in this post on its way into the request. <strong>Base64</strong> is a way to write any file with 64 plain letters, digits and signs. It makes the file a third longer.</figcaption>
+</figure>
 
-- Claude has some limitations, such as identifying people, spatial reasoning, counting objects, and detecting AI-generated images. Always review and verify Claude’s interpretations.
+The picture can be a JPEG, PNG, GIF or WebP file, and `media_type` has to say which. When we wrote this, one request could hold up to 20 pictures.
 
-- Claude does not generate, produce, edit, manipulate or create images; it only interprets and analyzes them.
+Claude 3 only reads pictures. It can’t make or change them.
+
+## Set up and test the client
+
+We install the package and load the API key from a `.env` file.
 
 ```python
 # !pip install anthropic --upgrade
@@ -56,6 +63,8 @@ client = anthropic.Anthropic(
     api_key=api_key,
 )
 ```
+
+Before we add a picture, a call with text alone shows that the key works. The [post on the Messages API](/posts/anthropic-claude3-messages-api-python/messages_api.html) explains each setting.
 
 ```python
 message = client.messages.create(
@@ -115,6 +124,10 @@ These are just a few of the many attractions Sydney has to offer, and there are 
 
 </div>
 
+## Turn the picture into text
+
+Our first picture is Anthropic’s table of test scores for Claude 3 and other models.
+
 ```python
 from IPython.display import Image
 ```
@@ -128,6 +141,14 @@ Image('claude_results.jpeg', width=800)
 ![Benchmark table comparing Claude 3 Opus, Sonnet and Haiku with GPT-4, GPT-3.5 and Gemini 1.0](./cell-10-output-1.jpeg)
 
 </div>
+
+Base64 takes three bytes at a time and writes them as four letters. [](#fig-base64) does this for the first three bytes of our file.
+
+<figure class="figure" id="fig-base64" data-draw="images/base64">
+<figcaption>Six bits can count from 0 to 63, so each group of six picks one of 64 letters. The numbers run through A to Z, a to z, 0 to 9, + and /.</figcaption>
+</figure>
+
+In Python it takes one line: read the bytes, encode them, and turn the result into a string.
 
 ```python
 # load image and convert to base64
@@ -150,6 +171,8 @@ str
 
 </div>
 
+Its first 100 letters begin with `/9j/`, as in [](#fig-base64). Every JPEG file starts with the same three bytes, so every JPEG in base64 starts like this.
+
 ```python
 image_data[:100]
 ```
@@ -162,7 +185,9 @@ image_data[:100]
 
 </div>
 
-## Describe an Image
+## Describe the picture <span id="describe-an-image"></span>
+
+The `content` of the message is now a list with two blocks. The picture comes first and the question after it, which is the order that [Anthropic recommends](https://platform.claude.com/docs/en/build-with-claude/vision).
 
 ```python
 message = client.messages.create(
@@ -199,6 +224,8 @@ Message(id='msg_01Xd14cQdncxYH1Cqt7ULGte', content=[ContentBlock(text='This imag
 
 </div>
 
+Claude finds all seven models and all ten tests. It doesn’t say which two versions of Gemini 1.0 they are, and it writes GPQA as GQPA. We print the answer once more as Markdown. The words differ from the ones above, so this text is from another run of the same call.
+
 ```python
 display(Markdown(message.content[0].text))
 ```
@@ -215,7 +242,21 @@ Overall, the table allows comparing the performance of these different AI models
 
 </div>
 
-## Generate Code
+### What the picture costs
+
+You pay for a picture in tokens, as you do for text. For Claude 3 the rule is roughly the width times the height in pixels, divided by 750.
+
+Our table is 2200 × 1954 pixels, which makes 5,732 tokens. Yet `usage` in the output above shows only 1,640 input tokens, and that includes the question. The reason is that large pictures are [made smaller](https://platform.claude.com/docs/en/build-with-claude/vision) before Claude sees them. [](#fig-shrink) compares the table with the éclair from later in this post. For the éclair, the count is close to what the formula gives for the full size.
+
+<figure class="figure" id="fig-shrink" data-draw="images/shrink">
+<figcaption>Both pictures, drawn to scale. The counts are from the outputs in this post and include the question. We worked out the size of the smaller table from its count.</figcaption>
+</figure>
+
+Anthropic’s advice for Claude 3 was to stay under 1.15 megapixels, with no side longer than 1568 pixels. A picture far above that shows Claude no more detail and only takes longer to send.
+
+## Get the code for a bar plot <span id="generate-code"></span>
+
+Claude can also use what it reads. We send the same picture and ask for Python code that plots the three Claude columns.
 
 ```python
 message = client.messages.create(
@@ -325,6 +366,10 @@ When you run this code, it will generate a bar plot comparing the performance of
 
 </div>
 
+We compared the code with the picture. All 30 scores are right. Two names of tests are not: GPQA became GFQA, and GSM8K became GSMSB. So check what Claude reads from a picture before you use it, above all short codes like these.
+
+This is the version that we ran. It has GPQA right, but GSM8K is still misspelled.
+
 ```python
 import matplotlib.pyplot as plt
 
@@ -366,7 +411,9 @@ plt.show()
 
 </div>
 
-## Recipe Generation
+## Get a recipe from a picture <span id="recipe-generation"></span>
+
+We encode the next picture in the same way and look at it.
 
 ```python
 recipe_data = base64.b64encode(open('recipe.jpg', 'rb').read()).decode('utf-8')
@@ -387,7 +434,9 @@ Image('recipe.jpg', width=800)
 
 </div>
 
-Prompt I used to generate the image is ‘A single perfect éclair, dark chocolate glaze, a single raspberry on top, cracked surface revealing vanilla custard’
+The prompt I used to generate the image is ‘A single perfect éclair, dark chocolate glaze, a single raspberry on top, cracked surface revealing vanilla custard’.
+
+Claude gets the picture and one short request.
 
 ```python
 message = client.messages.create(
@@ -448,7 +497,11 @@ The combination of crisp pastry, silky cream, bittersweet chocolate and tart-swe
 
 </div>
 
-## Image with system prompt
+The prompt for the image asked for one raspberry and did not mention cocoa. The picture has several raspberries and a dusting of cocoa, and Claude describes both. It saw only the picture and not that prompt.
+
+### Add a system prompt <span id="image-with-system-prompt"></span>
+
+The recipe above has no amounts. Now we add a system prompt that makes Claude a chef who writes in French. The picture and the request stay the same.
 
 ```python
 message = client.messages.create(
@@ -516,7 +569,11 @@ Dégustez ces délicieux éclairs faits maison, alliant le croquant de la pâte,
 
 </div>
 
-## Multiple Images: Getting Feedback on What Shoe to Wear for a Blue Suit
+This time we get a full recipe in French, with an amount for almost every ingredient, an oven temperature and a baking time.
+
+## Compare several pictures <span id="multiple-images-getting-feedback-on-what-shoe-to-wear-for-a-blue-suit"></span>
+
+Last, we ask which shoes to wear with a blue suit. That takes three pictures: the suit, a black pair and a brown pair.
 
 ```python
 blue_suit = base64.b64encode(open('suit.jpeg', 'rb').read()).decode('utf-8')
@@ -553,6 +610,14 @@ Image('brown_shoe.jpeg', width=500)
 ![Tan leather lace-up shoes on cobblestones among autumn leaves](./cell-29-output-1.jpeg)
 
 </div>
+
+Claude has to know which picture is which. So we put a short text block in front of each one, and the question at the end ([](#fig-several)). The answer can then use the same names.
+
+<figure class="figure" id="fig-several" data-draw="images/several">
+<figcaption>The seven blocks of the message. Violet is text and amber is a picture. The question is shortened.</figcaption>
+</figure>
+
+We encode the three files again, under the names that the message uses, and send them.
 
 ```python
 suit_data = base64.b64encode(open('suit.jpeg', 'rb').read()).decode('utf-8')
@@ -636,3 +701,16 @@ Based on the blue plaid suit shown in the image, I would recommend pairing it wi
 So in summary, while you can’t go wrong with either, I’d suggest the brown dress shoes as the optimal pairing to elevate this blue plaid suit. The combination strikes the right balance of dapper and distinctive.
 
 </div>
+
+Claude picks the brown shoes and calls them Shoe 2. It also noticed that the suit is plaid, which we had not told it.
+
+## What Claude does less well
+
+Anthropic lists some weak points, and they are good reasons to check an answer:
+
+- **People.** Claude does not say who is in a picture.
+- **Positions.** It is not exact about where things are.
+- **Counting.** It can be wrong about how many things there are, most of all when they are many and small.
+- **Images made by AI.** It can’t tell whether a picture was made by AI.
+
+The full list and today’s limits are on Anthropic’s [page about vision](https://platform.claude.com/docs/en/build-with-claude/vision).

@@ -1,27 +1,97 @@
 ---
-title: "Part 2 - Book Recommendations, Interesting Advice, Key Lessons and Career Tips from Steven Bartlett’s Diary of a CEO Podcast using Anthropic’s Claude API"
+title: "Diary of a CEO, Part 2: book recommendations and key lessons with Claude 3"
 searchTitle: "Diary of a CEO: Books and Key Lessons, Part 2 (2021-2022)"
 description: "Claude 3 Opus summaries of 140 Diary of a CEO episodes from 2021 and 2022: guest bios, key lessons and the books some guests name, plus code and cost."
 date: 2024-04-06
+updated: 2026-12-25
 topic: podcasts
 cover:
   motif: episodes
   idea: "140 episodes, one prompt"
   count: 140
 tags: ["claude3","genai","anthropic","transcripts"]
-note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes."
+note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes. The code needs a current model, and a newer call to fetch transcripts: youtube-transcript-api removed get_transcript in version 1.2.0."
 ---
 
-## Top Books and Interesting Ideas discussed from Steven Bartlett’s Diary of a CEO Podcasts
+**Claude 3 Opus read 140 episodes of Steven Bartlett’s Diary of a CEO podcast, from 2021 and 2022, and wrote a short summary of each.** A summary covers who the guest is, any books they recommend, and the lessons and stories they shared.
 
-- Analysed data from Steven Bartlett’s Diary of a CEO podcasts to extract key details like guest names, bios, book recommendations, and interesting ideas discussed
-- Processed a total of 140 podcast transcripts, spending over 93 minutes of processing time  
-- Used over 3.1 million input tokens and generated nearly 66,000 output tokens from Anthropic’s Claude 3 API
-- Visualized relationships between word count, processing time, input tokens and output tokens using matplotlib and seaborn
-- Estimated the total cost of the project at around \$52 based on Anthropic’s Claude 3 Opus pricing for input and output tokens
-- Extracted and summarized the top books and ideas discussed across all the podcasts analyzed, spanning nearly 212 hours of content
+Go to [the books](#books) for reading ideas, or to the [episode summaries](#episode-summaries) for one guest. The rest is the Python code and what it cost: 93 minutes of Claude’s time and about \$52, or 37 cents an episode.
 
 [Part 1](/posts/anthropic-claude3-diary-of-ceo-2023024/diary_of_ceo.html) covers 126 more episodes, from 2023 and 2024.
+
+## Book recommendations <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-steven-bartletts-diary-of-a-ceo-podcasts"></span>
+
+One of the six things we asked for was any book recommendation. In 21 of the 140 episodes Claude listed at least one title, and in 9 of those the only books are the guest’s own ([](#fig-books)).
+
+<figure class="figure" id="fig-books" data-draw="diary/shelf21">
+<figcaption>Each square is the summary of one episode, in the order the script read them. The grey ones say something like “None mentioned”. The prompt told Claude to leave such lines out.</figcaption>
+</figure>
+
+The other 12 have a book by somebody else, and [](#table-books) lists those. Tony Bellew’s came from the podcast itself: Bartlett had recommended *The Chimp Paradox* to him. Its author, [Steve Peters](#ep-steve-peters), is a guest too.
+
+| Guest | Books by other people |
+| --- | --- |
+| [Russell Kane](#ep-russell-kane) | *Lifespan: Why We Age and Why We Don’t Have To*, David Sinclair |
+| [Johann Hari](#ep-johann-hari) | *Other Minds*, Peter Godfrey-Smith |
+| [Lewis Howes](#ep-lewis-howes) | *How to Do the Work*, Nicole LePera |
+| [Christian Angermayer](#ep-christian-angermayer) | *Think and Grow Rich*, Napoleon Hill |
+| [Mary Portas](#ep-mary-portas) | *A New Earth*, Eckhart Tolle |
+| [Episode 63](#ep-productivity-hack) | *The Slight Edge*, Jeff Olson |
+| [Simon Sinek](#ep-simon-sinek) | *Man’s Search for Meaning*, Viktor Frankl |
+| [Tony Bellew](#ep-tony-bellew) | *The Chimp Paradox*, Steve Peters |
+| [James Watt](#ep-james-watt) | *Good to Great*, Jim Collins |
+| [James Smith](#ep-james-smith) | *The 4-Hour Work Week*, Tim Ferriss |
+| [Marie Forleo](#ep-marie-forleo) | *Getting the Love You Want*, Harville Hendrix and Helen LaKelly Hunt |
+| [Paul Brunson](#ep-paul-brunson) | *Attached*, Amir Levine and Rachel Heller |
+
+*Table: Books the summaries list as recommendations, leaving out the guest’s own. A name takes you to the episode. Four titles or authors were missing or misspelt, and we put them right. {#table-books}*
+
+<details class="numbers">
+<summary>The guests’ own books (9 guests)</summary>
+
+| Guest | Own books that the summary lists |
+| --- | --- |
+| [Mo Gawdat](#ep-mo-gawdat) | *Solve for Happy*; *Scary Smart* |
+| [Johann Hari](#ep-johann-hari-focus) | *Stolen Focus* |
+| [Steve Peters](#ep-steve-peters) | *A Path Through the Jungle* |
+| [Oliver Burkeman](#ep-oliver-burkeman) | *The Antidote*; *Four Thousand Weeks* |
+| [Ben Williams](#ep-ben-williams) | *Commando Mindset* |
+| [Terry Crews](#ep-terry-crews) | *Tough* |
+| [Marcus Buckingham](#ep-marcus-buckingham) | *Love + Work* |
+| [Bear Grylls](#ep-bear-grylls) | *Never Give Up* |
+| [Lilly Singh](#ep-lilly-singh) | *Be a Triangle* |
+
+</details>
+
+## How a transcript becomes a summary
+
+Every episode goes through the same steps, shown in [](#fig-pipeline). The script puts the text of one transcript and six instructions into a prompt, sends it to Claude 3 Opus and keeps the reply.
+
+<figure class="figure" id="fig-pipeline" data-draw="diary/pipeline21">
+<figcaption>From playlist to summaries. pytube lists the videos and youtube-transcript-api fetches the words. Time and length are averages over the 140 calls.</figcaption>
+</figure>
+
+### Which episodes are here
+
+The podcast’s YouTube playlist held 278 videos when we ran this. [](#fig-playlist) shows how they divide between the two parts.
+
+<figure class="figure" id="fig-playlist" data-draw="diary/playlist">
+<figcaption>One cell is one video. The two at the left have their transcripts turned off on YouTube, so there was nothing to download.</figcaption>
+</figure>
+
+### One episode per call
+
+A model can only take in so much text at once, and that limit is its **context window**. For Claude 3 Opus it was [200,000 tokens](https://www.anthropic.com/news/claude-3-family). A **token** is a word or a piece of one. As [](#fig-window) shows, even the longest transcript fills less than a sixth of the window, so none had to be cut up.
+
+<figure class="figure" id="fig-window" data-draw="diary/window21">
+<figcaption>The prompts drawn to scale. The counts are the input tokens of each call, so they include the six instructions. The longest is <a href="#ep-grace-beverley">Grace Beverley’s episode</a>, the shortest <a href="#ep-six-pieces">a short one on business advice</a>.</figcaption>
+</figure>
+
+Several episodes would fit into one call. We sent them one at a time, so each reply is the summary of one episode, with its own time and token count.
+
+## What 140 calls cost
+
+The notebook opens with the finished table, one row per episode. The code that filled it [comes later](#download-youtube-video-transcripts).
 
 ```python
 import pandas as pd
@@ -51,6 +121,8 @@ df.head()
 | 4 | 4 | Jimmy Carr: The Easiest Way To Live A Happier ... | 2021-11-14 | 6028 | 100.466667 | 48.213052 | 20739 | 26683 | 497 | Here is my summary of the key points from the ... |
 
 </div>
+
+This cell adds up the columns. The prices are those of Claude 3 Opus in 2024: \$15 per million tokens read and \$75 per million written.
 
 ```python
 # overall processing time, total input tokens, total output token, number of podcast
@@ -83,6 +155,27 @@ Overall Output Token Cost:  4.944825000000001
 
 </div>
 
+The two parts of this project came out almost the same size, as [](#table-totals) shows.
+
+| | This post | Part 1 | Both |
+| --- | --- | --- | --- |
+| Episodes | 140 | 126 | 266 |
+| Length | 212 hours | 212 hours | 424 hours |
+| Tokens read | 3,127,877 | 2,969,198 | 6,097,075 |
+| Tokens written | 65,931 | 59,825 | 125,756 |
+| Claude’s time | 93 minutes | 84 minutes | 177 minutes |
+| Cost | \$52 | \$49 | \$101 |
+
+*Table: Totals from the output above and from the same cell in [Part 1](/posts/anthropic-claude3-diary-of-ceo-2023024/diary_of_ceo.html). {#table-totals}*
+
+[](#fig-episode) takes an average episode of this post apart. Claude reads about 47 tokens for each one it writes. A token it writes costs five times as much, but reading is still nine tenths of the bill.
+
+<figure class="figure" id="fig-episode" data-draw="diary/episode">
+<figcaption>One average episode: 37 cents in all, 33.5 for reading the transcript and 3.5 for writing the summary.</figcaption>
+</figure>
+
+The table is complete, with no gaps in any column:
+
 ```python
 df.info()
 ```
@@ -110,6 +203,10 @@ memory usage: 11.1+ KB
 ```
 
 </div>
+
+## The wait follows the length of the answer
+
+What makes one episode slower than another? The dates become the index first. Then two plots show how long the episodes are and how many words they have.
 
 ```python
 df["date_published"] = pd.to_datetime(df["date_published"])
@@ -145,6 +242,8 @@ plt.show()
 ![Scatter plot of word count against duration](./cell-8-output-2.png)
 
 </div>
+
+Most episodes last between about 70 and 115 minutes. Three are only about half an hour long. The word count grows with the length, so either one can stand for the size of an episode. The next plots set that size against Claude’s time.
 
 ```python
 # Plot 1: Processing Time vs Word Count
@@ -205,7 +304,13 @@ plt.show()
 
 </div>
 
-## Download Youtube Video Transcripts
+The last plot sums this up. Its numbers are correlations, where 1 means that two columns rise together and 0 that they have nothing to do with each other. Claude’s time goes with the number of tokens it writes (0.83), and much less with the number it reads (0.43). It writes one token at a time, so a longer summary takes longer.
+
+A long episode doesn’t get a longer summary (0.082). The longest prompt had 31,636 tokens and got 516 back. The shortest had 7,125 and got 424.
+
+## Download the transcripts <span id="download-youtube-video-transcripts"></span>
+
+The rest of the notebook makes the table above. This function goes through the playlist with `pytube`. For each video it fetches the transcript with `YouTubeTranscriptApi`, writes it to a text file named after the title, and notes the date and the length.
 
 ```python
 import os
@@ -275,6 +380,8 @@ Processed 250 out of 278 videos
 
 </div>
 
+Only two of the 278 videos have no transcript. The dates and lengths of the other 276 go into a table:
+
 ```python
 import pandas as pd
 
@@ -305,6 +412,8 @@ df
 
 </div>
 
+To split the playlist by year, the next cells add a column for it, save the table, load it again and keep 2021 and 2022.
+
 ```python
 df["date_published"] = pd.to_datetime(df["date_published"])
 df["year"] = df["date_published"].dt.year
@@ -323,6 +432,8 @@ df = pd.read_csv("podcast_info_diary.csv")
 df_2021_22 = df[(df['year'] == 2022) | (df['year'] == 2021)]
 ```
 
+The folder counted here, `podcast`, is from [the same project on Dwarkesh Patel’s podcast](/posts/dwarkesh-patel-anthropic-claude3-opus-python/podcast_analysis.html). Its 63 files have nothing to do with this one, which uses `podcast_ceo`.
+
 ```python
 import os
 ```
@@ -338,6 +449,8 @@ len(os.listdir("podcast"))
 ```
 
 </div>
+
+That leaves the 140 episodes of this post:
 
 ```python
 df_2021_22.head()
@@ -366,6 +479,10 @@ df_2021_22.shape
 ```
 
 </div>
+
+## Ask Claude for each summary
+
+The prompt has the transcript first, between `<transcript>` tags, and then six steps: a short bio of the guest, their book recommendations, the main topics, the key lessons, personal stories, and habits or strategies for success. The loop sends one transcript at a time, times the call and keeps the reply with its token counts.
 
 ```python
 import os
@@ -447,9 +564,11 @@ for i, filename in enumerate(df_2021_22['File Name']):
         display(Markdown(f"Podcast Word count: {word_count}"))
 ```
 
+The prompt tells Claude to skip a step when the transcript has nothing for it, and not to write “not found in transcript”. For books it often wrote that anyway. Of the 119 summaries that list no title, 88 leave the step out and 30 say that there was none. One mentions a new book by the guest without its title.
+
 ## Episode summaries
 
-Select an episode to read its summary.
+Select an episode to read its summary. These are Claude’s own words, and nothing in them has been corrected. The last line gives the tokens, the time and the number of words in the transcript.
 
 <details class="episode">
 <summary>Liam Payne Opens Up About His Darkest Moments, Failed Relationships &amp; Entrepreneurship!</summary>
@@ -496,7 +615,7 @@ Mindset and success strategies: - Peterson has debated pursuing a political care
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-mo-gawdat">
 <summary>The Happiness Expert That Made 51 Million People Happier: Mo Gawdat | E101</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
@@ -668,7 +787,7 @@ Key lessons and advice: - Be authentic and true to yourself, and focus on connec
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-grace-beverley">
 <summary>Grace Beverley: How To Build A Multi-Million Pound Empire At 24 | E69</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -996,7 +1115,7 @@ Personal anecdotes: - Howard shared the story of his grandfather’s passing, wh
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-johann-hari-focus">
 <summary>How To Fix Your Focus &amp; Stop Procrastinating: Johann Hari | E114</summary>
 
 Here is my summary of the key information from the podcast transcript: Guest Bio: Johann Hari is an author and journalist who has written several books including Lost Connections and most recently Stolen Focus. Book Recommendations: - Stolen Focus by Johann Hari Main Topics: - There is an attention and focus crisis happening due to various factors like technology, lack of sleep, poor diet, etc. - Social media platforms are designed to hijack our attention as much as possible to maximize ad revenue - We need an “attention movement” and regulations on tech companies to reclaim our ability to focus Key Lessons and Insights: - Reading physical books leads to better understanding and memory retention compared to reading on screens - Getting into “flow states” by choosing meaningful goals at the edge of your abilities and avoiding distractions is key for productivity and happiness - We need to restore childhood play and move to a 4-day workweek to give people back more time to rest and focus - Eating a diet of real, unprocessed foods like our grandparents ate can significantly improve attention and brain function Personal Stories: - Johann’s godson developed an intense but brief obsession with Elvis as a child, which led to them taking a trip to Graceland years later that made Johann realize how fragmented his godson’s attention had become - Johann spent childhood summers on his grandparents’ farm in Switzerland and was puzzled by the real, unprocessed food his grandmother served compared to the junk food he was used to
@@ -1110,7 +1229,7 @@ Here is my summary of the key points from the conversation: Bio: Reggie Yates is
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-steve-peters">
 <summary>How To Take Full Control Of Your Mind: Prof. Steve Peters, The Chimp Paradox | E96</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Professor Steve Peters is a world-leading psychiatrist who has worked with elite athletes, business leaders, and the NHS. He is the author of the best-selling book The Chimp Paradox.
@@ -1348,7 +1467,7 @@ Mindset and success strategies: • Surrendering the need to control and predict
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-russell-kane">
 <summary>Russell Kane: How To Build Confidence &amp; Stay Young | E79</summary>
 
 Here is a summary of the key points from the transcript: 1. Russell Kane is a multi-award-winning comedian, presenter, actor, author and scriptwriter.
@@ -1387,7 +1506,7 @@ Here is a summary of the key points from the transcript: 1. Russell Kane is a mu
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-johann-hari">
 <summary>Johann Hari: Everything You Think You Know About Meaning &amp; Happiness Is Wrong | E82</summary>
 
 Here is my attempt at extracting the key information you requested from the transcript:
@@ -1459,7 +1578,7 @@ Here is my summary of the transcript: 1. Dr. Rangan Chatterjee is a doctor and b
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-six-pieces">
 <summary>6 BEST Pieces Of Business Advice That Made Me Millions | E103</summary>
 
 Here is a summary of the key points from the transcript: Main topics and interesting points discussed: - The importance of focus, especially early in one’s career, and dedicating time to pursue ideas and goals - Key character traits for success in business: self-belief and resilience in the early stages, humility and self-awareness as the business grows - Embracing the feeling of being an “imposter” and using it as motivation to grow and challenge oneself - Tips for reaching out to potential mentors: research them, find the best channel to contact them, offer value, and be respectful of their time - Signs you’re on the right path to success: enjoying the work, making incremental progress, and getting validation that your idea has potential
@@ -1472,7 +1591,7 @@ Mindset and strategies for success: - Default to logic and reason over emotion, 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-oliver-burkeman">
 <summary>How To Finally Stop Procrastinating: Oliver Burkeman | E125</summary>
 
 Here is my attempt at summarizing the key points from the conversation:
@@ -1519,7 +1638,7 @@ Personal Stories: - Daniel shared a personal regret from his childhood about tim
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-lewis-howes">
 <summary>Lewis Howes: The Single Biggest Killer Of Relationships | E134</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1557,7 +1676,7 @@ Mindset and success strategies: - Relentless optimism and a refusal to see obsta
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-christian-angermayer">
 <summary>A Billionaire’s Guide To Healing Your Mind And Extending Your Life: Christian Angermayer | E72</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
@@ -1576,7 +1695,7 @@ Mindset and success strategies: - Christian has an extremely strong work ethic a
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-mary-portas">
 <summary>Mary Portas: How To Stop Living A Life That Isn’t True To You | E85</summary>
 
 Here is my summary of the key points from the interview with Mary Portas: Bio: Mary Portas is a British retail consultant and broadcaster known for her retail and business career as well as her books.
@@ -1731,7 +1850,7 @@ Here is my summary of the key points from the transcript: 1. Bio: Fran Miller is
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-ben-williams">
 <summary>Suicidal Drug Addict To Elite Military Commando with Ben Williams | E68</summary>
 
 Here is my summary of the transcript: 1. Guest bio: Ben Williams is a former Royal Marine commando who faced drug addiction and suicidal thoughts before turning his life around and joining the military. After serving in Afghanistan and getting injured by the Taliban, he left the military and started a coaching company, working with the England football team before the World Cup. He also founded a tech startup called Lupin during the pandemic.
@@ -1807,7 +1926,7 @@ Mindset and strategies: - Growth mindset instilled by her mother - constantly wa
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-productivity-hack">
 <summary>The productivity Hack I Use Everyday (part 2) | E63</summary>
 
 Here is a summary of the key information from the transcript:
@@ -1866,7 +1985,7 @@ Mindset and success strategies: • Believing every chapter ending means another
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-terry-crews">
 <summary>Terry Crews Breaks Down About His Sexual Abuse &amp; Beating Up His Dad!</summary>
 
 Here is a summary of the key points from the Terry Crews interview: 1. Bio: Terry Crews is an athlete, artist, and actor who grew up in Flint, Michigan in a household with an alcoholic father and a religious mother. He played in the NFL before becoming a successful actor in his 30s.
@@ -1942,7 +2061,7 @@ Here is a summary of the key points from the transcript: 1. Jessie J is a singer
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-marcus-buckingham">
 <summary>How To Find Ultimate Fulfilment At Work: Marcus Buckingham | E140</summary>
 
 Here is my summary of the transcript: 1. Bio: Marcus Buckingham is a best-selling author and expert on employee engagement and strengths-based management. Despite having a severe stammer as a child, he went on to become one of the top public speakers in the US.
@@ -2041,7 +2160,7 @@ Here is a summary of the key points from the transcript: Bio: Mo Gawdat is an ex
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-simon-sinek">
 <summary>Simon Sinek: The Number One Reason Why You’re Not Succeeding | E145</summary>
 
 Here is a summary of the key points from the podcast conversation:
@@ -2247,7 +2366,7 @@ Mindset and strategies: • Peer emphasizes having an optimistic, “I can” at
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-bear-grylls">
 <summary>Bear Grylls: Man VS Failure, Anxiety &amp; Imposter Syndrome | E155</summary>
 
 Here is a summary of the key points from the conversation:
@@ -2268,7 +2387,7 @@ Mindset and success strategies: - When everyone else is complaining or quitting,
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-tony-bellew">
 <summary>Tony Bellew: Nothing Made Me Happy Until I Found This | E156</summary>
 
 Here is my summary of the podcast based on the transcript: Bio: Tony Bellew is a former professional boxer and world champion who grew up in Liverpool, England. He fought as a professional for many years, winning multiple titles including the WBC cruiserweight title, before retiring in 2018.
@@ -2287,7 +2406,7 @@ Mindset and success strategies: • Having unwavering self-belief and being will
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-james-watt">
 <summary>Brewdog Founder: The Untold Story Of One Britain’s Fastest Growing Companies: James Watt | E157</summary>
 
 Here is my summary of the key points from the interview: Guest bio: James Watt is the co-founder and CEO of BrewDog, a large craft beer company based in Scotland that he started in 2007 with his friend Martin Dickie.
@@ -2325,7 +2444,7 @@ Mindset and habits: - Willingness to go into topics that others aren’t explori
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-lilly-singh">
 <summary>Lilly Singh: My Deepest Insecurities Led To My Greatest Achievements | E136</summary>
 
 Here is my attempt at the requested summary of the interview:
@@ -2648,7 +2767,7 @@ Here is my summary of the key points from the transcript: 1. Julian Metcalfe is 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-james-smith">
 <summary>James Smith: Become Confident In 100 Minutes | E174</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
@@ -2852,7 +2971,7 @@ Mindset and strategies: - Escaping into and being healed by music from a young a
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-marie-forleo">
 <summary>World Leading Life Coach: 3 Steps To Figuring Out ANYTHING You Want: Marie Forleo | E184</summary>
 
 Here is my summary of the key points from the transcript: 1. Marie Forleo is a multi-million dollar entrepreneur, award-winning host of MarieTV, and international best-selling author. 2. Book recommendation: Getting the Love You Want by Harville Hendricks and Helen LaKelly Hunt 3. Main topics discussed: - Finding your purpose and pursuing your passions, even if that means being “multi-passionate” - The importance of starting before you’re ready and not waiting for perfection - Balancing ambition and drive with taking care of your mental health and relationships - Setting boundaries with social media and being intentional about consumption - Trusting your instincts and inner wisdom to guide you 4. Key lessons and advice: - Track your time for 7 days to see where it’s being wasted on things that don’t create value - Clarity comes from engagement, not thought - take action to figure out what you want to do - Understand the difference between “I can’t” and “I won’t” to be honest with yourself - Create before you consume, especially in the morning - Fight for the relationships and people that matter most to you 5. Personal anecdote: Marie shared the story of a low point in her relationship with her partner Josh, where he said he didn’t love her anymore. Her instinct told her to fight for the relationship, be humble, and be willing to do anything to repair it, which ultimately saved their relationship. 6. Mindset and strategies for success: - Adopt the “everything is figureoutable” philosophy - Give yourself permission to pursue multiple passions - Be willing to be bad at things when you’re first starting - Heal your relationship with time and focus on what matters most - Trust your intuition and inner voice to guide you
@@ -2940,7 +3059,7 @@ Here is my attempt at summarizing the key points from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-paul-brunson">
 <summary>World’s No.1 Matchmaker: How To FIND And KEEP Real Love!: Paul Brunson | E187</summary>
 
 Here is a summary of the key points from the conversation: Bio: Paul Brunson is a matchmaker, relationship coach, and TV host who has worked with Oprah Winfrey. He is the co-host of two shows in the UK, “Married at First Sight UK” and “Celebs Go Dating”.
@@ -3252,6 +3371,10 @@ Here is my summary of the key information from the transcript: 1. \[Guest bio no
 
 </details>
 
+## Save the results
+
+The replies are in a dictionary, with the file name as the key. This turns them into a table:
+
 ```python
 import pandas as pd
 
@@ -3282,6 +3405,8 @@ display(df_stats)
 140 rows × 5 columns
 
 </div>
+
+The dates and lengths are in the first table. Both tables have the file name, so it joins them:
 
 ```python
 # merge the two dataframes
@@ -3314,6 +3439,8 @@ display(merged_df)
 140 rows × 9 columns
 
 </div>
+
+This is the file that the notebook opens [at its start](#what-140-calls-cost):
 
 ```python
 merged_df.to_csv("podcast_analysis_doac_21_22.csv")

@@ -14,6 +14,8 @@ const schema = z.object({
   searchTitle: z.string().optional(),
   description: words(),
   date: z.coerce.date(),
+  /** Shown beside the date after a real change to the post. */
+  updated: z.coerce.date().optional(),
   topic: z.enum(TOPIC_KEYS),
   cover: z.object({
     /** The one idea a reader should take away. It is written on the cover. */

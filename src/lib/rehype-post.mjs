@@ -70,9 +70,89 @@ function address(link) {
   link.children = parts.flatMap((value, i) => [...(i ? [{ type: 'element', tagName: 'wbr', properties: {}, children: [] }] : []), { type: 'text', value }]);
 }
 
-/** Tidies a post: marks saved output, keeps wide tables scrollable and loads outside images late. */
+const element = (tagName, properties, children = []) => ({ type: 'element', tagName, properties, children });
+const text = value => ({ type: 'text', value });
+
+/** The drawings of a post live in src/lib/figures/<file>.ts, and `data-draw="<file>/<name>"` puts one in a figure. */
+async function drawing(address) {
+  const [file, name] = address.split('/');
+  const [{ render }, drawings] = await Promise.all([import('./figures/kit.ts'), import(`./figures/${file}.ts`)]);
+  if (!drawings[name]) throw new Error(`src/lib/figures/${file}.ts has no drawing called "${name}".`);
+  return render(drawings[name], address);
+}
+
+/** A caption can end in {#fig-name}, which becomes the id of its figure. */
+function takeId(caption) {
+  const last = caption.at(-1), id = /\s*\{#([\w-]+)\}$/.exec(last.value ?? '');
+  if (!id) return {};
+  last.value = last.value.slice(0, id.index);
+  return { id: id[1] };
+}
+
+/**
+ * Numbers the figures and tables of a post and puts each caption beside its picture:
+ * <figure class="figure"> becomes a panel and a caption. So does an image with a title, ![alt](./x.png "Caption"),
+ * or with a paragraph in italics right under it.
+ * A link with no text, [](#fig-name), is filled with the number of the figure it points to.
+ */
+async function figures(tree) {
+  visit(tree, 'element', (node, index, parent) => {
+    if (has(node, 'output')) return SKIP;
+    if (node.tagName !== 'p') return;
+    const inside = node.children.filter(child => child.type !== 'text' || child.value.trim());
+    if (inside.length !== 1 || inside[0].tagName !== 'img') return;
+    const [img] = inside;
+    // The caption is the image's title, or a paragraph in italics right under it.
+    let after = index + 1;
+    while (parent.children[after]?.type === 'text') after++;
+    const under = parent.children[after], italics = under?.tagName === 'p' && under.children.length === 1 && under.children[0].tagName === 'em' && !/^Table: /.test(textOf(under)) ? under.children[0] : undefined;
+    const caption = img.properties.title ? [text(img.properties.title)] : italics?.children;
+    if (!caption) return;
+    if (!img.properties.title) parent.children.splice(index + 1, after - index);
+    delete img.properties.title;
+    const id = takeId(caption);
+    parent.children[index] = element('figure', { className: ['figure', 'shot'], ...id }, [img, element('figcaption', {}, caption)]);
+    return SKIP;
+  });
+  // A paragraph such as *Table: What each cache keeps* after a table is that table's caption.
+  visit(tree, 'element', (node, index, parent) => {
+    if (node.tagName !== 'p') return;
+    const [only, ...rest] = node.children;
+    if (rest.length || only?.tagName !== 'em' || !/^Table: /.test(textOf(only))) return;
+    let before = index - 1;
+    while (parent.children[before]?.type === 'text') before--;
+    const table = parent.children[before];
+    if (table?.tagName !== 'table') throw new Error(`The caption "${textOf(only)}" does not follow a table.`);
+    only.children[0].value = only.children[0].value.replace(/^Table: /, '');
+    const id = takeId(only.children);
+    parent.children.splice(before, index - before + 1, element('figure', { className: ['figure', 'tabular'], ...id }, [table, element('figcaption', {}, only.children)]));
+    return before + 1;
+  });
+  const names = new Map(), jobs = [];
+  let pictures = 0, tables = 0;
+  visit(tree, 'element', node => {
+    if (node.tagName !== 'figure' || !has(node, 'figure')) return;
+    const name = has(node, 'tabular') ? `Table ${++tables}` : `Figure ${++pictures}`;
+    if (node.properties.id) names.set(node.properties.id, name);
+    const caption = node.children.find(child => child.tagName === 'figcaption'), panel = wrap('panel', node.children.filter(child => child !== caption));
+    if (node.properties.dataDraw) jobs.push(drawing(node.properties.dataDraw).then(value => { panel.children.push({ type: 'raw', value }); }));
+    caption?.children.unshift(element('b', { className: ['no'] }, [text(name)]), text(' '));
+    node.children = caption ? [panel, caption] : [panel];
+    return SKIP;
+  });
+  visit(tree, 'element', node => {
+    if (node.tagName !== 'a' || textOf(node).trim() || !/^#(fig|table)-/.test(node.properties.href ?? '')) return;
+    const name = names.get(node.properties.href.slice(1));
+    if (!name) throw new Error(`A link points to "${node.properties.href}", but no figure or table has that id.`);
+    node.properties.className = ['ref'];
+    node.children = [text(name.replace(' ', '\u00a0'))];
+  });
+  await Promise.all(jobs);
+}
+
+/** Tidies a post: marks saved output, numbers figures, keeps wide tables scrollable and loads outside images late. */
 export function rehypePost() {
-  return tree => {
+  return async tree => {
     // Headings printed by a program are not sections of the post, so they stay out of the contents list.
     visit(tree, 'element', node => {
       if (!has(node, 'cell-output')) return;
@@ -88,8 +168,10 @@ export function rehypePost() {
     let top = false;
     visit(tree, 'element', node => { if (node.tagName === 'h1') top = true; });
     if (top) visit(tree, 'element', node => { if (/^h[1-5]$/.test(node.tagName)) node.tagName = `h${+node.tagName[1] + 1}`; });
+    await figures(tree);
     // Before the tables are wrapped, because their contents are skipped below.
     visit(tree, 'element', node => { if (node.tagName === 'img' && /^https?:/.test(node.properties.src ?? '')) Object.assign(node.properties, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); });
+    visit(tree, 'element', node => { if (node.tagName === 'th' && !textOf(node).trim()) { node.tagName = 'td'; delete node.properties.scope; } }); // the empty corner of a table heads nothing
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName === 'table' && !(parent.type === 'element' && has(parent, 'table'))) {
         // A table of short values, such as df.head(), stays compact with one line per row.
@@ -101,6 +183,8 @@ export function rehypePost() {
       }
       if (node.tagName === 'a' && /^https?:\/\//.test(textOf(node))) { address(node); return SKIP; }
       if (/^h[2-6]$/.test(node.tagName)) {
+        // A space before an empty anchor, as in `## Title <span id="old"></span>`, would end up in the heading's address.
+        for (let i = node.children.length - 1; i > 0 && !textOf(node.children[i]).trim(); i--) if (node.children[i - 1].type === 'text') { node.children[i - 1].value = node.children[i - 1].value.trimEnd(); break; }
         const text = textOf(node), old = oldId(text);
         if (old && old !== newId(text)) node.children.unshift({ type: 'element', tagName: 'span', properties: { id: old }, children: [] });
       }
@@ -115,7 +199,7 @@ export function rehypePost() {
         parent.children.splice(index + 1, 0, { type: 'element', tagName: 'ol', properties: { className: ['places'] }, children: places.map(({ name }) => ({ type: 'element', tagName: 'li', properties: {}, children: [{ type: 'text', value: name }] })) });
       }
       // The width of the text column, so the browser can pick the right file.
-      if (node.tagName === 'img' && !/^(https?:|\/)/.test(node.properties.src ?? '')) node.properties.sizes = '(min-width: 49rem) 46rem, calc(100vw - 2.5rem)';
+      if (node.tagName === 'img' && !/^(https?:|\/)/.test(node.properties.src ?? '')) node.properties.sizes = '(min-width: 49rem) 42rem, calc(100vw - 2.5rem)';
       if (node.tagName === 'img' && node.properties.src === 'None') { parent.children[index] = { type: 'text', value: '' }; return SKIP; }
     });
     frame(tree);

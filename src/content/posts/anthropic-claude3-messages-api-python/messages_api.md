@@ -3,36 +3,54 @@ title: "Anthropic Claude 3: Messages API with Multimodal Input"
 searchTitle: "Claude 3 Messages API in Python: Parameters Explained"
 description: "Call Claude 3 Opus and Sonnet with the Messages API in Python, and see what max_tokens, stop_sequences, temperature, top_p and top_k do to the answers."
 date: 2024-03-22
+updated: 2026-12-25
 topic: api
 cover:
   motif: bubbles
   idea: "Every call resends the chat"
 tags: ["llm","claude3","messages-api","anthropic","system prompt","images","multi-turn conversations"]
-note: "The code uses Claude 3 Opus and Claude 3 Sonnet, which Anthropic has retired. The newest Claude models also no longer accept the temperature, top_p and top_k settings shown here."
+note: "The code uses Claude 3 Opus and Claude 3 Sonnet, which Anthropic has retired. The newest Claude models also no longer accept the temperature, top_p and top_k settings shown here, or an answer that you begin yourself."
 ---
 
-The Claude 3 family represents Anthropic’s latest, most advanced AI models, offering state-of-the-art performance, versatility, and ease of use for open-ended conversation, idea collaboration, coding, and text processing.
+**To call Claude 3 from Python, pass a list of messages to `client.messages.create()` and read the answer from `message.content[0].text`.** The same function works for all three Claude 3 models. It takes text and pictures, and it can carry on a conversation.
 
-- The family includes three models:
-
-  - Claude 3 Opus (most powerful)
-  - Claude 3 Sonnet (balanced intelligence and speed)  
-  - Claude 3 Haiku (fastest and most compact)
-
-- Key features of Claude 3 models:
-
-  - Improved multilingual capabilities (e.g. Spanish, Japanese)
-  - Visual input processing for documents, web UIs, image metadata
-  - Enhanced steerability for greater control and predictability
-  - Periodic updates to expand capabilities while maintaining version stability
-
-- The visual processing capabilities allow extracting insights from docs, analyzing charts/graphs/photos, generating image metadata and more.
-
-- Claude 3 models are designed to be easy to use and steer, providing developers with more control to achieve high-quality, predictable results. Model updates will be version-controlled to ensure existing workflows aren’t disrupted.
+We start with what goes into a call and what comes back, and ask Opus and Sonnet the same question. Then we look at the list of messages, and at the settings that decide when an answer stops and how Claude picks its words.
 
 Three shorter posts go further: [streaming](/posts/anthropic-claude3-messages-api-streaming-python/messages_api_streaming.html), [images](/posts/anthropic-claude3-messages-images-claude/messages_api_images.html) and [JSON output](/posts/anthropic-claude3-messages-api-json-mode/messages_api_json.html).
 
-## Installation
+## What goes in and what comes back
+
+[](#fig-call) shows the first call in this post. You name a model, choose a few settings and pass your `messages`. What comes back is a message too. Its role is always `assistant`, and its `content` holds the answer.
+
+<figure class="figure" id="fig-call" data-draw="messages/call">
+<figcaption>One request and its answer. Violet is what you write, and green is what Claude writes.</figcaption>
+</figure>
+
+`content` is a list, because a message can have several blocks. This answer has one, so its text is at `message.content[0].text`.
+
+Lengths are counted in **tokens**. A token is a word or a piece of one. [](#table-settings) lists the settings that we use. Only the first three are required.
+
+<figure class="figure tabular" id="table-settings">
+<table>
+<colgroup><col style="width: 8.75rem"><col></colgroup>
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>model</code></td><td>Names the model that answers</td></tr>
+<tr><td><code>messages</code></td><td>Holds the conversation so far</td></tr>
+<tr><td><code>max_tokens</code></td><td>Limits the length of the answer</td></tr>
+<tr><td><code>system</code></td><td>Tells Claude what role to play</td></tr>
+<tr><td><code>stop_sequences</code></td><td>Ends the answer when Claude writes one of these texts</td></tr>
+<tr><td><code>temperature</code></td><td>Sets how much chance there is in the choice of tokens</td></tr>
+<tr><td><code>top_p</code></td><td>Keeps only the likeliest tokens, up to a total probability</td></tr>
+<tr><td><code>top_k</code></td><td>Keeps only the likeliest tokens, up to a fixed number</td></tr>
+</tbody>
+</table>
+<figcaption>The settings in this post. All of them are arguments of <code>create()</code>.</figcaption>
+</figure>
+
+## Set up the client <span id="installation"></span>
+
+Install Anthropic’s Python package, then load the API key from a `.env` file. That way the key is not in the code.
 
 ```python
 # !pip install anthropic --upgrade
@@ -57,7 +75,9 @@ True
 api_key = os.getenv("ANTHROPIC_API_KEY")
 ```
 
-## Messages API
+## Ask Claude 3 Opus <span id="messages-api"></span>
+
+This creates the client and sends the request from [](#fig-call).
 
 ```python
 import anthropic
@@ -87,6 +107,8 @@ print(message.content)
 ```
 
 </div>
+
+`message.content` is a list with one `ContentBlock` in it. Its text has `\n` for each new line, so we display it as Markdown.
 
 ```python
 from IPython.display import display, HTML, Markdown
@@ -122,9 +144,13 @@ Here are some of the top places to visit in Sydney, Australia:
 
 </div>
 
+## Ask Claude 3 Sonnet the same question <span id="claude-3-sonnet"></span>
+
+To ask another model, change the name and nothing else. [](#fig-names) has the names from Anthropic’s documentation. Haiku was not out yet when this picture was taken.
+
 ![Model names: Claude 3 Opus is claude-3-opus-20240229, Claude 3 Sonnet is claude-3-sonnet-20240229 and Claude 3 Haiku is coming soon](./cell-10-1-image.png)
 
-## Claude 3 Sonnet
+*The names to use for `model`. The date at the end fixes the version, so your program stays on the same model when a new one comes out. {#fig-names}*
 
 ```python
 message = client.messages.create(
@@ -178,46 +204,49 @@ Here are some of the top places to visit in Sydney, Australia:
 
 </div>
 
+Both models begin with the same seven places, in the same order. Their last three differ, apart from Manly Beach.
+
+### Which model to choose
+
+All three models read pictures and can take in 200K tokens at once. They differ in ability, speed and price, as [](#fig-models) shows. Opus costs five times as much as Sonnet, and Sonnet costs twelve times as much as Haiku.
+
+<div style="max-width: 22rem">
+
 ![Comparison of Claude 3 Opus, Sonnet and Haiku: strengths, speed, context window and cost](./cell-14-1-image.png)
+
+*Anthropic’s comparison of the three models. Prices are for a million tokens, first for what the model reads and then for what it writes. {#fig-models}*
+
+</div>
+
+[](#fig-cost) draws the same choice as a line, from cheap and simple to expensive and able. The [model card](https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf) has the test results.
 
 ![Chart of intelligence against cost: Haiku is lowest on both, Sonnet is in the middle and Opus is highest](./cell-15-1-image.png)
 
-https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf
+*Benchmark scores against price, from Anthropic. The price axis is logarithmic, so equal steps multiply the price. {#fig-cost}*
 
-## Messages API Parameters
+## What goes in the messages list <span id="messages-api-parameters"></span>
 
-Create a Message
+Each message has a `role`, which is `"user"` or `"assistant"`, and a `content`. The first message has to come from the user, and after that the two take turns.
 
-- Send a list of input messages with text and/or image content in a specific format
-- The model will generate the next message in the conversation based on the input
-- The Messages API is suitable for single queries or multi-turn conversations without maintaining state
+The API remembers nothing between calls. To go on with a conversation, you send all of it again and add your new question at the end. [](#fig-memory) shows how the list grows.
 
-Required Body Parameters
+<figure class="figure" id="fig-memory" data-draw="messages/memory">
+<figcaption>The <code>messages</code> list in three calls. The first three messages are from the example conversation below, shortened. You pay for every token that Claude reads, so a longer list costs more.</figcaption>
+</figure>
 
-- `model`: A string specifying the AI model that will process your prompt
-- `messages`: An array of message objects representing the conversation history
-- `max_tokens`: An integer specifying the maximum number of tokens to generate in the response
+Four examples show what the list can hold.
 
-Message Format
+### One question
 
-- Each input message must have a `role` (either `"user"` or `"assistant"`) and `content`
-- You can send a single `"user"` message or multiple alternating `"user"` and `"assistant"` messages
-- The first message must always have the `"user"` role
-- If the last message has the `"assistant"` role, the model will continue directly from the content in that message
-
-Content Format
-
-- Message `content` can be a simple string or an array of content blocks
-- Each content block must have a `type` (e.g., `"text"` or `"image"`)
-- Using a string for `content` is the same as using an array with one `"text"` content block
-
-Examples Single `"user"` message:
+A single message from the user is enough.
 
 ```text
 [{"role": "user", "content": "What are the top 5 must-visit places in Sydney, Australia?"}]
 ```
 
-Multiple conversation turns:
+### A conversation
+
+This is the second call in [](#fig-memory). Claude’s first answer is in the list, so it knows what the new question is about.
 
 ```text
 [
@@ -227,7 +256,9 @@ Multiple conversation turns:
 ]
 ```
 
-Partially-filled response:
+### An answer that you begin
+
+If the last message is from the assistant, Claude goes on from the point where it ends. The [JSON post](/posts/anthropic-claude3-messages-api-json-mode/messages_api_json.html) uses this to get answers that start with `{`.
 
 ```text
 [
@@ -236,7 +267,9 @@ Partially-filled response:
 ]
 ```
 
-Image content (supported in Claude 3 models and above):
+### A picture and a question
+
+So far `content` was a string, which is short for a list with one text block. Write the list yourself to put a picture next to the text. The [post on images](/posts/anthropic-claude3-messages-images-claude/messages_api_images.html) explains the `data` part.
 
 ```text
 {"role": "user", "content": [
@@ -252,7 +285,17 @@ Image content (supported in Claude 3 models and above):
 ]}
 ```
 
-## max_tokens
+## When the answer stops
+
+Claude normally stops when its answer is complete. Two settings can end it sooner, and `message.stop_reason` says which one did ([](#fig-stops)).
+
+<figure class="figure" id="fig-stops" data-draw="messages/stops">
+<figcaption>Three answers from this post, with a box for each numbered point. We did not print <code>stop_reason</code>. Its values are from <a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons">Anthropic’s documentation</a>.</figcaption>
+</figure>
+
+### max_tokens
+
+`max_tokens` is a hard limit. The answer is not made shorter to fit; it is cut when the limit is reached. We ask Sonnet for ways to learn Python and allow 100 tokens.
 
 ```python
 message = client.messages.create(
@@ -278,7 +321,11 @@ Here are some of the top resources to learn Python:
 
 </div>
 
-## stop_sequences
+The second point ends in the middle of a sentence. When you see this, raise `max_tokens` and ask again.
+
+### stop_sequences
+
+`stop_sequences` is a list of texts. As soon as Claude writes one of them, the answer ends. Here we ask for ten places and stop at `5.`, so we get four.
 
 ```python
 message = client.messages.create(
@@ -309,15 +356,25 @@ Here are the top 10 places to visit in Sydney, Australia:
 
 </div>
 
-## temperature
+The `5.` itself is not in the answer.
 
-- Amount of randomness injected into the response.
+## How Claude picks the next word
 
-- Defaults to 1.0. Ranges from 0.0 to 1.0. Use temperature closer to 0.0 for analytical / multiple choice, and closer to 1.0 for creative and generative tasks.
+Claude writes one token at a time. For each one it works out how likely every possible token is, and then it draws one by chance. Three settings change that draw, and [](#fig-sampling) shows how.
 
-- Note that even with temperature of 0.0, the results will not be fully deterministic.
+<figure class="figure" id="fig-sampling" data-draw="messages/sampling">
+<figcaption>Five words that could follow “Experience the”. We made up the odds and the settings to show the idea. The words that stay after <code>top_p</code> or <code>top_k</code> then share the whole 100%.</figcaption>
+</figure>
 
-- [Understanding OpenAI ChatCompletion Model Parameters](/posts/understanding-openai-chatcompletion-model-parameters/llm_temperature.html) shows what temperature and top_p do to the odds of each word.
+To see the settings at work, we ask Opus seven times for ten places in Sydney with a slogan for each. Watch the slogan of the Opera House, which comes first in every list.
+
+### temperature
+
+`temperature` sets how much chance there is in the draw. It goes from 0.0 to 1.0, and the default is 1.0. A low value suits analysis and multiple-choice questions, and a high one suits creative writing. Even at 0.0 the answers are not always the same.
+
+[Understanding OpenAI ChatCompletion Model Parameters](/posts/understanding-openai-chatcompletion-model-parameters/llm_temperature.html) shows what `temperature` and `top_p` do to the odds of each word.
+
+We start with 0.0. This call also has a different system prompt, “You are an expert python programmer”, so the temperature is not the only thing that changes in the next one.
 
 ```python
 message = client.messages.create(
@@ -358,6 +415,8 @@ Here are the top 10 places to visit in Sydney, along with a marketing slogan for
 10. Sydney Tower Eye Slogan: “Elevate your Sydney experience with 360-degree views from the city’s highest point.”
 
 </div>
+
+Now with 1.0 and the travel guide.
 
 ```python
 message = client.messages.create(
@@ -401,13 +460,11 @@ These slogans highlight the unique features and experiences each location offers
 
 </div>
 
-## top_p
+### top_p
 
-Use nucleus sampling.
+`top_p` is also called **nucleus sampling**. It sorts the tokens from the likeliest down, adds up their probabilities and drops the rest once the sum reaches `top_p`. Most of the time `temperature` is all you need. If you do use `top_p`, leave `temperature` alone.
 
-In nucleus sampling, we compute the cumulative distribution over all the options for each subsequent token in decreasing probability order and cut it off once it reaches a particular probability specified by top_p. You should either alter temperature or top_p, but not both.
-
-Recommended for advanced use cases only. You usually only need to use temperature.
+With 0.2, very few tokens stay in the draw.
 
 ```python
 message = client.messages.create(
@@ -449,6 +506,8 @@ Here are the top 10 places to visit in Sydney, along with a marketing slogan for
 
 </div>
 
+With 0.9, most of the probability stays in.
+
 ```python
 message = client.messages.create(
     model="claude-3-opus-20240229",
@@ -489,13 +548,11 @@ Here are the top 10 places to visit in Sydney, along with a marketing slogan for
 
 </div>
 
-## top_k
+### top_k
 
-Only sample from the top K options for each subsequent token.
+`top_k` keeps a fixed number of tokens, the K likeliest ones. It cuts off the long tail of unlikely words. Like `top_p`, it is for special cases.
 
-Used to remove “long tail” low probability responses.
-
-Recommended for advanced use cases only. You usually only need to use temperature.
+With 5, Claude chooses between five tokens at each step.
 
 ```python
 message = client.messages.create(
@@ -537,6 +594,8 @@ Here are the top 10 places to visit in Sydney, along with a marketing slogan for
 
 </div>
 
+With 100, it has far more to choose from.
+
 ```python
 message = client.messages.create(
     model="claude-3-opus-20240229",
@@ -577,7 +636,9 @@ Here are the top 10 places to visit in Sydney, along with a marketing slogan for
 
 </div>
 
-## Putting it all together
+### All three together <span id="putting-it-all-together"></span>
+
+The last call sets all three, each to a value that rules out almost nothing.
 
 ```python
 message = client.messages.create(
@@ -618,3 +679,24 @@ display(Markdown(message.content[0].text))
 10. Sydney Tower Eye - “Elevate your perspective and see the city from new heights”
 
 </div>
+
+### What the settings changed
+
+[](#table-slogans) puts the seven Opera House slogans next to each other. The three narrow settings gave the same words. The four wide ones gave four different slogans.
+
+<figure class="figure tabular" id="table-slogans">
+<table>
+<colgroup><col style="width: 9.5rem"><col></colgroup>
+<thead><tr><th>Setting</th><th>Slogan for the Opera House</th></tr></thead>
+<tbody>
+<tr><td><code>temperature=0.0</code></td><td>Experience the iconic symbol of Australia’s cultural heart</td></tr>
+<tr><td><code>top_p=0.2</code></td><td>Experience the iconic symbol of Australia’s cultural heart</td></tr>
+<tr><td><code>top_k=5</code></td><td>Experience the iconic symbol of Australia’s cultural heart</td></tr>
+<tr><td><code>temperature=1.0</code></td><td>Experience the heart of Sydney’s cultural scene</td></tr>
+<tr><td><code>top_p=0.9</code></td><td>Experience the iconic masterpiece that defines Sydney’s skyline</td></tr>
+<tr><td><code>top_k=100</code></td><td>Experience the harmony of architecture and the arts</td></tr>
+<tr><td>all three</td><td>Experience the iconic wonder of architecture and the arts</td></tr>
+</tbody>
+</table>
+<figcaption>The first slogan of each answer, with the narrow settings on top. We ran each setting once, and the first call had another system prompt, so this is an example and not a measurement.</figcaption>
+</figure>

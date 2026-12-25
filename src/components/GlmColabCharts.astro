@@ -1,67 +1,53 @@
 ---
 // The look of the charts in "Can one Colab GPU run a 743B model, and fine-tune it?". They need no script.
-// The figures borrow the styles of ForecastCharts.astro; this file adds what that post did not need.
+// The shared look is in src/styles/article.css, and the drawings are in src/lib/figures/colab.ts.
 ---
 <style is:global>
-  [data-glm] .key .waits { background: #d3c4ff; }
+  /* the memory on the card: the weights, the room llama.cpp asks for, and what it uses on top */
+  [data-glm] .room { background: var(--violet-fill); }
+  [data-glm] .extra { background: repeating-linear-gradient(135deg, var(--violet-line) 0 1.5px, #fff 1.5px 4px); }
+  [data-glm] .track .extra { box-shadow: inset 0 0 0 1px var(--violet-line); }
+  [data-glm] .key .extra { border: 1px solid var(--violet-line); }
+  [data-glm] .key .others { background: var(--quiet); }
   [data-glm] .key .open { background: #fff; border: 2px solid var(--gradient); border-radius: 50%; }
   [data-glm] .key .open.ink { border-color: var(--ink); }
-  [data-glm] .key .batch { width: 0.5rem; height: 0.5rem; border: 0; border-radius: 50%; background: #a78bf5; align-self: center; }
-  [data-glm] .key .line { width: 1.2rem; height: 0; border: 0; border-top: 2.5px solid var(--ink); align-self: center; }
-  [data-glm] .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 2px dashed var(--ink); align-self: center; }
-  :is([data-glm='split'], [data-glm='layers']) .key .gradient { border-radius: 0; }
-  .verdicts .yes::before { background: #2f4fe6; }
+  [data-glm] .key .batch { width: 0.5rem; height: 0.5rem; border: 0; border-radius: 50%; background: var(--violet-line); align-self: center; }
+  /* the mark in the chart is a dot, so the key shows one */
+  :is([data-glm='score'], [data-glm='loss']) .key .gradient { border-radius: 50%; }
+  [data-glm] .key .line { width: 1.2rem; height: 0; border: 0; border-top: 2px solid var(--ink); align-self: center; }
+  [data-glm] .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 1.5px dashed var(--ink-soft); align-self: center; }
   .verdicts [data-label='What we found'] b { font-weight: 600; }
   /* the flags in this post are short, so they stay in one piece */
-  .prose:has([data-glm]) p > code { white-space: nowrap; }
+  .prose:has([data-glm]) :is(p, td:first-child) > code { white-space: nowrap; }
+  @media (max-width: 22rem) { .prose #table-flags code { white-space: normal; } .prose .figure#table-flags .table td:last-child { min-width: 9rem; } }
 
-  .prose [data-glm] .rows { margin-top: 0.6rem; }
-  [data-glm] .rows li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.35; }
-  [data-glm] .rows + .small { margin-top: 0.6rem; }
-  [data-glm] .amount { margin-top: 0.35rem; font: 600 2.125rem/1.1 var(--display); letter-spacing: -0.02em; }
 
-  [data-glm] .share { display: flex; height: 2.25rem; margin: 1.1rem 0 1.5rem; border: 2px solid var(--ink); }
-  [data-glm] .share i { flex: 1; background: #d3c4ff; }
-  [data-glm] .share .gradient { flex: none; background: var(--gradient); border-right: 2px solid var(--ink); }
-  [data-glm] .experts { display: block; width: 100%; margin-top: 0.9rem; overflow: visible; fill: #d3c4ff; }
-  [data-glm] .experts .used { fill: var(--mark); stroke: var(--ink); stroke-width: 1.2; }
-  [data-glm] .experts + .small { margin-top: 0.6rem; }
-  .prose [data-glm] .trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 3vw, 2.75rem); margin-top: 1.75rem; counter-reset: trip; }
-  [data-glm] .trip li { counter-increment: trip; border-top: 2px solid var(--ink); padding-top: 0.6rem; font-size: 0.9375rem; line-height: 1.4; }
-  [data-glm] .trip li::before { content: counter(trip) '. '; font-weight: 600; }
-
+  [data-glm='memory'] .bars .value { text-align: right; }
   .prose [data-glm] .dots { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
-  [data-glm] .dots li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 9rem; gap: 0 1.5rem; align-items: center; }
+  [data-glm] .dots li { display: grid; grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr) 6.5rem; gap: 0 1.5rem; align-items: center; }
   [data-glm] .dots .hot > p, [data-glm] .bars .hot > p { font-weight: 600; }
   [data-glm] .dots .small, [data-glm] .bars .small { font-weight: 400; line-height: 1.35; }
   [data-glm] .dots .scale { grid-area: 1 / 2; position: relative; height: 3.25rem; background: linear-gradient(var(--rule), var(--rule)) center 2.1rem / 100% 1px no-repeat; }
   [data-glm] .dots .says { grid-area: 1 / 3; font-size: 0.9375rem; line-height: 1.35; }
   [data-glm] .scale :is(i, u, s) { position: absolute; text-decoration: none; }
-  [data-glm] .scale i { top: 2.1rem; width: 1rem; height: 1rem; margin: -0.5rem 0 0 -0.5rem; border: 2.5px solid var(--gradient); border-radius: 50%; background: var(--gradient); }
+  [data-glm] .scale i { top: 2.1rem; width: 0.75rem; height: 0.75rem; margin: -0.375rem 0 0 -0.375rem; border: 2px solid var(--gradient); border-radius: 50%; background: var(--gradient); }
   [data-glm] .scale .from { background: #fff; }
-  [data-glm] .scale u { top: calc(2.1rem - 1.5px); height: 3px; background: var(--gradient); }
-  [data-glm] .scale s { top: 0.1rem; bottom: -0.6rem; width: 0; margin-left: -1px; border-left: 2px dashed var(--ink); }
-  [data-glm] .scale em { position: absolute; bottom: 1.05rem; left: 50%; transform: translateX(-50%); padding-inline: 0.15rem; background: var(--paper); font: 600 0.875rem/1.2 var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [data-glm] .scale u { top: calc(2.1rem - 1px); height: 2px; background: var(--gradient); }
+  [data-glm] .scale s { top: 0.1rem; bottom: -0.6rem; width: 0; margin-left: -1px; border-left: 1.5px dashed var(--ink-soft); }
+  [data-glm] .scale em { position: absolute; bottom: 1.05rem; left: 50%; transform: translateX(-50%); padding-inline: 0.15rem; background: var(--sheet); font: 600 0.875rem/1.2 var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
   [data-glm] .scale .from em { color: var(--ink-soft); font-weight: 400; }
-  [data-glm] .axis { display: flex; justify-content: space-between; margin: 0.75rem 10.5rem 0 18.5rem; color: var(--ink-soft); font-size: 0.8125rem; }
+  [data-glm] .axis { display: flex; justify-content: space-between; margin: 0.75rem 8rem 0 16rem; color: var(--ink-soft); font-size: 0.8125rem; }
   [data-glm] .axis span { flex: none; width: 0; display: flex; justify-content: center; white-space: nowrap; }
 
   [data-glm] .track b { position: absolute; top: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
   [data-glm] .bars .value { font-weight: 600; }
 
-  [data-glm] .strip { display: flex; height: 3rem; margin-top: 1.1rem; border: 2px solid var(--ink); }
-  [data-glm] .strip i { flex: 1; background: #d3c4ff; }
-  [data-glm] .strip i + i { box-shadow: inset 1px 0 0 rgb(20 32 74 / 0.35); }
-  [data-glm] .strip .stays { background: var(--gradient); }
-  [data-glm] .strip .twice { background: var(--mark); }
-  [data-glm] .ends { display: flex; justify-content: space-between; margin: 0.3rem 0 1.5rem; color: var(--ink-soft); font-size: 0.8125rem; }
-
   [data-glm] .loss { position: relative; height: 17rem; margin: 1.75rem 2.75rem 0 3rem; }
   [data-glm] .loss svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
   [data-glm] .loss path { vector-effect: non-scaling-stroke; }
   [data-glm] .loss .grid { stroke: var(--rule); }
-  [data-glm] .loss .batches { stroke: #a78bf5; stroke-width: 6; }
-  [data-glm] .loss .average { stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  [data-glm] .loss .batches { stroke: var(--violet-line); stroke-width: 6; }
+  [data-glm] .loss .average { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
   [data-glm] .loss .kept { stroke: var(--gradient); stroke-width: 16; }
   [data-glm] .loss span { position: absolute; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
   [data-glm] .loss .y { right: calc(100% + 0.9rem); transform: translateY(-50%); }
@@ -70,8 +56,7 @@
   [data-glm] .loss .mark.end { transform: translate(0.8rem, -50%); }
   [data-glm] .under { margin-top: 1.7rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
 
-  @container (max-width: 42rem) {
-    .prose [data-glm] .trip { grid-template-columns: minmax(0, 1fr); }
+  @container (max-width: 34rem) {
     [data-glm] .dots li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; align-items: start; }
     [data-glm] .dots .scale { grid-area: 2 / 1 / auto / -1; margin-inline: 1rem; }
     [data-glm] .dots .says { grid-area: 1 / 2; max-width: 7rem; text-align: right; }

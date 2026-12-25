@@ -1,8 +1,9 @@
 ---
-title: "Claude 3 + Python: Automate Real Industry Workflows Like a Pro"
+title: "Claude 3 + Python: draft property appraisals and newsletters"
 searchTitle: "Claude 3 + Python: Real Estate Appraisals and Newsletters"
 description: "Use Claude 3 Opus to draft property appraisals from text and photos and to write event newsletters, then put both in a Streamlit app. With Python code."
 date: 2024-03-28
+updated: 2026-12-25
 topic: applied
 cover:
   motif: house
@@ -12,28 +13,19 @@ tags: ["ai","real-estate","property-appraisal","newsletter-generation","streamli
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. It needs a current model and small changes to run today."
 ---
 
-In this project, we will explore how artificial intelligence can be leveraged to streamline and enhance various aspects of the real estate industry. We will focus on two key areas: property appraisal and event newsletter generation.
+**Claude 3 Opus can write the first draft of a property appraisal from a three-line description, and it can take photos of the house into account.** We build both versions, add a function that writes a newsletter for an event, and put all three on one page with Streamlit. The appraisals are written for the Australian market.
 
-Through this project, you will learn:
+The drafts read well, but they also state things that nobody told Claude. After each one we look at what has to be checked.
 
-1.  **Property Appraisal with AI**:
-    - How to utilize AI models like Anthropic’s Claude to generate detailed and comprehensive property appraisals based on textual descriptions.
-    - Techniques for incorporating visual information by processing and encoding property images to provide more context to the AI model.
-    - Adapting the AI-generated appraisals to suit specific markets, such as the Australian real estate market.
-2.  **Event Newsletter Generation with AI**:
-    - Leveraging AI to create engaging and personalized newsletters for real estate events.
-    - Techniques for structuring prompts to guide the AI model in generating event-specific content, including catchy marketing slogans for featured properties.
-    - Customizing the newsletter generation process to highlight the unique features of each property in relation to the event theme.
-3.  **Streamlit App Development**:
-    - Building an interactive web application using the Streamlit framework to showcase the AI-powered property appraisal and newsletter generation functionalities.
-    - Designing a user-friendly interface that allows users to input property descriptions, upload images, and generate appraisals and newsletters with ease.
-    - Integrating the AI models seamlessly into the Streamlit app for a smooth user experience.
+## Three documents, three functions
 
-By the end of this project, you will have gained practical knowledge and hands-on experience in applying AI techniques to automate and enhance property appraisal and event newsletter creation. You will also have developed a functional Streamlit app that demonstrates the power of AI in the real estate domain.
+Each document is one function with one call to Claude 3 Opus. As [](#fig-three) shows, the calls differ in what goes in and in the role that the `system` prompt gives to Claude.
 
-Let’s dive in and explore how AI can revolutionize the way we approach property appraisal and event marketing in the real estate industry!
+<figure class="figure" id="fig-three" data-draw="real-estate/three">
+<figcaption>What each function sends and gets back.</figcaption>
+</figure>
 
-## Project 1: Property Appraisal
+The setup is the same for all of them. These cells install the libraries, read the API key from a `.env` file and create the client:
 
 ```python
 # %pip install anthropic --upgrade
@@ -58,6 +50,10 @@ anthropic.api_key = os.getenv("ANTHROPIC_API_KEY")
 client = anthropic.Anthropic()
 ```
 
+## An appraisal from a description <span id="project-1-property-appraisal"></span>
+
+The prompt asks for about 1,000 words, for the Australian market, with placeholders for the values. The property’s description goes at the end.
+
 ```python
 def summarize_text(text):
     import anthropic
@@ -75,6 +71,8 @@ def summarize_text(text):
     return response
 ```
 
+This is all that Claude gets to know about the house:
+
 ```python
 property_description = """
 
@@ -83,6 +81,8 @@ This property is a modern, two-story residential home located in a quiet, suburb
  The 180 sq. m. house sits on a 600 sq. m. lot with a landscaped garden, a patio, and a single-car garage.
 """
 ```
+
+The function returns the whole reply, so printing it shows more than the text:
 
 ```python
 appraisal = summarize_text(property_description)
@@ -97,6 +97,10 @@ Message(id='msg_01A2Pg1wCV6R72Y9LuBFCi3U', content=[ContentBlock(text="Property 
 ```
 
 </div>
+
+At the end, `usage` gives the size of the call: 170 tokens in and 1,154 out. At [the 2024 price of Claude 3 Opus](https://www.anthropic.com/news/claude-3-family), \$15 per million tokens in and \$75 per million out, that is about 9 cents.
+
+The next cell shows a draft as formatted text. It is from another run, so the wording differs from the one above. With `temperature=0.7`, every run gives a new draft.
 
 ```python
 # display using markdown
@@ -149,7 +153,19 @@ Considering the property’s features, condition, location, and recent comparabl
 
 </div>
 
-## Project 2: Property Appraisal with a house images
+### What Claude made up
+
+[](#fig-sources) sorts parts of this draft by where they come from. Claude did use placeholders: the address, the prices and the dates are open. But it also filled in things that we never told it, such as a train station within a 10-minute walk. The three similar houses it compares with are made up as well, down to the size of the land.
+
+<figure class="figure" id="fig-sources" data-draw="real-estate/sources">
+<figcaption>Eight parts of the draft above, from top to bottom.</figcaption>
+</figure>
+
+The printed draft goes further. It says that it is “based on a thorough inspection of the property”, and nobody has inspected anything. So a person who knows the house has to go through every sentence, and real sales have to replace the three invented ones.
+
+## An appraisal from photos <span id="project-2-property-appraisal-with-a-house-images"></span>
+
+Now two photos go with the description:
 
 ```python
 from IPython.display import display, HTML
@@ -173,6 +189,14 @@ display_images_side_by_side(image_paths)
 ![Front of a two-storey modern house with a pool](./front_view.webp)![Side of a modern house at dusk, with a pool and a fire pit](./side_view.webp)
 
 </div>
+
+A message to Claude can be a list of blocks. Here each block is a text or an image ([](#fig-message)). An image travels inside the request as **base64**, which is a way to write a file as plain text. The function first saves every photo as PNG, so `media_type` is always `image/png`. The short labels “Image 1:” and “Image 2:” in between are what [Anthropic’s guide to images](https://platform.claude.com/docs/en/build-with-claude/vision) recommends when there is more than one.
+
+<figure class="figure" id="fig-message" data-draw="real-estate/message">
+<figcaption>How <code>appraise_property()</code> builds its message. The white blocks are the labels.</figcaption>
+</figure>
+
+The rest is as before: the same description, and a prompt that asks for about 1,000 words with placeholders.
 
 ```python
 import os
@@ -274,7 +298,20 @@ Conclusion: The subject property presents an excellent opportunity for homebuyer
 
 </div>
 
-## Project 3: Creating newsletters with property details for events
+[](#table-drafts) compares the two drafts. The photos changed the part about the outside of the house. This draft is also more careful in places: the en-suite bathroom is only “likely”. But both photos have a pool, and the draft doesn’t mention it. The photos also seem to show two different houses, one clad in wood and one built of brick. The draft describes them as one, with “wood, brick, and glass”.
+
+| | From the description | With the two photos |
+| --- | --- | --- |
+| Outside | “a combination of brick and rendered finishes” | “a blend of materials, including wood, brick, and glass” |
+| Main bedroom | “includes a private en-suite bathroom” | “likely includes an en-suite bathroom” |
+| Similar houses | three, with made-up sizes | one placeholder for the price range |
+| Length | about 800 words | about 580 words |
+
+*Table: The two drafts shown above. Each is a single run, so another one could turn out differently. {#table-drafts}*
+
+## A newsletter for an event <span id="project-3-creating-newsletters-with-property-details-for-events"></span>
+
+The third function takes the name of an event and a list of properties, each with one line of description. The prompt asks for a slogan and about 300 words for each property, and `system` turns Claude into a marketing assistant.
 
 ```python
 import anthropic
@@ -339,13 +376,23 @@ Don’t wait – make this Summer Festival one to remember by choosing one of th
 
 </div>
 
-## Streamlit App
+Every property got a slogan and a tie to the summer. The texts are shorter than we asked for, with 155 to 183 words each. And since one line says little about a house, Claude added the rest: 456 Oak Ave is “surrounded by mature oak trees”, and 789 Elm Rd has “high ceilings” and a “sprawling terrace”. Check these before you send anything out, or put more facts into the descriptions.
 
-Create a file named app.py, copy the next cell content, and run the following command in your terminal to start the Streamlit app:
+## One app for all three <span id="streamlit-app"></span>
+
+Streamlit turns the functions into a web page with fields and a button, so nobody has to edit code to use them. [](#fig-app) shows which call draws which part of it. Streamlit [runs the file again from top to bottom](https://docs.streamlit.io/get-started/fundamentals/main-concepts) whenever someone uses a field or a button, and `if st.button(…)` makes sure that Claude is only called after a click.
+
+<figure class="figure" id="fig-app" data-draw="real-estate/app">
+<figcaption>The page with the second project selected, simplified. The other two have the same frame with different fields.</figcaption>
+</figure>
+
+Save the Python code below as `app.py` and start it with this command:
 
 ```bash
 streamlit run app.py
 ```
+
+The first half has the three functions again, with a few words of the prompts changed. Then `main()` builds the page. The upload field takes PNG and JPEG files, so the two `.webp` photos from above need converting first.
 
 ```python
 import streamlit as st
