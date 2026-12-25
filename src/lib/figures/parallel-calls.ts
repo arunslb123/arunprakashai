@@ -1,4 +1,4 @@
-import type { Drawing, Fill } from './kit.ts';
+import type { Drawing, Fill, Sheet } from './kit.ts';
 
 // The drawings of "MoodCast": violet is your code, amber is the model, blue is the weather call.
 
@@ -10,43 +10,53 @@ export const moodcast: Drawing = {
       ['search_song, five times', 'one call for each song', 'Spotify', 'artist, album, cover, preview'],
     ];
     const stack = (x: number, y: number, w: number, h: number) => { for (const k of [2, 1]) s.box(x + k * 4, y - k * 4, w, h, { fill: 'white' }); };
+    // It plays in the order of the program: each part is lit when its turn comes, and what the model or a service gives back arrives then.
+    // The light stays on until what it sends is on its way.
+    let time = 0;
+    const lit = (seconds: number, draw: () => ReturnType<Sheet['box']>) => s.lit(draw(), time, (time += seconds) + 0.25);
+    const arrives = (seconds: number, draw: () => ReturnType<Sheet['box']>) => s.at(time - 0.1, () => lit(seconds, draw), { faint: true });
+    /** One thing travels along an arrow, or five things, one after another. */
+    const go = (points: [number, number][], seconds: number, count = 1) => {
+      s.arrow(points);
+      for (let k = 0; k < count; k++) s.move(points, { at: time + k * 0.22, seconds });
+      time += seconds + (count - 1) * 0.22;
+    };
     if (s.narrow) {
       const w = 104, x = 132, wide = s.W - x - 8, h = 46, step = 172;
       rows.forEach(([ask, detail, service, gives], i) => {
         const y = 9 + i * step;
-        const model = s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}`, sub: 'to the model' });
-        s.arrow([[w + 4, model.right[1]], [x - 5, model.right[1]]]);
-        if (i) stack(x, y, wide, h);
-        const call = s.box(x, y, wide, h, { label: ask, sub: detail, size: 13.5 });
-        s.arrow([[call.bottom[0], y + h + 4], [call.bottom[0], y + h + 20]]);
-        const run = s.box(x, y + h + 26, wide, h, { fill: 'violet', label: service, sub: gives, size: 13.5 });
-        s.arrow([[x - 4, run.left[1]], [w / 2, run.left[1]], [w / 2, y + step - 6]]);
-        s.text(w / 2 + 10, run.left[1] + 40, 'results go into messages', { size: 12.5, anchor: 'start' });
+        lit(0.4, () => s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}`, sub: 'to the model' }));
+        go([[w + 4, y + h / 2], [x - 5, y + h / 2]], 0.4);
+        arrives(0.7, () => { if (i) stack(x, y, wide, h); return s.box(x, y, wide, h, { label: ask, sub: detail, size: 13.5 }); });
+        go([[x + wide / 2, y + h + 4], [x + wide / 2, y + h + 20]], i ? 0.3 : 0.4, i ? 5 : 1);
+        const low = y + h + 26, mid = low + h / 2;
+        arrives(0.7, () => s.box(x, low, wide, h, { fill: 'violet', label: service, sub: gives, size: 13.5 }));
+        go([[x - 4, mid], [w / 2, mid], [w / 2, y + step - 6]], 0.7);
+        s.text(w / 2 + 10, mid + 40, 'results go into messages', { size: 12.5, anchor: 'start' });
       });
       const y = 9 + 2 * step;
-      s.box(0, y, w, h, { fill: 'amber', label: 'request 3', sub: 'to the model' });
-      s.arrow([[w + 4, y + h / 2], [x - 5, y + h / 2]]);
-      s.box(x, y, wide, h, { fill: 'green', label: 'playlist as JSON', sub: 'five songs with reasons', size: 13.5 });
+      lit(0.4, () => s.box(0, y, w, h, { fill: 'amber', label: 'request 3', sub: 'to the model' }));
+      go([[w + 4, y + h / 2], [x - 5, y + h / 2]], 0.4);
+      arrives(0.55, () => s.box(x, y, wide, h, { fill: 'green', label: 'playlist as JSON', sub: 'five songs with reasons', size: 13.5 }));
       return y + h + 2;
     }
     const w = 124, x2 = 168, w2 = 220, x3 = 436, w3 = 228, h = 48, step = 106, top = 30;
     for (const [x, name] of [[0, 'your code sends'], [x2, 'the model replies with'], [x3, 'your code calls']] as const) s.text(x, 8, name, { anchor: 'start', size: 13, tone: 'soft' });
     rows.forEach(([ask, detail, service, gives], i) => {
       const y = top + i * step, mid = y + h / 2;
-      s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}` });
-      s.arrow([[w + 5, mid], [x2 - 6, mid]]);
-      if (i) stack(x2, y, w2, h);
-      s.box(x2, y, w2, h, { label: ask, sub: detail });
-      s.arrow([[x2 + w2 + (i ? 13 : 5), mid], [x3 - 6, mid]]);
-      s.box(x3, y, w3, h, { fill: 'violet', label: service, sub: gives });
+      lit(0.4, () => s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}` }));
+      go([[w + 5, mid], [x2 - 6, mid]], 0.4);
+      arrives(0.7, () => { if (i) stack(x2, y, w2, h); return s.box(x2, y, w2, h, { label: ask, sub: detail }); });
+      go([[x2 + w2 + (i ? 13 : 5), mid], [x3 - 6, mid]], i ? 0.3 : 0.4, i ? 5 : 1);
+      arrives(0.7, () => s.box(x3, y, w3, h, { fill: 'violet', label: service, sub: gives }));
       const low = y + h + 31;
-      s.arrow([[x3 + w3 / 2, y + h + 4], [x3 + w3 / 2, low], [w / 2, low], [w / 2, y + step - 6]]);
+      go([[x3 + w3 / 2, y + h + 4], [x3 + w3 / 2, low], [w / 2, low], [w / 2, y + step - 6]], 0.7);
       s.text((x3 + w3 / 2 + w / 2) / 2, low - 13, i ? 'the results go into messages, one for each call' : 'the result goes into messages', { size: 12.5 });
     });
     const y = top + 2 * step;
-    s.box(0, y, w, h, { fill: 'amber', label: 'request 3' });
-    s.arrow([[w + 5, y + h / 2], [x2 - 6, y + h / 2]]);
-    s.box(x2, y, w2, h, { fill: 'green', label: 'the playlist as JSON', sub: 'five songs, each with a reason' });
+    lit(0.4, () => s.box(0, y, w, h, { fill: 'amber', label: 'request 3' }));
+    go([[w + 5, y + h / 2], [x2 - 6, y + h / 2]], 0.4);
+    arrives(0.55, () => s.box(x2, y, w2, h, { fill: 'green', label: 'the playlist as JSON', sub: 'five songs, each with a reason' }));
     return y + h + 2;
   },
 };
@@ -55,18 +65,21 @@ export const turns: Drawing = {
   alt: 'Three timelines. With one call in each reply, MoodCast needs seven requests to the model. With five calls in one reply it needs three. If the five searches also run at the same time, it ends sooner still.',
   draw(s) {
     const model = s.pick(55, 24), call = s.pick(38, 17), gap = s.pick(4, 2), h = s.pick(32, 26);
+    // The three rows grow side by side at one speed, so the one with the least to do is ready first.
     const row = (y: number, title: string, note: string, parts: (Fill | 'five')[]) => {
       s.text(0, y, title, { anchor: 'start', size: 13.5, weight: 600 });
       s.text(0, y + 18, note, { anchor: 'start', size: 13, tone: 'soft' });
       const thin = s.pick(16, 14), low = parts.includes('five') ? 5 * thin + 12 : h, top = y + 34, level = top + (low - h) / 2;
       let x = 0, n = 0;
-      for (const part of parts) {
-        if (part === 'five') {
-          for (let k = 0; k < 5; k++) s.box(x, top + k * (thin + 3), call, thin, { fill: 'violet', radius: 1 });
-          x += call + gap;
-        } else if (part === 'amber') { s.box(x, level, model, h, { fill: 'amber', label: String(++n), radius: 1 }); x += model + gap; }
-        else { s.box(x, level, call, h, { fill: part, radius: 1 }); x += call + gap; }
-      }
+      s.wipe(0, 7, { x: 0, y: top, w: s.W, h: low }, () => {
+        for (const part of parts) {
+          if (part === 'five') {
+            for (let k = 0; k < 5; k++) s.box(x, top + k * (thin + 3), call, thin, { fill: 'violet', radius: 1 });
+            x += call + gap;
+          } else if (part === 'amber') { s.box(x, level, model, h, { fill: 'amber', label: String(++n), radius: 1 }); x += model + gap; }
+          else { s.box(x, level, call, h, { fill: part, radius: 1 }); x += call + gap; }
+        }
+      });
       return top + low;
     };
     const songs = Array.from({ length: 5 }, () => 'violet' as const);

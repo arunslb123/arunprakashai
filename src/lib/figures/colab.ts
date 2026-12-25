@@ -41,11 +41,29 @@ export const split: Drawing = {
   },
 };
 
+type Way = [x: number, y: number][];
+
+/** When the token splits, goes down to RAM and is run there, and when the answers come up and the token goes on. */
+const FORK = 1.5, DOWN = 3.1, RUN = 3.9, UP = 5.4, ON = 6.5;
+
+/** Draws the arrows of the token's way and sends it along them. */
+function follow(s: Sheet, way: Record<'come' | 'router' | 'shared' | 'down' | 'up' | 'over' | 'on', Way>) {
+  for (const points of Object.values(way)) s.arrow(points);
+  s.move(way.come.map(([x, y]) => [x + 4, y]), { at: 0, seconds: 0.7 }); // clear of the words beside it
+  s.move(way.router, { at: FORK, seconds: 0.8 });
+  s.move(way.shared, { at: FORK, seconds: 0.8 });
+  s.move(way.down, { at: DOWN, seconds: RUN - DOWN });
+  s.move(way.up, { at: UP });
+  s.move(way.over, { at: UP });
+  s.move(way.on, { at: ON, seconds: 0.7 });
+}
+
 /** The 256 experts of a layer, with the 8 that are used in amber. */
 function experts(s: Sheet, x: number, y: number, size: number) {
   const mine = picks(40);
   const grid = s.cells(x, y, 32, 8, size, 'grey');
-  s.raw(mine.map(i => `<rect x="${x + (i % 32) * size}" y="${y + Math.floor(i / 32) * size}" width="${size}" height="${size}" style="fill:var(--amber-fill);stroke:var(--amber)"/>`).join(''));
+  s.at(RUN, () => s.raw(mine.map(i => `<rect x="${x + (i % 32) * size}" y="${y + Math.floor(i / 32) * size}" width="${size}" height="${size}" style="fill:var(--amber-fill);stroke:var(--amber)"/>`).join('')));
+  s.lit(grid, RUN, UP);
   return grid;
 }
 
@@ -54,58 +72,58 @@ export const token: Drawing = {
   draw(s) {
     const strip = (_: number, row: number) => (['violet', 'violet', 'white', 'violet', 'white', 'violet'] as const)[row];
     if (s.narrow) {
+      const router = { x: 12, w: 132 }, shared = { x: 168, w: 132 }, plus = 234, y = 288;
       s.box(0, 0, s.W, 228, { fill: 'violet', faint: true });
       s.text(12, 17, 'On the graphics card', TITLE);
-      const router = { x: 12, w: 132 }, shared = { x: 168, w: 132 }, plus = 234;
-      s.box(96, 34, 120, 36, { fill: 'violet', label: 'attention' });
+      s.lit(s.box(96, 34, 120, 36, { fill: 'violet', label: 'attention' }), 0.7, FORK);
       s.text(12, 52, 'the token', { size: 13, anchor: 'start' });
-      s.arrow([[72, 52], [90, 52]]);
-      s.line([[156, 74], [156, 86]]);
-      s.arrow([[156, 86], [78, 86], [78, 98]]);
-      s.arrow([[156, 86], [plus, 86], [plus, 98]]);
-      s.box(router.x, 104, router.w, 46, { fill: 'violet', label: 'router', sub: 'picks 8 of 256' });
-      s.box(shared.x, 104, shared.w, 46, { fill: 'violet', label: 'shared expert', sub: 'always runs' });
-      s.arrow([[plus, 153], [plus, 178]]);
+      s.lit(s.box(router.x, 104, router.w, 46, { fill: 'violet', label: 'router', sub: 'picks 8 of 256' }), FORK + 0.8, DOWN);
+      s.lit(s.box(shared.x, 104, shared.w, 46, { fill: 'violet', label: 'shared expert', sub: 'always runs' }), FORK + 0.8, DOWN);
       s.sign(plus, 195, '+');
-      s.arrow([[plus - 15, 195], [203, 195]]);
       s.text(197, 195, 'next layer', { size: 13, anchor: 'end' });
-      const y = 288;
       s.box(0, y, s.W, 138, { fill: 'grey', faint: true });
       s.text(12, y + 17, 'In ordinary RAM', TITLE);
       experts(s, 12, y + 34, 9);
-      s.text(12, y + 122, 'the processor runs the 8 amber ones', { ...NOTE, anchor: 'start' });
-      s.arrow([[128, 153], [128, y + 28]]);
+      s.at(RUN, () => s.text(12, y + 122, 'the processor runs the 8 amber ones', { ...NOTE, anchor: 'start' }));
       s.text(118, 251, 'the token and\nits 8 picks', { size: 13, anchor: 'end' });
-      s.arrow([[plus, y + 30], [plus, 210]]);
       s.text(plus + 10, 251, '8 answers', { size: 13, anchor: 'start' });
+      follow(s, {
+        come: [[72, 52], [90, 52]],
+        router: [[156, 74], [156, 86], [78, 86], [78, 98]],
+        shared: [[156, 74], [156, 86], [plus, 86], [plus, 98]],
+        down: [[128, 153], [128, y + 28]],
+        up: [[plus, y + 30], [plus, 210]],
+        over: [[plus, 153], [plus, 178]],
+        on: [[plus - 15, 195], [203, 195]],
+      });
       return y + 139;
     }
-    const mid = 90, up = 56, down = 124, plus = 524;
+    const mid = 90, up = 56, down = 124, plus = 524, y = 228;
     s.box(0, 0, s.W, 168, { fill: 'violet', faint: true });
     s.text(14, 18, 'On the graphics card', TITLE);
     s.cells(20, mid - 27, 1, 6, 9, strip);
     s.text(14, mid + 42, 'the token', { size: 13, anchor: 'start' });
-    s.arrow([[35, mid], [66, mid]]);
-    s.box(72, mid - 23, 116, 46, { fill: 'violet', label: 'attention' });
-    s.line([[192, mid], [220, mid]]);
-    s.arrow([[220, mid], [220, up], [250, up]]);
-    s.arrow([[220, mid], [220, down], [250, down]]);
-    s.box(256, up - 23, 140, 46, { fill: 'violet', label: 'shared expert', sub: 'always runs' });
-    s.box(256, down - 23, 140, 46, { fill: 'violet', label: 'router', sub: 'picks 8 of 256' });
-    s.arrow([[400, up], [plus, up], [plus, mid - 15]]);
+    s.lit(s.box(72, mid - 23, 116, 46, { fill: 'violet', label: 'attention' }), 0.7, FORK);
+    s.lit(s.box(256, up - 23, 140, 46, { fill: 'violet', label: 'shared expert', sub: 'always runs' }), FORK + 0.8, DOWN);
+    s.lit(s.box(256, down - 23, 140, 46, { fill: 'violet', label: 'router', sub: 'picks 8 of 256' }), FORK + 0.8, DOWN);
     s.sign(plus, mid, '+');
-    s.arrow([[plus + 15, mid], [614, mid]]);
-    s.cells(620, mid - 27, 1, 6, 9, strip);
+    s.at(ON + 0.7, () => s.cells(620, mid - 27, 1, 6, 9, strip), { faint: true });
     s.text(658, mid + 42, 'to the next layer', { size: 13, anchor: 'end' });
-    const y = 228;
     s.box(0, y, s.W, 116, { fill: 'grey', faint: true });
     s.text(14, y + 18, 'In ordinary RAM', TITLE);
-    s.text(14, y + 44, 'the processor runs\nthe 8 amber ones\nwhere they are', { size: 12.5, tone: 'soft', anchor: 'start' });
+    s.at(RUN, () => s.text(14, y + 44, 'the processor runs\nthe 8 amber ones\nwhere they are', { size: 12.5, tone: 'soft', anchor: 'start' }));
     const grid = experts(s, 166, y + 18, 10);
-    s.arrow([[326, down + 27], [326, y + 12]]);
     s.text(336, 189, 'the token and\nits 8 picks', { size: 13, anchor: 'start' });
-    s.arrow([[grid.right[0] + 5, grid.right[1]], [plus, grid.right[1]], [plus, mid + 15]]);
     s.text(plus + 10, 198, 'their 8 answers', { size: 13, anchor: 'start' });
+    follow(s, {
+      come: [[35, mid], [66, mid]],
+      router: [[192, mid], [220, mid], [220, down], [250, down]],
+      shared: [[192, mid], [220, mid], [220, up], [250, up]],
+      down: [[326, down + 27], [326, y + 12]],
+      up: [[grid.right[0] + 5, grid.right[1]], [plus, grid.right[1]], [plus, mid + 15]],
+      over: [[400, up], [plus, up], [plus, mid - 15]],
+      on: [[plus + 15, mid], [614, mid]],
+    });
     return y + 117;
   },
 };
@@ -147,13 +165,28 @@ export const visit: Drawing = {
     s.text(0, 8, s.pick('On the graphics card: 75 GiB in use once loaded', 'On the graphics card: 75 GiB'), TITLE);
     s.cells(0, top, 3, 1, [u, h], 'violet');
     s.cells(26 * u, top, 28, 1, [u, h], 'violet');
-    s.cells(guest * u, top, 1, 1, [u, h], 'amber');
     s.text(0, top + h + 14, s.pick('layers 0–2', '0–2'), { ...NOTE, anchor: 'start' });
     s.text(40 * u, top + h + 14, s.pick('layers 26–53, always here', 'layers 26–53'), NOTE);
     s.text(66 * u, top + h / 2 - 8, 'room for\nvisitors', NOTE);
-    s.arrow([[at, low - 5], [at, top + h + 6]]);
-    s.text(at + 10, top + h + s.pick(42, 38), s.pick('layer 14 is copied in for its turn', 'layer 14 comes in for its turn'), { size: 13, anchor: 'start' });
-    s.cells(0, low, LAYERS, 1, [u, h], i => (here(i) ? false : i === guest ? 'amber' : 'grey'));
+    s.cells(0, low, LAYERS, 1, [u, h], i => (here(i) ? false : 'grey'));
+    // Layer after layer is copied up, has its turn and makes room for the next one. Layer 14 is the last that comes.
+    const copy = (i: number, y: number) => s.cells(i * u, y, 1, 1, [u, h], 'amber');
+    for (let i = guest - 7, from = -1; i <= guest; i++) {
+      const quick = i > guest - 5 && i < guest, there = from + (quick ? 0.4 : 0.8), gone = there + (quick ? 0.25 : 0.7);
+      s.move([[i * u, low], [i * u, top]], { at: from, seconds: there - from, draw: () => copy(0, 0) });
+      if (i < guest) {
+        s.only(from, gone, () => copy(i, low));
+        s.only(there - 0.2, gone, () => copy(i, top));
+      } else {
+        s.at(from, () => {
+          copy(i, low);
+          s.arrow([[at, low - 5], [at, top + h + 6]]);
+          s.text(at + 10, top + h + s.pick(42, 38), s.pick('layer 14 is copied in for its turn', 'layer 14 comes in for its turn'), { size: 13, anchor: 'start' });
+        });
+        s.at(there - 0.2, () => copy(i, top));
+      }
+      from = gone;
+    }
     s.text(40 * u, low + h / 2 - 8, 'the others wait\nfor their turn', NOTE);
     s.text(3 * u, low + h + 14, 'layers 3–25', { ...NOTE, anchor: 'start' });
     s.text(66 * u, low + h + 14, 'layers 54–77', NOTE);
@@ -169,28 +202,44 @@ export const gradient: Drawing = {
     const row = (i: number, title: string) => {
       const y = i * step + 58;
       s.text(0, i * step + 8, title, TITLE);
-      s.box(0, y, w, h, { fill: 'violet', label: 'first pass', sub: 'layers 26–53' });
-      s.box(second, y, w, h, { fill: 'violet', label: 'second pass', sub: 'the same layers' });
-      s.box(end, y, s.W - end, h, { label: 'error' });
       if (i) s.rule(i * step - 14);
+      return {
+        y,
+        first: s.box(0, y, w, h, { fill: 'violet', label: 'first pass', sub: 'layers 26–53' }),
+        second: s.box(second, y, w, h, { fill: 'violet', label: 'second pass', sub: 'the same layers' }),
+        error: s.box(end, y, s.W - end, h, { label: 'error' }),
+      };
+    };
+    const forward = row(0, s.pick('Forward: the second pass reads the first one’s results', 'Forward: pass 2 reads pass 1’s results')), y = forward.y;
+    const on: Way = [[w + 4, y + h / 2], [second - 6, y + h / 2]], results: Way = [[one, y - 4], [one, y - 24], [two, y - 24], [two, y - 6]], out: Way = [[second + w + 4, y + h / 2], [end - 6, y + h / 2]];
+    for (const way of [on, out, results]) s.arrow(way);
+    s.lit(forward.first, 0, 0.7);
+    for (const way of [on, results]) s.move(way, { at: 0.7, seconds: 0.9 });
+    s.lit(forward.second, 1.6, 2.3);
+    s.move(out, { at: 2.3, seconds: 0.6 });
+    s.lit(forward.error, 2.9, 3.5);
+
+    // Backward: from the error to the second pass, and from there both ways at once.
+    const back = (i: number, title: string, at: number, cut: boolean) => {
+      const { y, first, second: again, error } = row(i, title), high = y - 24;
+      const home: Way = [[end - 4, y + h / 2], [second + w + 6, y + h / 2]], straight: Way = [[second - 4, y + h / 2], [w + 6, y + h / 2]];
+      const over: Way = cut ? [[two, y - 4], [two, high], [mid + 14, high]] : [[two, y - 4], [two, high], [one, high], [one, y - 6]];
+      s.arrow(home);
+      s.arrow(straight);
+      if (cut) {
+        s.line(over, { tone: 'coral', dash: true });
+        s.arrow([[mid - 14, high], [one, high], [one, y - 6]], { tone: 'coral', dash: true });
+      } else s.arrow(over, { tone: 'green' });
+      s.lit(error, at, at + 0.6);
+      s.move(home, { at, seconds: 0.6 });
+      s.lit(again, at + 0.6, at + 1.1);
+      for (const way of [straight, over]) s.move(way, { at: at + 1.1, seconds: 0.9 });
+      s.at(at + 2, () => s.mark(mid, high, !cut), { faint: true });
+      s.lit(first, at + 2, at + 2.6);
       return y;
     };
-    let y = row(0, s.pick('Forward: the second pass reads the first one’s results', 'Forward: pass 2 reads pass 1’s results'));
-    s.arrow([[w + 4, y + h / 2], [second - 6, y + h / 2]]);
-    s.arrow([[second + w + 4, y + h / 2], [end - 6, y + h / 2]]);
-    s.arrow([[one, y - 4], [one, y - 24], [two, y - 24], [two, y - 6]]);
-    y = row(1, 'Backward, Unsloth’s default: one link lost');
-    s.arrow([[end - 4, y + h / 2], [second + w + 6, y + h / 2]]);
-    s.arrow([[second - 4, y + h / 2], [w + 6, y + h / 2]]);
-    s.line([[two, y - 4], [two, y - 24], [mid + 14, y - 24]], { tone: 'coral', dash: true });
-    s.arrow([[mid - 14, y - 24], [one, y - 24], [one, y - 6]], { tone: 'coral', dash: true });
-    s.mark(mid, y - 24, false);
-    y = row(2, 'Backward, PyTorch’s other method: both are kept');
-    s.arrow([[end - 4, y + h / 2], [second + w + 6, y + h / 2]]);
-    s.arrow([[second - 4, y + h / 2], [w + 6, y + h / 2]]);
-    s.arrow([[two, y - 4], [two, y - 24], [one, y - 24], [one, y - 6]], { tone: 'green' });
-    s.mark(mid, y - 24, true);
-    return y + h + 2;
+    back(1, 'Backward, Unsloth’s default: one link lost', 3.5, true);
+    return back(2, 'Backward, PyTorch’s other method: both are kept', 6.1, false) + h + 2;
   },
 };
 

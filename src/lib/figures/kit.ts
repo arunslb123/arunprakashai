@@ -9,8 +9,8 @@ import * as fontkit from 'fontkit';
 // at the end is the still picture, which is also what a print and a reader without scripts get. src/scripts/play.ts runs it.
 
 export type Fill = 'violet' | 'coral' | 'green' | 'amber' | 'blue' | 'grey' | 'white' | 'none' | 'deep';
-type Point = [x: number, y: number];
-type Area = { x: number; y: number; w: number; h: number };
+export type Point = [x: number, y: number];
+export type Area = { x: number; y: number; w: number; h: number };
 /** When a part is on the sheet, in seconds. */
 type Span = { from: number; to: number };
 type TextOptions = { size?: number; weight?: 400 | 500 | 600; anchor?: 'start' | 'middle' | 'end'; tone?: 'ink' | 'soft' | 'white'; wrap?: number; turn?: boolean; mono?: boolean };
@@ -212,7 +212,7 @@ export class Sheet {
   }
   private lasts(seconds: number) { this.seconds = Math.max(this.seconds, seconds); }
 
-  /** What `draw` puts on the sheet arrives after `time` seconds and stays. With `faint`, it is there from the start, in pale. */
+  /** What `draw` puts on the sheet arrives after `time` seconds and stays. With `faint`, it is there from the start, in pale. A time of 0 or less means that it is there when the drawing starts. */
   at(time: number, draw: () => void, { faint = false } = {}) {
     this.lasts(time + 0.4);
     this.group(`data-at="${n(time)}"${faint ? ' data-faint' : ''}`, { from: faint ? 0 : time, to: Infinity }, draw);
@@ -269,7 +269,7 @@ export class Sheet {
       const [ax, ay] = points[i], steps = Math.ceil(Math.hypot(bx - ax, by - ay) / 4);
       for (let k = 0; k <= steps; k++) {
         const here = { ...area, x: area.x + ax + ((bx - ax) * k) / steps, y: area.y + ay + ((by - ay) * k) / steps };
-        for (const label of labels) if (meet(label, { from, to }) && touch(label, here, 1)) problems.push(`what moves at ${n(from)} s runs over "${label.text}"`);
+        for (const label of labels) if (meet(label, { from, to }) && touch(label, here)) problems.push(`what moves at ${n(from)} s runs over "${label.text}"`);
         if (!inside(here, sheet, 8)) problems.push(`what moves at ${n(from)} s leaves the sheet near ${n(here.x)}, ${n(here.y)}`);
       }
     });

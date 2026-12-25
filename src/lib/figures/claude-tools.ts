@@ -13,12 +13,17 @@ export const exchange: Drawing = {
       ['request 2', [s.pick('request 1 and reply 1 again, then', 'both messages above, then'), `<function_results> ${BACK}`], false],
       ['reply 2', [`“${WORD}” reversed is`, `“${BACK}”.`], false],
     ];
+    // When each message is sent, and when the function runs. A message is half way 0.4 seconds later and arrives after 1.6.
+    const sent = [0, 2, 4.6, 6.6], runs = 3.6;
     const card = (x: number, y: number, w: number, i: number, fill: Fill, title: string) => {
-      const [, lines, mono] = steps[i];
-      const box = s.box(x, y, w, 68, { fill });
-      s.text(x + 12, y + 15, title, { anchor: 'start', size: 12.5, weight: 600 });
-      lines.forEach((line, k) => s.text(x + 12, y + 35 + k * 18, line, { anchor: 'start', size: mono ? 12 : 13, mono }));
-      return box;
+      // On the narrow sheet the exchange starts with the first request, so that one is there at once.
+      const [, lines, mono] = steps[i], here = s.narrow && !i ? -0.4 : sent[i] + 0.4;
+      s.at(here, () => {
+        s.box(x, y, w, 68, { fill });
+        s.text(x + 12, y + 15, title, { anchor: 'start', size: 12.5, weight: 600 });
+        lines.forEach((line, k) => s.text(x + 12, y + 35 + k * 18, line, { anchor: 'start', size: mono ? 12 : 13, mono }));
+      }, { faint: true });
+      s.lit({ x, y, w, h: 68 }, here, sent[i] + 1.2);
     };
     if (s.narrow) {
       const w = 290, names = ['your code → Claude', 'Claude → your code', 'your code → Claude', 'Claude → your code'];
@@ -28,12 +33,14 @@ export const exchange: Drawing = {
         card(x, y, w, i, ours ? 'violet' : i === 3 ? 'green' : 'amber', names[i]);
         y += 68;
         if (i === 3) return;
+        const down = (from: number, at: number) => { s.arrow([[156, from + 4], [156, from + 18]]); s.move([[156, from], [156, from + 22]], { at, seconds: 0.6 }); };
+        down(y, i === 1 ? runs - 0.6 : sent[i + 1] - 0.2);
         if (i === 1) {
-          s.arrow([[156, y + 4], [156, y + 18]]);
-          s.box(56, y + 24, 200, 32, { fill: 'violet', label: 'reverse_string runs here', size: 13.5 });
-          s.arrow([[156, y + 60], [156, y + 74]]);
-          y += 80;
-        } else { s.arrow([[156, y + 4], [156, y + 18]]); y += 24; }
+          s.lit(s.box(56, y + 24, 200, 32, { fill: 'violet', label: 'reverse_string runs here', size: 13.5 }), runs, runs + 0.9);
+          down(y + 56, sent[2] - 0.2);
+          y += 56;
+        }
+        y += 24;
       });
       return y + 2;
     }
@@ -43,11 +50,17 @@ export const exchange: Drawing = {
       for (const [a, b] of at ? [[37, end]] : [[37, run], [run + 46, end]]) s.line([[at + lane / 2, a], [at + lane / 2, b]], { dash: true });
     }
     steps.forEach(([title], i) => {
-      const box = card(x, from + i * step, w, i, i === 3 ? 'green' : 'white', title), y = box.left[1], [a, b] = [lane / 2, right + lane / 2];
-      if (i % 2 === 0) { s.line([[a, y], [x - 1, y]]); s.arrow([[x + w + 1, y], [b - 3, y]]); }
-      else { s.line([[b, y], [x + w + 1, y]]); s.arrow([[x - 1, y], [a + 3, y]]); }
+      card(x, from + i * step, w, i, i === 3 ? 'green' : 'white', title);
+      const y = from + i * step + 34, [a, b] = [lane / 2, right + lane / 2], ours = i % 2 === 0;
+      const out: [number, number][] = ours ? [[a, y], [x - 1, y]] : [[b, y], [x + w + 1, y]];
+      const on: [number, number][] = ours ? [[x + w + 1, y], [b - 3, y]] : [[x - 1, y], [a + 3, y]];
+      s.line(out);
+      s.arrow(on);
+      s.move(out, { at: sent[i], seconds: 0.5 });
+      s.move(on, { at: sent[i] + 1.1, seconds: 0.5 });
+      if (ours) s.lit({ x: right, y: 1, w: lane, h: 36 }, sent[i] + 1.6, sent[i] + 2);
     });
-    s.box(8, run, lane - 16, 46, { fill: 'violet', label: 'reverse_string', sub: 'runs here' });
+    s.lit(s.box(8, run, lane - 16, 46, { fill: 'violet', label: 'reverse_string', sub: 'runs here' }), runs, runs + 0.9);
     return end + 2;
   },
 };
@@ -72,11 +85,15 @@ export const letters: Drawing = {
   },
 };
 
-/** A block of code lines on one coloured ground. */
-function lines(s: Sheet, x: number, y: number, w: number, fill: Fill, text: string[], step = 17) {
+/** A block of code lines on one coloured ground. The first line is written after `at` seconds, and each takes `pace`. */
+function lines(s: Sheet, x: number, y: number, w: number, fill: Fill, text: string[], at: number, pace: number, step = 17) {
   const h = text.length * step + 14;
-  s.box(x, y, w, h, { fill, radius: 0 });
-  text.forEach((line, i) => { if (line) s.text(x + 11, y + 7 + (i + 0.5) * step, line, { anchor: 'start', size: 12, mono: true }); });
+  s.at(at, () => s.box(x, y, w, h, { fill, radius: 0 }), { faint: true });
+  text.forEach((line, i) => {
+    const top = y + 7 + i * step;
+    if (line) s.wipe(at + i * pace, pace, { x: x + 11, y: top, w: w - 22, h: step }, () => s.text(x + 11, top + step / 2, line, { anchor: 'start', size: 12, mono: true }));
+  });
+  s.lit({ x, y, w, h }, at, at + text.length * pace + 0.4);
   return y + h;
 }
 
@@ -92,18 +109,20 @@ export const turn: Drawing = {
       ['violet', result, 'Your code adds', 'the closing tag and what\nreverse_string returned'],
       ['amber', answer, 'Claude carries on', 'from where the text ends'],
     ];
+    // Claude writes line by line, and your code adds its part in one go.
+    const when = [0.2, 4, 5.6], pace = [0.3, 0.05, 0.6];
     if (s.narrow) {
       let y = 8;
       parts.forEach(([fill, text, who], i) => {
         s.text(0, y, `${i + 1}. ${who}`, { anchor: 'start', size: 13.5, weight: 600 });
-        y = lines(s, 0, y + 14, s.W, fill, text) + 24;
+        y = lines(s, 0, y + 14, s.W, fill, text, when[i], pace[i]) + 24;
       });
       return y - 22;
     }
     const w = 404;
     let y = 1;
     parts.forEach(([fill, text, who, what], i) => {
-      const end = lines(s, 0, y, w, fill, text), mid = (y + end) / 2, rows = what.split('\n').length;
+      const end = lines(s, 0, y, w, fill, text, when[i], pace[i]), mid = (y + end) / 2, rows = what.split('\n').length;
       s.line([[w + 8, y + 3], [w + 14, y + 3], [w + 14, end - 3], [w + 8, end - 3]]);
       const top = mid - (rows * 17) / 2;
       s.text(w + 28, top, `${i + 1}. ${who}`, { anchor: 'start', size: 13.5, weight: 600 });

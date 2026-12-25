@@ -72,14 +72,24 @@ export const base64: Drawing = {
       s.line([[x, y + 5], [x, y], [end, y], [end, y + 5]]);
       s.text((x + end) / 2, y - 12, byte.toString(16).toUpperCase(), { size: 13, mono: true, weight: 600 });
     });
-    s.cells(left, top, 24, 1, [w, h], col => (Math.floor(col / 6) % 2 ? 'grey' : 'white'));
-    [...bits].forEach((bit, i) => s.text(left + (i + 0.5) * w, top + h / 2, bit, { size: 12.5, mono: true }));
+    // The bits arrive by eight, one byte after the other. Then the same row is cut by six, and each six become a letter.
+    const cut = 2.7, letter = (i: number) => cut + 0.6 + i * 1.1;
+    s.only(-1, cut + 0.4, () => s.cells(left, top, 24, 1, [w, h], 'white'));
+    s.at(cut, () => s.cells(left, top, 24, 1, [w, h], col => (Math.floor(col / 6) % 2 ? 'grey' : 'white')));
+    BYTES.forEach((_, byte) => {
+      s.lit({ x: left + 8 * byte * w, y: top, w: 8 * w, h }, 0.1 + byte * 0.8, 0.9 + byte * 0.8);
+      s.at(0.3 + byte * 0.8, () => { for (let i = 8 * byte; i < 8 * byte + 8; i++) s.text(left + (i + 0.5) * w, top + h / 2, bits[i], { size: 12.5, mono: true }); });
+    });
     for (let i = 0; i < 4; i++) {
       const value = parseInt(bits.slice(6 * i, 6 * i + 6), 2), middle = left + (6 * i + 3) * w;
       s.arrow([[middle, top + h + 6], [middle, top + h + 24]]);
+      s.lit({ x: middle - 3 * w, y: top, w: 6 * w, h }, letter(i), letter(i) + 1);
+      s.move([[middle, top + h + 4], [middle, top + h + 30]], { at: letter(i) + 0.25, seconds: 0.5 });
       s.box(middle - 32, top + h + 30, 64, 32, { fill: 'amber' });
-      s.text(middle, top + h + 46, ALPHABET[value], { size: 15, mono: true, weight: 600 });
-      s.text(middle, top + h + 76, `number ${value}`, { size: 12.5, tone: 'soft' });
+      s.at(letter(i) + 0.65, () => {
+        s.text(middle, top + h + 46, ALPHABET[value], { size: 15, mono: true, weight: 600 });
+        s.text(middle, top + h + 76, `number ${value}`, { size: 12.5, tone: 'soft' });
+      });
     }
     if (s.narrow) s.text(0, top + h + 100, 'four letters and their numbers', { anchor: 'start', size: 13, tone: 'soft' });
     return top + h + s.pick(86, 110);

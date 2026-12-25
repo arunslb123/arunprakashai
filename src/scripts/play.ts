@@ -25,14 +25,14 @@ function read(svg: SVGSVGElement): Picture {
 /** Puts a picture in the state it has after `time` seconds. */
 function show({ parts, wipes }: Picture, time: number) {
   for (const { node, at, to, faint, even, path } of parts) {
-    const quick = path ? 0.12 : 0.35, there = Math.min(between((time - at) / quick), between((to - time) / 0.12));
+    const quick = path ? 0.12 : 0.35, there = Math.min(at > 0 || path ? between((time - at) / quick) : 1, between((to - time) / 0.12));
     node.style.opacity = String(faint ? 0.18 + 0.82 * there : there);
     if (!path || !there) continue;
     const way = between((time - at) / (to - at)), gone = (even ? way : ease(way)) * path.at(-1)!.far, next = Math.max(1, path.findIndex(point => point.far >= gone));
     const [a, b] = [path[next - 1], path[next]], part = b.far > a.far ? (gone - a.far) / (b.far - a.far) : 0;
     node.setAttribute('transform', `translate(${(a.x + (b.x - a.x) * part).toFixed(1)} ${(a.y + (b.y - a.y) * part).toFixed(1)})`);
   }
-  for (const { node, at, seconds, side, full } of wipes) node.setAttribute(side, (full * between((time - at) / seconds)).toFixed(1));
+  for (const { node, at, seconds, side, full } of wipes) node.setAttribute(side, (full * between((time - at) / (seconds || 0.01))).toFixed(1));
 }
 
 /** Back to the still picture. */

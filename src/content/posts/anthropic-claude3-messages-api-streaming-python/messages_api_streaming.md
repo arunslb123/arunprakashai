@@ -21,7 +21,7 @@ Below, we ask the same question both ways. Then we look inside the stream: which
 Claude writes an answer piece by piece in both cases. `create()` waits until the last piece is there and returns the finished message. `stream()` passes each piece on as soon as it arrives, as [](#fig-wait) shows. Claude doesn’t write any faster, but you can read along.
 
 <figure class="figure" id="fig-wait" data-draw="streaming/wait">
-<figcaption>Each box is one of the ten places in the answer. We timed only the first call, so the second row shows the order of things and not their times.</figcaption>
+<figcaption>Each box is one of the ten places in the answer. When it plays, one second stands for about four. We timed only the first call, so the second row shows the order of things and not their times.</figcaption>
 </figure>
 
 This is worth it when a person is waiting for the answer. When only your code reads it, for example to [parse JSON](/posts/anthropic-claude3-messages-api-json-mode/messages_api_json.html), the code usually needs the whole text anyway, and `create()` is simpler.

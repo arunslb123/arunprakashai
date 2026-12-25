@@ -50,40 +50,47 @@ export const parts: Drawing = {
   alt: 'The assistant Python Tutor and the thread are made separately. A run takes the id of each. Its status goes from queued to in_progress to completed, and the reply is added to the thread as a new message.',
   draw(s) {
     const states = ['queued', 'in_progress', 'completed'];
+    // Both ids go into the run together, it goes through its states, and its reply lands in the thread.
+    const go = (points: [number, number][], at: number, seconds: number, label?: string) => { s.arrow(points, { label }); s.move(points, { at, seconds }); };
+    const work = [[1.4, 2.2], [2.4, 3.8], [4, 4.8]], reply = 4.8, landed = 6.2;
     if (s.narrow) {
       const w = 146, right = s.W - w;
-      s.box(0, 2, w, 50, { fill: 'amber', label: 'assistant', sub: 'Python Tutor' });
-      s.box(right, 2, w, 50, { fill: 'blue', label: 'thread', sub: 'our messages' });
-      s.arrow([[w / 2, 57], [w / 2, 88]]);
-      s.arrow([[right + w / 2, 57], [right + w / 2, 88]]);
+      s.lit(s.box(0, 2, w, 50, { fill: 'amber', label: 'assistant', sub: 'Python Tutor' }), 0, 0.6);
+      const thread = s.box(right, 2, w, 50, { fill: 'blue', label: 'thread', sub: 'our messages' });
+      s.lit(thread, 0, 0.6);
+      s.lit(thread, landed, landed + 1);
+      go([[w / 2, 57], [w / 2, 88]], 0.6, 0.8);
+      go([[right + w / 2, 57], [right + w / 2, 88]], 0.6, 0.8);
       s.text(w / 2 - 8, 72, 'its id', { size: 13, anchor: 'end' });
       s.text(right + w / 2 + 8, 72, 'its id', { size: 13, anchor: 'start' });
       s.box(0, 94, s.W, 90, { fill: 'white' });
       s.text(s.W / 2, 114, 'run', { weight: 500 });
       states.forEach((state, i) => {
         const x = 12 + i * 102;
-        s.box(x, 134, 84, 34, { fill: i === 2 ? 'green' : 'grey', label: state, size: 12.5, weight: 400 });
+        s.lit(s.box(x, 134, 84, 34, { fill: i === 2 ? 'green' : 'grey', label: state, size: 12.5, weight: 400 }), work[i][0], work[i][1]);
         if (i < 2) s.arrow([[x + 87, 151], [x + 98, 151]]);
       });
-      s.arrow([[s.W / 2, 189], [s.W / 2, 210]]);
-      s.box(s.W / 2 - 90, 216, 180, 48, { fill: 'green', label: 'the reply', sub: 'added to the thread' });
+      go([[s.W / 2, 189], [s.W / 2, 210]], reply, 0.6);
+      s.at(reply + 0.5, () => s.box(s.W / 2 - 90, 216, 180, 48, { fill: 'green', label: 'the reply', sub: 'added to the thread' }), { faint: true });
       return 266;
     }
     const w = 176, run = 304, wide = s.W - run, top = 2, low = 112, h = 52;
-    s.box(0, top, w, h, { fill: 'amber', label: 'assistant', sub: 'Python Tutor' });
-    s.box(0, low, w, h, { fill: 'blue', label: 'thread', sub: 'our messages, in order' });
-    s.arrow([[w + 6, top + h / 2], [run - 6, top + h / 2]], { label: 'assistant_id' });
-    s.arrow([[w + 6, low + h / 2], [run - 6, low + h / 2]], { label: 'thread_id' });
+    s.lit(s.box(0, top, w, h, { fill: 'amber', label: 'assistant', sub: 'Python Tutor' }), 0, 0.6);
+    const thread = s.box(0, low, w, h, { fill: 'blue', label: 'thread', sub: 'our messages, in order' });
+    s.lit(thread, 0, 0.6);
+    s.lit(thread, landed, landed + 1);
+    go([[w + 6, top + h / 2], [run - 6, top + h / 2]], 0.6, 0.8, 'assistant_id');
+    go([[w + 6, low + h / 2], [run - 6, low + h / 2]], 0.6, 0.8, 'thread_id');
     s.box(run, top, wide, low + h - top, { fill: 'white' });
     s.text(run + wide / 2, top + 30, 'run', { weight: 500 });
     s.text(run + wide / 2, top + 50, 'one assistant at work on one thread', { size: 12.5, tone: 'soft' });
     states.forEach((state, i) => {
       const x = run + 18 + i * 118;
-      s.box(x, 86, 96, 40, { fill: i === 2 ? 'green' : 'grey', label: state, size: 13, weight: 400 });
+      s.lit(s.box(x, 86, 96, 40, { fill: i === 2 ? 'green' : 'grey', label: state, size: 13, weight: 400 }), work[i][0], work[i][1]);
       if (i < 2) s.arrow([[x + 100, 106], [x + 113, 106]]);
     });
     const y = 208, out = run + 18 + 2 * 118 + 48;
-    s.arrow([[out, 131], [out, y], [w / 2, y], [w / 2, low + h + 6]]);
+    go([[out, 131], [out, y], [w / 2, y], [w / 2, low + h + 6]], reply, landed - reply);
     s.text(run / 2 + 44 + w / 2, y - 14, 'the reply becomes a new message', { size: 13 });
     return y + 4;
   },

@@ -103,7 +103,7 @@ The still picture comes first. It has to explain the idea by itself, because tha
 | `s.lit(box, 1, 2)` | A strong outline around the box that is at work. |
 | `s.wipe(1, 2, area, () => s.box(…))` | Uncovers an area from left to right in 2 s, for a bar that grows or a line being written. `{ down: true }` goes from top to bottom. |
 
-- 4 to 9 seconds in all. One thing happens at a time, and a step takes about a second. Give the reader time to read a label that arrives.
+- 4 to 9 seconds in all. One thing happens at a time, and a step takes about a second. An outline shorter than half a second only flickers. Give the reader time to read a label that arrives.
 - What moves never runs over a label. The build checks it.
 - The order is the real one, and the same on the wide and the narrow sheet. If time is squeezed (“one second stands for four”), the caption says so.
 - The text and the caption don't depend on the movement. Don't write “watch” or “as the animation shows”.
