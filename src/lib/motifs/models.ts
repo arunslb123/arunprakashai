@@ -231,4 +231,15 @@ const again: Motif = ({ line, tint, rand }) => {
   return { art: back + box(fx, top - 26, fw, h + 52, YELLOW) + layers, lead: [[fx + fw / 2, top + h + 12]], edge: top + h + 26 };
 };
 
-export const models = { again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** A page of notes handed to someone sitting an exam. One line of the notes gives the answer away. */
+const crib: Motif = ({ line, tint, rand }) => {
+  const rows = 9, hot = 6, x = 190, y = 72, w = 400, gap = 38;
+  const notes = range(rows).map(i => {
+    const top = y + 34 + i * gap;
+    return i === hot ? box(x + 26, top - 13, w - 52, 34, YELLOW) + bar(x + 44, top, 210, 8, INK) : bar(x + 44, top, (w - 88) * (i % 4 === 3 ? 0.55 : 0.8 + rand() * 0.2), 8, INK);
+  }).join('');
+  const sheet = range(4).map(i => box(765, 142 + i * 66, 34, 34, i === 2 ? INK : WHITE) + bar(822, 155 + i * 66, 105 + rand() * 60, 8, INK)).join('');
+  return { art: poly([[x + w, 266], [720, 266]], line, 7) + path('M692 238L720 266L692 294', line, 7) + box(x, y, w, 368, WHITE) + notes + box(735, 112, 275, 300, tint) + sheet, lead: [[x + 330, y + 38 + hot * gap]], edge: 440 };
+};
+
+export const models = { crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
