@@ -16,7 +16,7 @@ tags: ["OpenFrontier-10K", "Claude", "Qwen3.5", "Inkling 2 Mini", "reasoning tra
 - **The reasoning is worth something.** Compared with notes on some other question, it added 11 points on maths and 10 on multiple-choice science. For Inkling-2-Mini, a stronger small model, it added 14 and 7. When we let Qwen think for longer by itself, the reasoning added only about 4 points, which could be chance.
 - **The answer alone is enough to score well.** One line, such as “The answer is 275”, did better than the full notes for Qwen. For Inkling, it did about as well or slightly worse.
 - **Wrong answers get copied too.** We planted a wrong option, and Qwen picked it 57% of the time. Without the note it picks that option 10% of the time.
-- **Nearly half of the maths notes say the problem was remembered.** One of them starts “I’m recalling that this AIME 2017 problem has the answer 134”.
+- **Nearly half of the maths notes say the problem was remembered.** One of them, on a problem from a US maths contest, starts “I’m recalling that this AIME 2017 problem has the answer 134”.
 
 ## Why look at this now
 
@@ -47,10 +47,10 @@ We start with one set of notes and how we take the answer out of it. Then we mea
 <figcaption>Row of10k_010050, with the question shortened by us. The notes are complete and by Claude Opus 5.5.</figcaption>
 </figure>
 
-The violet part holds the one idea that matters. Apply F three times and you are back where you started, so 2,002 steps end in the same place as one step does. The amber part does the last bit of work and says 275. [](#fig-rounds) shows both.
+The violet part holds the one idea that matters: apply F three times and you are back where you started. The amber part does the rest. It sees that 2,002 steps end in the same place as one step does, and says 275. [](#fig-rounds) shows both.
 
 <figure class="figure" id="fig-rounds" data-draw="notes/rounds">
-<figcaption>The idea in the notes. Violet is what the reasoning gives, amber is the last bit of work.</figcaption>
+<figcaption>What each part of the notes gives. The reasoning finds the loop. The rest counts the rounds and takes the one step that is left.</figcaption>
 </figure>
 
 Qwen got this one right with that idea and wrong without it. Without notes, it tried one trick after another for 3,000 tokens and answered 0, twice. (A **token** is a word or a piece of one.) With the violet part alone, it checked the loop of three for itself and reached 275 in 1,421 tokens.
@@ -71,13 +71,13 @@ A small program reads each set of notes sentence by sentence and cuts it before 
 <figcaption>Where the program cuts, and how it can go wrong. Each block is one sentence of made-up notes.</figcaption>
 </figure>
 
-- **Some answers slip through.** If the notes say “−5π” and the answer key says “-5\pi”, it sees no match. So we asked Inkling to read every cut set and say whether the answer was still in there. It flagged 161, and we left those questions out. Then we had Claude read 70 of the others. One still gave the answer away, and two came close.
+- **Some answers slip through.** If the notes say “−5π” and the answer key says “-5\pi”, it sees no match. So we asked Inkling to read every cut set and say whether the answer was still in there. It flagged 161. We left those questions out of the results, a choice we made after the runs. Then we had Claude read 70 of the others. One still gave the answer away, and two came close.
 - **Some notes are cut too early.** If the answer is 2 and a sentence mentions x², that counts as a match. Claude read the sentence at the cut for 80 questions, and in 10 of them it didn’t give the answer away. There, some of the reasoning gets counted with the answer.
 
-That leaves 456 maths questions and 701 multiple-choice ones. The multiple-choice questions come from SuperGPQA, a public test at graduate level, and nearly all of ours are about science or engineering. Each model then got every question in several versions ([](#fig-prompts)).
+That leaves 456 maths questions and 701 multiple-choice ones. The multiple-choice questions come from SuperGPQA, a public test at graduate level, and nearly all of ours are about science or engineering. Each model got every question in several versions ([](#fig-prompts)).
 
 <figure class="figure" id="fig-prompts" data-draw="notes/prompts">
-<figcaption>The seven versions. In every chart below, violet is Claude’s reasoning, amber means the right answer was given, and coral is a wrong answer.</figcaption>
+<figcaption>The seven versions. In every chart below, violet stands for Claude’s reasoning, amber for the right answer and coral for a wrong one.</figcaption>
 </figure>
 
 The **useless notes** are there for a reason. They are the reasoning from another question of the same kind, and about as long as the real one. So they show what extra text does by itself. We told the models that another solver had left the notes, that they might be wrong, and to use them only if they help.
@@ -116,7 +116,7 @@ The violet part is Claude’s reasoning at work. It helped both models on both k
 
 The amber part is what came with the answer. It was the larger part in all four rows. For Qwen the difference is wide. For Inkling it is 5 points on multiple choice and 7 on maths, and with another draw of questions it could be close to zero.
 
-[](#fig-all) shows every version by itself, including the one where the model got nothing but the answer.
+[](#fig-all) shows five of the seven versions one by one, including the one where the model got nothing but the answer.
 
 <figure class="figure" data-notes="all" id="fig-all">
 <p class="chart-title">Share of questions answered correctly, by what the model was given</p>

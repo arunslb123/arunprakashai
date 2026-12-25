@@ -39,36 +39,36 @@ export const ways: Drawing = {
 };
 
 export const rounds: Drawing = {
-  alt: 'From the start, one step leads to 1 + 274i, a second step to about 1.007, and a third step back to the start. So 2,002 steps are 667 rounds of three, which change nothing, and one more step, which ends at 1 + 274i.',
+  alt: 'The reasoning gives a loop: from the start, one step leads to 1 + 274i, a second step to about 1.007, and a third step back to the start. The rest of the notes uses it: 2,002 steps are 667 rounds of three, which change nothing, and one more step, which ends at 1 + 274i.',
   draw(s) {
     const w = s.pick(150, 88), h = 48, gap = (s.W - 3 * w) / 2, y = 26;
-    s.text(0, 8, 'Three steps lead back to the start', { anchor: 'start', size: 13.5, weight: 600 });
+    s.text(0, 8, s.pick('The reasoning: three steps lead back to the start', 'The reasoning: a loop of three steps'), { anchor: 'start', size: 13.5, weight: 600 });
     const stops: [string, string][] = [['the start', '1/137 + i'], [s.pick('after 1 step', '1 step'), '1 + 274i'], [s.pick('after 2 steps', '2 steps'), s.pick('about 1.007', '≈ 1.007')]];
     stops.forEach(([label, sub], i) => {
       const x = i * (w + gap);
-      s.box(x, y, w, h, { fill: i ? 'white' : 'deep', label, sub });
+      s.box(x, y, w, h, { fill: i ? 'violet' : 'deep', label, sub });
       if (i < 2) s.arrow([[x + w + 5, y + h / 2], [x + w + gap - 6, y + h / 2]]);
     });
     const low = y + h + 26;
     s.arrow([[s.W - w / 2, y + h + 4], [s.W - w / 2, low], [w / 2, low], [w / 2, y + h + 6]]);
     s.text(s.W / 2, low - 12, 'a third step', { size: 13 });
     const row = low + 38, bar = row + 18;
-    s.text(0, row, 'So 2,002 steps are 667 rounds and one step', { anchor: 'start', size: 13.5, weight: 600 });
+    s.text(0, row, s.pick('The rest: 2,002 steps are 667 rounds and one step', 'The rest: 667 rounds and one step'), { anchor: 'start', size: 13.5, weight: 600 });
     if (s.narrow) {
-      s.box(0, bar, 74, 34, { fill: 'violet', label: 'round 1' });
-      s.box(74, bar, 74, 34, { fill: 'violet', label: 'round 2' });
+      s.box(0, bar, 74, 34, { fill: 'grey', label: 'round 1' });
+      s.box(74, bar, 74, 34, { fill: 'grey', label: 'round 2' });
       s.text(160, bar + 17, '…');
-      s.box(172, bar, 84, 34, { fill: 'violet', label: 'round 667' });
+      s.box(172, bar, 84, 34, { fill: 'grey', label: 'round 667' });
       s.box(256, bar, 56, 34, { fill: 'amber', label: '1 step' });
       s.bracket(0, 256, bar + 44, 'back at the start', { below: true });
       s.arrow([[284, bar + 38], [284, bar + 88]]);
       s.text(s.W, bar + 102, '1 + 274i, so a + b = 275', { anchor: 'end', weight: 500 });
       return bar + 112;
     }
-    s.box(0, bar, 96, 34, { fill: 'violet', label: 'round 1' });
-    s.box(96, bar, 96, 34, { fill: 'violet', label: 'round 2' });
+    s.box(0, bar, 96, 34, { fill: 'grey', label: 'round 1' });
+    s.box(96, bar, 96, 34, { fill: 'grey', label: 'round 2' });
     s.text(212, bar + 17, '…');
-    s.box(232, bar, 96, 34, { fill: 'violet', label: 'round 667' });
+    s.box(232, bar, 96, 34, { fill: 'grey', label: 'round 667' });
     s.box(328, bar, 72, 34, { fill: 'amber', label: '1 step' });
     s.bracket(0, 328, bar + 44, 'back at the start', { below: true });
     s.arrow([[406, bar + 17], [440, bar + 17]]);
@@ -167,7 +167,7 @@ export const limit: Drawing = {
       s.box(x + 30, y, 46, h, { label: answer });
       s.mark(x + 94, mid, good);
     };
-    row(0, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), 'violet', '275', true);
+    row(0, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), 'grey', '275', true);
     row(1, 'Without notes', 3000, 'still writing', 'grey', '0', false);
     s.text(s.pick(end + 30, s.W), top + step + h + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') });
     return top + step + h + 28;
