@@ -44,36 +44,48 @@ export const rounds: Drawing = {
     const w = s.pick(150, 88), h = 48, gap = (s.W - 3 * w) / 2, y = 26;
     s.text(0, 8, s.pick('The reasoning: three steps lead back to the start', 'The reasoning: a loop of three steps'), { anchor: 'start', size: 13.5, weight: 600 });
     const stops: [string, string][] = [['the start', '1/137 + i'], [s.pick('after 1 step', '1 step'), '1 + 274i'], [s.pick('after 2 steps', '2 steps'), s.pick('about 1.007', '≈ 1.007')]];
-    stops.forEach(([label, sub], i) => {
+    const boxes = stops.map(([label, sub], i) => {
       const x = i * (w + gap);
-      s.box(x, y, w, h, { fill: i ? 'violet' : 'deep', label, sub });
       if (i < 2) s.arrow([[x + w + 5, y + h / 2], [x + w + gap - 6, y + h / 2]]);
+      return s.box(x, y, w, h, { fill: i ? 'violet' : 'deep', label, sub });
     });
     const low = y + h + 26;
     s.arrow([[s.W - w / 2, y + h + 4], [s.W - w / 2, low], [w / 2, low], [w / 2, y + h + 6]]);
     s.text(s.W / 2, low - 12, 'a third step', { size: 13 });
+    // One round is two steps along the boxes and a third back to the start. The later rounds go by faster.
+    const across = (i: number, at: number, seconds: number) => s.move([[boxes[i].right[0], y + h / 2], [boxes[i + 1].left[0], y + h / 2]], { at, seconds });
+    const lap = (at: number, pace: number) => {
+      for (const i of [0, 1]) {
+        across(i, at + i * 1.1 * pace, 0.7 * pace);
+        s.lit(boxes[i + 1], at + (0.7 + i * 1.1) * pace, at + (1.1 + i * 1.1) * pace);
+      }
+      s.move([[s.W - w / 2, y + h + 2], [s.W - w / 2, low], [w / 2, low], [w / 2, y + h + 2]], { at: at + 2.2 * pace, seconds: 1.2 * pace });
+    };
+    lap(0.3, 1);
+    lap(4.1, 0.3);
+    lap(5.6, 0.3);
+    // The one step left over ends one box further.
+    across(0, 6.9, 0.7);
+    s.lit(boxes[1], 7.6, 9);
     const row = low + 38, bar = row + 18;
     s.text(0, row, s.pick('The rest: 2,002 steps are 667 rounds and one step', 'The rest: 667 rounds and one step'), { anchor: 'start', size: 13.5, weight: 600 });
-    if (s.narrow) {
-      s.box(0, bar, 74, 34, { fill: 'grey', label: 'round 1' });
-      s.box(74, bar, 74, 34, { fill: 'grey', label: 'round 2' });
-      s.text(160, bar + 17, '…');
-      s.box(172, bar, 84, 34, { fill: 'grey', label: 'round 667' });
-      s.box(256, bar, 56, 34, { fill: 'amber', label: '1 step' });
-      s.bracket(0, 256, bar + 44, 'back at the start', { below: true });
-      s.arrow([[284, bar + 38], [284, bar + 88]]);
-      s.text(s.W, bar + 102, '1 + 274i, so a + b = 275', { anchor: 'end', weight: 500 });
-      return bar + 112;
-    }
-    s.box(0, bar, 96, 34, { fill: 'grey', label: 'round 1' });
-    s.box(96, bar, 96, 34, { fill: 'grey', label: 'round 2' });
-    s.text(212, bar + 17, '…');
-    s.box(232, bar, 96, 34, { fill: 'grey', label: 'round 667' });
-    s.box(328, bar, 72, 34, { fill: 'amber', label: '1 step' });
-    s.bracket(0, 328, bar + 44, 'back at the start', { below: true });
-    s.arrow([[406, bar + 17], [440, bar + 17]]);
-    s.text(450, bar + 17, '1 + 274i, so a + b = 275', { anchor: 'start', weight: 500 });
-    return bar + 66;
+    const [wide, last, step] = s.pick([96, 96, 72], [74, 84, 56]), dots = s.pick(40, 24), third = 2 * wide + dots, left = third + last;
+    s.at(3.7, () => s.box(0, bar, wide, 34, { fill: 'grey', label: 'round 1' }));
+    s.at(5.1, () => s.box(wide, bar, wide, 34, { fill: 'grey', label: 'round 2' }));
+    s.at(5.4, () => s.text(2 * wide + dots / 2, bar + 17, '…'));
+    s.at(6.6, () => { s.box(third, bar, last, 34, { fill: 'grey', label: 'round 667' }); s.bracket(0, left, bar + 44, 'back at the start', { below: true }); });
+    s.at(7.2, () => s.box(left, bar, step, 34, { fill: 'amber', label: '1 step' }));
+    s.at(7.9, () => {
+      const result = '1 + 274i, so a + b = 275', end = left + step;
+      if (s.narrow) {
+        s.arrow([[end - step / 2, bar + 38], [end - step / 2, bar + 88]]);
+        s.text(s.W, bar + 102, result, { anchor: 'end', weight: 500 });
+      } else {
+        s.arrow([[end + 6, bar + 17], [end + 40, bar + 17]]);
+        s.text(end + 50, bar + 17, result, { anchor: 'start', weight: 500 });
+      }
+    });
+    return bar + s.pick(66, 112);
   },
 };
 
@@ -104,13 +116,19 @@ export const cut: Drawing = {
       ['Cut too late', 'the answer slips through', 4, 6],
       ['Cut too early', 'some reasoning goes too', 6, 3],
     ];
+    let time = 0.2;
     rows.forEach(([name, sub, answer, at], i) => {
       const y = 28 + i * step + s.pick(0, 36), x = from + at * w;
       s.text(0, s.pick(y + 5, y - 48), name, { anchor: 'start', weight: 600, size: 13.5 });
       s.text(0, s.pick(y + 23, y - 30), sub, { anchor: 'start', size: 12.5, tone: 'soft' });
       s.cells(from, y, cols, 1, [w, h], col => (col < answer ? 'violet' : 'amber'));
-      s.line([[x, y - 10], [x, y + h + 6]], { tone: 'ink', dash: true });
-      if (!i) s.text(x, y - 19, 'the cut', { size: 12.5 });
+      // The program reads one sentence after another, up to the one that makes it stop, and cuts before that one.
+      for (let col = 0; col <= at; col++, time += 0.3) s.lit({ x: from + col * w, y, w, h }, time, time + 0.3);
+      s.at(time, () => {
+        s.line([[x, y - 10], [x, y + h + 6]], { tone: 'ink', dash: true });
+        if (!i) s.text(x, y - 19, 'the cut', { size: 12.5 });
+      });
+      time += 0.9;
     });
     const y = 28 + rows.length * step + s.pick(-6, -8);
     return y + s.key(from, y, [['violet', 'sentence of reasoning'], ['amber', 'gives the answer away']], { gap: 16 }) - 4;
@@ -162,14 +180,16 @@ export const limit: Drawing = {
     const row = (i: number, name: string, tokens: number, inside: string, fill: Fill, answer: string, good: boolean) => {
       const y = top + i * step, w = (tokens / 3000) * full, x = from + w, mid = y + h / 2;
       s.text(0, s.pick(mid, y - 13), name, { anchor: 'start', weight: 500 });
-      s.box(from, y, w, h, { fill, label: inside, size: 13, weight: 400 });
-      s.arrow([[x + 6, mid], [x + 24, mid]]);
-      s.box(x + 30, y, 46, h, { label: answer });
-      s.mark(x + 94, mid, good);
+      // Both bars grow at the same speed, a thousand tokens in a second.
+      const start = i ? 2.8 : 0.2, done = start + tokens / 1000 + (good ? 0.2 : 1);
+      s.wipe(start, tokens / 1000, { x: from, y, w, h }, () => s.box(from, y, w, h, { fill, label: good ? undefined : inside, size: 13, weight: 400, align: 'start' }));
+      if (good) s.at(done - 0.2, () => s.text(from + 10, mid, inside, { size: 13, anchor: 'start' }));
+      s.at(done, () => { s.arrow([[x + 6, mid], [x + 24, mid]]); s.box(x + 30, y, 46, h, { label: answer }); });
+      s.at(done + 0.4, () => s.mark(x + 94, mid, good));
     };
     row(0, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), 'grey', '275', true);
     row(1, 'Without notes', 3000, 'still writing', 'grey', '0', false);
-    s.text(s.pick(end + 30, s.W), top + step + h + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') });
+    s.at(5.9, () => s.text(s.pick(end + 30, s.W), top + step + h + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') }));
     return top + step + h + 28;
   },
 };
