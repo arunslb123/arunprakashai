@@ -17,12 +17,14 @@ export const wait: Drawing = {
     head(8, 'messages.create()', 'the whole answer in one go');
     let y = s.pick(30, 44);
     s.box(0, y, start - 10, h, { fill: 'none', dash: true, label: s.pick('an empty screen for about 22 seconds', 'an empty screen\nfor about 22 seconds'), size: 13, weight: 400 });
-    for (let i = 0; i < 10; i++) place(s, start + (i % cols) * (size + gap), y + Math.floor(i / cols) * (size + gap), size, i);
+    // One second here stands for about four in the real run.
+    const first = s.pick(66, 28), step = (s.W - size - first) / 9, when = (x: number) => ((x + size) / s.W) * 5.5;
+    s.at(5.5, () => { for (let i = 0; i < 10; i++) place(s, start + (i % cols) * (size + gap), y + Math.floor(i / cols) * (size + gap), size, i); });
     y += h + s.pick(40, 38);
     head(y, 'messages.stream()', 'each piece as Claude writes it');
     y += s.pick(22, 36);
-    const first = s.pick(66, 28), step = (s.W - size - first) / 9;
-    for (let i = 0; i < 10; i++) place(s, first + i * step, y, size, i);
+    for (let i = 0; i < 10; i++) s.at(when(first + i * step), () => place(s, first + i * step, y, size, i));
+    s.move([[0, y + size + 12], [s.W, y + size + 12]], { at: 0, seconds: 5.5, even: true });
     s.arrow([[0, y + size + 12], [s.W, y + size + 12]]);
     s.text(0, y + size + 28, 'you ask', { anchor: 'start', size: 12.5, tone: 'soft' });
     s.text(s.W, y + size + 28, 'time', { anchor: 'end', size: 12.5, tone: 'soft' });

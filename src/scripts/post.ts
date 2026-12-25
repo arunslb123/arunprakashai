@@ -98,6 +98,10 @@ if (contents) {
   mark();
 }
 
+// Drawings that move.
+const moving = document.querySelectorAll<HTMLElement>('.drawing.moving');
+if (moving.length) import('./play').then(({ playDrawings }) => playDrawings(moving));
+
 // Maps load only when a reader gets near one.
 const maps = document.querySelectorAll<HTMLElement>('.map');
 if (maps.length) {

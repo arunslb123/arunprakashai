@@ -139,6 +139,19 @@
 .drawing .l-green { stroke: var(--green); }
 .drawing .l-amber { stroke: var(--amber); }
 .drawing .l-blue { stroke: var(--blue); }
+.drawing .f-mark { fill: var(--mark); stroke: var(--ink); stroke-width: 1.5; }
+.drawing .l-now { fill: none; stroke: var(--ink); stroke-width: 2; }
+/* what is there only while a drawing plays */
+.drawing:not(.on) .while { display: none; }
+.player { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.player button { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; min-width: 5.25rem; min-height: 1.75rem; padding: 0; border: 0; background: none; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1; }
+.player button:hover { text-decoration: underline; }
+.player button::before { content: ''; width: 0.6rem; height: 0.7rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.player button[aria-label^='Pause']::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+.player input { flex: 1; min-width: 0; height: 1.75rem; margin: 0; appearance: none; background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 1px no-repeat; cursor: pointer; }
+.player input::-webkit-slider-thumb { appearance: none; width: 0.6rem; height: 0.6rem; border: 0; border-radius: 50%; background: var(--ink); }
+.player input::-moz-range-thumb { box-sizing: border-box; width: 0.6rem; height: 0.6rem; border: 0; border-radius: 50%; background: var(--ink); }
+@media (scripting: none) { .player { display: none; } }
 @container (max-width: 41.5rem) { .drawing .wide { width: 100%; height: auto; } }
 @container (max-width: 37rem) {
   .drawing .wide { display: none; }
@@ -333,7 +346,7 @@
   .verdicts td::before { content: attr(data-label) ': '; color: var(--ink-soft); }
 }
 @media print {
-  .choices, .numbers summary { display: none; }
+  .choices, .numbers summary, .player { display: none; }
   .figure { break-inside: avoid; }
   .prose :is(h2, h3, h4) { break-after: avoid; }
   /* bars, keys and dots are backgrounds, which a browser leaves out of a print unless it is told not to */

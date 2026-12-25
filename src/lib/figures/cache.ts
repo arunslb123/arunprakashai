@@ -61,10 +61,16 @@ export const slots: Drawing = {
     const fill = (i: number): Fill => (!kept.includes(i) ? 'coral' : i < n ? 'violet' : 'blue');
     s.bracket(0, n * w, top - 8, s.pick('in the cache: 256 tokens', 'in the cache:\n256 tokens'));
     s.bracket(right, s.W, top - 8, s.pick('next in the text: 256 tokens', 'next in the text:\n256 tokens'));
-    s.cells(0, top, n, 1, [w, h], i => fill(i));
-    s.cells(right, top, n, 1, [w, h], i => fill(i + n));
-    kept.forEach((from, to) => s.line([[x(from) + w / 2, top + h + 4], [to * w + w / 2, low - 4]]));
-    s.cells(0, low, n, 1, [w, h], i => fill(kept[i]));
+    // First the cache is full and the new text arrives, then half of the cells are marked as lost, then the others move down.
+    s.cells(0, top, n, 1, [w, h], 'violet');
+    s.at(0.6, () => s.cells(right, top, n, 1, [w, h], 'blue'));
+    s.at(2, () => { for (let i = 0; i < 2 * n; i++) if (!kept.includes(i)) s.cells(x(i), top, 1, 1, [w, h], 'coral'); });
+    kept.forEach((from, to) => {
+      const at = 3.2 + to * 0.16;
+      s.at(at, () => s.line([[x(from) + w / 2, top + h + 4], [to * w + w / 2, low - 4]]));
+      s.move([[x(from), top], [to * w, low]], { at, seconds: 0.7, draw: () => s.cells(0, 0, 1, 1, [w, h], fill(from)) });
+      s.at(at + 0.6, () => s.cells(to * w, low, 1, 1, [w, h], fill(from)));
+    });
     s.bracket(0, n * w, low + h + 8, s.pick('in the cache now: 256 tokens again', 'in the cache now:\n256 tokens again'), { below: true });
     if (!s.narrow) {
       keys(s, 436, low - 8, [['violet', 'kept, was in the cache'], ['blue', 'kept, from the new text'], ['coral', 'dropped for good']]);

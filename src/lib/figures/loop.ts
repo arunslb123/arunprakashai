@@ -24,10 +24,11 @@ export const trip: Drawing = {
       let y = 158;
       s.text(0, 134, 'What runs: 106 layers', { anchor: 'start', weight: 600 });
       rows.forEach(([label, sub, fill], i) => {
-        const tall = sub ? 44 : 32;
-        s.box(x, y, w, tall, { fill, label, sub: sub || undefined });
+        const tall = sub ? 44 : 32, start = i * 2;
+        s.lit(s.box(x, y, w, tall, { fill, label, sub: sub || undefined }), start, start + 1.1);
         y += tall;
         if (i === 3) return;
+        s.move([[x + w / 2, y + 2], [x + w / 2, y + (i ? 66 : 23)]], { at: start + 1.05, seconds: 0.9 });
         if (i === 0) { s.arrow([[x + w / 2, y + 4], [x + w / 2, y + 20]]); y += 25; return; }
         gauge(s, x + w / 2 - 8, y + 12, 16, 36, i === 1 ? 0.1 : 0.53);
         s.text(x + w / 2 + 18, y + 30, `gate, open ${i === 1 ? '10%' : '53%'}`, { anchor: 'start', size: 13 });
@@ -46,6 +47,15 @@ export const trip: Drawing = {
     s.line([[loop.bottom[0] - 20, top + h + 4], [p1 + b / 2 + 20, low - 5]], { dash: true });
     s.line([[loop.bottom[0] + 20, top + h + 4], [p2 + b / 2, low - 5]], { dash: true });
     s.text((loop.bottom[0] + p2 + b / 2) / 2 + 62, 116, 'the same weights both times', { size: 12.5, tone: 'soft', anchor: 'start' });
+    // The token runs along the layers. On the second pass it goes back to the start of the same 28.
+    const along = low + h / 2, stored = top + h / 2;
+    const passes: [from: number, to: number, store: number, at: number][] = [[0, a, 0, 0], [p1, p1 + b, mid, 2], [p2, p2 + b, mid, 4], [end, end + c, mid + b + 8, 6]];
+    for (const [from, to, store, at] of passes) {
+      s.move([[from + 6, along], [to - 6, along]], { at, seconds: 1.2 });
+      s.lit({ x: store, y: top, w: to - from, h }, at, at + 1.2);
+      s.move([[store + 6, stored], [store + to - from - 6, stored]], { at, seconds: 1.2 });
+    }
+    for (const [from, to, at] of [[a, p1, 1.2], [g1, p2, 3.2], [g2, end, 5.2]]) s.move([[from - 6, along], [to + 6, along]], { at, seconds: 0.8 });
     for (const [x, open] of [[g1, 0.1], [g2, 0.53]]) {
       gauge(s, x + g / 2 - 8, low - 6, 16, h + 12, open);
       s.line([[x + 4, low + h / 2], [x + g / 2 - 13, low + h / 2]]);
