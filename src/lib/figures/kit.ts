@@ -269,7 +269,7 @@ export class Sheet {
       const [ax, ay] = points[i], steps = Math.ceil(Math.hypot(bx - ax, by - ay) / 4);
       for (let k = 0; k <= steps; k++) {
         const here = { ...area, x: area.x + ax + ((bx - ax) * k) / steps, y: area.y + ay + ((by - ay) * k) / steps };
-        for (const label of labels) if (meet(label, { from, to }) && touch(label, here)) problems.push(`what moves at ${n(from)} s runs over "${label.text}"`);
+        for (const label of labels) if (meet(label, { from, to }) && touch(label, here, 1)) problems.push(`what moves at ${n(from)} s runs over "${label.text}"`);
         if (!inside(here, sheet, 8)) problems.push(`what moves at ${n(from)} s leaves the sheet near ${n(here.x)}, ${n(here.y)}`);
       }
     });
