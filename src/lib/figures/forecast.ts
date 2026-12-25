@@ -7,6 +7,8 @@ import data from '../../scripts/forecast/data.json' with { type: 'json' };
 /** The Vantaa sentence. Place i + 1 in the measured order had place expected[i] in the forecast; 1 is hurt most. */
 const expected = data.examples[0].fr, FACTS = expected.length;
 
+type Way = [x: number, y: number][];
+
 /** The same numbers from 0 to n - 1 in a mixed order that never changes. */
 function shuffled(n: number, seed: number) {
   const order = Array.from({ length: n }, (_, i) => i);
@@ -56,46 +58,54 @@ export const test: Drawing = {
   draw(s) {
     const size = 7, w = 20 * size, h = 10 * size, seat = shuffled(FACTS, 7), HURT = 40;
     const feared = (fact: number) => expected[fact] <= HURT, fell = (fact: number) => fact < HURT;
-    const grid = (x: number, y: number, hurt: (fact: number) => boolean) => {
-      const area = s.cells(x, y, 20, 10, size, (col, row) => (hurt(seat[row * 20 + col]) ? 'coral' : 'white'));
+    // First the forecast, on the untouched model, then the training. At the end the two lists are compared.
+    const GUESS = 2.3, TRAIN = 3.4, REAL = 6, BOTH = 7, SCORE = 8.4;
+    const grid = (x: number, y: number, hurt: (fact: number) => boolean, at: number) => {
+      const area = s.cells(x, y, 20, 10, size, 'white');
+      s.at(at, () => s.cells(x, y, 20, 10, size, (col, row) => hurt(seat[row * 20 + col]) && 'coral'));
       // The facts that are in both grids use the strong colour.
-      seat.forEach((fact, i) => { if (feared(fact) && fell(fact)) s.raw(`<rect x="${x + (i % 20) * size}" y="${y + Math.floor(i / 20) * size}" width="${size}" height="${size}" fill="var(--coral)"/>`); });
+      s.at(BOTH, () => seat.forEach((fact, i) => { if (feared(fact) && fell(fact)) s.raw(`<rect x="${x + (i % 20) * size}" y="${y + Math.floor(i / 20) * size}" width="${size}" height="${size}" fill="var(--coral)"/>`); }));
       return area;
     };
-    const guess = (x: number, y: number) => grid(x, y, feared), real = (x: number, y: number) => grid(x, y, fell);
+    const guess = (x: number, y: number) => grid(x, y, feared, GUESS), real = (x: number, y: number) => grid(x, y, fell, REAL);
+    /** One of the two ways: from the sentence to the box, on to its grid, which fills at `seen`, and then to the comparison. */
+    const way = (box: ReturnType<Sheet['box']>, at: number, seen: number, [there, on, back]: Way[]) => {
+      for (const points of [there, on, back]) s.arrow(points);
+      s.move(there, { at, seconds: 0.9 });
+      s.lit(box, at + 0.9, seen - 0.6);
+      s.move(on, { at: seen - 0.6, seconds: 0.6 });
+      s.move(back, { at: SCORE - 0.9, seconds: 0.9 });
+    };
+    /** The two lines stand where s.box would put them, but the score arrives last. */
+    const compare = (x: number, y: number, w: number, h: number) => {
+      s.box(x, y, w, h);
+      s.text(x + w / 2, y + h / 2 - 8.44, 'compare', { weight: 500 });
+      s.at(SCORE, () => s.text(x + w / 2, y + h / 2 + 9.66, 'score 0.73', { size: 12.5, tone: 'soft' }));
+    };
     if (s.narrow) {
-      const [a, b] = [70, 242], mid = 156, top = 92, low = 166;
+      const [a, b] = [70, 242], mid = 156, top = 92, low = 166, end = low + h + 66;
       s.box(mid - 84, 0, 168, 48, { fill: 'deep', label: 'one false sentence', sub: 'Vantaa is in Antarctica' });
-      s.arrow([[mid - 40, 52], [mid - 40, 68], [a, 68], [a, top - 6]]);
-      s.arrow([[mid + 40, 52], [mid + 40, 68], [b, 68], [b, top - 6]]);
-      s.box(0, top, w, 46, { fill: 'violet', label: 'gradient', sub: 'no training' });
-      s.box(b - 70, top, w, 46, { label: 'train a copy', sub: 'eight small steps' });
-      s.arrow([[a, top + 50], [a, low - 6]]);
-      s.arrow([[b, top + 50], [b, low - 6]]);
+      const gradient = s.box(0, top, w, 46, { fill: 'violet', label: 'gradient', sub: 'no training' });
+      const train = s.box(b - 70, top, w, 46, { label: 'train a copy', sub: 'eight small steps' });
       guess(0, low); real(b - 70, low);
       s.text(a, low + h + 15, 'the 40 it expects\nto be hurt most', { size: 13 });
       s.text(b, low + h + 15, 'the 40 that were\nhurt most', { size: 13 });
-      const end = low + h + 66;
-      s.box(mid - 52, end, 104, 46, { label: 'compare', sub: 'score 0.73' });
-      s.arrow([[a, end - 20], [a, end + 23], [mid - 58, end + 23]]);
-      s.arrow([[b, end - 20], [b, end + 23], [mid + 58, end + 23]]);
+      compare(mid - 52, end, 104, 46);
+      way(gradient, 0, GUESS, [[[mid - 40, 52], [mid - 40, 68], [a, 68], [a, top - 6]], [[a, top + 50], [a, low - 6]], [[a, end - 20], [a, end + 23], [mid - 58, end + 23]]]);
+      way(train, TRAIN, REAL, [[[mid + 40, 52], [mid + 40, 68], [b, 68], [b, top - 6]], [[b, top + 50], [b, low - 6]], [[b, end - 20], [b, end + 23], [mid + 58, end + 23]]]);
       return end + 50;
     }
     const up = 59, down = 183, mid = (up + down) / 2, x = 366;
     s.box(0, mid - 27, 160, 54, { fill: 'deep', label: 'one false sentence', sub: 'Vantaa is in Antarctica' });
-    s.arrow([[80, mid - 31], [80, up], [190, up]]);
-    s.arrow([[80, mid + 31], [80, down], [190, down]]);
-    s.box(196, up - 25, 130, 50, { fill: 'violet', label: 'gradient', sub: 'no training' });
-    s.box(196, down - 25, 130, 50, { label: 'train a copy', sub: 'eight small steps' });
-    s.arrow([[330, up], [x - 6, up]]);
-    s.arrow([[330, down], [x - 6, down]]);
+    const gradient = s.box(196, up - 25, 130, 50, { fill: 'violet', label: 'gradient', sub: 'no training' });
+    const train = s.box(196, down - 25, 130, 50, { label: 'train a copy', sub: 'eight small steps' });
     const top = guess(x, up - h / 2), low = real(x, down - h / 2);
     s.text(x + w / 2, 10, 'the 40 it expects to be hurt most', { size: 13 });
     s.text(x + w / 2, mid, '200 facts, one square each', { size: 12.5, tone: 'soft' });
     s.text(x + w / 2, down + h / 2 + 14, 'the 40 that were hurt most', { size: 13 });
-    s.box(558, mid - 27, 114, 54, { label: 'compare', sub: 'score 0.73' });
-    s.arrow([[top.right[0] + 4, up], [615, up], [615, mid - 33]]);
-    s.arrow([[low.right[0] + 4, down], [615, down], [615, mid + 33]]);
+    compare(558, mid - 27, 114, 54);
+    way(gradient, 0, GUESS, [[[80, mid - 31], [80, up], [190, up]], [[330, up], [x - 6, up]], [[top.right[0] + 4, up], [615, up], [615, mid - 33]]]);
+    way(train, TRAIN, REAL, [[[80, mid + 31], [80, down], [190, down]], [[330, down], [x - 6, down]], [[low.right[0] + 4, down], [615, down], [615, mid + 33]]]);
     return down + h / 2 + 24;
   },
 };
@@ -312,36 +322,47 @@ export const reader: Drawing = {
 export const stale: Drawing = {
   alt: 'The untouched model is taught sentence 1 and then sentence 2. Both forecasts were made on the untouched model. The first is used where it was made and scores 0.74. The second is used on a model that has already changed. The two added together score 0.44.',
   draw(s) {
+    // Both forecasts are made first. Then, for each sentence, its forecast is used, the model is trained and the score is known.
+    const MADE = 1, USE = [2.2, 5], TRAINED = [USE[0] + 1.7, USE[1] + 1.7];
+    const states: [string, string][] = [['untouched model', s.pick('knows all 200 facts', 'knows all 200')], ['after sentence 1', '8.6% lost'], ['after sentence 2', '29% lost']];
+    const model = (i: number, x: number, y: number, w: number, h: number) => {
+      const draw = () => s.box(x, y, w, h, { fill: i ? 'coral' : 'white', faint: i === 1, label: states[i][0], sub: states[i][1] });
+      if (i) s.at(TRAINED[i - 1], draw, { faint: true }); else s.lit(draw(), 0, MADE);
+    };
+    const score = (i: number, x: number, y: number, anchor: 'start' | 'middle') => s.at(TRAINED[i - 1] + 0.6, () => s.text(x, y, `score ${i === 1 ? '0.74' : '0.44'}`, { anchor, weight: 600 }));
+    const forecast = (i: number, x: number, y: number, w: number, h: number) => s.at(MADE, () => s.box(x, y, w, h, { fill: 'violet', label: `forecast ${i + 1}` }), { faint: true });
+    /** The arrows of one sentence: how its forecast is made, where it is used, and the training. */
+    const step = (i: number, made: Way, used: Way, train: Way) => {
+      s.arrow(train);
+      s.arrow(used);
+      s.arrow(made, { dash: true, tone: 'violet' });
+      s.move(made, { at: 0, seconds: MADE });
+      s.move(used, { at: USE[i], seconds: 0.7 });
+      s.move(train, { at: USE[i] + 0.7, seconds: 1 });
+    };
     if (s.narrow) {
-      const w = 134, x = 0, f = 188, fw = 104, tall = 48, step = 128;
-      const states: [string, string][] = [['untouched model', 'knows all 200'], ['after sentence 1', '8.6% lost'], ['after sentence 2', '29% lost']];
-      states.forEach(([label, sub], i) => {
-        const y = i * step;
-        s.box(x, y, w, tall, { fill: i ? 'coral' : 'white', faint: i === 1, label, sub });
-        if (i) s.text(x + w + 12, y + tall / 2, `score ${i === 1 ? '0.74' : '0.44'}`, { anchor: 'start', weight: 600 });
-        if (i === 2) return;
-        s.arrow([[w / 2, y + tall + 4], [w / 2, y + step - 6]]);
-        s.box(f, y + tall + 19, fw, 42, { fill: 'violet', label: `forecast ${i + 1}` });
-        s.arrow([[f - 4, y + tall + 40], [w / 2 + 6, y + tall + 40]]);
-      });
-      s.arrow([[w + 4, 34], [f + fw / 2, 34], [f + fw / 2, tall + 13]], { dash: true, tone: 'violet' });
-      s.arrow([[w + 4, 14], [310, 14], [310, step + tall + 40], [f + fw + 6, step + tall + 40]], { dash: true, tone: 'violet' });
-      return 2 * step + tall + 4;
+      const w = 134, f = 188, fw = 104, tall = 48, down = 128;
+      for (const i of [0, 1, 2]) {
+        const y = i * down, use = y + tall + 40;
+        model(i, 0, y, w, tall);
+        if (i) score(i, w + 12, y + tall / 2, 'start');
+        if (i === 2) break;
+        forecast(i, f, y + tall + 19, fw, 42);
+        const made: Way = i ? [[w + 4, 14], [310, 14], [310, use], [f + fw + 6, use]] : [[w + 4, 34], [f + fw / 2, 34], [f + fw / 2, tall + 13]];
+        step(i, made, [[f - 4, use], [w / 2 + 6, use]], [[w / 2, y + tall + 4], [w / 2, y + down - 6]]);
+      }
+      return 2 * down + tall + 4;
     }
     const w = 136, gap = 132, y = 112, h = 52, mid = y + h / 2;
-    const states: [string, string][] = [['untouched model', 'knows all 200 facts'], ['after sentence 1', '8.6% lost'], ['after sentence 2', '29% lost']];
-    states.forEach(([label, sub], i) => {
-      const x = i * (w + gap);
-      s.box(x, y, w, h, { fill: i ? 'coral' : 'white', faint: i === 1, label, sub });
-      if (i) s.text(x + w / 2, y + h + 18, `score ${i === 1 ? '0.74' : '0.44'}`, { weight: 600 });
-      if (i === 2) return;
-      s.arrow([[x + w + 4, mid], [x + w + gap - 6, mid]]);
-      const at = x + w + gap / 2;
-      s.box(at - 50, 34, 100, 36, { fill: 'violet', label: `forecast ${i + 1}` });
-      s.arrow([[at, 74], [at, mid - 6]]);
-    });
-    s.arrow([[90, y - 5], [90, 52], [w + gap / 2 - 56, 52]], { dash: true, tone: 'violet' });
-    s.arrow([[46, y - 5], [46, 12], [2 * w + 1.5 * gap, 12], [2 * w + 1.5 * gap, 28]], { dash: true, tone: 'violet' });
+    for (const i of [0, 1, 2]) {
+      const x = i * (w + gap), at = x + w + gap / 2;
+      model(i, x, y, w, h);
+      if (i) score(i, x + w / 2, y + h + 18, 'middle');
+      if (i === 2) break;
+      forecast(i, at - 50, 34, 100, 36);
+      const made: Way = i ? [[46, y - 5], [46, 12], [at, 12], [at, 28]] : [[90, y - 5], [90, 52], [at - 56, 52]];
+      step(i, made, [[at, 74], [at, mid - 6]], [[x + w + 4, mid], [x + w + gap - 6, mid]]);
+    }
     s.text(336, 52, 'both made at the start', { size: 13 });
     return y + h + 28;
   },

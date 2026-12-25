@@ -13,6 +13,8 @@ const TASKS: [task: string, who: string, fill: Fill][] = [
   ['teach2', 'Teacher', 'amber'],
 ];
 const PASSED = ['the lesson', 'a question', 'the same\nquestion', 'a question', 'a question', 'an answer'];
+/** When a task starts, in seconds, and when it hands its words on. The first two take longer. The last also gets the summary. */
+const start = (i: number) => i * 0.9 + Math.min(i, 2) * 0.5, handed = (i: number) => (i < 6 ? start(i + 1) - 0.5 : 8.1);
 
 export const relay: Drawing = {
   alt: 'Seven tasks run one after the other. The teacher writes the lesson and hands it to advanced student 1, whose question goes to advanced student 2, who hands on the same question. It goes on through two intermediate students to the beginner, who hands an answer to the teacher. The teacher also has a summary of its first lesson, and writes the final script.',
@@ -21,35 +23,41 @@ export const relay: Drawing = {
       const x = 92, w = 104, h = 32, step = 62, right = 230;
       TASKS.forEach(([task, who, fill], i) => {
         const y = i * step;
-        s.box(x, y, w, h, { fill, label: task });
+        s.lit(s.box(x, y, w, h, { fill, label: task }), start(i) + (i < 6 ? -0.15 : 0.75), handed(i));
         const lines = who.split('\n').length;
         s.text(x - 10, y + h / 2 - (lines - 1) * 8, who, { size: 12.5, anchor: 'end' });
         if (i === 6) return;
         s.arrow([[x + w / 2, y + h + 5], [x + w / 2, y + step - 6]]);
-        s.text(x + w / 2 - 10, y + h + 15, PASSED[i].replace('\n', ' '), { size: 12.5, anchor: 'end', tone: 'soft' });
+        s.move([[x + w / 2, y + h + 3], [x + w / 2, y + step]], { at: handed(i), seconds: 0.5 });
+        s.at(handed(i), () => s.text(x + w / 2 - 10, y + h + 15, PASSED[i].replace('\n', ' '), { size: 12.5, anchor: 'end', tone: 'soft' }));
       });
-      const from = h / 2, to = 6 * step + h / 2;
-      s.arrow([[x + w + 5, from], [right, from], [right, to], [x + w + 6, to]], { dash: true });
+      const from = h / 2, to = 6 * step + h / 2, kept: [number, number][] = [[x + w + 5, from], [right, from], [right, to], [x + w + 6, to]];
+      s.arrow(kept, { dash: true });
+      s.move(kept, { at: start(6), seconds: 0.9 });
       s.text(right + 8, (from + to) / 2 - 24, 'the teacher\nkeeps a\nsummary of\nits lesson', { size: 12.5, anchor: 'start' });
       const end = 6 * step + h;
       s.arrow([[x + w / 2, end + 5], [x + w / 2, end + 24]]);
-      s.box(x - 20, end + 30, w + 40, 34, { fill: 'green', label: 'the final script' });
+      s.move([[x + w / 2, end], [x + w / 2, end + 30]], { at: handed(6), seconds: 0.5 });
+      s.at(handed(6) + 0.4, () => s.box(x - 20, end + 30, w + 40, 34, { fill: 'green', label: 'the final script' }), { faint: true });
       return end + 66;
     }
     const w = 76, gap = (s.W - 7 * w) / 6, x = (i: number) => i * (w + gap), top = 90, h = 40;
     TASKS.forEach(([task, who, fill], i) => {
-      s.box(x(i), top, w, h, { fill, label: task, size: 13 });
+      s.lit(s.box(x(i), top, w, h, { fill, label: task, size: 13 }), start(i) + (i < 6 ? -0.15 : 0.75), handed(i));
       const lines = who.split('\n').length;
       s.text(x(i) + w / 2, top - 16 - (lines - 1) * 16.5, who, { size: 12.5 });
       if (i === 6) return;
       s.arrow([[x(i) + w + 5, top + h / 2], [x(i + 1) - 6, top + h / 2]]);
-      s.text(x(i) + w + gap / 2, top + h + 18, PASSED[i], { size: 12.5, tone: 'soft' });
+      s.move([[x(i) + w + 3, top + h / 2], [x(i + 1), top + h / 2]], { at: handed(i), seconds: 0.5 });
+      s.at(handed(i), () => s.text(x(i) + w + gap / 2, top + h + 18, PASSED[i], { size: 12.5, tone: 'soft' }));
     });
-    const a = x(0) + w / 2, b = x(6) + w / 2;
-    s.arrow([[a, top - 32], [a, 22], [b, 22], [b, top - 32]], { dash: true });
+    const a = x(0) + w / 2, b = x(6) + w / 2, kept: [number, number][] = [[a, top - 32], [a, 22], [b, 22], [b, top - 32]];
+    s.arrow(kept, { dash: true });
+    s.move(kept, { at: start(6), seconds: 0.9 });
     s.text(s.W / 2, 8, 'the teacher keeps a summary of its own lesson', { size: 13 });
     s.arrow([[b, top + h + 6], [b, top + h + 40]]);
-    s.box(s.W - 118, top + h + 46, 118, 36, { fill: 'green', label: 'the final script' });
+    s.move([[b, top + h], [b, top + h + 46]], { at: handed(6), seconds: 0.5 });
+    s.at(handed(6) + 0.4, () => s.box(s.W - 118, top + h + 46, 118, 36, { fill: 'green', label: 'the final script' }), { faint: true });
     return top + h + 84;
   },
 };

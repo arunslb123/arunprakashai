@@ -75,10 +75,12 @@ export const ocr: Drawing = {
     const fills: Fill[] = ['grey', 'violet', 'amber', 'blue', 'green'], widths = s.pick([74, 150, 46, 50, 42], [56, 138, 34, 42, 30]), gap = 3;
     const top = 58, row = 34, h = TOPICS.length * row, menu = ['Topics', 'More', 'API', 'chatgpt'];
     s.text(0, 8, 'The screenshot', { anchor: 'start', weight: 600, size: 13.5 });
+    // Tesseract reads one column and writes its words, then the next one.
+    const read = (col: number) => col * 1.2;
     let x = 0;
     widths.forEach((w, col) => {
       s.text(x + w / 2, top - 16, String(col + 1), { size: 13, weight: 600 });
-      s.box(x, top, w, h, { fill: fills[col] });
+      s.lit(s.box(x, top, w, h, { fill: fills[col] }), read(col), read(col) + 1.15);
       TOPICS.forEach((topic, i) => {
         const label = col ? topic[col - 1] : menu[i];
         s.text(col === 1 ? x + 8 : x + w / 2, top + (i + 0.5) * row, label, { size: 12.5, weight: i === 0 && col ? 600 : 400, anchor: col === 1 ? 'start' : 'middle' });
@@ -92,8 +94,11 @@ export const ocr: Drawing = {
     said.forEach((text, i) => {
       const y = start + i * (tall + space);
       s.text(left + 5, y + tall / 2, String(i + 1), { size: 13, weight: 600 });
-      s.box(left + 20, y, w - 20, tall, { fill: fills[i] });
-      s.text(left + 30, y + tall / 2, text, { size: 13, anchor: 'start' });
+      s.only(-1, read(i) + 1, () => s.box(left + 20, y, w - 20, tall, { fill: 'none', dash: true, faint: true }));
+      s.wipe(read(i) + 0.3, 0.7, { x: left + 20, y, w: w - 20, h: tall }, () => {
+        s.box(left + 20, y, w - 20, tall, { fill: fills[i] });
+        s.text(left + 30, y + tall / 2, text, { size: 13, anchor: 'start' });
+      });
     });
     if (s.narrow) s.arrow([[s.W / 2, top + h + 6], [s.W / 2, top + h + 24]]);
     else s.arrow([[392, top + h / 2], [418, top + h / 2]]);
@@ -149,17 +154,22 @@ export const thread: Drawing = {
       { ask: 'Send both files to Telegram', who: 'News Curator', reply: 'Both are sent', tools: [['send_telegram_audio', 'violet'], ['send_telegram_document', 'violet']] },
     ];
     const key: [Fill, string][] = [['violet', 'our functions, run on our computer'], ['blue', 'run in a sandbox at OpenAI']];
+    // In each turn a message joins the thread, an assistant reads the whole thread, uses its tools and adds its reply.
+    const turn = 2.9, thread: ReturnType<typeof s.box>[] = [];
+    const say = (at: number, draw: () => ReturnType<typeof s.box>) => { if (at) s.at(at, () => thread.push(draw()), { faint: true }); else thread.push(draw()); };
     let y = 28;
     s.text(0, 8, 'One thread', { anchor: 'start', weight: 600, size: 13.5 });
     if (s.narrow) {
       const mid = s.W / 2, link = (from: number) => s.arrow([[mid, from + 5], [mid, from + 21]]);
       turns.forEach(({ ask, who, reply, tools }, i) => {
-        s.box(0, y, s.W, 32, { label: `${i + 1}. ${ask}` }); y += 32;
-        link(y); y += 27;
-        s.box(0, y, s.W, 34, { fill: 'amber', label: who }); y += 40;
-        tools.forEach(([name, fill]) => { s.box(0, y, s.W, 28, { fill, label: name, size: 13, weight: 400 }); y += 34; });
-        y -= 6; link(y); y += 27;
-        s.box(0, y, s.W, 32, { fill: 'green', label: reply }); y += 32 + 26;
+        const at = i * turn;
+        say(at, () => s.box(0, y, s.W, 32, { label: `${i + 1}. ${ask}` })); y += 32;
+        for (const part of thread) s.lit(part, at + 0.25, at + 0.85);
+        link(y); s.move([[mid, y + 5], [mid, y + 27]], { at: at + 0.8, seconds: 0.5 }); y += 27;
+        s.lit(s.box(0, y, s.W, 34, { fill: 'amber', label: who }), at + 1.2, at + 2.1); y += 40;
+        tools.forEach(([name, fill]) => { s.lit(s.box(0, y, s.W, 28, { fill, label: name, size: 13, weight: 400 }), at + 1.5, at + 2.05); y += 34; });
+        y -= 6; link(y); s.move([[mid, y + 5], [mid, y + 27]], { at: at + 2.05, seconds: 0.45 }); y += 27;
+        say(at + 2.4, () => s.box(0, y, s.W, 32, { fill: 'green', label: reply })); y += 32 + 26;
       });
       return y + s.key(0, y, key) - 4;
     }
@@ -167,14 +177,19 @@ export const thread: Drawing = {
     s.text(b, 8, 'Who answers', { anchor: 'start', weight: 600, size: 13.5 });
     s.text(d, 8, 'What it uses', { anchor: 'start', weight: 600, size: 13.5 });
     turns.forEach(({ ask, who, reply, tools }, i) => {
-      s.box(0, y, a, h, { label: `${i + 1}. ${ask}` });
-      s.box(0, y + h + gap, a, h, { fill: 'green', label: reply });
-      s.box(b, y, c, group, { fill: 'amber', label: who });
+      const at = i * turn;
+      say(at, () => s.box(0, y, a, h, { label: `${i + 1}. ${ask}` }));
+      for (const part of thread) s.lit(part, at + 0.25, at + 0.85);
+      say(at + 2.4, () => s.box(0, y + h + gap, a, h, { fill: 'green', label: reply }));
+      s.lit(s.box(b, y, c, group, { fill: 'amber', label: who }), at + 1.2, at + 2.1);
+      s.move([[a, y + h / 2], [b, y + h / 2]], { at: at + 0.8, seconds: 0.5 });
+      s.move([[b + c + 6, y + group / 2], [d - 6, y + group / 2], [b + c + 6, y + group / 2]], { at: at + 1.35, seconds: 0.7 });
+      s.move([[b, y + h + gap + h / 2], [a, y + h + gap + h / 2]], { at: at + 2.05, seconds: 0.45 });
       s.arrow([[a + 6, y + h / 2], [b - 6, y + h / 2]]);
       s.arrow([[b - 6, y + h + gap + h / 2], [a + 6, y + h + gap + h / 2]]);
       s.arrow([[b + c + 6, y + group / 2], [d - 6, y + group / 2]], { head: 'both' });
       const each = tools.length > 1 ? h : group;
-      tools.forEach(([name, fill], n) => s.box(d, y + n * (h + gap), s.W - d, each, { fill, label: name, size: 13.5 }));
+      tools.forEach(([name, fill], n) => s.lit(s.box(d, y + n * (h + gap), s.W - d, each, { fill, label: name, size: 13.5 }), at + 1.5, at + 2.05));
       y += group + 22;
     });
     return y + 6 + s.key(0, y + 6, key) - 4;

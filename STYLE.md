@@ -89,6 +89,27 @@ One colour means one thing for a whole post, in the drawings and the charts.
 | grey, white | everything else |
 | deep | one element at most: the thing we follow |
 
+### Drawings that move
+
+A drawing moves when the thing it explains happens in time: a token that goes round a loop, a cache that drops what doesn't fit, messages that go back and forth. Movement shows the order, what is repeated and what waits. It is not decoration. A drawing that shows parts, amounts or a comparison stays still, and so do charts.
+
+The still picture comes first. It has to explain the idea by itself, because that is what a print, a preview and a reader with “reduce motion” get. Then five calls in the same `draw` function play it. Times are in seconds.
+
+| Call | What it does |
+| --- | --- |
+| `s.at(1.2, () => s.box(…))` | The part arrives at 1.2 s and stays. With `{ faint: true }` it is there from the start, in pale. |
+| `s.only(1, 2.5, () => s.text(…))` | The part is there between 1 and 2.5 s and not in the still picture. |
+| `s.move(points, { at: 1, seconds: 0.8 })` | A yellow square travels along the points. `draw` moves something else, drawn around 0, 0. `even: true` keeps one speed. |
+| `s.lit(box, 1, 2)` | A strong outline around the box that is at work. |
+| `s.wipe(1, 2, area, () => s.box(…))` | Uncovers an area from left to right in 2 s, for a bar that grows or a line being written. `{ down: true }` goes from top to bottom. |
+
+- 4 to 9 seconds in all. One thing happens at a time, and a step takes about a second. An outline shorter than half a second only flickers. Give the reader time to read a label that arrives.
+- What moves never runs over a label. The build checks it.
+- The order is the real one, and the same on the wide and the narrow sheet. If time is squeezed (“one second stands for four”), the caption says so.
+- The text and the caption don't depend on the movement. Don't write “watch” or “as the animation shows”.
+
+The page adds the button and the slider. A drawing plays once when the reader gets to it, one drawing at a time.
+
 ## Charts
 
 - The bars, tracks, keys and two-column layout are in `src/styles/article.css`. Use its colour names, such as `var(--violet)`. Never a new hex value.

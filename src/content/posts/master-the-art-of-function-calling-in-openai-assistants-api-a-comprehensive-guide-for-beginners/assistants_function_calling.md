@@ -1010,7 +1010,7 @@ completed
 [](#fig-polls) puts the two runs under each other. In the middle of the second one, nothing happens at OpenAI until our code has done its part.
 
 <figure class="figure" id="fig-polls" data-draw="assistant-calls/polls">
-<figcaption>What the loops printed. Each small box is one look at the status, with two seconds of sleep between them. The time that our own function took was not measured.</figcaption>
+<figcaption>What the loops printed. Each small box is one look at the status, with two seconds of sleep between them. When the drawing plays, one second stands for about eight. The time that our own function took was not measured.</figcaption>
 </figure>
 
 ## Read the answer <span id="retrieve-the-message-from-history-and-display-the-output"></span>

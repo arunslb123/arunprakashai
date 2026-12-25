@@ -9,6 +9,14 @@ const WORDS = { deepseek: 670, gemini: 240, claude: 97 };
 export const relay: Drawing = {
   alt: 'The question “9.11 and 9.8, which is greater?” goes to DeepSeek Reasoner and to Gemini 2.0 Flash Thinking. Each returns its thinking and an answer. The two answers are left out. The two texts of thinking go to Claude 3.5 Sonnet together with the question, and Claude answers “9.8 is greater than 9.11”.',
   draw(s) {
+    // Three calls: DeepSeek, then Gemini, then Claude, who gets the question and the two texts at the same time.
+    const call = (i: number) => i * 2.5, left = 5.3, third = 5.7;
+    /** The models' answers arrive with the thinking and are then left out. */
+    const unused = (x: number, y: number, w: number, i: number) => {
+      s.box(x, y, w, 32, { fill: 'white', dash: true, faint: true });
+      s.only(call(i) + 2, left, () => s.box(x, y, w, 32, { fill: 'green', label: 'answer', size: 13, weight: 400 }));
+      s.at(left, () => s.text(x + w / 2, y + 16, 'answer, left out', { size: 13, tone: 'soft' }));
+    };
     const question = '9.11 and 9.8,\nwhich is\ngreater?', names = ['DeepSeek\nReasoner', 'Gemini 2.0\nFlash Thinking'], words = [WORDS.deepseek, WORDS.gemini];
     if (s.narrow) {
       const w = 146, right = s.W - w;
@@ -16,16 +24,20 @@ export const relay: Drawing = {
       names.forEach((name, i) => {
         const x = i * right, c = x + w / 2;
         s.arrow([[c, 42], [c, 62]]);
-        s.box(x, 68, w, 48, { fill: 'amber', label: name });
+        s.move([[c, 36], [c, 68]], { at: call(i), seconds: 0.7 });
+        s.lit(s.box(x, 68, w, 48, { fill: 'amber', label: name }), call(i) + 0.7, call(i) + 1.5);
         s.arrow([[c, 122], [c, 142]]);
-        s.box(x, 148, w, 32, { fill: 'white', dash: true, faint: true });
-        s.text(c, 164, 'answer, left out', { size: 13, tone: 'soft' });
-        s.box(x, 180, w, 48, { fill: 'violet', label: 'thinking', sub: `about ${words[i]} words` });
+        s.move([[c, 116], [c, 148]], { at: call(i) + 1.5, seconds: 0.6 });
+        unused(x, 148, w, i);
+        s.at(call(i) + 2, () => s.box(x, 180, w, 48, { fill: 'violet', label: 'thinking', sub: `about ${words[i]} words` }), { faint: true });
         s.arrow([[c, 234], [c, 254]]);
+        s.move([[c, 234], [c, 260]], { at: third, seconds: 0.8 });
       });
-      s.box(0, 260, s.W, 50, { fill: 'amber', label: 'Claude 3.5 Sonnet', sub: 'reads the question and both texts' });
+      s.move([[s.W / 2, 36], [s.W / 2, 260]], { at: third, seconds: 0.8 });
+      s.lit(s.box(0, 260, s.W, 50, { fill: 'amber', label: 'Claude 3.5 Sonnet', sub: 'reads the question and both texts' }), third + 0.8, third + 2);
       s.arrow([[s.W / 2, 316], [s.W / 2, 336]]);
-      s.box(0, 342, s.W, 36, { fill: 'green', label: '9.8 is greater than 9.11.' });
+      s.move([[s.W / 2, 310], [s.W / 2, 342]], { at: third + 2, seconds: 0.6 });
+      s.at(third + 2.5, () => s.box(0, 342, s.W, 36, { fill: 'green', label: '9.8 is greater than 9.11.' }), { faint: true });
       return 380;
     }
     const gap = 30, w = [108, 118, 128, 112, 86], x = w.map((_, i) => w.slice(0, i).reduce((sum, one) => sum + one + gap, 0));
@@ -35,17 +47,20 @@ export const relay: Drawing = {
       const y = i * step, c = y + row / 2, thinking = i ? y + 32 : y;
       const turn = x[0] + w[0] / 2, end = i ? middle + 44 : middle - 44;
       s.arrow([[turn, end], [turn, c], [x[1] - 6, c]]);
-      s.box(x[1], c - 26, w[1], 52, { fill: 'amber', label: name });
+      s.move([[turn, end], [turn, c], [x[1], c]], { at: call(i), seconds: 0.7 });
+      s.lit(s.box(x[1], c - 26, w[1], 52, { fill: 'amber', label: name }), call(i) + 0.7, call(i) + 1.5);
       s.arrow([[x[1] + w[1] + 6, c], [x[2] - 6, c]]);
-      s.box(x[2], thinking, w[2], 52, { fill: 'violet', label: 'thinking', sub: `about ${words[i]} words` });
-      const left = i ? y : y + 52;
-      s.box(x[2], left, w[2], 32, { fill: 'white', dash: true, faint: true });
-      s.text(x[2] + w[2] / 2, left + 16, 'answer, left out', { size: 13, tone: 'soft' });
+      s.move([[x[1] + w[1], c], [x[2], c]], { at: call(i) + 1.5, seconds: 0.6 });
+      s.at(call(i) + 2, () => s.box(x[2], thinking, w[2], 52, { fill: 'violet', label: 'thinking', sub: `about ${words[i]} words` }), { faint: true });
+      unused(x[2], i ? y : y + 52, w[2], i);
       s.arrow([[x[2] + w[2] + 6, thinking + 26], [x[3] - 6, thinking + 26]]);
+      s.move([[x[2] + w[2] + 6, thinking + 26], [x[3], thinking + 26]], { at: third, seconds: 0.8 });
     });
-    s.box(x[3], 0, w[3], low, { fill: 'amber', label: 'Claude 3.5\nSonnet', sub: 'reads the\nquestion and\nboth texts' });
+    s.move([[x[0] + w[0], middle], [x[3], middle]], { at: third, seconds: 0.8 });
+    s.lit(s.box(x[3], 0, w[3], low, { fill: 'amber', label: 'Claude 3.5\nSonnet', sub: 'reads the\nquestion and\nboth texts' }), third + 0.8, third + 2);
     s.arrow([[x[3] + w[3] + 6, middle], [x[4] - 6, middle]]);
-    s.box(x[4], middle - 38, w[4], 76, { fill: 'green', label: '9.8 is\ngreater\nthan 9.11.' });
+    s.move([[x[3] + w[3], middle], [x[4], middle]], { at: third + 2, seconds: 0.6 });
+    s.at(third + 2.5, () => s.box(x[4], middle - 38, w[4], 76, { fill: 'green', label: '9.8 is\ngreater\nthan 9.11.' }), { faint: true });
     return low + 2;
   },
 };

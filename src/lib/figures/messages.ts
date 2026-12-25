@@ -62,17 +62,30 @@ export const memory: Drawing = {
   alt: 'The messages list in three calls. The first call sends one message. The second sends three: the first question and answer again, and a new question. The third sends five: everything so far, and a new question.',
   draw(s) {
     const heads = ['First call', 'Second call', 'Third call'], counts = ['1 message', '3 messages', '5 messages'];
-    const again = (x: number, from: number, to: number, left: boolean) => s.brace(from, to, x, 'sent\nagain', { left, size: 13 });
+    // Each call takes the whole list along and gets Claude's answer and your next question at its end.
+    const start = [0, 1.8, 5.4], last = (i: number) => 2 * i;
+    const when = (i: number, row: number) => (i ? start[i] + row * 0.2 + (row >= last(i) - 1 ? 0.4 : 0) + (row === last(i) ? 1 : 0) : 0);
+    const message = (i: number, row: number, x: number, y: number, w: number, h: number) => {
+      const [fill, label] = TURNS[row], draw = () => s.box(x, y, w, h, { fill, label, size: 13, weight: 400 });
+      if (i) s.at(when(i, row), draw, { faint: true }); else draw();
+      if (row === last(i)) s.lit({ x, y, w, h }, when(i, row), when(i, row) + 1);
+    };
+    const again = (i: number, x: number, from: number, to: number, left: boolean) => s.at(when(i, last(i) - 1) + 0.3, () => s.brace(from, to, x, 'sent\nagain', { left, size: 13 }));
+    const send = (i: number, points: [number, number][]) => {
+      const rows = last(i) - 1, cell = 10;
+      s.move(points, { at: start[i] - 0.8, seconds: 0.8, draw: () => s.cells(-16, (-rows * cell) / 2, 1, rows, [32, cell], (_, row) => TURNS[row][0]) });
+    };
     if (s.narrow) {
       const w = 252, h = 28, step = 33;
       let y = 0;
       heads.forEach((head, i) => {
         s.text(0, y + 8, head, { anchor: 'start', size: 13.5, weight: 600 });
         s.text(w, y + 8, counts[i], { anchor: 'end', size: 13, tone: 'soft' });
-        const top = y + 24, rows = TURNS.slice(0, 2 * i + 1);
-        rows.forEach(([fill, label], row) => s.box(0, top + row * step, w, h, { fill, label, size: 13, weight: 400 }));
-        if (i) again(w + 11, top, top + (2 * i - 1) * step + h, false);
-        y = top + rows.length * step + 20;
+        const top = y + 24;
+        for (let row = 0; row <= last(i); row++) message(i, row, 0, top + row * step, w, h);
+        if (i) again(i, w + 11, top, top + (last(i) - 1) * step + h, false);
+        if (i) send(i, [[w / 2, y - 14], [w / 2, top - 8]]);
+        y = top + (last(i) + 1) * step + 20;
       });
       s.key(0, y, [['violet', 'you'], ['green', 'Claude']]);
       return y + 12;
@@ -82,8 +95,10 @@ export const memory: Drawing = {
       const x = i * (w + gap);
       s.text(x, 8, head, { anchor: 'start', size: 13.5, weight: 600 });
       s.text(x, 27, counts[i], { anchor: 'start', size: 13, tone: 'soft' });
-      TURNS.slice(0, 2 * i + 1).forEach(([fill, label], row) => s.box(x, top + row * step, w, h, { fill, label, size: 13, weight: 400 }));
-      if (i) again(x - 11, top, top + (2 * i - 1) * step + h, true);
+      for (let row = 0; row <= last(i); row++) message(i, row, x, top + row * step, w, h);
+      if (i) again(i, x - 11, top, top + (last(i) - 1) * step + h, true);
+      const middle = top + (last(i - 1) * step + h) / 2;
+      if (i) send(i, [[x - gap + 16, middle], [x - 16, middle]]);
     });
     const bottom = top + 4 * step + h;
     s.key(0, bottom - 7, [['violet', 'you'], ['green', 'Claude']]);
@@ -106,17 +121,19 @@ export const stops: Drawing = {
       s.text(left, 8, 'You get', { anchor: 'start', size: 13.5, weight: 600 });
       s.text(right, 8, 'stop_reason', { ...mono, weight: 600 });
     }
+    // One answer after the other is written at the same pace, until something stops it. The first point is there from the start.
+    const start = [-0.25, 3.5, 5.6];
     rows.forEach(([setting, full, next, reason], row) => {
-      const y = top + row * step, line = s.pick(y, y + 24);
+      const y = top + row * step, line = s.pick(y, y + 24), when = (i: number) => start[row] + i * 0.25, stop = when(full) + 0.3;
       s.text(0, s.pick(y + size / 2, y + 8), setting, mono);
-      for (let i = 0; i < full; i++) s.box(left + i * pitch, line, size, size, { fill: 'green', label: String(i + 1), size: 12.5 });
+      for (let i = 0; i < full; i++) s.at(when(i), () => s.box(left + i * pitch, line, size, size, { fill: 'green', label: String(i + 1), size: 12.5 }));
       if (next) {
         const x = left + full * pitch;
-        s.box(x, line, size, size, { fill: 'none', dash: true });
-        if (full === 1) s.box(x, line, size * 0.6, size, { fill: 'green' });
-        s.text(x + size + 10, line + size / 2, next, { anchor: 'start', size: 13, tone: 'soft' });
+        s.at(stop, () => s.box(x, line, size, size, { fill: 'none', dash: true }));
+        if (full === 1) s.at(when(1), () => s.box(x, line, size * 0.6, size, { fill: 'green' }));
+        s.at(stop, () => s.text(x + size + 10, line + size / 2, next, { anchor: 'start', size: 13, tone: 'soft' }));
       }
-      s.text(s.pick(right, 0), s.pick(y + size / 2, line + size + 16), s.pick(reason, `stop_reason: ${reason}`), { ...mono, tone: s.pick('ink', 'soft') });
+      s.at(stop + 0.4, () => s.text(s.pick(right, 0), s.pick(y + size / 2, line + size + 16), s.pick(reason, `stop_reason: ${reason}`), { ...mono, tone: s.pick('ink', 'soft') }));
     });
     return top + 2 * step + s.pick(size, 24 + size + 24) + 2;
   },

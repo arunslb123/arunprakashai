@@ -29,39 +29,52 @@ export const pick: Drawing = {
       ['temperature', 'flatter or\nsteeper', flat, () => 'violet'],
       ['top_p', 'the least\nlikely go', flat.map(p => (p >= least ? p : 0)), () => 'violet'],
     ];
+    // When the odds reach a step. There they stand for a moment as they came, and then the step changes them.
+    const reach = (i: number) => 0.6 + i * 1.4, picked = reach(4), joined = picked + 1.8;
+    const change = (i: number, bar: (odds: number[], fill: (i: number) => Fill) => void) => {
+      if (i) s.only(reach(i), reach(i) + 0.9, () => bar(stages[i - 1][2], () => 'violet'));
+      s.at(reach(i) + (i ? 0.55 : 0.4), () => bar(stages[i][2], stages[i][3]));
+    };
     if (s.narrow) {
       const x = 22, w = 128, h = 46, step = 70, right = x + w + 26;
-      s.box(x, 0, w, h, { label: 'Machine\nlearning is', size: 14 });
+      s.lit(s.box(x, 0, w, h, { label: 'Machine\nlearning is', size: 14 }), joined, joined + 0.6);
       s.text(right, h / 2, 'the text so far', { size: 13, tone: 'soft', anchor: 'start' });
-      stages.forEach(([name, note, odds, fill], i) => {
+      stages.forEach(([name, note], i) => {
         const y = (i + 1) * step;
         s.arrow([[x + w / 2, y - step + h + 4], [x + w / 2, y - 6]]);
-        s.box(x, y, w, h, { fill: i ? 'white' : 'amber', label: name });
-        bars(s, right, y + h - 2, 5.5, 1.5, odds.map(p => p * 150), fill);
+        s.move([[x + w / 2, y - step + h], [x + w / 2, y]], { at: reach(i) - 0.5, seconds: 0.5 });
+        s.lit(s.box(x, y, w, h, { fill: i ? 'white' : 'amber', label: name }), reach(i), reach(i) + 0.9);
+        change(i, (odds, fill) => bars(s, right, y + h - 2, 5.5, 1.5, odds.map(p => p * 150), fill));
         s.text(right + 62, y + h / 2 - 8, note, { size: 12.5, tone: 'soft', anchor: 'start' });
       });
       const y = 5 * step;
       s.arrow([[x + w / 2, y - step + h + 4], [x + w / 2, y - 6]]);
-      s.box(x, y, w, 34, { fill: 'green', label: 'like' });
+      s.move([[x + w / 2, y - step + h], [x + w / 2, y]], { at: picked - 0.5, seconds: 0.5 });
+      s.at(picked, () => s.box(x, y, w, 34, { fill: 'green', label: 'like' }), { faint: true });
       s.text(right, y + 17, 'the pick joins the text', { size: 13, tone: 'soft', anchor: 'start' });
-      s.arrow([[x - 4, y + 17], [4, y + 17], [4, h / 2], [x - 6, h / 2]]);
+      const back: [number, number][] = [[x - 4, y + 17], [4, y + 17], [4, h / 2], [x - 6, h / 2]];
+      s.arrow(back);
+      s.move(back, { at: picked + 0.7, seconds: 1.1 });
       return y + 38;
     }
     const w = 94, gap = 21.6, h = 48, at = (i: number) => i * (w + gap);
-    s.box(0, 0, w, h, { label: 'Machine\nlearning is' });
+    s.lit(s.box(0, 0, w, h, { label: 'Machine\nlearning is' }), joined, joined + 0.6);
     s.text(w / 2, h + 20, 'the text\nso far', { size: 12.5, tone: 'soft' });
-    stages.forEach(([name, note, odds, fill], i) => {
+    stages.forEach(([name, note], i) => {
       const x = at(i + 1);
       s.arrow([[x - gap + 4, h / 2], [x - 6, h / 2]]);
-      s.box(x, 0, w, h, { fill: i ? 'white' : 'amber', label: name });
+      s.move([[x - gap, h / 2], [x, h / 2]], { at: reach(i) - 0.5, seconds: 0.5 });
+      s.lit(s.box(x, 0, w, h, { fill: i ? 'white' : 'amber', label: name }), reach(i), reach(i) + 0.9);
       s.text(x + w / 2, h + 20, note, { size: 12.5, tone: 'soft' });
-      bars(s, x + 7, 152, 8, 2.3, odds.map(p => p * 170), fill);
+      change(i, (odds, fill) => bars(s, x + 7, 152, 8, 2.3, odds.map(p => p * 170), fill));
     });
     s.arrow([[at(5) - gap + 4, h / 2], [at(5) - 6, h / 2]]);
-    s.box(at(5), 0, w, h, { fill: 'green', label: 'like' });
+    s.move([[at(5) - gap, h / 2], [at(5), h / 2]], { at: picked - 0.5, seconds: 0.5 });
+    s.at(picked, () => s.box(at(5), 0, w, h, { fill: 'green', label: 'like' }), { faint: true });
     s.text(at(5) + w / 2, h + 20, 'one token,\npicked', { size: 12.5, tone: 'soft' });
-    const low = 180;
-    s.arrow([[at(5) + w / 2, 106], [at(5) + w / 2, low], [w / 2, low], [w / 2, 106]]);
+    const low = 180, back: [number, number][] = [[at(5) + w / 2, 106], [at(5) + w / 2, low], [w / 2, low], [w / 2, 106]];
+    s.arrow(back);
+    s.move(back, { at: picked + 0.7, seconds: 1.1 });
     s.text(s.W / 2, low + 16, 'the pick joins the text, and the next round starts', { size: 13 });
     return low + 26;
   },
@@ -189,17 +202,30 @@ export const cut: Drawing = {
     const w = 312, slot = w / 20, bar = slot - 3, tall = 480, count = ['', '', 'two words', '', '', '', '', '', '', 'nine words'];
     [0.8, 0.2].forEach((p, i) => {
       const n = kept(ODDS, p), now = share(ODDS.slice(0, n)), x = s.pick(i * (s.W - w), 0), top = s.pick(0, i * 196), floor = top + 124;
+      const upTo = (k: number) => ODDS.slice(0, k).reduce((a, b) => a + b, 0), sum = upTo(n);
+      // The odds are added up from the likeliest word down. When they reach p, the rest is dropped.
+      const added = (k: number) => 0.4 + i * 6.1 + Math.min(k, 2) * 0.8 + Math.max(k - 2, 0) * 0.5, end = added(n) + 0.2;
+      const rects = (from: number, to: number, look: string) => s.raw(ODDS.slice(from, to).map((o, k) => `<rect x="${(x + 1 + (from + k) * slot).toFixed(2)}" y="${(floor - o * tall).toFixed(2)}" width="${bar}" height="${(o * tall).toFixed(2)}" class="f-${look}"/>`).join(''));
       s.text(x, top + 8, `top_p ${p}`, { size: 13.5, weight: 600, anchor: 'start' });
-      s.raw(ODDS.map((o, k) => `<rect x="${(x + 1 + k * slot).toFixed(2)}" y="${(floor - o * tall).toFixed(2)}" width="${bar}" height="${(o * tall).toFixed(2)}" class="f-${k < n ? 'violet' : 'white dash'}"/>`).join(''));
+      s.only(-1, end + 0.35, () => rects(0, 20, 'grey'));
+      for (let k = 0; k < n; k++) {
+        s.at(added(k), () => rects(k, k + 1, 'violet'));
+        s.only(added(k), k < n - 1 ? added(k + 1) : end, () => s.text(x + k * slot, floor + 15, percent(upTo(k + 1)), { size: 13, anchor: 'start', weight: 600 }));
+      }
+      const note = (text: string) => s.text(x + bar + 9, floor - ODDS[0] * tall + 8, text, { size: 13, anchor: 'start' });
+      s.only(-1, end, () => note('word0: 19%'));
+      s.at(end, () => rects(n, 20, 'white dash'));
       s.line([[x - 1, floor], [x + w, floor]]);
-      s.text(x + bar + 9, floor - ODDS[0] * tall + 8, `word0: 19%, now ${percent(now[0])}`, { size: 13, anchor: 'start' });
-      const edge = x + n * slot - 1, sum = ODDS.slice(0, n).reduce((a, b) => a + b);
-      s.line([[x, floor + 7], [x, floor + 12], [edge, floor + 12], [edge, floor + 7]]);
-      s.line([[edge + 4, floor + 7], [edge + 4, floor + 12], [x + w, floor + 12], [x + w, floor + 7]]);
-      const said = `${count[n]}, ${Math.round(sum * 100)}%`;
-      if (n > 5) s.text((x + edge) / 2, floor + 26, `kept: ${said}`, { size: 13 });
-      else s.text(x, floor + 26, `kept: ${said}`, { size: 13, anchor: 'start' });
-      s.text(n > 5 ? (edge + 4 + x + w) / 2 : (x + 130 + x + w) / 2, floor + 26, 'never picked', { size: 13, tone: 'soft' });
+      s.at(end, () => {
+        note(`word0: 19%, now ${percent(now[0])}`);
+        const edge = x + n * slot - 1;
+        s.line([[x, floor + 7], [x, floor + 12], [edge, floor + 12], [edge, floor + 7]]);
+        s.line([[edge + 4, floor + 7], [edge + 4, floor + 12], [x + w, floor + 12], [x + w, floor + 7]]);
+        const said = `${count[n]}, ${Math.round(sum * 100)}%`;
+        if (n > 5) s.text((x + edge) / 2, floor + 26, `kept: ${said}`, { size: 13 });
+        else s.text(x, floor + 26, `kept: ${said}`, { size: 13, anchor: 'start' });
+        s.text(n > 5 ? (edge + 4 + x + w) / 2 : (x + 130 + x + w) / 2, floor + 26, 'never picked', { size: 13, tone: 'soft' });
+      });
     });
     return s.pick(160, 196 + 160);
   },
@@ -279,15 +305,19 @@ export const penalty: Drawing = {
   alt: 'What the two penalties take off the score of ChatGPT before each of ten slogans. A frequency penalty of 2 takes off 0, 2, 4, 6, 8, 10 and then 12 points, and the last four slogans no longer say ChatGPT. A presence penalty of 1.5 takes off 1.5 points once, and all ten slogans say it.',
   draw(s) {
     const w = 312, gap = 4, cell = (w - 9 * gap) / 10, unit = 7;
+    // The slogans are written one by one, first with the one penalty and then with the other. Points come off, and then the slogan is there.
+    const when = (i: number, k: number) => 0.2 + i * 4.9 + Math.min(k, 2) * 0.9 + Math.max(k - 2, 0) * (i ? 0.2 : 0.36);
     ([['frequency_penalty=2', 'frequency', 2], ['presence_penalty=1.5', 'presence', 1.5]] as const).forEach(([title, kind, size], i) => {
       const x = s.pick(i * (s.W - w), 0), top = s.pick(0, i * 192), floor = top + (s.narrow && i ? 62 : 130);
       s.text(x, top + 8, title, { size: 13.5, weight: 600, anchor: 'start' });
       let used = 0;
       SAYS[kind].forEach((says, k) => {
         const off = kind === 'frequency' ? used * size : used ? size : 0, left = x + k * (cell + gap);
-        if (off) s.box(left, floor - off * unit, cell, off * unit, { fill: 'coral', radius: 0 });
-        s.text(left + cell / 2, floor - off * unit - 10, off ? `−${off}` : '0', { size: 12.5 });
-        s.box(left, floor + 8, cell, 26, { fill: says ? 'violet' : 'white', dash: !says, label: undefined });
+        s.at(when(i, k), () => {
+          if (off) s.box(left, floor - off * unit, cell, off * unit, { fill: 'coral', radius: 0 });
+          s.text(left + cell / 2, floor - off * unit - 10, off ? `−${off}` : '0', { size: 12.5 });
+        });
+        s.at(when(i, k) + (k < 2 ? 0.45 : 0.15), () => s.box(left, floor + 8, cell, 26, { fill: says ? 'violet' : 'white', dash: !says, label: undefined }));
         s.text(left + cell / 2, floor + 21, String(k + 1), { size: 13, weight: 500, tone: says ? 'ink' : 'soft' });
         used += says;
       });

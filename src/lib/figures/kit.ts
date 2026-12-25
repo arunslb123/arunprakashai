@@ -5,10 +5,14 @@ import * as fontkit from 'fontkit';
 // The drawing kit for the diagrams in posts. A diagram is a function that puts boxes, cells, arrows and
 // labels on a sheet. The kit gives every diagram the same look and refuses to build one whose labels
 // overlap, leave their box or run off the sheet. The colours are in src/styles/article.css.
+// A diagram can also play as a short sequence, with at(), only(), wipe(), move() and lit(). What stays on the sheet
+// at the end is the still picture, which is also what a print and a reader without scripts get. src/scripts/play.ts runs it.
 
 export type Fill = 'violet' | 'coral' | 'green' | 'amber' | 'blue' | 'grey' | 'white' | 'none' | 'deep';
-type Point = [x: number, y: number];
-type Area = { x: number; y: number; w: number; h: number };
+export type Point = [x: number, y: number];
+export type Area = { x: number; y: number; w: number; h: number };
+/** When a part is on the sheet, in seconds. */
+type Span = { from: number; to: number };
 type TextOptions = { size?: number; weight?: 400 | 500 | 600; anchor?: 'start' | 'middle' | 'end'; tone?: 'ink' | 'soft' | 'white'; wrap?: number; turn?: boolean; mono?: boolean };
 type BoxOptions = { fill?: Fill; label?: string; sub?: string; size?: number; weight?: 400 | 500 | 600; dash?: boolean; radius?: number; faint?: boolean; align?: 'middle' | 'start' };
 type LineOptions = { dash?: boolean; head?: 'end' | 'both' | 'none'; tone?: 'ink' | 'soft' | Fill; label?: string; labelAt?: Point; labelAnchor?: TextOptions['anchor']; size?: number };
@@ -47,13 +51,21 @@ export class Sheet {
   readonly W: number;
   readonly narrow: boolean;
   private parts: string[] = [];
-  private labels: (Area & { text: string })[] = [];
-  private boxes: Area[] = [];
-  private strokes: Area[] = [];
+  private over: string[] = [];
+  private labels: (Area & Span & { text: string })[] = [];
+  private boxes: (Area & Span)[] = [];
+  private strokes: (Area & Span)[] = [];
+  private movers: (Area & Span & { points: Point[] })[] = [];
   private problems: string[] = [];
+  private now: Span = { from: 0, to: Infinity };
+  private clips = 0;
+  private name: string;
+  /** How long the sequence takes, or 0 for a still drawing. */
+  seconds = 0;
 
-  constructor(narrow: boolean) {
+  constructor(narrow: boolean, name = '') {
     this.narrow = narrow;
+    this.name = `${name.replace(/\W+/g, '-')}-${narrow ? 'n' : 'w'}`;
     this.W = narrow ? NARROW : WIDE;
   }
 
@@ -78,7 +90,7 @@ export class Sheet {
       const w = measure(line, size, weight, mono), middle = y + i * step;
       const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
       const area = turn ? { x: middle - y + x - size * 0.5, y: y - w / 2, w: size, h: w } : { x: left, y: middle - size * 0.5, w, h: size };
-      this.labels.push({ ...area, text: line });
+      this.labels.push({ ...area, ...this.now, text: line });
       const place = turn ? `transform="translate(${n(x + size * 0.35)} ${n(y)}) rotate(-90)"` : `x="${n(x)}" y="${n(middle + size * 0.35)}"`;
       this.parts.push(`<text ${place} class="${[tone !== 'ink' && `t-${tone}`, mono && 'mono'].filter(Boolean).join(' ')}" font-size="${size}"${weight !== 400 ? ` font-weight="${weight}"` : ''}${anchor === 'start' ? '' : ` text-anchor="${anchor}"`}>${safe(line)}</text>`.replace(' class=""', ''));
     });
@@ -88,7 +100,7 @@ export class Sheet {
   /** A box, with a label in its middle and a softer second label under it. */
   box(x: number, y: number, w: number, h: number, { fill = 'white', label, sub, size = 14, weight = 500, dash = false, radius = 2, faint = false, align = 'middle' }: BoxOptions = {}) {
     this.parts.push(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${radius}" class="f-${fill}${dash ? ' dash' : ''}${faint ? ' faint' : ''}"/>`);
-    this.boxes.push({ x, y, w, h });
+    this.boxes.push({ x, y, w, h, ...this.now });
     const middle = y + h / 2, tone = fill === 'deep' ? 'white' : 'ink', at = align === 'start' ? x + 10 : x + w / 2, anchor = align === 'start' ? 'start' : 'middle';
     const said = [label, sub].filter(Boolean).join('\n').split('\n'), wide = Math.max(...said.map((line, i) => measure(line, i < (label ?? '').split('\n').length ? size : Math.max(12, size - 1.5), weight)));
     if (label && wide > w - 8) this.problems.push(`"${label}" needs a box ${Math.ceil(wide + 8)} wide, not ${n(w)}`);
@@ -110,7 +122,7 @@ export class Sheet {
       if (colour) this.parts.push(`<rect x="${n(x + col * (w + gap))}" y="${n(y + row * (h + gap))}" width="${n(w)}" height="${n(h)}" class="f-${colour}${Math.min(w, h) < 8 ? ' thin' : ''}"/>`);
     }
     const area = { x, y, w: cols * w + (cols - 1) * gap, h: rows * h + (rows - 1) * gap };
-    this.boxes.push(area);
+    this.boxes.push({ ...area, ...this.now });
     return { ...area, left: [x, y + area.h / 2] as Point, right: [x + area.w, y + area.h / 2] as Point, top: [x + area.w / 2, y] as Point, bottom: [x + area.w / 2, y + area.h] as Point };
   }
 
@@ -126,7 +138,7 @@ export class Sheet {
     if (head === 'both') tip(points[1], points[0]);
     for (let i = 1; i < points.length; i++) {
       const [[ax, ay], [bx, by]] = [points[i - 1], points[i]];
-      if (ax === bx || ay === by) this.strokes.push({ x: Math.min(ax, bx), y: Math.min(ay, by), w: Math.abs(ax - bx) || 0.5, h: Math.abs(ay - by) || 0.5 });
+      if (ax === bx || ay === by) this.strokes.push({ x: Math.min(ax, bx), y: Math.min(ay, by), w: Math.abs(ax - bx) || 0.5, h: Math.abs(ay - by) || 0.5, ...this.now });
     }
     if (label) {
       const [a, b] = [points[Math.floor((points.length - 1) / 2)], points[Math.floor((points.length - 1) / 2) + 1]];
@@ -156,7 +168,7 @@ export class Sheet {
     }
   }
 
-  dot(x: number, y: number, r = 6, fill: Fill = 'violet') { this.parts.push(`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="f-${fill}"/>`); this.boxes.push({ x: x - r, y: y - r, w: 2 * r, h: 2 * r }); }
+  dot(x: number, y: number, r = 6, fill: Fill = 'violet') { this.parts.push(`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="f-${fill}"/>`); this.boxes.push({ x: x - r, y: y - r, w: 2 * r, h: 2 * r, ...this.now }); }
 
   /** A circle with a sign in it, such as + or ×. */
   sign(x: number, y: number, sign: string, { fill = 'white' as Fill, r = 11, size = 16 } = {}) {
@@ -189,26 +201,92 @@ export class Sheet {
   /** Anything the other tools can't draw. Use the classes of article.css for its colours. */
   raw(svg: string) { this.parts.push(svg); }
 
+  /** Draws into a group of its own, which is on the sheet for a while. */
+  private group(open: string, span: Span, draw: () => void) {
+    const before = this.now;
+    this.now = { from: Math.max(before.from, span.from), to: Math.min(before.to, span.to) };
+    this.parts.push(`<g ${open}>`);
+    draw();
+    this.parts.push('</g>');
+    this.now = before;
+  }
+  private lasts(seconds: number) { this.seconds = Math.max(this.seconds, seconds); }
+
+  /** What `draw` puts on the sheet arrives after `time` seconds and stays. With `faint`, it is there from the start, in pale. A time of 0 or less means that it is there when the drawing starts. */
+  at(time: number, draw: () => void, { faint = false } = {}) {
+    this.lasts(time + 0.4);
+    this.group(`data-at="${n(time)}"${faint ? ' data-faint' : ''}`, { from: faint ? 0 : time, to: Infinity }, draw);
+  }
+
+  /** What `draw` puts on the sheet is there only between two moments, and never in the still picture. */
+  only(from: number, to: number, draw: () => void) {
+    this.lasts(to);
+    this.group(`class="while" data-at="${n(from)}" data-to="${n(to)}"`, { from, to }, draw);
+  }
+
+  /** Uncovers what `draw` puts in an area, from left to right or from top to bottom: a bar that grows, a line being written. */
+  wipe(time: number, seconds: number, { x, y, w, h }: Area, draw: () => void, { down = false } = {}) {
+    this.lasts(time + seconds);
+    const id = `${this.name}-${++this.clips}`;
+    this.parts.push(`<clipPath id="${id}"><rect x="${n(x - 2)}" y="${n(y - 2)}" width="${n(w + 4)}" height="${n(h + 4)}" data-wipe="${n(time)} ${n(seconds)}"${down ? ' data-down' : ''}/></clipPath>`);
+    this.group(`clip-path="url(#${id})"`, this.now, draw);
+  }
+
+  /**
+   * Something that travels along a line and is gone when it gets there: a small yellow square, or what `draw` puts
+   * around the point 0, 0. For a loop, give the points of the whole round, or call this once for each round.
+   * It starts and ends slowly, or keeps one speed with `even`. It must not run over a label.
+   */
+  move(points: Point[], { at, seconds = 1, even = false, draw }: { at: number; seconds?: number; even?: boolean; draw?: () => void }) {
+    this.lasts(at + seconds);
+    const { parts, labels, boxes, strokes } = this;
+    this.parts = []; this.labels = []; this.boxes = []; this.strokes = [];
+    if (draw) draw(); else { this.parts.push('<rect x="-6" y="-6" width="12" height="12" rx="2" class="f-mark"/>'); this.boxes.push({ x: -6, y: -6, w: 12, h: 12, from: 0, to: Infinity }); }
+    const drawn = [...this.boxes, ...this.labels], x = Math.min(...drawn.map(area => area.x)), y = Math.min(...drawn.map(area => area.y));
+    this.movers.push({ x, y, w: Math.max(...drawn.map(area => area.x + area.w)) - x, h: Math.max(...drawn.map(area => area.y + area.h)) - y, from: at, to: at + seconds, points });
+    this.over.push(`<g class="while" data-at="${n(at)}" data-to="${n(at + seconds)}" data-path="${points.map(point => point.map(n).join(',')).join(' ')}"${even ? ' data-even' : ''}>${this.parts.join('')}</g>`);
+    Object.assign(this, { parts, labels, boxes, strokes });
+  }
+
+  /** A strong outline around a box, for as long as it is at work. */
+  lit({ x, y, w, h }: Area, from: number, to: number) {
+    this.lasts(to);
+    this.over.push(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" class="while l-now" data-at="${n(from)}" data-to="${n(to)}"/>`);
+  }
+
   /** Checks the drawing and returns it as SVG. */
   svg(height: number, alt: string, name: string) {
     const { labels, boxes, strokes, problems, W } = this, sheet = { x: 0, y: 0, w: W, h: height };
+    const meet = (a: Span, b: Span) => a.from < b.to && b.from < a.to; // parts that are never on the sheet together can't clash
     for (const label of labels) {
       if (!inside(label, sheet, 0.5)) problems.push(`"${label.text}" runs off the sheet (x ${n(label.x)} to ${n(label.x + label.w)} of ${W}, y ${n(label.y)} to ${n(label.y + label.h)} of ${n(height)})`);
       // A label may stand in a box or beside it, but not across its edge.
-      for (const box of boxes) if (touch(label, box, 1) && !inside(label, box, 0.5)) problems.push(`"${label.text}" crosses the edge of the box at ${n(box.x)}, ${n(box.y)}`);
-      for (const stroke of strokes) if (touch(label, stroke, 0.5)) problems.push(`"${label.text}" has a line through it at ${n(stroke.x)}, ${n(stroke.y)}`);
+      for (const box of boxes) if (meet(label, box) && touch(label, box, 1) && !inside(label, box, 0.5)) problems.push(`"${label.text}" crosses the edge of the box at ${n(box.x)}, ${n(box.y)}`);
+      for (const stroke of strokes) if (meet(label, stroke) && touch(label, stroke, 0.5)) problems.push(`"${label.text}" has a line through it at ${n(stroke.x)}, ${n(stroke.y)}`);
     }
-    labels.forEach((a, i) => { for (const b of labels.slice(i + 1)) if (touch(a, b, 0.5)) problems.push(`"${a.text}" overlaps "${b.text}"`); });
+    labels.forEach((a, i) => { for (const b of labels.slice(i + 1)) if (meet(a, b) && touch(a, b, 0.5)) problems.push(`"${a.text}" overlaps "${b.text}"`); });
+    for (const { points, from, to, ...area } of this.movers) points.slice(1).forEach(([bx, by], i) => {
+      const [ax, ay] = points[i], steps = Math.ceil(Math.hypot(bx - ax, by - ay) / 4);
+      for (let k = 0; k <= steps; k++) {
+        const here = { ...area, x: area.x + ax + ((bx - ax) * k) / steps, y: area.y + ay + ((by - ay) * k) / steps };
+        for (const label of labels) if (meet(label, { from, to }) && touch(label, here, 1)) problems.push(`what moves at ${n(from)} s runs over "${label.text}"`);
+        if (!inside(here, sheet, 8)) problems.push(`what moves at ${n(from)} s leaves the sheet near ${n(here.x)}, ${n(here.y)}`);
+      }
+    });
     for (const box of boxes) if (!inside(box, sheet, 0.5)) problems.push(`the box at ${n(box.x)}, ${n(box.y)} runs off the sheet`);
     if (problems.length) throw new Error(`The ${this.narrow ? 'narrow' : 'wide'} drawing "${name}" needs work:\n- ${[...new Set(problems)].join('\n- ')}`);
-    return `<svg class="${this.narrow ? 'narrow' : 'wide'}" viewBox="0 0 ${W} ${n(height)}" width="${W}" height="${n(height)}" role="img" aria-label="${safe(alt)}">${this.parts.join('')}</svg>`;
+    return `<svg class="${this.narrow ? 'narrow' : 'wide'}" viewBox="0 0 ${W} ${n(height)}" width="${W}" height="${n(height)}" role="img" aria-label="${safe(alt)}"${this.seconds ? ` data-seconds="${n(this.seconds)}"` : ''}>${this.parts.join('')}${this.over.join('')}</svg>`;
   }
 }
 
 /** Draws a diagram for wide and for narrow figures. The page shows the one that fits. */
 export function render(drawing: Drawing, name: string) {
-  return `<div class="drawing">${[false, true].map(narrow => {
-    const sheet = new Sheet(narrow);
-    return sheet.svg(drawing.draw(sheet), drawing.alt, name);
-  }).join('')}</div>`;
+  let seconds = 0;
+  const pictures = [false, true].map(narrow => {
+    const sheet = new Sheet(narrow, name), svg = sheet.svg(drawing.draw(sheet), drawing.alt, name);
+    seconds = Math.max(seconds, sheet.seconds);
+    return svg;
+  }).join('');
+  if (!seconds) return `<div class="drawing">${pictures}</div>`;
+  return `<div class="drawing moving">${pictures}<div class="player"><button type="button">Play</button><input type="range" min="0" max="1000" step="any" value="1000" aria-label="Move through the animation"></div></div>`;
 }
