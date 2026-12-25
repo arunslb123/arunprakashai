@@ -6,6 +6,7 @@ import Card from '../../../components/Card.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
+import LoopCharts from '../../../components/LoopCharts.astro';
 import { allPosts, keepDash, longDate, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
 import { SITE } from '../../../lib/site';
 import { TOPICS } from '../../../lib/topics';
@@ -60,6 +61,7 @@ const schema = {
         {post.body?.includes('data-chart="') && <ForecastCharts />}
         {post.body?.includes('data-kv="') && <KvCacheCharts />}
         {post.body?.includes('data-glm="') && <GlmColabCharts />}
+        {post.body?.includes('data-loop="') && <LoopCharts />}
       </div>
     </div>
   </article>

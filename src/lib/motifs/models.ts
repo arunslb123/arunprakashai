@@ -222,4 +222,13 @@ const window: Motif = ({ tint, rand }) => {
   return { art: wall + box(fx, fy, fw, fh, YELLOW) + kept, lead: [[fx + 2 * step + 2, fy + fh / 2]], edge: fy + fh };
 };
 
-export const models = { nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** A stack of layers read from left to right. The yellow ones are run again before the reader goes on. */
+const again: Motif = ({ line, tint, rand }) => {
+  const count = 15, w = 34, gap = 24, step = w + gap, x0 = 600 - (count * step - gap) / 2, from = 5, to = 9, top = 206, h = 236;
+  const layers = range(count).map(i => box(x0 + i * step, top, w, h, i % 4 === 2 && (i < from || i > to) ? tint : WHITE) + text(x0 + i * step + 9, top + 28, 16, 7, INK, rand, 30)).join('');
+  const fx = x0 + from * step - 13, fw = (to - from + 1) * step - gap + 26, a = fx + 24, b = fx + fw - 24;
+  const back = path(`M${n(b)} ${top - 34}V122C${n(b)} 84 ${n(b - 20)} 70 ${n(b - 50)} 70H${n(a + 50)}C${n(a + 20)} 70 ${n(a)} 84 ${n(a)} 122V${top - 44}`, line, 7) + path(`M${n(a - 17)} ${top - 62}L${n(a)} ${top - 40}L${n(a + 17)} ${top - 62}`, line, 7);
+  return { art: back + box(fx, top - 26, fw, h + 52, YELLOW) + layers, lead: [[fx + fw / 2, top + h + 12]], edge: top + h + 26 };
+};
+
+export const models = { again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
