@@ -3,6 +3,7 @@ title: "Anthropic Claude 3: Function Calling Tools in Python"
 searchTitle: "Claude 3 Function Calling in Python, Step by Step"
 description: "Claude 3 Opus reverses a string wrongly, so we give it a Python function. See how to describe the tool, read the call, run it and return the result."
 date: 2024-03-22
+updated: 2026-12-25
 topic: tools
 cover:
   motif: slots
@@ -11,16 +12,34 @@ tags: ["llm","claude3","function-calling","python","anthropic"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026, and a tools package that is no longer maintained. The Claude API now supports tools directly."
 ---
 
-Function calling is a powerful technique that allows you to extend the capabilities of a language model like Claude by integrating external functions or APIs. It enables the model to perform tasks or access information that it wouldn’t be able to do on its own.
+**Ask Claude 3 Opus to reverse the string `encyclopediachatgpt` and it slips in an extra letter. Give it a one-line Python function for the job and the answer is right.** This is **function calling**: the model writes down which function it wants and with which arguments, your code runs that function, and the model answers with the result in front of it. The same exchange lets a model query a database, call an API or do a long calculation.
 
-1.  **Function Definition**: First, you need to define the external function that you want Claude to call. This function can perform any task, such as string manipulation, mathematical calculations, API queries, or database operations. In the string reversal example, we defined the `reverse_string` function:
+When we wrote this, in March 2024, the Messages API had no parameter for tools ([it came to every Claude 3 model](https://claude.com/blog/tool-use-ga) at the end of May). So we describe the function in the system prompt, in XML, and read Claude’s call out of its reply. First we go through the exchange step by step. Then we run it, and at the end we hand the same job to Anthropic’s `anthropic-tools` package.
+
+## How the exchange works
+
+Claude never runs anything. It can only write text, and a function call is text in a format we agreed on. That is why one question takes two requests, as [](#fig-exchange) shows: one to find out which function Claude wants, and one to give it the result.
+
+<figure class="figure" id="fig-exchange" data-draw="claude-tools/exchange">
+<figcaption>The whole exchange for one question. The function runs on your machine, between the first reply and the second request.</figcaption>
+</figure>
+
+The API doesn’t remember the first request. The second one has to carry the question, Claude’s own call and the result.
+
+## The exchange in nine steps
+
+Each step is a few lines of code, shown here with the string “Hello, World!”. The next sections define the helper functions and run everything with our longer string.
+
+### Describe the function
+
+1\. Write the function Claude may use. It can be any Python function.
 
 ```python
 def reverse_string(string):
     return string[::-1]
 ```
 
-2.  **Tool Description**: Next, you create a description of the function (referred to as a “tool”) that Claude can understand. This description includes the tool’s name, a brief explanation of what it does, and the parameters it accepts. You use the `construct_format_tool_for_claude_prompt` function to format this information:
+2\. Describe it as a **tool**: its name, what it does, and the name, type and meaning of each parameter. Claude never sees the Python code, so this description is all it has to go on. `construct_format_tool_for_claude_prompt` turns it into XML.
 
 ```python
 tool_name = "reverse_string"
@@ -37,13 +56,15 @@ parameters = [
 tool = construct_format_tool_for_claude_prompt(tool_name, tool_description, parameters)
 ```
 
-3.  **System Prompt**: The system prompt is a set of instructions that guide Claude on how to use the available tools. It’s created using the `construct_tool_use_system_prompt` function, which takes the tool as input:
+3\. Put the tool in the system prompt. `construct_tool_use_system_prompt` adds the instructions that tell Claude how to write a call.
 
 ```python
 system_prompt = construct_tool_use_system_prompt([tool])
 ```
 
-4.  **User Message**: The user message is the input from the user that Claude will respond to. In the example, it’s a request to reverse a specific string:
+### Let Claude ask for it
+
+4\. Write the user’s message as usual.
 
 ```python
 reverse_message = {
@@ -52,7 +73,7 @@ reverse_message = {
 }
 ```
 
-5.  **Partial Response**: Claude processes the user message and the system prompt to generate a partial response. This response includes a function call in a specific format. The `client.messages.create` function is used to send the message to Claude and retrieve the partial response:
+5\. Send both to Claude. The important part is the stop sequence `</function_calls>`. Claude stops as soon as it has finished its call, before it can make up a result.
 
 ```python
 function_calling_message = client.messages.create(
@@ -64,19 +85,23 @@ function_calling_message = client.messages.create(
 ).content[0].text
 ```
 
-6.  **Parameter Extraction**: The parameters for the function call are extracted from the partial response using the `extract_between_tags` function. This function uses regular expressions to find the values between specific XML-like tags:
+### Run it
+
+6\. Take the argument out of the reply. It stands between two tags named after the parameter.
 
 ```python
 string = extract_between_tags("string", function_calling_message)[0]
 ```
 
-7.  **Function Execution**: The extracted parameters are passed to the actual function (`reverse_string` in this case), and the function is executed:
+7\. Call the function with it.
 
 ```python
 reversed_string = reverse_string(string)
 ```
 
-8.  **Result Formatting**: The result of the function execution is formatted into a structure that Claude can understand using the `construct_successful_function_run_injection_prompt` function:
+### Send the result back
+
+8\. Wrap the result in XML too, so that Claude can tell it apart from the rest of the text.
 
 ```python
 formatted_results = [{
@@ -86,7 +111,7 @@ formatted_results = [{
 function_results = construct_successful_function_run_injection_prompt(formatted_results)
 ```
 
-9.  **Final Response**: The formatted results are appended to the partial response, and this combined message is sent back to Claude to generate the final response:
+9\. Add the result to what Claude had written, and send that back as the start of its own message. Claude carries on from there and writes the answer.
 
 ```python
 partial_assistant_message = function_calling_message + "</function_calls>" + function_results
@@ -105,9 +130,9 @@ final_message = client.messages.create(
 ).content[0].text
 ```
 
-In the final response, Claude incorporates the result of the function call into its output, allowing it to provide a response that it wouldn’t have been able to generate on its own.
+## Set up the client and the XML helpers
 
-Function calling opens up a wide range of possibilities for extending the capabilities of language models like Claude. By defining custom functions and providing clear descriptions of how to use them, you can enable Claude to perform complex tasks, access real-time data, and interact with external systems.
+Now the full version. We install the `anthropic` package, load the API key from a `.env` file and create the client.
 
 ```python
 !pip install anthropic --upgrade
@@ -169,6 +194,8 @@ client = anthropic.Anthropic(
 )
 ```
 
+The next three functions build the prompt, each around the one before. The first writes one `<parameter>` block for each argument, the second puts them in a `<tool_description>`, and the third writes the system prompt around the list of tools.
+
 ```python
 def construct_format_parameters_prompt(parameters):
     constructed_prompt = "\n".join(
@@ -218,6 +245,8 @@ def construct_tool_use_system_prompt(tools):
     return tool_use_system_prompt
 ```
 
+The last helper goes the other way. It finds the text between an opening and a closing tag, and we use it to read Claude’s call.
+
 ```python
 def extract_between_tags(tag: str, string: str, strip: bool = False) -> list[str]:
     ext_list = re.findall(f"<{tag}>(.+?)</{tag}>", string, re.DOTALL)
@@ -225,6 +254,10 @@ def extract_between_tags(tag: str, string: str, strip: bool = False) -> list[str
         ext_list = [e.strip() for e in ext_list]
     return ext_list
 ```
+
+## Claude alone adds a letter
+
+Before we give Claude the function, we check that it needs one.
 
 ```python
 message = client.messages.create(
@@ -261,7 +294,17 @@ False
 
 </div>
 
-Most large language models (LLMs) struggle with string reversal tasks because they are primarily trained on natural language data and lack explicit programming knowledge.
+The answer looks right at a glance, but Python disagrees. [](#fig-letters) puts it next to the correct one.
+
+<figure class="figure" id="fig-letters" data-draw="claude-tools/letters">
+<figcaption>Claude’s answer without a tool, letter by letter. Everything before and after the extra c is correct.</figcaption>
+</figure>
+
+A language model doesn’t read text letter by letter. It reads [tokens](https://platform.claude.com/docs/en/about-claude/glossary), pieces that can be whole words or parts of words, so a job that goes one letter at a time is hard for it. For Python it is one line.
+
+## Give Claude the function
+
+This is the same function as in step 1, with its description and the finished system prompt.
 
 ```python
 def reverse_string(string):
@@ -283,6 +326,8 @@ parameters = [
 tool = construct_format_tool_for_claude_prompt(tool_name, tool_description, parameters)
 system_prompt = construct_tool_use_system_prompt([tool])
 ```
+
+It helps to print what the helpers made. This is the tool as Claude sees it:
 
 ```python
 print(tool)
@@ -307,6 +352,8 @@ Reverses the provided string.
 ```
 
 </div>
+
+And this is the whole system prompt. The first part shows Claude the shape of a call, with `$TOOL_NAME` and `$PARAMETER_NAME` as blanks to fill in.
 
 ```python
 print(system_prompt)
@@ -348,6 +395,10 @@ Reverses the provided string.
 
 </div>
 
+### Claude writes the call
+
+We send the same question as before, now with the system prompt.
+
 ```python
 reverse_message = {
     "role": "user",
@@ -382,6 +433,12 @@ Okay, let's reverse the string "encyclopediachatgpt" using the reverse_string to
 ```
 
 </div>
+
+Claude filled in the blanks: `reverse_string` as the tool and our string as its argument. The closing `</function_calls>` is missing because it is our stop sequence, and the API doesn’t return the sequence it stopped at.
+
+### We run it and write the result
+
+We read the argument, run the function, and write the result in a `<function_results>` block. The `<stdout>` tag holds what the function gave back.
 
 ```python
 string = extract_between_tags("string", function_calling_message)[0]
@@ -428,6 +485,16 @@ tpgtahcaidepolcycne
 
 </div>
 
+### Claude finishes its own message
+
+The last step is the odd one. We don’t send the result as a new message from the user. We glue it to Claude’s unfinished message, so that one message has two authors, as in [](#fig-turn). To Claude it reads as if it had called the function and seen the output.
+
+<figure class="figure" id="fig-turn" data-draw="claude-tools/turn">
+<figcaption>The assistant message at the end of the exchange. Parts 1 and 2 go into the second request. Part 3 is Claude’s reply to it.</figcaption>
+</figure>
+
+In the code, `partial_assistant_message` holds parts 1 and 2. It also puts back the closing tag that the stop sequence took away.
+
 ```python
 partial_assistant_message = function_calling_message + "</function_calls>" + function_results
 
@@ -473,6 +540,8 @@ tpgtahcaidepolcycne
 
 </div>
 
+The reply itself is only the last sentence, and this time the string is right.
+
 ```python
 print(final_message)
 ```
@@ -486,43 +555,29 @@ print(final_message)
 
 </div>
 
-## Another Approach
+## Let a package run the loop <span id="another-approach"></span><span id="tools"></span>
 
-## Tools
+We wrote the XML, looked for the tags and sent the second request ourselves. Anthropic’s `anthropic-tools` package does all of that in a class called `ToolUser`. The conversation is a list of messages, and there are two new kinds next to `user` and `assistant`. A `tool_inputs` message is Claude asking for a function, and a `tool_outputs` message is what the function returned.
 
-### Anthropic Tools Installation
+`ToolUser` has two modes. They differ in who runs the function, as [](#fig-modes) shows.
 
-Function calling is a technique that allows you to extend the capabilities of a language model like Claude by integrating external functions or APIs. It enables the model to perform tasks or access information that it wouldn’t be able to do on its own.
+<figure class="figure" id="fig-modes" data-draw="claude-tools/modes">
+<figcaption>The same four steps in both modes. Only the third one moves. If Claude needs another function after that, steps two and three repeat.</figcaption>
+</figure>
 
-The process involves defining a set of tools (functions) that Claude can use, and then providing a structured prompt format that guides Claude on how to use these tools. The prompt format includes a description of each tool, its parameters, and how to call it.
+Automatic mode is simpler. Manual mode takes more code, and gives you a place to check what Claude asked for before anything runs ([](#table-modes)).
 
-When Claude receives a user’s message, it analyzes the message and determines if it needs to use any of the available tools to provide a response. If it does, it generates a special message (called a “tool_inputs” message) that specifies which tool it wants to use and what arguments it wants to pass to that tool.
+|  | Automatic | Manual |
+| --- | --- | --- |
+| Who runs the function | `ToolUser` | your code |
+| What `use_tools` returns | the final answer | Claude’s next message, which is a request or the answer |
+| Good for | the least code | checking arguments and handling errors your own way |
 
-At this point, there are two modes of operation: automatic and manual.
+*Table: The two modes of `ToolUser`, set with `execution_mode`. {#table-modes}*
 
-1.  Automatic Mode (execution_mode=‘automatic’):
-    - In automatic mode, the tool use process is handled automatically by the ToolUser class.
-    - When Claude generates a “tool_inputs” message, the ToolUser automatically extracts the specified tool and its arguments, calls the corresponding function, and generates a “tool_outputs” message with the result.
-    - This process continues until Claude generates a response that doesn’t require any tool use (i.e., a regular “assistant” message).
-    - Automatic mode is simpler to use but provides less control over the tool use process.
-2.  Manual Mode (execution_mode=‘manual’):
-    - In manual mode, you have more control over the tool use process.
-    - When Claude generates a “tool_inputs” message, the ToolUser stops and returns this message to you.
-    - You are then responsible for extracting the specified tool and its arguments, calling the corresponding function, and generating a “tool_outputs” message with the result.
-    - You pass this “tool_outputs” message back to the ToolUser, which sends it to Claude.
-    - This process continues, with you manually handling each “tool_inputs” message, until Claude generates a regular “assistant” message.
-    - Manual mode requires more code to handle the back-and-forth between Claude and the tools, but it allows you to add your own validation logic, custom error handling, and more.
+### Install the package <span id="anthropic-tools-installation"></span>
 
-Regardless of the mode, the key idea is that Claude can ask to use external tools when it needs them, and the ToolUser facilitates the communication between Claude and these tools.
-
-This function calling technique allows you to leverage the language understanding and generation capabilities of Claude, while augmenting it with additional capabilities provided by external functions. It’s a powerful way to create more capable and versatile AI systems.
-
-Some common use cases for function calling include:
-
-- Performing complex calculations or data transformations
-- Retrieving real-time data from APIs
-- Accessing databases or knowledge bases
-- Executing actions in external systems
+We clone the repository, install its requirements and copy the package folder next to the notebook. The requirements ask for version 0.16.0 of `anthropic`, older than the one we installed above.
 
 ```python
 !git clone https://github.com/anthropics/anthropic-tools.git
@@ -595,7 +650,9 @@ Requirement already satisfied: s3transfer<0.8.0,>=0.7.0 in ~/opt/anaconda3/envs/
 
 </div>
 
-## Tools with Execution Mode: Automatic
+### Automatic mode <span id="tools-with-execution-mode-automatic"></span>
+
+A tool is now a class that inherits from `BaseTool`, and the function goes into its `use_tool` method. The name, description and parameters are the same three things as before.
 
 ```python
 import requests
@@ -626,6 +683,8 @@ tool_parameters = [
 string_reversal_tool = StringReversalTool(tool_name, tool_description, tool_parameters)
 ```
 
+We pass the tool to a `ToolUser`, and one call does the whole exchange.
+
 ```python
 # Pass the tool instance into the ToolUser
 tool_user = ToolUser([string_reversal_tool])
@@ -647,7 +706,11 @@ adiepolcycne
 
 </div>
 
-## Tools with Execution Mode: Manual
+The word in this question is misspelled, and the function reversed it exactly as it was written.
+
+### Manual mode <span id="tools-with-execution-mode-manual"></span>
+
+In manual mode we need a function that decides what to do with each message from Claude. `handle_manual_claude_res` looks at the message’s role. If it is `assistant`, Claude is done and the next move is the user’s. If it is `tool_inputs`, the function finds the tool, runs it, adds a `tool_outputs` message and says that Claude should go again. The branch for a tool that doesn’t exist is a good example of what manual mode is for: Claude gets an error message it can react to.
 
 ```python
 # Define the function to handle manual Claude responses
@@ -686,6 +749,8 @@ user_message = {"role": "user", "content": "Reverse the string 'encyclopeida'"}
 messages = [user_message]
 ```
 
+The loop calls Claude until the next move is the user’s, which means that the last message is an answer.
+
 ```python
 while True:
     claude_res = tool_user.use_tools(messages, execution_mode='manual')
@@ -710,16 +775,4 @@ Therefore, the string "encyclopeida" reversed is "adiepolcycne".
 
 </div>
 
-In this updated code:
-
-1.  We define the `handle_manual_claude_res` function to process Claude’s responses in manual mode. This function checks the role of Claude’s response and determines the next action accordingly.
-
-2.  We start a loop that continues until Claude returns a response with the role ‘assistant’, indicating that it has completed the task.
-
-3.  Inside the loop, we call `tool_user.use_tools` with `execution_mode='manual'` to get Claude’s response.
-
-4.  We pass Claude’s response to the `handle_manual_claude_res` function, which processes the response and returns the next action and updated messages.
-
-5.  If the next action is ‘user_input’, we print Claude’s response and break the loop, as the task is complete.
-
-6.  If the next action is ‘auto_respond’, we continue the loop to process the next response from Claude.
+With one function call the loop goes round twice: once for the call and once for the answer.

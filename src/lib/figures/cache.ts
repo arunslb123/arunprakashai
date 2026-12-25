@@ -1,0 +1,258 @@
+import { measure, type Drawing, type Fill, type Sheet } from './kit.ts';
+
+// The drawings of "Can a 7 MB cache remember 4 million tokens?".
+// Violet is what a cache holds, blue is text it is reading, amber is what a cache picked, coral is what is lost,
+// green is a right answer and the dark cell is always the hidden fact.
+
+/** Colour keys, one under the other. The kit's key() has no faint swatch, and this one can stand in a column. */
+function keys(s: Sheet, x: number, y: number, items: [fill: Fill, name: string, faint?: boolean][], step = 21) {
+  items.forEach(([fill, name, faint], i) => {
+    s.box(x, y + i * step - 5.5, 11, 11, { fill, faint, radius: 0 });
+    s.text(x + 18, y + i * step, name, { size: 13, anchor: 'start' });
+  });
+  return items.length * step;
+}
+
+export const grows: Drawing = {
+  alt: 'A grid with 28 rows, one for each layer, and a column for each token of “The access code for Project Falcon is”. Every cell is a key and a value, 1 KiB together. The token being read adds a column of 28 KiB and looks back at all the columns before it.',
+  draw(s) {
+    const words = ['The', 'access', 'code', 'for', 'Project', 'Falcon'], left = s.pick(74, 56), pitch = s.pick(56, 31), w = s.pick(44, 25), h = s.pick(5, 4), top = s.pick(30, 62), low = top + 28 * h;
+    const last = left + words.length * pitch + s.pick(14, 12);
+    const word = (x: number, text: string, weight: 400 | 600 = 400) => (s.narrow ? s.text(x, top - 8 - measure(text, 13, weight) / 2, text, { size: 13, turn: true, weight }) : s.text(x, top - 14, text, { size: 13, weight }));
+    words.forEach((text, i) => {
+      word(left + i * pitch + w / 2, text);
+      s.cells(left + i * pitch, top, 1, 28, [w, h], 'violet');
+    });
+    word(last + w / 2, 'is', 600);
+    s.cells(last, top, 1, 28, [w, h], 'blue');
+    s.brace(top, low, left - 10, '28\nlayers', { left: true });
+    const under = low + 24, back = left + (words.length * pitch - pitch + w) / 2;
+    s.arrow([[last + w / 2, low + 5], [last + w / 2, under], [back, under], [back, low + 6]]);
+    s.text((back + last + w / 2) / 2, under + 15, s.pick('the new token looks back at all of them', 'looks back at all of them'), { size: 13 });
+    if (s.narrow) {
+      const y = under + 52, x = 156;
+      s.rule(y - 18);
+      s.text(0, y, 'One cell: one layer, one token', { anchor: 'start', size: 13.5, weight: 600 });
+      s.box(0, y + 16, 84, 40, { fill: 'blue', label: 'key' });
+      s.box(84, y + 16, 84, 40, { fill: 'blue', label: 'value' });
+      s.brace(y + 16, y + 56, x + 24, '1 KiB,\n× 28 layers');
+      return y + 60;
+    }
+    const x = 548, y = 62, row = top + 8 * h;
+    s.text(x, y - 32, 'One cell:', { size: 13.5, weight: 600, anchor: 'start' });
+    s.text(x, y - 14, 'one layer, one token', { size: 13, tone: 'soft', anchor: 'start' });
+    s.box(x, y, 62, 40, { fill: 'blue', label: 'key' });
+    s.box(x + 62, y, 62, 40, { fill: 'blue', label: 'value' });
+    s.line([[last + w + 1, row], [x - 4, y]], { dash: true });
+    s.line([[last + w + 1, row + h], [x - 4, y + 40]], { dash: true });
+    s.bracket(x, x + 124, y + 52, '1 KiB', { below: true });
+    s.text(x, y + 96, 'A whole column:', { size: 13.5, weight: 600, anchor: 'start' });
+    s.text(x, y + 114, '28 layers, 28 KiB', { size: 13, tone: 'soft', anchor: 'start' });
+    return under + 24;
+  },
+};
+
+export const slots: Drawing = {
+  alt: 'The cache holds 256 tokens and the next 256 arrive. Of these 512, half are kept and move into the same 256 slots. The other half are dropped for good.',
+  draw(s) {
+    const n = 16, w = s.pick(20.5, 9.25), h = 26, gap = 16, top = s.pick(34, 52), low = top + h + s.pick(92, 84), right = n * w + gap;
+    // Each cell stands for 16 tokens. These stay: the very first, a few older ones, and most of the new ones.
+    const kept = [0, 5, 6, 11, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31], x = (i: number) => (i < n ? i * w : right + (i - n) * w);
+    const fill = (i: number): Fill => (!kept.includes(i) ? 'coral' : i < n ? 'violet' : 'blue');
+    s.bracket(0, n * w, top - 8, s.pick('in the cache: 256 tokens', 'in the cache:\n256 tokens'));
+    s.bracket(right, s.W, top - 8, s.pick('next in the text: 256 tokens', 'next in the text:\n256 tokens'));
+    s.cells(0, top, n, 1, [w, h], i => fill(i));
+    s.cells(right, top, n, 1, [w, h], i => fill(i + n));
+    kept.forEach((from, to) => s.line([[x(from) + w / 2, top + h + 4], [to * w + w / 2, low - 4]]));
+    s.cells(0, low, n, 1, [w, h], i => fill(kept[i]));
+    s.bracket(0, n * w, low + h + 8, s.pick('in the cache now: 256 tokens again', 'in the cache now:\n256 tokens again'), { below: true });
+    if (!s.narrow) {
+      keys(s, 436, low - 8, [['violet', 'kept, was in the cache'], ['blue', 'kept, from the new text'], ['coral', 'dropped for good']]);
+      return low + h + 34;
+    }
+    return low + h + 68 + keys(s, 0, low + h + 68, [['violet', 'kept, was in the cache'], ['blue', 'kept, from the new text'], ['coral', 'dropped for good']]) - 12;
+  },
+};
+
+export const six: Drawing = {
+  alt: 'Six strips of tokens, oldest on the left. Recent keeps the last ones. Anchors keeps the first and the last. Most attended, Sharpest look and Surprise keep a few recent ones and pick others from the older text. Blended keeps a few recent ones and turns all the older ones into averages.',
+  draw(s) {
+    const n = 42, w = s.pick(13, 7.4), h = 20, from = s.pick(126, 0), step = s.pick(34, 50), top = s.pick(30, 52);
+    const rows: [name: string, recent: number, first: number, picks: number[] | 'all'][] = [
+      ['Recent', 12, 0, []], ['Anchors', 11, 1, []], ['Most attended', 5, 1, [4, 9, 16, 23, 25, 32]], ['Sharpest look', 5, 1, [7, 13, 14, 20, 29, 34]], ['Surprise', 5, 1, [10, 11, 12, 27, 28, 29]], ['Blended', 5, 1, 'all'],
+    ];
+    s.text(from, 8, 'oldest', { size: 13, tone: 'soft', anchor: 'start' });
+    s.text(from + n * w, 8, 'newest', { size: 13, tone: 'soft', anchor: 'end' });
+    s.arrow([[from + 50, 8], [from + n * w - 54, 8]]);
+    rows.forEach(([name, recent, first, picks], i) => {
+      const y = top + i * step;
+      s.text(0, s.pick(y + h / 2, y - 13), name, { anchor: 'start', weight: 500 });
+      s.cells(from, y, n, 1, [w, h], col => (col >= n - recent || col < first ? 'violet' : picks === 'all' ? false : picks.includes(col) ? 'amber' : 'white'));
+      if (picks === 'all') for (let col = first; col < n - recent; col++) s.box(from + col * w, y, w, h, { fill: 'amber', faint: true, radius: 0 });
+    });
+    const y = top + rows.length * step + s.pick(10, -4);
+    const items: [Fill, string, boolean?][] = [['violet', 'kept: first or recent'], ['amber', 'kept: picked'], ['amber', 'blended into averages', true], ['white', 'dropped']];
+    if (s.narrow) return y + keys(s, 0, y, items) - 12;
+    let x = from;
+    for (const item of items) { keys(s, x, y, [item]); x += 18 + measure(item[1], 13) + 20; }
+    return y + 8;
+  },
+};
+
+export const test: Drawing = {
+  alt: 'One stream of 4 million tokens with six facts hidden in its first 9,000 tokens and six checkpoints on the way. At each checkpoint we ask for an old fact, which has to survive the whole stream, a fresh fact from about 60 tokens ago, and general knowledge, which the model learned in training.',
+  draw(s) {
+    const facts = [1, 3, 6, 8, 10, 12], marks = ['65k', '262k', '524k', '1M', '2M', '4M'];
+    const stream = (y: number, w: number, cell: number) => {
+      const head = 14 * cell, body = w - head;
+      s.cells(0, y, 14, 1, [cell, 28], col => (facts.includes(col) ? 'deep' : 'white'));
+      s.box(head, y, body, 28, { fill: 'grey', label: s.pick('Wikipedia, or five sentences on repeat', 'Wikipedia, or filler'), size: 13, weight: 400, radius: 0 });
+      marks.forEach((mark, i) => {
+        const x = head + (body - s.pick(60, 34)) * (i / 5) + s.pick(60, 34);
+        s.line([[x, y + 31], [x, y + 37]]);
+        s.text(x, y + 47, mark, { size: 12.5, tone: 'soft', anchor: i === 5 ? 'end' : 'middle' });
+      });
+    };
+    if (s.narrow) {
+      s.text(0, 8, 'One stream of 4 million tokens', { anchor: 'start', size: 13.5, weight: 600 });
+      const y = 54;
+      stream(y, 312, 7);
+      s.text(0, y - 20, 'six facts hidden', { size: 13, anchor: 'start' });
+      s.line([[6.5 * 7, y - 10], [6.5 * 7, y - 4]]);
+      s.text(72, 134, 'Asked at every checkpoint', { anchor: 'start', size: 13.5, weight: 600 });
+      const x = 72, w = 240, rows: [string, string][] = [['an old fact', 'has to survive the whole stream'], ['a fresh fact', 'from about 60 tokens ago'], ['general knowledge', 'needs nothing from the stream']];
+      rows.forEach(([label, sub], i) => s.box(x, 152 + i * 58, w, 46, { label, sub }));
+      s.arrow([[x - 6, 175], [6.5 * 7, 175], [6.5 * 7, y + 34]]);
+      return 152 + 2 * 58 + 50;
+    }
+    const x = 478, w = s.W - x, y = 102, end = 436, mid = y + 14;
+    s.text(0, 8, 'One stream of 4 million tokens', { anchor: 'start', size: 13.5, weight: 600 });
+    s.text(x, 8, 'Asked at every checkpoint', { anchor: 'start', size: 13.5, weight: 600 });
+    stream(y, end, 8);
+    s.text(0, y + 47, 'six facts hidden', { size: 13, anchor: 'start' });
+    s.line([[6.5 * 8, y + 31], [6.5 * 8, y + 37]]);
+    s.box(x, mid - 92, w, 46, { label: 'an old fact', sub: 'code for Project Falcon' });
+    s.box(x, mid - 23, w, 46, { label: 'a fresh fact', sub: 'told about 60 tokens ago' });
+    s.box(x, mid + 46, w, 46, { label: 'general knowledge', sub: 'the capital of France' });
+    s.arrow([[x - 6, mid - 69], [6.5 * 8, mid - 69], [6.5 * 8, y - 6]]);
+    s.text((52 + x) / 2, mid - 57, 'has to survive the whole stream', { size: 13 });
+    s.arrow([[x - 6, mid], [end + 6, mid]]);
+    s.box(170, mid + 50, 200, 38, { fill: 'none', dash: true, label: 'learned in training', size: 13, weight: 400 });
+    s.arrow([[x - 6, mid + 69], [376, mid + 69]]);
+    return mid + 96;
+  },
+};
+
+/** Made-up heights for the bars of `needle`: the same ones at every build. */
+function heights(count: number, low: number, high: number, seed: number) {
+  let v = seed;
+  return Array.from({ length: count }, () => { v = (v * 16807) % 2147483647; return low + (high - low) * (v / 2147483647) ** 1.4; });
+}
+
+export const needle: Drawing = {
+  alt: 'Bars show how surprising each word is. In repeated filler all bars are low except the hidden fact, so the fact is kept. In Wikipedia many bars are taller than those of the fact, so they are kept and the fact is crowded out.',
+  draw(s) {
+    const n = 64, w = s.W / n, from = 34, size = 13;
+    const row = (y: number, tall: number, title: string, below: string, bars: number[], keep: (i: number) => boolean, verdict: string) => {
+      const base = y + 30 + tall, fact = (i: number) => i >= from && i < from + size;
+      s.text(0, y, title, { anchor: 'start', size: 13.5, weight: 600 });
+      bars.forEach((bar, i) => s.box(i * w + 0.75, base - bar, w - 1.5, bar, { fill: keep(i) ? 'amber' : fact(i) ? 'coral' : 'grey', radius: 0 }));
+      s.line([[0, base + 0.5], [s.W, base + 0.5]]);
+      const [a, b] = [from * w, (from + size) * w];
+      s.bracket(a, b, base + 10, verdict, { below: true });
+      s.text(0, base + 23, below, { anchor: 'start', size: 12.5, tone: 'soft' });
+      return base + 34;
+    };
+    // The fact is equally surprising in both.
+    const hidden = heights(size, 26, 34, 5), plant = (bars: number[]) => bars.map((bar, i) => hidden[i - from] ?? bar);
+    const flat = plant(heights(n, 3, 9, 11)), busy = plant(heights(n, 8, 58, 29)), bar = [...busy].sort((a, b) => b - a)[size];
+    const y = row(8, 34, 'Five sentences on repeat', s.pick('The grass is green. The sky is blue. The sun is…', 'The grass is green…'), flat, i => i >= from && i < from + size, s.pick('the fact: kept', 'fact: kept'));
+    const end = row(y + 34, 58, 'Wikipedia', s.pick('new names, dates and places in every line', 'names and dates…'), busy, i => busy[i] > bar, s.pick('the fact: crowded out', 'fact: lost'));
+    return end + 18 + s.key(0, end + 18, [['amber', 'most surprising, kept'], ['coral', 'the fact, dropped'], ['grey', 'dropped']]) - 4;
+  },
+};
+
+export const update: Drawing = {
+  alt: 'The text says that Gate Falcon is now red, and the cache keeps that sentence. Later it says that Gate Falcon is now blue, which is not kept. Asked for the colour, the model finds only the first sentence in its cache and answers red.',
+  draw(s) {
+    if (s.narrow) {
+      const w = 210, x = 0, far = 262;
+      s.text(0, 8, 'The text', { anchor: 'start', size: 13.5, weight: 600 });
+      s.text(far, 8, 'Cache', { size: 13.5, weight: 600 });
+      s.box(far - 30, 26, 60, 214, { fill: 'violet' });
+      s.box(x, 26, w, 46, { fill: 'white', label: 'Gate Falcon is now red', sub: 'the first time: a surprise' });
+      s.arrow([[w + 4, 49], [far - 24, 49]]);
+      s.box(far - 18, 36, 36, 26, { fill: 'amber', label: 'red', size: 13 });
+      s.arrow([[w / 2, 76], [w / 2, 104]], { label: '400 tokens', size: 12.5 });
+      s.box(x, 110, w, 46, { fill: 'white', label: 'Gate Falcon is now blue', sub: 'nearly the same: no surprise' });
+      s.mark(far - 41, 133, false);
+      s.arrow([[w / 2, 160], [w / 2, 188]], { label: '2k tokens', size: 12.5 });
+      s.box(x, 194, w, 46, { label: 'What colour is it now?', sub: 'the question' });
+      s.arrow([[far, 244], [far, 268], [w / 2 + 62, 268]]);
+      s.box(w / 2 - 56, 252, 112, 32, { fill: 'coral', label: 'answer: red' });
+      return 288;
+    }
+    const w = 180, gap = (s.W - 3 * w) / 2, h = 48, y = 24, low = 128, [a, b, c] = [0, w + gap, 2 * (w + gap)];
+    s.text(0, 8, 'The text', { anchor: 'start', size: 13.5, weight: 600 });
+    s.box(a, y, w, h, { label: 'Gate Falcon is now red', sub: 'the first time: a surprise' });
+    s.box(b, y, w, h, { label: 'Gate Falcon is now blue', sub: 'almost the same words' });
+    s.box(c, y, w, h, { label: 'What colour is it now?', sub: 'the question' });
+    s.arrow([[a + w + 4, y + h / 2], [b - 6, y + h / 2]], { label: '400\ntokens', size: 12.5 });
+    s.arrow([[b + w + 4, y + h / 2], [c - 6, y + h / 2]], { label: '2k\ntokens', size: 12.5 });
+    s.box(a, low, b + w, 48, { fill: 'violet' });
+    s.text(b + w - 14, low + 24, 'the cache', { size: 14, weight: 500, anchor: 'end' });
+    s.box(a + w / 2 - 36, low + 11, 72, 26, { fill: 'amber', label: 'now red', size: 13 });
+    s.arrow([[a + w / 2, y + h + 4], [a + w / 2, low - 6]]);
+    s.text(a + w / 2 + 10, (y + h + low) / 2, 'kept', { size: 13, anchor: 'start' });
+    s.line([[b + w / 2, y + h + 4], [b + w / 2, y + h + 18]]);
+    s.mark(b + w / 2, (y + h + low) / 2 + 2, false);
+    s.text(b + w / 2 + 16, (y + h + low) / 2 + 2, 'not kept', { size: 13, anchor: 'start' });
+    s.arrow([[c + w / 2, y + h + 4], [c + w / 2, low - 6]]);
+    s.arrow([[b + w + 6, low + 24], [c - 6, low + 24]]);
+    s.box(c, low, w, 48, { fill: 'coral', label: 'red', sub: 'wrong: it is blue now' });
+    return low + 52;
+  },
+};
+
+export const lookup: Drawing = {
+  alt: 'The whole text is stored outside the model, cut into about 87,000 pieces of 64 tokens. For a question, a search picks the three best pieces. The model reads those 192 tokens and the question with its 7 MB cache and answers 482913.',
+  draw(s) {
+    const store = (x: number, y: number, cols: number, rows: number, size: number) => {
+      const picks = [[3, 1], [9, 4], [6, 7]].map(([col, row]) => row * cols + col);
+      return s.cells(x, y, cols, rows, size, (col, row) => (picks.includes(row * cols + col) ? 'amber' : 'white'));
+    };
+    if (s.narrow) {
+      const mid = 156;
+      s.box(mid - 126, 4, 252, 48, { label: 'What is the access code\nfor Project Falcon?', size: 13 });
+      s.arrow([[mid, 56], [mid, 74]]);
+      s.box(0, 80, s.W, 34, { label: 'search' });
+      s.arrow([[60, 144], [60, 118]], { head: 'both' });
+      const text = store(0, 150, 12, 9, 10);
+      s.text(0, text.y + text.h + 16, 'the stored text: 16 MB,\nabout 87,000 pieces', { size: 13, anchor: 'start' });
+      s.arrow([[mid + 86, 118], [mid + 86, 144]]);
+      [0, 1, 2].forEach(i => s.box(mid + 16, 150 + i * 30, 140, 24, { fill: 'amber', label: '64 tokens', size: 13, weight: 400 }));
+      s.text(mid + 86, 250, 'the three best', { size: 13 });
+      s.arrow([[mid + 86, 262], [mid + 86, 296]]);
+      s.box(mid + 16, 302, 140, 48, { fill: 'violet', label: 'the model', sub: '7 MB cache' });
+      s.arrow([[mid + 10, 326], [126, 326]]);
+      s.box(0, 310, 120, 32, { fill: 'green', label: '482913' });
+      return 354;
+    }
+    const y = 118;
+    s.box(158, 4, 382, 32, { label: 'What is the access code for Project Falcon?' });
+    const text = store(0, y - 45, 12, 9, 10);
+    s.text(0, y + 62, 'the stored text: 16 MB,\nabout 87,000 pieces', { size: 13, anchor: 'start' });
+    s.box(168, y - 20, 84, 40, { label: 'search' });
+    s.arrow([[210, 40], [210, y - 26]]);
+    s.arrow([[text.right[0] + 6, y], [162, y]], { head: 'both' });
+    s.arrow([[256, y], [288, y]]);
+    [-1, 0, 1].forEach(i => s.box(294, y - 12 + i * 29, 92, 24, { fill: 'amber', label: '64 tokens', size: 13, weight: 400 }));
+    s.text(340, y + 62, 'the three best', { size: 13 });
+    s.arrow([[390, y], [422, y]]);
+    s.box(428, y - 26, 112, 52, { fill: 'violet', label: 'the model', sub: '7 MB cache' });
+    s.arrow([[484, 40], [484, y - 32]]);
+    s.arrow([[544, y], [582, y]]);
+    s.box(588, y - 18, 84, 36, { fill: 'green', label: '482913' });
+    return y + 90;
+  },
+};

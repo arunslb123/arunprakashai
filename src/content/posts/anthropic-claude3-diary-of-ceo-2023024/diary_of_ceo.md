@@ -1,8 +1,9 @@
 ---
-title: "Part 1 - Book Recommendations, Interesting Advice, Key Lessons and Career Tips from Steven Bartlett’s Diary of a CEO Podcast using Anthropic’s Claude 3 API"
+title: "Diary of a CEO, Part 1: book recommendations and key lessons with Claude 3"
 searchTitle: "Diary of a CEO: Books and Key Lessons, Part 1 (2023-2024)"
 description: "Claude 3 Opus summaries of 126 Diary of a CEO episodes from 2023 and 2024: guest bios, key lessons and the books some guests name, plus code and cost."
 date: 2024-04-06
+updated: 2026-12-25
 topic: podcasts
 cover:
   motif: episodes
@@ -10,19 +11,90 @@ cover:
   count: 126
   ground: light
 tags: ["claude3","genai","anthropic","transcripts"]
-note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes."
+note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes. The code needs a current model, and a newer call to fetch transcripts: youtube-transcript-api removed get_transcript in version 1.2.0."
 ---
 
-## Top Books and Interesting Ideas discussed from Steven Bartlett’s Diary of a CEO Podcasts
+**Claude 3 Opus read 126 episodes of Steven Bartlett’s Diary of a CEO podcast, from January 2023 to April 2024, and wrote a short summary of each.** A summary says who the guest is, which books they recommend, and what they said about their work, habits and life.
 
-- Analysed data from Steven Bartlett’s Diary of a CEO podcasts to extract key details like guest names, bios, book recommendations, and interesting ideas discussed
-- Processed a total of 126 podcast transcripts, spending over 84 minutes of processing time
-- Used nearly 3 million input tokens and generated almost 60,000 output tokens from Anthropic’s Claude 3 API
-- Visualized relationships between word count, processing time, input tokens and output tokens using matplotlib and seaborn
-- Estimated the total cost of the project at around \$49 based on Anthropic’s Claude 3 Opus pricing for input and output tokens
-- Extracted and summarized the top books and ideas discussed across all the podcasts analyzed, spanning over 212 hours of content
+If you came for the books, they are in the [list below](#books). If you want one guest, go to the [episode summaries](#episode-summaries). The rest of the post is the method, with all of its Python code: one call to Claude per episode, 212 hours of talk, and a bill of about \$49.
 
 [Part 2](/posts/anthropic-claude3-diary-of-ceo-202122/diary_of_ceo_2122.html) covers 140 more episodes, from 2021 and 2022.
+
+## Books the guests name <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-steven-bartletts-diary-of-a-ceo-podcasts"></span>
+
+We asked Claude to pick out any book recommendations. It listed at least one title for 29 of the 126 episodes, and in 15 of those the books are all the guest’s own ([](#fig-books)).
+
+<figure class="figure" id="fig-books" data-draw="diary/shelf23">
+<figcaption>Each square is the summary of one episode, in the order the script read them. The grey ones say something like “None mentioned”, although the prompt asks Claude to leave out whatever it doesn’t find.</figcaption>
+</figure>
+
+That leaves 14 episodes where the guest names a book by somebody else. [](#table-books) lists them.
+
+| Guest | Books by other people |
+| --- | --- |
+| [Derren Brown](#ep-derren-brown) | *Emotional Success*, David DeSteno |
+| [Daniel Amen](#ep-daniel-amen) | *The Toxin Solution*, Joe Pizzorno |
+| [Deepak Chopra](#ep-deepak-chopra) | *The Wisdom of Insecurity*, Alan Watts |
+| [Tracey Cox](#ep-tracey-cox) | *Sex Smart* |
+| [Mindy Pelz](#ep-mindy-pelz) | *Count Down*, Shanna Swan |
+| [Adam Alter](#ep-adam-alter) | *Subtract*, Leidy Klotz; *Quit*, Annie Duke |
+| [Rita Ora](#ep-rita-ora) | *Tomorrow, and Tomorrow, and Tomorrow*, Gabrielle Zevin; *Klara and the Sun*, Kazuo Ishiguro |
+| [Trinny Woodall](#ep-trinny-woodall) | *This Too Shall Pass* and *Grief Works*, Julia Samuel |
+| [Brian Chesky](#ep-brian-chesky) | Neal Gabler’s biography of Walt Disney |
+| [Gabor Maté](#ep-gabor-mate) | *The Body Keeps the Score*, Bessel van der Kolk; *Waking the Tiger*, Peter Levine; *What Happened to You?*, Oprah Winfrey and Bruce Perry; *The Boy Who Was Raised as a Dog*, Bruce Perry |
+| [Morgan Housel](#ep-morgan-housel) | *Die With Zero*, Bill Perkins |
+| [James Hoffmann](#ep-james-hoffmann) | *The Devil’s Cup*, Stewart Lee Allen |
+| [Casey Neistat](#ep-casey-neistat) | *Hatching Twitter*, Nick Bilton |
+| [Dynamo](#ep-dynamo) | *Alcoholics Anonymous*, also called the Big Book |
+
+*Table: Books the summaries list as recommendations, leaving out the guest’s own. A name takes you to the episode. We corrected the names that Claude got wrong. {#table-books}*
+
+<details class="numbers">
+<summary>The guests’ own books (19 guests)</summary>
+
+| Guest | Own books that the summary lists |
+| --- | --- |
+| [Tim Spector](#ep-tim-spector) | *The Diet Myth*; *Spoon-Fed*; *Food for Life* |
+| [Giles Yeo](#ep-giles-yeo) | *Why Calories Don’t Count*; *Gene Eating* |
+| [Jessie Inchauspé](#ep-jessie-inchauspe) | *Glucose Revolution*; *The Glucose Goddess Method* |
+| [Tracey Cox](#ep-tracey-cox) | *Great Sex Starts at 50* |
+| [Nir Eyal](#ep-nir-eyal) | *Indistractable* |
+| [Edward Enninful](#ep-edward-enninful) | *A Visible Man* |
+| [Mindy Pelz](#ep-mindy-pelz) | *The Menopause Reset*; *Fast Like a Girl* |
+| [Daniel Amen](#ep-daniel-amen-adhd) | *The Brain Warrior’s Way*; *Change Your Brain Every Day*; *Healing ADD* |
+| [Morgan Housel](#ep-morgan-housel) | *The Psychology of Money* |
+| [Tali Sharot](#ep-tali-sharot) | *Look Again* |
+| [James Hoffmann](#ep-james-hoffmann) | *The World Atlas of Coffee*; *How to Make the Best Coffee at Home* |
+| [Esther Perel](#ep-esther-perel) | *Mating in Captivity* |
+| [Mary Claire Haver](#ep-mary-claire-haver) | *The Galveston Diet*; *The New Menopause* |
+| [Will Bulsiewicz](#ep-will-bulsiewicz) | *Fiber Fueled* |
+| [Aditi Nerurkar](#ep-aditi-nerurkar) | *The Five Resets* |
+| [Jason Fung](#ep-jason-fung) | *The Obesity Code*; *The Diabetes Code*; *The PCOS Plan* |
+| [Chris Palmer](#ep-chris-palmer) | *Brain Energy* |
+| [Daniel Priestley](#ep-daniel-priestley) | *Key Person of Influence*; *24 Assets* |
+| [John and Julie Gottman](#ep-gottmans) | *The Man’s Guide to Women*; *Eight Dates*; *The Seven Principles for Making Marriage Work* |
+
+</details>
+
+## How a transcript becomes a summary
+
+[](#fig-pipeline) shows the whole job. The first part downloads the words of every episode once and keeps them as text files. The second part goes through the files one at a time. It puts a transcript and the same six steps into a prompt, sends that to Claude 3 Opus and stores the reply.
+
+<figure class="figure" id="fig-pipeline" data-draw="diary/pipeline23">
+<figcaption>From playlist to summaries. pytube lists the videos and youtube-transcript-api fetches the words. Time and length are averages over the 126 calls.</figcaption>
+</figure>
+
+### Why some names are wrong
+
+The summary for Rita Ora lists “Clara in the Sun”, which must be Kazuo Ishiguro’s *Klara and the Sun*, and other summaries misspell the guest. [](#fig-names) shows how that can happen. The video title has the right spelling, but the script only uses it as a label. Claude gets the spoken words without the title, so it has nothing to check a name against.
+
+<figure class="figure" id="fig-names" data-draw="diary/names">
+<figcaption>What the script does with one file, for <a href="#ep-dacher-keltner">the episode with Dacher Keltner</a>. Adding the title to the prompt would have given Claude the right spelling.</figcaption>
+</figure>
+
+## What 126 calls cost
+
+The notebook starts at the end. It loads the table that the run saved, with one row per episode, and the code that made it [comes later](#download-youtube-video-transcripts).
 
 ```python
 import pandas as pd
@@ -52,6 +124,8 @@ df.head()
 | 4 | 154 | David Moyes Reveals The Truth About Man United... | 2023-01-16 | 5359 | 89.316667 | 39.159902 | 18612 | 23096 | 470 | Here is a summary of the key points from the i... |
 
 </div>
+
+Each row has the length of the episode, the time Claude took, the tokens in and out, and the summary. A **token** is a word or a piece of one, and it is what Anthropic charges for. This cell adds up the columns, with the 2024 price of Claude 3 Opus: \$15 per million tokens read and \$75 per million written.
 
 ```python
 # overall processing time, total input tokens, total output token, number of podcast
@@ -84,6 +158,26 @@ Overall Output Token Cost:  4.486875
 
 </div>
 
+[](#table-totals) puts the totals next to an average episode.
+
+| | All 126 episodes | One episode |
+| --- | --- | --- |
+| Length | 212 hours | 101 minutes |
+| Tokens read | 2,969,198 | 23,565 |
+| Tokens written | 59,825 | 475 |
+| Claude’s time | 84 minutes | 40 seconds |
+| Cost | \$49.02 | 39 cents |
+
+*Table: Totals from the output above. The tokens read include the instructions in the prompt. The prices are from [Anthropic’s launch post for Claude 3](https://www.anthropic.com/news/claude-3-family). {#table-totals}*
+
+Nine tenths of the money goes on reading. [](#fig-bill) shows how the two prices change the picture: the summaries are 2% of the tokens and 9% of the bill, because a token that Claude writes costs five times as much as one it reads.
+
+<figure class="figure" id="fig-bill" data-draw="diary/bill23">
+<figcaption>The same two parts, first by tokens and then by dollars.</figcaption>
+</figure>
+
+A quick check that no row has a gap:
+
 ```python
 df.info()
 ```
@@ -111,6 +205,10 @@ memory usage: 10.0+ KB
 ```
 
 </div>
+
+## The wait follows the length of the answer
+
+The rest of the analysis asks what makes an episode slow. First the dates become the index, and two plots show how long the episodes and their transcripts are.
 
 ```python
 df["date_published"] = pd.to_datetime(df["date_published"])
@@ -146,6 +244,8 @@ plt.show()
 ![Scatter plot of word count against duration](./cell-8-output-2.png)
 
 </div>
+
+Most episodes last between about 80 and 125 minutes, and a longer one has more words. The next four plots compare the words and tokens with the time Claude took.
 
 ```python
 # Plot 1: Processing Time vs Word Count
@@ -206,7 +306,13 @@ plt.show()
 
 </div>
 
-## Download Youtube Video Transcripts
+The numbers in the last plot are correlations: 1 means that two columns rise together, and 0 that they have nothing to do with each other. Time goes with the tokens Claude writes (0.83) far more than with the tokens it reads (0.41). A model writes its answer one token at a time, so a longer answer takes longer.
+
+The length of a summary has nothing to do with the length of the episode (0.0034). The longest transcript, [Andy Galpin’s](#ep-andy-galpin) with 37,134 tokens, got a summary of 420. The shortest, [Shahroo Izadi’s](#ep-shahroo-izadi) with 14,651, got 512.
+
+## Download the transcripts <span id="download-youtube-video-transcripts"></span>
+
+From here on, the code is what made the table. This function walks through the playlist with `pytube`, asks `YouTubeTranscriptApi` for the transcript of each video and writes it to a text file named after the video’s title. It also notes the date and the length of each episode.
 
 ```python
 import os
@@ -276,6 +382,8 @@ Processed 250 out of 278 videos
 
 </div>
 
+Two of the 278 videos have their transcripts turned off, so 276 are left. The notes on date and length become a table:
+
 ```python
 import pandas as pd
 
@@ -306,6 +414,8 @@ df
 
 </div>
 
+The playlist covers several years. These cells add the year, save the table, load it again and keep 2023 and 2024. The years 2021 and 2022 are in [Part 2](/posts/anthropic-claude3-diary-of-ceo-202122/diary_of_ceo_2122.html).
+
 ```python
 df["date_published"] = pd.to_datetime(df["date_published"])
 df["year"] = df["date_published"].dt.year
@@ -324,6 +434,8 @@ df = pd.read_csv("podcast_info_diary.csv")
 df_2023_2024 = df[(df['year'] == 2023) | (df['year'] == 2024)]
 ```
 
+The next cell counts the files in a folder called `podcast`. That one belongs to [the same project on Dwarkesh Patel’s podcast](/posts/dwarkesh-patel-anthropic-claude3-opus-python/podcast_analysis.html), so ignore its 63. The transcripts used here are in `podcast_ceo`.
+
 ```python
 len(os.listdir("podcast"))
 ```
@@ -335,6 +447,8 @@ len(os.listdir("podcast"))
 ```
 
 </div>
+
+The filtered table holds the 126 episodes of this post:
 
 ```python
 df_2023_2024.head()
@@ -363,6 +477,10 @@ df_2023_2024.shape
 ```
 
 </div>
+
+## Ask Claude for each summary
+
+The prompt puts the transcript between `<transcript>` tags, so Claude can tell it from the instructions, and then lists six steps: a short bio of the guest, their book recommendations, the main topics, the key lessons, personal stories, and habits or strategies for success. The loop sends one transcript per call, measures the time and keeps the reply with its token counts.
 
 ```python
 import os
@@ -444,11 +562,16 @@ for i, filename in enumerate(df_2023_2024['File Name']):
         display(Markdown(f"Podcast Word count: {word_count}"))
 ```
 
+Two things in the replies are worth knowing if you reuse this prompt:
+
+- **Every reply starts with a line such as “Here is a summary of the key points”.** The prompt asks for the answer inside `<result>` tags, but the code stores the whole reply. Keep only the text between the tags if you want the summary alone.
+- **Claude mostly skipped what it couldn’t find.** The prompt tells it to, and not to write “not found in transcript”. Of the 97 summaries without a book, 85 leave the step out and 12 say that there was none.
+
 ## Episode summaries
 
-Select an episode to read its summary.
+Select an episode to read its summary. These are Claude’s own words, and nothing in them has been corrected. The last line gives the tokens, the time and the number of words in the transcript.
 
-<details class="episode">
+<details class="episode" id="ep-tim-spector">
 <summary>Doctor Tim Spector: The Shocking New Truth About Weight Loss, Calories &amp; Diets | E209</summary>
 
 Here is a summary of the key points from the transcript: Guest bio: Professor Tim Spector is an award-winning scientist, best-selling author, and medical professor ranked in the top 100 of the world’s most cited scientists. He is considered a leading expert on gut health and diet.
@@ -495,7 +618,7 @@ Here is my summary of the key points from the transcript: Bio: Dr. Tali Sharot i
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-derren-brown">
 <summary>Derren Brown: UNLOCK The Secret Power Of Your Mind! | E212</summary>
 
 Here is my summary of the key points from the transcript: 1. Darren Brown is a British mentalist, illusionist, painter, and writer who has had a successful 20+ year career performing stage shows and TV programs. He studied law and German in university before becoming a magician. 2. Book recommendation: David Destino’s “Emotional Success” 3. Main topics discussed: - Darren’s childhood as a shy, sensitive, creative only child who was very religious until he became an atheist at 18 - How Darren discovered hypnosis and magic at university and decided to pursue it as a career, spending 10 years practicing and performing before his big break - The role of shame, anxiety, and control issues in driving Darren’s early obsession with magic as a way to impress others and shield insecurities - Darren’s perspective on stoicism, happiness, adversity and how our judgments and stories about events impact our emotional state more than the events themselves - The importance of bringing your other interests and passions to your craft to make it more meaningful 4. Key lessons and insights: - The things in life that feel most isolating, like shame and failure, are actually universal human experiences that connect us - Happiness comes more from living a meaningful life than constantly feeling positive emotions. Anxiety and adversity are important signals that help us grow. 5. Personal anecdotes: - Getting so obsessed with hypnosis and magic that some Christians tried to exorcise demons out of Darren at one of his early shows - Performing a “healing” show where a woman who had been paralyzed on one side since childhood regained use of her arm, demonstrating the psychological component of suffering - Being in a happy long-term relationship with a partner who has a very different personality and outlook 6. Darren’s approach is to focus on doing what he loves day to day and year to year rather than making long-term goals and plans. He’s tried to stay true to himself and his changing interests over his career rather than being constrained by a narrow “brand”.
@@ -566,7 +689,7 @@ Mindset and strategies: • Jay believes self-worth comes from going through and
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-giles-yeo">
 <summary>The Weight Loss Scientist: You’ve Been LIED To About Calories, Dieting &amp; Losing Weight: Giles Yeo</summary>
 
 Here is a summary of the key points from the transcript: Bio: Giles Yeo is a professor at the University of Cambridge who researches obesity and the brain’s control of food intake. He has studied the genetics of body weight for 25 years.
@@ -585,7 +708,7 @@ Yeo’s mindset and strategies: - Yeo aims to destigmatize obesity so that the i
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-dacher-keltner">
 <summary>The “Happy Life” Scientist: How To FINALLY Beat Stress, Worry &amp; Uncertainty! Dacher Keltner | E219</summary>
 
 Here is a summary of the key points from the interview: Bio: Dr. Decker Keltner is a renowned expert in the science of human emotion and author of several books including The Power Paradox. He is a professor at UC Berkeley and helped run the Greater Good Science Center for 27 years.
@@ -657,7 +780,7 @@ Personal stories and anecdotes: - Dreaming of walking up a hill toward a crooked
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-shahroo-izadi">
 <summary>Behaviour Change Scientist: How I Lost 120lbs With Kindness: Shahroo Izadi | E222</summary>
 
 Here is a summary of the key points from the interview with Shahroo Izadi: Bio: Shahroo Izadi is an author and behavioral change specialist who has worked in addiction treatment for the UK’s National Health Service. She is the author of the bestselling books The Kindness Method and The Last Diet.
@@ -856,7 +979,7 @@ Here is my summary of the key points from the transcript: 1. Bio: Alex Hormozi i
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-daniel-amen">
 <summary>Doctor &amp; Therapist To The Worlds Superstars: Justin Bieber, Miley Cyrus, Bella Hadid! - Daniel Amen</summary>
 
 Here is a summary of the key information from the transcript: 1. Bio: Dr. Daniel Amen is a clinical neuroscientist, New York Times best-selling author, and one of America’s leading psychiatrists and brain health experts.
@@ -987,7 +1110,7 @@ Mindset and strategies: - Dr. Ovadia emphasizes having hope and believing that i
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-deepak-chopra">
 <summary>Deepak Chopra: The 5 Simple Steps That Will Make Your Mind Limitless! | E241</summary>
 
 Here is a summary of the key points from the conversation with Deepak Chopra: Guest bio: Deepak Chopra is one of the world’s leading experts on health and wellness who has written 93 books. He founded the nonprofit Chopra Foundation with the mission of personal and social transformation.
@@ -1024,7 +1147,7 @@ Personal stories: - Reacting with anger as a child and making his father’s emp
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-jessie-inchauspe">
 <summary>The Scary New Research On Sugar &amp; How They Made You Addicted To It! Jessie Inchauspé | E243</summary>
 
 Here is a summary of the key points from the transcript: Bio: Jessie Inchauspé (known as the “Glucose Goddess”) is a biochemist and author who teaches people the best hacks to eat right without giving up the foods they love.
@@ -1099,7 +1222,7 @@ Mindset and strategies for success: - Dr. Waldinger focuses his limited time on 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-tracey-cox">
 <summary>The No.1 Sex Expert: How To Have Great Sex EVERY Time! (And Fix Bad Sex): Tracey Cox | E247</summary>
 
 Here is my summary of the key points from the transcript: Bio: Tracy Cox is a sex educator and author who has written 17 books on the topic of sex. Her mission is to take academic research about sex and translate it into practical advice for people to improve their sex lives.
@@ -1127,7 +1250,7 @@ Here is my summary of the key points from the transcript: 1. Bio of the guest: M
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-nir-eyal">
 <summary>No.1 Habit &amp; Procrastination Expert: We’ve Got ADHD Wrong! Break Any Habit &amp; Never Be Distracted!</summary>
 
 Here is a summary of the key points from the transcript: 1. Guest bio: Nir Eyal is one of the world’s leading experts on habit-forming products and the psychology of procrastination. 2. Book recommendation: Indistractable: How to Control Your Attention and Choose Your Life by Nir Eyal 3. Main topics discussed: - The steps to becoming “indistractable” and living without regret - The role of internal triggers and psychological discomfort in driving distraction and addiction - How to make time for traction and turn your values into time by using time blocking - The traits of an indistractable workplace - Concerns about overdiagnosis of ADHD and the need for “skills before pills” 4. Key insights and advice: - All human behavior is driven by a desire to escape discomfort. Mastering internal triggers is key to overcoming distraction. - Pain management and emotional regulation are at the heart of time management, weight management, and money management. - Scheduling time for relationships, yourself, and reflecting at work is essential. You can’t call something a distraction unless you know what it distracted you from. - An indistractable workplace has psychological safety, forums for employees to discuss problems, and management that exemplifies indistractability. 5. Personal anecdotes: - Nir used to be clinically obese and ate to excess not because of hunger, but because of boredom, loneliness, and guilt. Understanding the root cause helped him change his eating habits. - Nir and his wife used an internet router on a timer to make sure they made time for their relationship and intimacy. 6. Mindset and strategies for success: - Reimagining negative triggers, like interpreting a fast heartbeat before public speaking as a sign that you’re pumped and ready to deliver a great talk. - Believing you have an internal locus of control leads to better life outcomes in wealth, health, and relationships. - Confidence comes from reframing discomfort as something happening for you, not to you. What used to scare you should embolden you.
@@ -1153,7 +1276,7 @@ Mindset and strategies: - Jack is extremely driven and has a strong work ethic, 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-edward-enninful">
 <summary>Editor Of Vogue (Edward Enninful OBE): How To Become No.1 In Your Industry Against All The Odds!</summary>
 
 Here is a summary of the key points from the podcast transcript:
@@ -1227,7 +1350,7 @@ Here is a summary of the key points from the transcript: 1. Bio: Diego Perez is 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-mindy-pelz">
 <summary>The Miracle Doctor: Get Your Sex Life Back, Melt Belly Fat &amp; Heal Your Injury! Dr. Mindy Pelz | E256</summary>
 
 Here is a summary of the key points from the interview with Dr. Mindy Pelz in the transcript: Bio: Dr. Mindy Pelz is a renowned functional health expert, bestselling author, and keynote speaker who has spent two decades helping millions worldwide.
@@ -1293,7 +1416,7 @@ Mindset and success strategies: • Jim emphasizes the power of belief to shape 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-adam-alter">
 <summary>Psychology Expert: How Colours, Your First Name And Your Location Might Be Ruining Your Life!</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
@@ -1357,7 +1480,7 @@ Here is my summary of the key points from the transcript: 1. Frank Lampard is a 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-rita-ora">
 <summary>Rita Ora: “I Lived With Constant Anxiety”…After Being Signed By Jay-Z At 18!!!</summary>
 
 Here is my analysis of the transcript: 1. Bio: Rita Ora is an international pop star who has had the most solo female UK Top 10 singles in history. She came to the UK as a refugee from Kosovo when she was one year old.
@@ -1671,7 +1794,7 @@ Here is a summary of the transcript: 1. Guest bio: James Nester is an internatio
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-trinny-woodall">
 <summary>Trinny Woodall: How She Went From Drug Addict To $300m Business Empire!</summary>
 
 Here is a summary of the key points from the interview with Trinny Woodall: Bio: Trinny Woodall is the founder and CEO of Trinny London, one of the fastest growing companies in Europe. She previously had a 20-year career in media.
@@ -1801,7 +1924,7 @@ Personal anecdote: Spector shared how his thinking has evolved over time thanks 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-brian-chesky">
 <summary>Airbnb CEO: “Airbnb Was Worth $100 BILLION &amp; I Was Lonely &amp; Deeply Sad!”</summary>
 
 Here is my attempt at extracting the key information from the transcript:
@@ -1848,7 +1971,7 @@ Here is my attempt at extracting the key information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-gabor-mate">
 <summary>Doctor Gabor Mate: The Shocking Link Between Kindness &amp; Illness!</summary>
 
 Here is a summary of the key information from the interview with Dr. Gabor Maté: Bio: Dr. Gabor Maté is a celebrated speaker and best-selling author known for his expertise on addiction, trauma, childhood development and stress.
@@ -1937,7 +2060,7 @@ Mindset and strategies: - Logan emphasizes the importance of experiential mindse
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-daniel-amen-adhd">
 <summary>The ADHD Doctor: “I’ve Scanned 250,000 Brains” You (Steven Bartlett) Have ADHD!!! Dr Daniel Amen</summary>
 
 Here is a summary of the key information from the interview with Dr. Daniel Amon:
@@ -1973,7 +2096,7 @@ Personal anecdotes: - Spending 33 days in the Arctic made Michael deeply appreci
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-morgan-housel">
 <summary>The Savings Expert: “Do Not Buy A House!” Do THIS Instead! - Morgan Housel</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
@@ -2013,7 +2136,7 @@ Mindset and strategies: - Question everything you think you know and want; assum
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-tali-sharot">
 <summary>No.1 Neuroscientist: NEW RESEARCH Your Life, Your Work &amp; Your Sex Life Will Get Boring! (THE FIX)</summary>
 
 Here is my attempt at summarizing the transcript:
@@ -2048,7 +2171,7 @@ Here is my attempt at summarizing the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-james-hoffmann">
 <summary>The Coffee Expert: The Surprising Link Between Coffee &amp; Your Mental Health! James Hoffmann</summary>
 
 Here is my summary of the James Hoffman interview on the Diary of a CEO podcast: Bio: James Hoffman is a former World Barista Champion. He has close to 2 million YouTube subscribers and produces the most popular coffee broadcasting on the planet.
@@ -2131,7 +2254,7 @@ Personal anecdotes: - Mel shared how her daughter taught her the “Let Them The
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-esther-perel">
 <summary>Esther Perel: The 3 Attachment Styles &amp; Why You’re Struggling With Love!</summary>
 
 Here is a summary of the key points from the transcript: Bio: Esther Perel is a psychotherapist, author, and one of the most famous relationship therapists in the world. She has studied relationships and sexuality for over 40 years.
@@ -2150,7 +2273,7 @@ Mindset: - Esther believes that at the heart of infidelity, there is often a lon
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-casey-neistat">
 <summary>Casey Neistat: Why I Quit YouTube &amp; What I’m Doing Now!</summary>
 
 Here is my analysis of the podcast transcript:
@@ -2194,7 +2317,7 @@ Here is my analysis of the podcast transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-dynamo">
 <summary>“Dynamo Is Dead!” The Heartbreaking True Story Of Why Dynamo Vanished For Years!</summary>
 
 Here is a summary of the key points from the interview with Dynamo: Bio: Dynamo is an illusionist and magician from Bradford, England.
@@ -2213,7 +2336,7 @@ Mindset and strategies: - Using magic as an escape and to find hope and purpose 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-mary-claire-haver">
 <summary>The No.1 Menopause Doctor: They’re Lying To You About Menopause! Mary Claire Haver</summary>
 
 Here is my response based on the transcript: 1. Dr. Mary Claire Haver is a renowned menopause expert with more than 2 million followers helping countless women through their menopause experiences. 2. Book recommendations from Dr. Haver: - The Galveston Diet (out now) - The New Menopause (available for pre-order, coming out in 2024) 3. Main topics discussed: - Menopause symptoms, health consequences, and lack of awareness and treatment - The role of estrogen and hormone replacement therapy - Advocating for women’s health and removing stigma around menopause - Dr. Haver’s personal health journey and losing brothers to illnesses 4. Key lessons and advice: - Menopause is inevitable but suffering is not, and there are many things women can do - Focus on strength training to maintain muscle mass and bone density as you age - Nutrition and sleep are critical - focus on anti-inflammatory foods, protein, fiber, and vitamin D 5. Personal stories: - Dr. Haver’s own struggle with menopause and realizing no one was talking about it - The deaths of Dr. Haver’s three brothers - one from leukemia as a child and two as adults from illness and alcoholism, motivating her to prioritize her health 6. Mindset and strategies: - Putting yourself and your health first, especially during menopause - “put your own oxygen mask on first” - Focusing on gratitude and meditation to reduce stress - Strength over skinny - building muscle is key to longevity and health as you age
@@ -2267,7 +2390,7 @@ Mindset and strategies: - Believe you are a lovable idiot, as we all are; have a
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-will-bulsiewicz">
 <summary>The No.1 Poo &amp; Gut Scientist: If Your Poo Looks Like This Go To A Doctor! Dr Will Bulsiewicz</summary>
 
 Here is a summary of the key information from the transcript: 1. Dr. Will Bulsiewicz is a world-renowned gut health doctor and gastroenterologist who graduated from Vanderbilt University, Georgetown Medical School, and trained at Northwestern. He is the US medical director at Zoe. 2. Dr. Bulsiewicz recommends his book Fiber Fueled for additional information on gut health. 3. Main topics discussed: - The gut microbiome consists of trillions of microbes in our intestines that impact digestion, immunity, metabolism, hormones, mood, and brain health - The microbiome is damaged by the Western diet, alcohol, and antibiotics, which increases risk of many diseases - Gut health can be improved through eating a diverse plant-based high-fiber diet with fermented foods, which feeds beneficial gut bacteria - Processed food and drugs like Ozempic are not long-term solutions compared to improving the microbiome through diet 4. Key lessons and insights: - Improving gut health through diet can reverse and prevent many chronic diseases - Eating 30 different plant foods per week provides the fiber and diversity to optimize the microbiome - Adding fiber and fermented foods can restore gut health but it takes time - start low and go slow 5. Personal anecdote: Dr. Bulsiewicz shared that he eats a very gut-healthy diet but is not perfect, as he still drinks some alcohol which can damage the microbiome 6. Dr. Bulsiewicz’s core message is that by making sustainable dietary changes to support a healthy gut microbiome, people can transform their health and achieve their goals without restriction or relying on drugs. The keys are eating an abundance of diverse plant foods with plenty of fiber and fermented foods.
@@ -2333,7 +2456,7 @@ Mindset and strategies: - Harari believes it’s crucial to cooperate with other
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-aditi-nerurkar">
 <summary>The Mental Health Doctor: Your Phone Screen &amp; Sitting Is Destroying Your Brain!</summary>
 
 Here is a summary of the key information from the transcript: Bio: Dr. Aditi Nerurkar is a Harvard physician and nationally recognized stress expert who is understanding and combating modern-day burnout.
@@ -2368,7 +2491,7 @@ Mindset and strategies: - To find more meaning, Brooks recommends: 1) Defining y
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-jason-fung">
 <summary>The Fasting Doctor: “Fasting Can Help To Cure Obesity!” + This Controversial New Drug Melts Fat!</summary>
 
 Here is a summary of the key points from the interview with Dr. Jason Fung:
@@ -2389,7 +2512,7 @@ Mindset and habits: - Dr. Fung aims to break the stigma around obesity and stimu
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-chris-palmer">
 <summary>Harvard Doctor: The HIDDEN Link Between Your Diet ADHD &amp; Autism!</summary>
 
 Here is a summary of the key information from the transcript: Bio: Dr. Chris Palmer is a Harvard psychiatrist whose groundbreaking new research suggests mental disorders are metabolic in nature, related to mitochondrial dysfunction. Dr. Palmer struggled with mental illness himself for 20 years and tried to kill himself several times.
@@ -2504,7 +2627,7 @@ Personal anecdotes: - Steven shared that in past relationships, stress and worry
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-daniel-priestley">
 <summary>The Money Making Expert: The Exact Formula For Turning $100 into $100k Per Month! - Daniel Priestley</summary>
 
 Here is my attempt at summarizing the key points from the transcript:
@@ -2544,7 +2667,7 @@ Here is my attempt at summarizing the key points from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-andy-galpin">
 <summary>The Muscle Growth Doctor: Exercise At Night Is A Terrible Idea! Grip Strength = Disease! Andy Galpin</summary>
 
 Here is a summary of the key information from the interview with Dr. Andy Galpin: Bio: Dr. Andy Galpin is one of the most highly respected exercise physiologists in the field today. He is the director of the Center for Sports Performance and a coach to many professional athletes.
@@ -2627,7 +2750,7 @@ Personal anecdote: - The therapist shared that she went to therapy herself after
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-layne-norton">
 <summary>The Calories Expert: Health Experts Are Wrong About Calories &amp; Diet Coke! Layne Norton</summary>
 
 Here is my summary of the transcript: 1. Bio: Lane Norton is a scientist, record-setting bodybuilder and one of the most respected voices in the health and nutrition space who debunks different fitness and nutrition myths. 2. Book recommendations: None provided. 3. Main topics discussed: - The science around calories, weight loss, and body composition - Misconceptions about dieting, including the keto diet and intermittent fasting - The psychology and mindset needed for successful weight loss - The benefits of resistance training - Personal stories from Lane’s life, including being bullied as a kid and his powerlifting career 4. Key lessons and insights: - Consistency is the most important factor for successful weight loss. The best diet is the one you can stick to long-term. - Exercise helps with weight loss mainly by improving appetite regulation and the retention of lean mass, not just from burning calories. - Having a strong reason why you want to lose weight and focusing on small, achievable goals is critical for staying motivated. - Resistance training has major health benefits including decreased risk of cancer, heart disease, sarcopenia, and osteoporosis. You can build muscle at any age. 5. Personal anecdotes: - Lane was bullied a lot as a skinny kid growing up. He started lifting weights at age 15 to gain confidence. - Lane won the Teen Division in his first bodybuilding show. He later went on to win the Master World Championship in powerlifting in 2022 after overcoming several injuries. - Lane was diagnosed with PTSD from the sustained emotional bullying he experienced as a child. This trauma still impacts him today in his personal relationships. 6. Mindset and success strategies: - Detach your feelings from the process of achieving your goals. Don’t rely on motivation alone; develop discipline to do what needs to be done even when you don’t feel like it. - Build confidence through repetition and making incremental progress over time. Set goals you can consistently achieve. - Failure is a normal part of the journey. Learn from your mistakes and stay on the path even when things get hard. Inaction is worse than failure.
@@ -2689,7 +2812,7 @@ Mindset and success strategies: - George is very disciplined and driven to prove
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-gottmans">
 <summary>The Gottman Doctors: Women Tend to Be More Unhappily Married &amp; Non-Cuddlers Have an Awful Sex Life!</summary>
 
 Here is my attempt at summarizing the key points from the interview:
@@ -2725,6 +2848,10 @@ Personal anecdotes: - Dr. Malik mentors young medical students and always advise
 
 </details>
 
+## Save the results
+
+The replies sit in a dictionary, with the file name as the key. They become a table:
+
 ```python
 import pandas as pd
 
@@ -2755,6 +2882,8 @@ display(df_stats)
 126 rows × 5 columns
 
 </div>
+
+The dates and lengths are in the other table. The file name is in both, so it joins them:
 
 ```python
 # merge the two dataframes
@@ -2787,6 +2916,8 @@ display(merged_df)
 126 rows × 9 columns
 
 </div>
+
+This saves the file that the notebook loads [at its start](#what-126-calls-cost):
 
 ```python
 merged_df.to_csv("podcast_analysis_doac_23_24.csv")

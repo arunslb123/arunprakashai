@@ -58,7 +58,7 @@
 .prose li:has(> p + *) + li { margin-top: 1.25rem; }
 .prose li > :is(ul, ol) { margin-top: 0.4rem; }
 .prose li::marker { color: var(--ink-soft); }
-.prose :is(li, blockquote) > p + p { margin-top: 0.75rem; }
+.prose :is(li, blockquote) > p + p, .prose blockquote > * + :is(p, ul, ol, .table) { margin-top: 0.75rem; }
 .prose blockquote { margin-inline: 0; padding: 0.15rem 0 0.15rem 1.25rem; border-left: 2px solid var(--violet-line); color: var(--ink); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5rem; }
 .prose img { background: #fff; }
@@ -104,6 +104,8 @@
 .figure p { margin: 0; }
 .shot .panel { padding: 0; overflow: hidden; background: #fff; }
 .shot img { width: 100%; }
+.prose > details:not([class]) > :not(summary) { margin-top: 0.75rem; }
+.prose > details:not([class]) img { display: block; width: 100%; border-radius: 3px; }
 
 /* drawings, made by src/lib/figures */
 .drawing { margin-inline: auto; }
@@ -135,7 +137,8 @@
 .drawing .l-green { stroke: var(--green); }
 .drawing .l-amber { stroke: var(--amber); }
 .drawing .l-blue { stroke: var(--blue); }
-@container (max-width: 41.5rem) {
+@container (max-width: 41.5rem) { .drawing .wide { width: 100%; height: auto; } }
+@container (max-width: 37rem) {
   .drawing .wide { display: none; }
   .drawing .narrow { display: block; }
   /* between the two sizes the small drawing grows a little, so the panel is not half empty */
@@ -184,14 +187,14 @@
 .split i:last-child { border-radius: 0 2px 2px 0; }
 
 .numbers { margin-top: 1.1rem; font-size: 0.875rem; }
-.numbers summary { width: fit-content; cursor: pointer; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
+:is(.numbers, .prose > details:not([class])) > summary { width: fit-content; cursor: pointer; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
 .numbers .table { margin-top: 0.6rem; }
 .prose .numbers :is(th, td) { min-width: 0; padding: 0.35rem 1.25rem 0.35rem 0; background: none; font-variant-numeric: tabular-nums; }
 
 .choices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
 .choices button { min-height: 2.5rem; padding: 0.35rem 0.8rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 0.875rem; font-weight: 500; text-align: left; line-height: 1.25; }
 .choices button:hover { border-color: var(--ink); }
-.choices button[aria-pressed='true'] { background: var(--mark); border-color: var(--ink); font-weight: 600; }
+.choices button[aria-pressed='true'] { background: var(--mark); border-color: var(--ink); }
 .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem 1.75rem; align-items: end; }
 .sentence { display: block; margin-top: 0.3rem; color: var(--ink); font: 600 clamp(1.25rem, 2vw, 1.5rem)/1.2 var(--display); letter-spacing: -0.012em; text-wrap: balance; }
 .stat { max-width: 8.5rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.3; }
@@ -207,6 +210,7 @@
 .table { overflow-x: auto; background: linear-gradient(to right, var(--paper) 40%, transparent) left / 2.5rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local, linear-gradient(to right, rgb(20 32 74 / 0.24), transparent) left / 1rem 100% no-repeat scroll, linear-gradient(to left, rgb(20 32 74 / 0.24), transparent) right / 1rem 100% no-repeat scroll; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
 .prose :is(th, td) { min-width: 5rem; padding: 0.65rem 0.9rem; border: 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.prose :is(th, td) code { overflow-wrap: break-word; }
 .prose thead :is(th, td) { background: color-mix(in srgb, var(--panel) 75%, transparent); border-bottom: 1px solid var(--rule-strong); font-weight: 600; }
 .prose tbody th { font-weight: 600; }
 .prose td img { max-width: 8rem; }
@@ -227,6 +231,7 @@
 .prose > .table:has(.verdicts) { grid-column: bleed; margin-top: 2rem; }
 .prose .verdicts :is(th, td) { padding-block: 0.75rem; }
 .prose .verdicts tbody th { width: 32%; }
+.prose .verdicts:has(td + td) tbody th { width: auto; }
 .verdicts td span { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .verdicts td span::before { content: ''; display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: 0.5rem; border-radius: 50%; border: 1.5px solid var(--ink-soft); }
 .verdicts .yes::before { background: var(--green); border-color: var(--green); }

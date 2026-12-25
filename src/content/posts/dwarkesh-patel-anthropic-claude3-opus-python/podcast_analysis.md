@@ -1,24 +1,132 @@
 ---
-title: "Book Recommendations, Interesting Advice, Career Tips from Dwarkesh Patel’s Podcasts using Anthropic’s Claude 3 API"
+title: "Dwarkesh Patel’s podcast: book recommendations and career advice with Claude 3"
 searchTitle: "Dwarkesh Patel Podcast: Book Recommendations and Career Tips"
 description: "Claude 3 Opus summaries of 63 Dwarkesh Patel podcast episodes: guest bios, books they suggest, ideas and career advice, plus the Python code and the cost."
 date: 2024-04-01
+updated: 2026-12-25
 topic: podcasts
 cover:
   motif: transcript
   idea: "Which books do guests name?"
 tags: ["ai","nlp","data-analysis","visualization","claude3","anthropic","transcripts"]
-note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes."
+note: "The summaries below were written by Claude 3 Opus, which Anthropic retired on 5 January 2026. They may contain mistakes. The code needs a current model, and a newer call to fetch transcripts: youtube-transcript-api removed get_transcript in version 1.2.0."
 ---
 
-## Top Books and Interesting Ideas discussed from Dwarkesh Patel’s Podcasts
+**Claude 3 Opus read 63 episodes of Dwarkesh Patel’s podcast, from May 2020 to March 2024, and wrote a short summary of each.** A summary has a bio of the guest, the books they suggest, their most interesting ideas, how they started their career and how they learn.
 
-- Analysed data from Dwarkesh Patel’s podcasts to extract key details like author names, bios, book recommendations, and interesting ideas discussed
-- Processed a total of 63 podcast transcripts, spending over 30 minutes of processing time
-- Used nearly 1.5 million input tokens and generated over 20,000 output tokens from Anthropic’s Claude 3 API
-- Visualized relationships between word count, processing time, input tokens and output tokens using matplotlib and seaborn
-- Estimated the total cost of the project based on Anthropic’s Claude 3 Opus pricing for input and output tokens
-- Extracted and summarized the top books and ideas discussed across all the podcasts analyzed
+The [books](#books) are collected in one list, and every guest has a place in the [episode summaries](#episode-summaries). The Python code is here too. Claude needed 33 minutes in all, and the calls cost about \$24.
+
+## Books the guests name <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-dwarkesh-patels-podcasts"></span>
+
+Of the 63 summaries, 50 list at least one title. A few books come up with more than one guest, and [](#fig-shared) shows them. Three of them name Robert Caro’s *The Power Broker*.
+
+<figure class="figure" id="fig-shared" data-draw="dwarkesh/shared">
+<figcaption>The books that more than one guest names, not counting the author’s own episodes.</figcaption>
+</figure>
+
+Guests name each other’s books too. [Scott Aaronson](#ep-scott-aaronson) and [Sarah Fitz-Claridge](#ep-sarah-fitz-claridge) point to David Deutsch, and [Fin Moorhouse](#ep-fin-moorhouse) to Tyler Cowen’s *Talent*. [](#table-books) has all 37 episodes with a book by somebody else.
+
+| Guest | Books by other people |
+| --- | --- |
+| [Sholto Douglas and Trenton Bricken](#ep-sholto-douglas-and-trenton-bricken) | *The Symbolic Species* |
+| [Brian Potter](#ep-brian-potter) | *Where Is My Flying Car?*, J. Storrs Hall |
+| [Matjaž Leonardis](#ep-matjaz-leonardis) | *Thinking, Fast and Slow*, Daniel Kahneman |
+| [Eliezer Yudkowsky](#ep-eliezer-yudkowsky) | *Adaptation and Natural Selection* |
+| [Caleb Watney](#ep-caleb-watney) | *The Decadent Society*, Ross Douthat; *One Billion Americans*, Matthew Yglesias |
+| [Bryan Caplan, on demagogues](#ep-bryan-caplan-demagogues) | *The Russian Revolution*, Richard Pipes |
+| [Kenneth T. Jackson](#ep-kenneth-t-jackson) | *The Power Broker*, Robert Caro |
+| [Grant Sanderson](#ep-grant-sanderson) | *Failure to Disrupt* |
+| [Fin Moorhouse](#ep-fin-moorhouse) | *Talent*, Tyler Cowen and Daniel Gross; *Antifragile*, Nassim Taleb |
+| [Edward Glaeser](#ep-edward-glaeser) | *The Power Broker*, Robert Caro; *Palaces for the People*, Eric Klinenberg |
+| [Scott Aaronson](#ep-scott-aaronson) | *The Fabric of Reality*, David Deutsch |
+| [Tyler Cowen](#ep-tyler-cowen) | *How to Pay for the War*, John Maynard Keynes |
+| [Joseph Carlsmith](#ep-joseph-carlsmith) | *The Precipice*, Toby Ord; *Angels in America*; *Housekeeping*, Marilynne Robinson |
+| [Bryan Caplan, on education](#ep-bryan-caplan-education) | *The Ethics of Voting*, Jason Brennan; *How to Win Friends and Influence People*, Dale Carnegie |
+| [Dominic Cummings](#ep-dominic-cummings) | Jared Kushner’s memoir of the White House; *Now It Can Be Told*, Leslie Groves; *The Kill Chain*, Christian Brose; *Bismarck and the Development of Germany* (three volumes), Otto Pflanze |
+| [Byrne Hobart, on stagnation](#ep-byrne-hobart-stagnation) | *Where Is My Flying Car?*, J. Storrs Hall; *The Money Game*, Adam Smith (a pseudonym); *The Looming Tower*; *How Asia Works*, Joe Studwell |
+| [Carl Shulman](#ep-carl-shulman) | *Mind Children*, Hans Moravec; the books of Vaclav Smil; Joel Mokyr’s work on the scientific revolution |
+| [Austin Vernon](#ep-austin-vernon) | *The Goal*; *The Machine*; *The Toyota Production System* |
+| [Agustin Lebron](#ep-agustin-lebron) | *A Deepness in the Sky*, Vernor Vinge; *Red-Blooded Risk* and *The Poker Face of Wall Street*, Aaron Brown; *Kolyma Stories*, Varlam Shalamov |
+| [Charles C. Mann](#ep-charles-c-mann) | *Civilizations*, Laurent Binet; *The Anarchy*, William Dalrymple; *Against the Grain*, James Scott; *The Dawn of Everything*, David Graeber and David Wengrow; *Termination Shock*, Neal Stephenson |
+| [Andrew Roberts](#ep-andrew-roberts) | *Marlborough: His Life and Times*; *Savrola*, Winston Churchill; *Clisson and Eugénie*, Napoleon |
+| [Andy Matuschak](#ep-andy-matuschak) | *How to Read a Book*, Mortimer Adler and Charles Van Doren |
+| [Shane Legg](#ep-shane-legg) | *The Age of Spiritual Machines*, Ray Kurzweil |
+| [Charles Murray](#ep-charles-murray) | *The Discoverers*, Daniel Boorstin; *The Decadent Society*, Ross Douthat |
+| [Bryan Caplan, on poverty](#ep-bryan-caplan-poverty) | *Promises I Can Keep*; *Hitler’s Willing Executioners*; *Coming Apart*, Charles Murray; *Nickel and Dimed*; *How to Win Friends and Influence People*, Dale Carnegie |
+| [Lars Doucet](#ep-lars-doucet) | *Progress and Poverty*, Henry George |
+| [Marc Andreessen](#ep-marc-andreessen) | *Doing Capitalism*, Bill Janeway |
+| [Sarah Fitz-Claridge](#ep-sarah-fitz-claridge) | *The Beginning of Infinity*, David Deutsch |
+| [Byrne Hobart, on Taiwan](#ep-byrne-hobart-taiwan) | *The Power Broker* and *The Years of Lyndon Johnson*, Robert Caro; *The Economics of World War II*; *Postwar*, Tony Judt; *Princes of the Yen*; *The End of History*, Francis Fukuyama |
+| [Patrick Collison](#ep-patrick-collison) | *7 Powers*, Hamilton Helmer; *Apprentice to Genius* |
+| [Scott Young](#ep-scott-young) | *The Invention of Science*, David Wootton; *How to Become a Straight-A Student*, Cal Newport |
+| [Uncle Bob](#ep-uncle-bob) | *The Joy of Java*; *Java for Dummies in 10 Days*; *Learn C in 21 Days* |
+| [Sarah Paine](#ep-sarah-paine) | *How Asia Works*, Joe Studwell |
+| [Garett Jones](#ep-garett-jones) | *The Myth of the Rational Voter*, Bryan Caplan; *Wretched Refuse?* |
+| [George Hotz and Eliezer Yudkowsky](#ep-george-hotz-and-eliezer-yudkowsky) | *Atlas Shrugged* |
+| [Michael Huemer](#ep-michael-huemer) | *The Fountainhead*; *Time and Chance*, David Albert; *The Cosmic Landscape*; *The Myth of the Rational Voter*, Bryan Caplan |
+| [Jimmy Soni](#ep-jimmy-soni) | *The Idea Factory*, Jon Gertner; *Founding Brothers*; *Wanting*, Luke Burgis |
+
+*Table: Books the summaries list, leaving out the guest’s own. A name takes you to the episode. Where no author is given, the summary had none. {#table-books}*
+
+<details class="numbers">
+<summary>The guests’ own books (26 episodes)</summary>
+
+| Guest | Own books that the summary lists |
+| --- | --- |
+| [Ananyo Bhattacharya](#ep-ananyo-bhattacharya) | *The Man from the Future* |
+| [Will MacAskill](#ep-will-macaskill) | *What We Owe the Future* |
+| [Nadia Asparouhova](#ep-nadia-asparouhova) | *Working in Public* |
+| [Robin Hanson](#ep-robin-hanson) | *The Elephant in the Brain* |
+| [Bethany McLean](#ep-bethany-mclean) | *The Smartest Guys in the Room*; *All the Devils Are Here*; *Saudi America* |
+| [Bryan Caplan, on demagogues](#ep-bryan-caplan-demagogues) | *Don’t Be a Feminist*; *How Evil Are Politicians?*; *Open Borders*; *The Case Against Education*; *The Myth of the Rational Voter* |
+| [Kenneth T. Jackson](#ep-kenneth-t-jackson) | *Robert Moses and the Modern City* |
+| [Edward Glaeser](#ep-edward-glaeser) | *Triumph of the City*; *Survival of the City* |
+| [Bryan Caplan, on education](#ep-bryan-caplan-education) | *Open Borders*; *The Case Against Education* |
+| [Charles C. Mann](#ep-charles-c-mann) | *1491*; *1493*; *The Wizard and the Prophet* |
+| [Andrew Roberts](#ep-andrew-roberts) | *Conflict*; *Masters and Commanders* |
+| [Charles Murray](#ep-charles-murray) | *By the People*; *The Curmudgeon’s Guide to Getting Ahead*; *Coming Apart* |
+| [Richard Rhodes](#ep-richard-rhodes) | *The Making of the Atomic Bomb*; *Energy: A Human History* |
+| [Bryan Caplan, on poverty](#ep-bryan-caplan-poverty) | *Labor Econ Versus the World* |
+| [David Deutsch](#ep-david-deutsch) | *The Fabric of Reality* |
+| [Lars Doucet](#ep-lars-doucet) | *Land Is a Big Deal* |
+| [Richard Hanania](#ep-richard-hanania) | *Public Choice Theory and the Illusion of Grand Strategy* |
+| [Tyler Cowen, on the Great Reset](#ep-tyler-cowen-the-great-reset) | *Stubborn Attachments*; *The Complacent Class* |
+| [Jung Chang](#ep-jung-chang) | *Wild Swans*; *Mao: The Unknown Story* |
+| [Scott Young](#ep-scott-young) | *Ultralearning* |
+| [Sarah Paine](#ep-sarah-paine) | *Wars for Asia*; *The Japanese Empire*; and, edited with Bruce Elleman, *Naval Power and Expeditionary Wars*, *Commerce Raiding* and *Naval Blockades and Seapower* |
+| [Garett Jones](#ep-garett-jones) | *The Culture Transplant*; *10% Less Democracy*; *Hive Mind* |
+| [George Hotz and Eliezer Yudkowsky](#ep-george-hotz-and-eliezer-yudkowsky) | *Harry Potter and the Methods of Rationality* (Yudkowsky) |
+| [Alexander Mikaberidze](#ep-alexander-mikaberidze) | *The Napoleonic Wars* |
+| [Alex Tabarrok](#ep-alex-tabarrok) | *Launching the Innovation Renaissance* |
+| [David Friedman](#ep-david-friedman) | *Legal Systems Very Different from Ours*; *The Machinery of Freedom*; *Future Imperfect*; *Price Theory* |
+
+</details>
+
+**Check a title before you go looking for it.** The prompt told Claude not to make anything up, and some names still came out wrong. The summary for [Tyler Cowen](#ep-tyler-cowen) lists “Cowen’s book ‘How to Pay for the War’ from 1940”. That book is by [John Maynard Keynes](https://www.cambridge.org/core/books/collected-writings-of-john-maynard-keynes/how-to-pay-for-the-war-1940/CEA885AC611D63EBCB74D0ABE5B77A04), whose ideas the episode discusses. We corrected the names we noticed in the two lists. The summaries themselves still have them.
+
+## How one episode becomes a summary
+
+The podcast’s playlist had 63 videos, and every step of the script works on them one by one ([](#fig-stages)). `pytube` lists the videos, and `youtube-transcript-api` fetches the words of each and saves them as a text file. Claude 3 Opus then gets one file per call.
+
+<figure class="figure" id="fig-stages" data-draw="dwarkesh/stages">
+<figcaption>One square is one episode. The dark one is Scott Young’s. It moves because the script reads the folder with <code>os.listdir</code>, which returns the files in no particular order.</figcaption>
+</figure>
+
+[](#fig-steps) opens up one of those calls. After the transcript, the prompt gives five steps, and the reply comes back with the same five numbers.
+
+<figure class="figure" id="fig-steps" data-draw="dwarkesh/steps">
+<figcaption>The prompt and the reply for <a href="#ep-scott-young">Scott Young’s episode</a>, both shortened.</figcaption>
+</figure>
+
+A long interview can run past four hours, so does it fit into one call? The text a model can take in at once is its **context window**, and for Claude 3 Opus that was [200,000 tokens](https://www.anthropic.com/news/claude-3-family). A **token** is a word or a piece of one. [](#fig-window) shows that even the longest transcript fills less than a third of the window. None had to be cut into pieces.
+
+<figure class="figure" id="fig-window" data-draw="dwarkesh/window63">
+<figcaption>Transcripts drawn to scale against the window of Claude 3 Opus. The counts are the input tokens of each call, so they include the five steps.</figcaption>
+</figure>
+
+## What 63 calls cost
+
+The notebook starts by loading the finished table, with one row per episode. The code that made it [comes later](#download-youtube-video-transcripts).
 
 ```python
 import pandas as pd
@@ -49,6 +157,8 @@ df.head()
 
 </div>
 
+The next cell adds up the time and the tokens. Claude 3 Opus cost \$15 per million tokens read and \$75 per million written.
+
 ```python
 # overall processing time, total input tokens, total output token, number of podcast
 print("Overall Processing Time in Minutes: ", df['Processing Time (s)'].sum()/60)
@@ -78,6 +188,25 @@ Overall Output Token Cost:  1.5699750000000001
 
 </div>
 
+[](#table-totals) sets the totals beside an average episode.
+
+| | All 63 episodes | One episode |
+| --- | --- | --- |
+| Tokens read | 1,477,272 | 23,449 |
+| Tokens written | 20,933 | 332 |
+| Claude’s time | 33 minutes | 32 seconds |
+| Cost | \$23.73 | 38 cents |
+
+*Table: Totals from the output above. The prices are from [Anthropic’s launch post for Claude 3](https://www.anthropic.com/news/claude-3-family). {#table-totals}*
+
+Almost all of the money pays for reading, as [](#fig-bill) shows. The summaries are 1% of the tokens and 7% of the cost.
+
+<figure class="figure" id="fig-bill" data-draw="dwarkesh/bill63">
+<figcaption>The same two parts, first by tokens and then by dollars. A token Claude writes costs five times as much as one it reads.</figcaption>
+</figure>
+
+All 63 rows are complete:
+
 ```python
 df.info()
 ```
@@ -105,6 +234,10 @@ memory usage: 5.1+ KB
 ```
 
 </div>
+
+## Both reading and writing take time
+
+Some episodes took Claude 20 seconds and others 50. To see why, we make the dates the index and look at the length of the episodes first.
 
 ```python
 df["date_published"] = pd.to_datetime(df["date_published"])
@@ -140,6 +273,8 @@ plt.show()
 ![Scatter plot of word count against duration](./cell-8-output-2.png)
 
 </div>
+
+The episodes run from about 35 minutes to four hours, and the number of words grows with the length. These four plots compare it with Claude’s time and with the tokens:
 
 ```python
 # Plot 1: Processing Time vs Word Count
@@ -200,7 +335,17 @@ plt.show()
 
 </div>
 
-## Download Youtube Video Transcripts
+The last plot gives the correlations. A 1 means that two columns rise together, and a 0 that they have nothing to do with each other. Claude’s time rises with the tokens it reads (0.79) and with the tokens it writes (0.58). What it reads and what it writes have almost nothing to do with each other (0.037), so a long episode doesn’t get a longer summary.
+
+Two pairs of episodes in [](#fig-wait) show both effects. The summaries of David Deutsch and Paul Christiano have exactly the same length, but Christiano’s transcript is more than three times as long, and Claude took about twice the time. Brian Potter’s and Sarah Paine’s transcripts are the same length to within ten tokens. Hers got a summary twice as long and took 11 seconds more.
+
+<figure class="figure" id="fig-wait" data-draw="dwarkesh/wait">
+<figcaption>Seconds for one call. The numbers are in the last line of each summary: <a href="#ep-david-deutsch">Deutsch</a>, <a href="#ep-paul-christiano">Christiano</a>, <a href="#ep-brian-potter">Potter</a> and <a href="#ep-sarah-paine">Paine</a>.</figcaption>
+</figure>
+
+## Download the transcripts <span id="download-youtube-video-transcripts"></span>
+
+The rest of the notebook makes the table. This function fetches the transcript of every video in the playlist and writes it to a text file in the folder `podcast`. It returns the date and the length of each episode.
 
 ```python
 import os
@@ -324,6 +469,8 @@ Transcript downloaded for video: Bryan Caplan - Nurturing Orphaned Ideas, Educat
 
 </div>
 
+All 63 videos had a transcript. The dates and lengths go into a table:
+
 ```python
 import pandas as pd
 
@@ -354,6 +501,8 @@ df
 
 </div>
 
+The folder should now have as many files as the table has rows:
+
 ```python
 len(os.listdir("podcast"))
 ```
@@ -366,6 +515,10 @@ len(os.listdir("podcast"))
 
 </div>
 
+## Ask Claude for each summary <span id="podcast-outputs"></span>
+
+This part needs the `anthropic` library and an API key, which `load_dotenv()` reads from a `.env` file.
+
 ```python
 import os
 import anthropic
@@ -373,7 +526,7 @@ from dotenv import load_dotenv
 from IPython.display import Markdown
 ```
 
-## Podcast Outputs
+The transcript goes between `<transcript>` tags, so that Claude can tell it from the five steps that follow. The loop sends one file at a time, measures how long the reply takes, and stores it with its token counts.
 
 ```python
 # Load API keys from .env file
@@ -458,11 +611,13 @@ for i, filename in enumerate(os.listdir(transcript_directory)):
 
 ```
 
+Claude didn’t follow every instruction. The prompt says to skip whatever isn’t in the transcript, and not to write “not found in transcript”. All 13 summaries without a book say so anyway. The replies also begin with a line such as “Here is my attempt at the requested information”. The code stores the whole reply, with that line in it.
+
 ## Episode summaries
 
-Select an episode to read its summary.
+Select an episode to read its summary. These are Claude’s own words, and nothing in them has been corrected. The last line gives the tokens, the time and the number of words in the transcript.
 
-<details class="episode">
+<details class="episode" id="ep-ananyo-bhattacharya">
 <summary>Ananyo Bhattacharya - John von Neumann, Jewish Genius, and Nuclear War</summary>
 
 Here is my attempt at completing the specified tasks based on the transcript:
@@ -486,7 +641,7 @@ Here is my attempt at completing the specified tasks based on the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-sholto-douglas-and-trenton-bricken">
 <summary>Sholto Douglas &amp; Trenton Bricken - How to Build &amp; Understand GPT-7's Mind</summary>
 
 Here is my response based on the information provided in the transcript: 1. Sholto and Trenton are AI researchers who have made important contributions in the field of AI safety and mechanistic interpretability of AI models in the early stages of their careers at Google Brain and Anthropic.
@@ -512,7 +667,7 @@ Here is my response based on the information provided in the transcript: 1. Shol
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-brian-potter">
 <summary>Brian Potter - Future of Construction, Ugly Modernism, &amp; Environmental Review</summary>
 
 Here is my summary of the key information requested from the podcast transcript: 1. Bio of the guest: Brian Potter is an engineer and the author of the construction physics blog where he writes about how the construction industry works and why it has been slow to industrialize and innovate.
@@ -539,7 +694,7 @@ Here is my summary of the key information requested from the podcast transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-will-macaskill">
 <summary>Will MacAskill - Longtermism, Effective Altruism, History, &amp; Technology</summary>
 
 Here is a summary of the requested information from the podcast transcript:
@@ -591,7 +746,7 @@ Here is my attempt at completing the requested steps based on the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-matjaz-leonardis">
 <summary>Matjaž Leonardis - Science, Identity and Probability</summary>
 
 Here is my response based on the information in the transcript:
@@ -619,7 +774,7 @@ Here is my response based on the information in the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-nadia-asparouhova">
 <summary>Nadia Asparouhova - Tech Elites, Democracy, Open Source, &amp; Philanthropy</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -646,7 +801,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-eliezer-yudkowsky">
 <summary>Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, &amp; Rationality</summary>
 
 Here is my attempt at the requested information from the podcast transcript: 1. Eliezer Yudkowsky is a prominent AI safety researcher who has been working on the problem of AI alignment for over 20 years and wrote the popular Harry Potter fanfiction “Harry Potter and the Methods of Rationality”.
@@ -669,7 +824,7 @@ Here is my attempt at the requested information from the podcast transcript: 1. 
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-robin-hanson">
 <summary>Robin Hanson - The Long View and The Elephant in the Brain</summary>
 
 Here is my attempt at completing the requested tasks based on the provided transcript:
@@ -696,7 +851,7 @@ Here is my attempt at completing the requested tasks based on the provided trans
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-bethany-mclean">
 <summary>Bethany McLean - Enron, FTX, 2008, Musk, Frauds, &amp; Visionaries</summary>
 
 Here is my attempt at the requested summary of the transcript:
@@ -722,7 +877,7 @@ Here is my attempt at the requested summary of the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-caleb-watney">
 <summary>Caleb Watney - America's Innovation Engine</summary>
 
 Here is a summary of the key information requested from the transcript:
@@ -748,7 +903,7 @@ Here is a summary of the key information requested from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-bryan-caplan-demagogues">
 <summary>Bryan Caplan - Feminists, Billionaires, and Demagogues</summary>
 
 Here is the information I extracted from the transcript: 1. Brian Caplan is the author of “Don’t Be a Feminist: Essays on Genuine Justice” and “How Evil Are Politicians? Essays on Demagoguery”. He is a professional public speaker.
@@ -801,7 +956,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-kenneth-t-jackson">
 <summary>Kenneth T. Jackson - Robert Moses, Hero of New York?</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information provided in the transcript:
@@ -826,7 +981,7 @@ Here is my attempt at completing the requested tasks based solely on the informa
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-grant-sanderson">
 <summary>Grant Sanderson (3Blue1Brown) - Past, Present, &amp; Future of Mathematics</summary>
 
 Here is my attempt at extracting the requested information from the podcast transcript:
@@ -845,7 +1000,7 @@ Here is my attempt at extracting the requested information from the podcast tran
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-fin-moorhouse">
 <summary>Fin Moorhouse - Longtermism, Space, &amp; Entrepreneurship</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -878,7 +1033,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-edward-glaeser">
 <summary>Edward Glaeser - Cities, Terrorism, Housing, &amp; Remote Work</summary>
 
 Here is my attempt at summarizing the key information requested from the transcript:
@@ -904,7 +1059,7 @@ Here is my attempt at summarizing the key information requested from the transcr
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-scott-aaronson">
 <summary>Scott Aaronson - Quantum Computing, Complexity, and Creativity</summary>
 
 Here is the response based on the transcript: 1. Bio: Scott Aaronson is a Professor of Computer Science at the University of Texas at Austin. He received his PhD at age 22 and is known for his work in quantum computing and complexity theory.
@@ -952,7 +1107,7 @@ Here is my attempt at completing the requested steps based on the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-tyler-cowen">
 <summary>Tyler Cowen - Hayek, Keynes, &amp; Smith on AI, Animal Spirits, Anarchy, &amp; Growth</summary>
 
 Here is my attempt at the requested information from the transcript: 1. Tyler Cowen is an economist, blogger, and author. He is a professor at George Mason University and runs the blog Marginal Revolution.
@@ -1003,7 +1158,7 @@ Here is my attempt at completing the requested tasks based solely on the informa
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-joseph-carlsmith">
 <summary>Joseph Carlsmith - Utopia, AI, &amp; Infinite Ethics</summary>
 
 Here is my attempt at the requested information from the transcript:
@@ -1028,7 +1183,7 @@ Here is my attempt at the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-bryan-caplan-education">
 <summary>Bryan Caplan - Nurturing Orphaned Ideas, Education, and UBI</summary>
 
 Here is my attempt at completing the requested tasks based on the podcast transcript:
@@ -1054,7 +1209,7 @@ Here is my attempt at completing the requested tasks based on the podcast transc
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-dominic-cummings">
 <summary>Dominic Cummings - How Dysfunctional Govt Killed 1000s in COVID</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1084,7 +1239,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-byrne-hobart-stagnation">
 <summary>Byrne Hobart - Optionality, Stagnation, and Secret Societies</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1118,7 +1273,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-carl-shulman">
 <summary>Carl Shulman (Pt 2) - AI Takeover, Bio &amp; Cyber Attacks, Detecting Deception, &amp; Humanity's Far Future</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1148,7 +1303,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-austin-vernon">
 <summary>Austin Vernon - Energy Superabundance, Starship Missiles, &amp; Finding Alpha</summary>
 
 Here is my attempt at summarizing the key information from the podcast transcript:
@@ -1175,7 +1330,7 @@ Here is my attempt at summarizing the key information from the podcast transcrip
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-agustin-lebron">
 <summary>Agustin Lebron - Trading, Crypto, and Adverse Selection</summary>
 
 Here is my attempt at summarizing the relevant information from the podcast transcript:
@@ -1199,7 +1354,7 @@ Here is my attempt at summarizing the relevant information from the podcast tran
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-charles-c-mann">
 <summary>Charles C. Mann - Americas Before Columbus &amp; Scientific Wizardry</summary>
 
 Here is my attempt at the requested information:
@@ -1227,7 +1382,7 @@ Here is my attempt at the requested information:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-andrew-roberts">
 <summary>Andrew Roberts - SV's Napoleon Cult, Why Hitler Lost WW2, Churchill as Applied Historian</summary>
 
 Here is my attempt at the requested information from the transcript:
@@ -1254,7 +1409,7 @@ Here is my attempt at the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-andy-matuschak">
 <summary>Andy Matuschak -  Self-Teaching, Spaced Repetition, Why Books Don’t Work</summary>
 
 Here is my response based on the transcript:
@@ -1308,7 +1463,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-shane-legg">
 <summary>Shane Legg (DeepMind Founder) - 2028 AGI, Superhuman Alignment, New Architectures</summary>
 
 Here is my attempt at summarizing the key information from the podcast transcript:
@@ -1334,7 +1489,7 @@ Here is my attempt at summarizing the key information from the podcast transcrip
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-charles-murray">
 <summary>Charles Murray - Human Accomplishment and the Future of Liberty | The Lunar Society #10</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1366,7 +1521,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-richard-rhodes">
 <summary>Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, AI, &amp; Apocalypse</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1391,7 +1546,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-bryan-caplan-poverty">
 <summary>Bryan Caplan - Labor Econ, Poverty, &amp; Mental Illness</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information provided in the transcript:
@@ -1416,7 +1571,7 @@ Here is my attempt at completing the requested tasks based solely on the informa
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-david-deutsch">
 <summary>David Deutsch - AI, America, Fun, &amp; Bayes</summary>
 
 Here is my attempt at the requested information from the transcript:
@@ -1468,7 +1623,7 @@ Here is my attempt at the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-lars-doucet">
 <summary>Lars Doucet - Progress, Poverty, Georgism, &amp; Why Rent is Too Damn High</summary>
 
 Here is my attempt at summarizing the key information requested from the transcript:
@@ -1518,7 +1673,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-marc-andreessen">
 <summary>Marc Andreessen - AI, Crypto, 1000 Elon Musks, Regrets, Vulnerabilities, &amp; Managerial Revolution</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1574,7 +1729,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-paul-christiano">
 <summary>Paul Christiano - Preventing an AI Takeover</summary>
 
 Here is my attempt at completing the requested tasks:
@@ -1599,7 +1754,7 @@ Here is my attempt at completing the requested tasks:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-sarah-fitz-claridge">
 <summary>Sarah Fitz-Claridge - Taking Children Seriously | The Lunar Society #15</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1624,7 +1779,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-byrne-hobart-taiwan">
 <summary>Byrne Hobart - FTX, Drugs, Twitter, Taiwan, &amp; Monasticism</summary>
 
 Here is my attempt at the requested information from the podcast transcript:
@@ -1650,7 +1805,7 @@ Here is my attempt at the requested information from the podcast transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-richard-hanania">
 <summary>Richard Hanania - Foreign Policy, Fertility, and Experts</summary>
 
 Here is my attempt at summarizing the key information from the transcript:
@@ -1676,7 +1831,7 @@ Here is my attempt at summarizing the key information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-tyler-cowen-the-great-reset">
 <summary>Tyler Cowen - The Great Reset</summary>
 
 Here is my attempt at summarizing the key information from the podcast transcript:
@@ -1710,7 +1865,7 @@ Here is my attempt at summarizing the key information from the podcast transcrip
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-patrick-collison">
 <summary>Patrick Collison (Stripe CEO) - Craft, Beauty, &amp; The Future of Payments</summary>
 
 Here is my attempt at completing the requested steps based on the transcript:
@@ -1736,7 +1891,7 @@ Here is my attempt at completing the requested steps based on the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-jung-chang">
 <summary>Jung Chang (Wild Swans author) - Mao, Cultural Revolution, Great Leap Forward, &amp; Modern CCP</summary>
 
 Here is my attempt at the requested information from the transcript:
@@ -1761,7 +1916,7 @@ Here is my attempt at the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-scott-young">
 <summary>Scott Young - Ultralearning, The MIT Challenge</summary>
 
 Here is my analysis of the podcast transcript:
@@ -1811,7 +1966,7 @@ Here is my attempt at summarizing the key points from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-uncle-bob">
 <summary>Uncle Bob - The Long Reach of Code, Automating Programming, and Developing Coding Talent</summary>
 
 Here is my attempt at summarizing the requested information from the transcript:
@@ -1843,7 +1998,7 @@ Here is my attempt at summarizing the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-sarah-paine">
 <summary>Sarah C. M. Paine - WW2, Taiwan, Ukraine, &amp; Maritime vs Continental Powers</summary>
 
 Here is my attempt at completing the requested tasks based on the transcript:
@@ -1911,7 +2066,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-garett-jones">
 <summary>Garett Jones - Immigration, National IQ, &amp; Less Democracy</summary>
 
 Here is my attempt at completing the requested tasks based solely on the information provided in the transcript:
@@ -1972,7 +2127,7 @@ Here is my attempt at summarizing the key points from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-george-hotz-and-eliezer-yudkowsky">
 <summary>George Hotz vs Eliezer Yudkowsky AI Safety Debate</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -1998,7 +2153,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-alexander-mikaberidze">
 <summary>Alexander Mikaberidze - Napoleon, War, Progress, and Global Order</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -2022,7 +2177,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-alex-tabarrok">
 <summary>Alex Tabarrok - Prizes, Prices, and Public Goods</summary>
 
 Here is my attempt to extract the requested information from the transcript:
@@ -2051,7 +2206,7 @@ Here is my attempt to extract the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-michael-huemer">
 <summary>Michael Huemer - Anarchy, Capitalism, and Progress</summary>
 
 Here is my attempt at extracting the requested information from the transcript:
@@ -2083,7 +2238,7 @@ Here is my attempt at extracting the requested information from the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-david-friedman">
 <summary>David Friedman - Dating Markets, Legal Systems, Bitcoin, and Automation</summary>
 
 Here is my attempt at the requested information from the podcast transcript:
@@ -2133,7 +2288,7 @@ Here is my attempt at completing the requested tasks based on the transcript:
 
 </details>
 
-<details class="episode">
+<details class="episode" id="ep-jimmy-soni">
 <summary>Jimmy Soni - Peter Thiel, Elon Musk, and the Paypal Mafia</summary>
 
 Here is my summary of the key information from the podcast transcript:
@@ -2157,6 +2312,10 @@ Here is my summary of the key information from the podcast transcript:
 <p class="stats"><span>Input tokens: 17968</span> <span>Output tokens: 406</span> <span>Processing time: 33.9 seconds</span> <span>Podcast Word count: 14027</span></p>
 
 </details>
+
+## Save the results
+
+The loop kept the replies in a dictionary, with the file name as the key. It becomes a table with one row per file:
 
 ```python
 import pandas as pd
@@ -2189,6 +2348,8 @@ display(df_stats)
 
 </div>
 
+Joining it with the first table on the file name adds the date and the length:
+
 ```python
 # merge the two dataframes
 # Merge the two dataframes on the filename column
@@ -2220,6 +2381,8 @@ display(merged_df)
 63 rows × 9 columns
 
 </div>
+
+And this writes the file that the notebook [loads at the top](#what-63-calls-cost):
 
 ```python
 merged_df.to_csv("podcast_analysis.csv")

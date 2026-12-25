@@ -7,20 +7,17 @@
 </script>
 
 <style is:global>
-  .steps.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .figure .steps + .key { margin-top: 1.5rem; }
-  .key .first { background: var(--ink); }
-  .key .picked { background: var(--violet); }
-  .key .blended { background: var(--violet-line); }
-  .key .dropped { background: var(--grey-fill); border: 1px solid var(--grey-line); }
-  .key .sharp { background: var(--blue); }
+  /* the same colours as in the charts: see src/scripts/kv-cache/charts.ts */
+  .key .right { background: var(--green); }
+  .key .surprise { background: var(--amber); }
+  .key .surprise-ring { border: 2px solid var(--amber); border-radius: 50%; background: #fff; }
+  .key .anchors { background: var(--ink); }
+  .key .attended { background: var(--blue); }
+  .key .sharpest { border: 2px solid var(--blue); border-radius: 50%; background: #fff; }
+  .key .five { background: var(--ink-soft); }
   .key .dash { width: 1.2rem; height: 0; border-top: 1.5px dashed var(--ink-soft); border-radius: 0; align-self: center; }
   .track .bad { background: var(--coral); }
   .prose .figure .matrix .zero { background: var(--coral-fill); }
   .lead .stat b { white-space: nowrap; }
   .figure .chart-title + .table { margin-top: 0.75rem; }
-
-  @container (max-width: 34rem) {
-    .steps.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 </style>

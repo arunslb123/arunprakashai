@@ -54,6 +54,14 @@ for (const output of document.querySelectorAll<HTMLElement>('.output')) {
   else foldable(output, body, 'Show all output', 'Show less output');
 }
 
+/** A link to something folded, such as one episode, opens it. */
+const unfold = () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), folded = target?.closest('details');
+  if (folded && !folded.open) { folded.open = true; target!.scrollIntoView(); }
+};
+addEventListener('hashchange', unfold);
+unfold();
+
 const contents = document.querySelector<HTMLElement>('.contents');
 if (contents) {
   // On a wide screen the list is always open; on a small one it starts closed.

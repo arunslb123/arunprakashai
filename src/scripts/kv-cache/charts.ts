@@ -3,18 +3,23 @@
 import data from './data.json';
 
 type Drawing = { svg: string; tip: (x: number, y: number) => string };
-type Look = 'purple' | 'hollow' | 'red' | 'ink' | 'blue' | 'dashed';
+type Look = 'purple' | 'hollow' | 'amber' | 'amberHollow' | 'blue' | 'blueHollow' | 'ink' | 'grey' | 'dashed';
 type Series = { name: string; look: Look; values: number[]; say: (i: number) => string };
 type Cache = 'recent' | 'sinks' | 'h2o' | 'sharp' | 'novel' | 'cluster';
 
-const PURPLE = '#6a4fd8', LIGHT = '#8369e0', RED = '#e2553d', BLUE = '#3f63ea', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', SHEET = '#f7f9ff';
+// One colour means one thing in the whole post: violet is the full cache, amber the Surprise cache, ink the Anchors cache,
+// blue the two caches that pick by attention, green a recalled fact and coral a lost one. The names are in src/styles.
+const INK = 'var(--ink)', SOFT = 'var(--ink-soft)', RULE = 'var(--rule)', SHEET = 'var(--sheet)', GREEN = 'var(--green)', CORAL = 'var(--coral)';
 const LOOKS = {
-  purple: { line: PURPLE, fill: PURPLE, shape: 'circle' },
-  hollow: { line: LIGHT, fill: '#ffffff', shape: 'circle' },
-  red: { line: RED, fill: RED, shape: 'square' },
-  ink: { line: INK, fill: INK, shape: 'square' },
-  blue: { line: BLUE, fill: BLUE, shape: 'circle' },
-  dashed: { line: INK, fill: 'none', shape: 'none' },
+  purple: { line: 'var(--violet)', hollow: false, shape: 'circle' },
+  hollow: { line: 'var(--violet-line)', hollow: true, shape: 'circle' },
+  amber: { line: 'var(--amber)', hollow: false, shape: 'circle' },
+  amberHollow: { line: 'var(--amber)', hollow: true, shape: 'circle' },
+  blue: { line: 'var(--blue)', hollow: false, shape: 'circle' },
+  blueHollow: { line: 'var(--blue)', hollow: true, shape: 'circle' },
+  ink: { line: INK, hollow: false, shape: 'square' },
+  grey: { line: SOFT, hollow: false, shape: 'square' },
+  dashed: { line: SOFT, hollow: false, shape: 'none' },
 } as const;
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -63,13 +68,13 @@ function plot(box: HTMLElement, draw: (width: number, height: number) => Drawing
 }
 
 const mark = (look: Look, x: number, y: number) => {
-  const { fill, line, shape } = LOOKS[look], paint = `fill="${fill}" stroke="${look === 'hollow' ? line : SHEET}" stroke-width="${look === 'hollow' ? 2 : 1.5}"`;
+  const { line, hollow, shape } = LOOKS[look], paint = `fill="${hollow ? '#fff' : line}" stroke="${hollow ? line : SHEET}" stroke-width="${hollow ? 2 : 1.5}"`;
   return shape === 'circle' ? `<circle cx="${x}" cy="${y}" r="4.5" ${paint}/>` : shape === 'square' ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1" ${paint}/>` : '';
 };
 
-type Lines = { steps: string[]; unit: (step: string) => string; across?: string; series: Series[]; max?: number; ticks?: number[]; format?: (value: number) => string; left?: number; guess?: number; note?: string; edge?: { after: number; name: string } };
+type Lines = { steps: string[]; unit: (step: string) => string; across?: string; series: Series[]; max?: number; ticks?: number[]; format?: (value: number) => string; left?: number; guess?: number; note?: string };
 /** Lines over steps that are named, not measured, so the steps sit at equal distances. */
-function lines({ steps, unit, across, series, max = 100, ticks = [0, 25, 50, 75, 100], format = value => `${value}%`, left = 46, guess, note, edge }: Lines) {
+function lines({ steps, unit, across, series, max = 100, ticks = [0, 25, 50, 75, 100], format = value => `${value}%`, left = 46, guess, note }: Lines) {
   return (width: number, height: number): Drawing => {
     const right = 16, top = 12, bottom = across ? 46 : 30, inner = width - left - right - 28;
     const x = (i: number) => left + 14 + (i / (steps.length - 1)) * inner;
@@ -79,7 +84,6 @@ function lines({ steps, unit, across, series, max = 100, ticks = [0, 25, 50, 75,
     // Where the labels would touch, only every second or third step is named. The last one always is.
     steps.forEach((step, i) => { if ((steps.length - 1 - i) % every === 0) parts.push(`<text x="${x(i)}" y="${height - bottom + 24}" text-anchor="middle">${step}</text>`); });
     if (across) parts.push(`<text x="${middle}" y="${height - 3}" text-anchor="middle">${across}</text>`);
-    if (edge) parts.push(`<line x1="${x(edge.after)}" x2="${x(edge.after)}" y1="${top - 6}" y2="${y(0)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${x(edge.after) + 9}" y="${y(max * 0.56)}">${edge.name}</text>`);
     if (guess) parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(guess)}" y2="${y(guess)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${left + 6}" y="${y(guess) - 8}">Guessing</text>`);
     if (note) parts.push(`<text class="strong" x="${middle}" y="${y(max * 0.1)}" text-anchor="middle">${note}</text>`);
     for (const { look, values } of series) parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${look === 'dashed' ? ' stroke-dasharray="7 5"' : ''} points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
@@ -117,20 +121,24 @@ function explorer(figure: HTMLElement) {
   let now = CHOICES[0];
   const box = find('[data-kv]');
   const redraw = plot(box, (width, height) => {
-    const hits = recalled(now), left = 46, right = 4, top = 26, bottom = 46, step = (width - left - right) / hits.length, every = Math.ceil(40 / step);
+    const hits = recalled(now), left = 46, right = 4, top = 32, bottom = 46, step = (width - left - right) / hits.length, every = Math.ceil(40 / step);
     const y = (hit: number) => top + (1 - hit / dist.n) * (height - top - bottom), edge = left + dist.d.indexOf(256) * step;
     const parts = [0, 50, 100].map(tick => `<line x1="${left}" x2="${width - right}" y1="${y((tick / 100) * dist.n)}" y2="${y((tick / 100) * dist.n)}" stroke="${tick === 0 ? SOFT : RULE}"/><text x="${left - 9}" y="${y((tick / 100) * dist.n) + 4.5}" text-anchor="end">${tick}%</text>`);
     hits.forEach((hit, i) => {
       const x = left + (i + 0.14) * step, wide = step * 0.72;
-      parts.push(hit ? `<rect x="${x}" y="${y(hit)}" width="${wide}" height="${y(0) - y(hit)}" fill="${PURPLE}"/>` : `<rect x="${x}" y="${y(0) - 4}" width="${wide}" height="4" fill="${RED}"/>`);
+      parts.push(hit ? `<rect x="${x}" y="${y(hit)}" width="${wide}" height="${y(0) - y(hit)}" fill="${GREEN}"/>` : `<rect x="${x}" y="${y(0) - 4}" width="${wide}" height="4" fill="${CORAL}"/>`);
       if ((hits.length - 1 - i) % every === 0) parts.push(`<text x="${x + wide / 2}" y="${height - bottom + 22}" text-anchor="middle">${tokens(dist.d[i])}</text>`);
     });
+    if (now.cache !== 'full') {
+      const at = (i: number) => left + (i + 0.5) * step;
+      parts.push(`<line x1="${at(0)}" x2="${at(hits.length - 1)}" y1="${y(dist.n)}" y2="${y(dist.n)}" stroke="${LOOKS.hollow.line}" stroke-width="2"/>`, ...hits.map((_, i) => mark('hollow', at(i), y(dist.full[i]))));
+    }
     parts.push(`<line x1="${edge}" x2="${edge}" y1="8" y2="${y(0)}" stroke="${SOFT}" stroke-width="1.5" stroke-dasharray="5 4"/><text class="strong" x="${edge + 9}" y="17">7 MB holds 256 tokens</text><text x="${(left + width - right) / 2}" y="${height - 3}" text-anchor="middle">Tokens between the fact and the question</text>`);
     return {
       svg: parts.join(''),
       tip: px => {
         const i = Math.floor((px - left) / step);
-        return hits[i] === undefined ? '' : `<b>${dist.d[i].toLocaleString('en')} tokens back</b><br>${hits[i]} of ${dist.n} facts recalled`;
+        return hits[i] === undefined ? '' : `<b>${dist.d[i].toLocaleString('en')} tokens back</b><br>${hits[i]} of ${dist.n} facts recalled${now.cache === 'full' ? '' : `<br>Full cache: ${dist.full[i]} of ${dist.n}`}`;
       },
     };
   });
@@ -170,10 +178,8 @@ function explorer(figure: HTMLElement) {
   (figure.querySelector('.panel') ?? figure).prepend(choices);
 }
 
-const small: Cache[] = ['recent', 'sinks', 'h2o', 'sharp', 'novel', 'cluster'];
-const best = dist.d.map((_, i) => Math.max(...small.map(cache => dist[cache][i])));
 const read = (step: string) => `${step} tokens read`, megabytes = (step: string) => `${step} MB`;
-const endurance = (hits: typeof end.old_wiki, note?: string) => lines({ steps: end.tokens.map(tokens), unit: read, note, series: [{ name: 'The other five', look: 'red', values: share(hits.sinks, end.n_old), say: () => `0 of ${end.n_old} each` }, { name: 'Surprise', look: 'purple', values: share(hits.novel, end.n_old), say: count(hits.novel, end.n_old) }] });
+const endurance = (hits: typeof end.old_wiki, note?: string) => lines({ steps: end.tokens.map(tokens), unit: read, note, series: [{ name: 'The other five', look: 'grey', values: share(hits.sinks, end.n_old), say: () => `0 of ${end.n_old} each` }, { name: 'Surprise', look: 'amber', values: share(hits.novel, end.n_old), say: count(hits.novel, end.n_old) }] });
 const kept = [...sweep.S, 16384].map(slots => (slots / 16384) * 100), anchors = [...sweep.sinks, sweep.full];
 const picker = (name: string, look: Look, hits: number[]): Series => ({ name, look, values: share(hits, sweep.n), say: count(hits, sweep.n) });
 const gigabytes = long.mib7b.map(mib => mib / 1024);
@@ -182,13 +188,12 @@ const seven: Series = { name: '7B, full cache', look: 'purple', values: share(lo
 const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
   'old-filler': endurance(end.old_filler),
   'old-wikipedia': endurance(end.old_wiki, 'All six caches: 0 of 24'),
-  distance: lines({ steps: dist.d.map(tokens), unit: step => `${step} tokens back`, across: 'Tokens between the fact and the question', edge: { after: 3.5, name: '7 MB holds 256 tokens' }, series: [{ name: 'Full cache', look: 'hollow', values: share(dist.full, dist.n), say: count(dist.full, dist.n) }, { name: 'Best 7 MB cache', look: 'purple', values: share(best, dist.n), say: count(best, dist.n) }] }),
-  size: lines({ steps: [...sweep.mib, 448].map(String), unit: megabytes, across: 'Cache size, MB', series: [{ name: 'Share of the text kept', look: 'dashed', values: kept, say: i => `${kept[i].toFixed(kept[i] < 10 ? 1 : 0)}%` }, { name: 'Facts recalled', look: 'purple', values: share(anchors, sweep.n), say: count(anchors, sweep.n) }] }),
-  pickers: lines({ steps: sweep.mib.map(String), unit: megabytes, across: 'Cache size, MB', max: 60, ticks: [0, 20, 40, 60], series: [picker('Anchors', 'purple', sweep.sinks), picker('Most attended', 'ink', sweep.h2o), picker('Sharpest look', 'blue', sweep.sharp), picker('Surprise', 'hollow', sweep.novel)] }),
-  fading: lines({ steps: odd.wiki.tokens.map(tokens), unit: read, across: 'Tokens read', guess: 12.5, series: [{ name: 'Repeated filler', look: 'hollow', values: share(odd.filler.hit, odd.filler.n), say: count(odd.filler.hit, odd.filler.n) }, { name: 'Wikipedia', look: 'purple', values: share(odd.wiki.hit, odd.wiki.n), say: count(odd.wiki.hit, odd.wiki.n) }] }),
-  room: lines({ steps: odd.many.N.map(String), unit: step => (step === '1' ? '1 sentence' : `${step} sentences`), across: 'Odd sentences hidden in 8k tokens', guess: 12.5, series: [{ name: 'Still known', look: 'purple', values: share(odd.many.hit, odd.many.n), say: count(odd.many.hit, odd.many.n) }] }),
-  'long-recall': lines({ steps: long.tokens.map(tokens), unit: read, across: 'Tokens read', series: [{ name: '7B, 256 tokens kept', look: 'red', values: share(long.sinks7b, long.n), say: count(long.sinks7b, long.n) }, { name: '1.5B, full cache', look: 'hollow', values: share(long.full15, long.n), say: count(long.full15, long.n) }, seven] }),
-  'long-cost': lines({ steps: long.tokens.map(tokens), unit: read, across: 'Tokens read', max: 16, ticks: [0, 4, 8, 12, 16], format: value => `${value} GB`, left: 52, series: [{ name: '7B, 256 tokens kept', look: 'red', values: gigabytes.map(() => 14 / 1024), say: () => '14 MB' }, { ...seven, values: gigabytes, say: i => `${gigabytes[i]} GB` }] }),
+  size: lines({ steps: [...sweep.mib, 448].map(String), unit: megabytes, across: 'Cache size, MB', series: [{ name: 'Share of the text kept', look: 'dashed', values: kept, say: i => `${kept[i].toFixed(kept[i] < 10 ? 1 : 0)}%` }, { name: 'Facts recalled', look: 'ink', values: share(anchors, sweep.n), say: count(anchors, sweep.n) }] }),
+  pickers: lines({ steps: sweep.mib.map(String), unit: megabytes, across: 'Cache size, MB', max: 60, ticks: [0, 20, 40, 60], series: [picker('Anchors', 'ink', sweep.sinks), picker('Most attended', 'blue', sweep.h2o), picker('Sharpest look', 'blueHollow', sweep.sharp), picker('Surprise', 'amber', sweep.novel)] }),
+  fading: lines({ steps: odd.wiki.tokens.map(tokens), unit: read, across: 'Tokens read', guess: 12.5, series: [{ name: 'Repeated filler', look: 'amberHollow', values: share(odd.filler.hit, odd.filler.n), say: count(odd.filler.hit, odd.filler.n) }, { name: 'Wikipedia', look: 'amber', values: share(odd.wiki.hit, odd.wiki.n), say: count(odd.wiki.hit, odd.wiki.n) }] }),
+  room: lines({ steps: odd.many.N.map(String), unit: step => (step === '1' ? '1 sentence' : `${step} sentences`), across: 'Odd sentences hidden in 8k tokens', guess: 12.5, series: [{ name: 'Still known', look: 'amber', values: share(odd.many.hit, odd.many.n), say: count(odd.many.hit, odd.many.n) }] }),
+  'long-recall': lines({ steps: long.tokens.map(tokens), unit: read, across: 'Tokens read', series: [{ name: '7B, 256 tokens kept', look: 'ink', values: share(long.sinks7b, long.n), say: count(long.sinks7b, long.n) }, { name: '1.5B, full cache', look: 'hollow', values: share(long.full15, long.n), say: count(long.full15, long.n) }, seven] }),
+  'long-cost': lines({ steps: long.tokens.map(tokens), unit: read, across: 'Tokens read', max: 16, ticks: [0, 4, 8, 12, 16], format: value => `${value} GB`, left: 52, series: [{ name: '7B, 256 tokens kept', look: 'ink', values: gigabytes.map(() => 14 / 1024), say: () => '14 MB' }, { ...seven, values: gigabytes, say: i => `${gigabytes[i]} GB` }] }),
 };
 
 for (const box of document.querySelectorAll<HTMLElement>('[data-kv]')) {

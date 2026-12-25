@@ -1,8 +1,9 @@
 ---
-title: "Transform Your Travel: How to Build a Personalised Planner with OpenAI Assistants API"
+title: "Build a personalised travel planner with the OpenAI Assistants API"
 searchTitle: "Build a Travel Planner with the OpenAI Assistants API"
 description: "Two OpenAI assistants share one thread. One maps Kyoto’s sights, coloured by the weather, and the other writes a Word travel guide. Python code included."
 date: 2024-01-10
+updated: 2026-12-25
 topic: tools
 cover:
   motif: route
@@ -12,33 +13,28 @@ tags: ["llm","openai","function_calling","openai_assistants_api","handson","para
 note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
-![Illustration of travellers with tablets looking out at famous landmarks](./travel2.png)
+**Voyage Vista is a travel planner that turns one request into a map and a Word travel guide.** You name a city and what you like. It picks ten sights, checks the weather at each one, marks them on a map that shows where it is raining, and writes the guide. We build it with OpenAI’s Assistants API, three small Python functions and two assistants, and use it to plan a day in Kyoto.
 
-*Voyage Vista*
+The planner works. It also makes two mistakes that are easy to miss, one in the colours of the map and one in the order of the visits. We point them out where they happen.
 
-Welcome to our tutorial on “Building a Personalised Travel Planner using OpenAI Assistants APIs”. In this blog post, we will guide you through the process of creating “Voyage Vista”, a travel planning tool that uses OpenAI Assistants APIs to bring your dream vacation to life.
+## How the planner fits together<span id="voyage-vista-your-personal-travel-planner"></span><span id="key-features"></span><span id="leveraging-openai-assistants-apis"></span>
 
-## Voyage Vista: Your Personal Travel Planner
+The Assistants API has four parts that we need:
 
-Voyage Vista is designed to make travel planning an immersive and enjoyable experience. It provides real-time weather updates, lists top tourist attractions, and offers customized travel guides, all with the aim of helping you create unforgettable memories.
+- **An assistant** is a model with a set of instructions and a list of tools it may use.
+- **A thread** is a conversation that OpenAI stores for us. We add messages to it, and an assistant reads all of it.
+- **A run** is one assistant at work on a thread. It lasts until the assistant has replied.
+- **Tools** come in two kinds here. **Code interpreter** lets the assistant write Python and run it in a sandbox at OpenAI. With **function calling**, the assistant asks for one of our own functions by name, and our code runs it. It can ask for several at once, which is called [parallel function calling](/posts/openai-parallel-function-calling-handson-tools/function_calling.html).
 
-### Key Features
+One assistant [couldn’t handle every task well](/posts/ai-assistants-crewai/classroom_crew.html), so I split the work between two. [](#fig-team) shows who does what. The Travel Assistant finds the places and gets the map drawn. The second assistant only writes the document. Both read the same thread, so the second one already knows everything the first one found.
 
-- **Interactive Map:** Voyage Vista’s map provides real-time weather updates with intuitive color-coded indicators, making it easy to plan your day.
-- **Customized Itineraries:** Voyage Vista generates a detailed Word document that serves as your travel guide, filled with historical and cultural insights about your destination.
-- **Real-Time Weather Forecasts:** Weather forecasts are displayed on an interactive map, helping you plan your day perfectly.
-- **Top Tourist Attractions:** Voyage Vista ensures you don’t miss out on any highlights by listing the must-see spots of your chosen destination.
+<figure class="figure" id="fig-team" data-draw="travel/team">
+<figcaption>The whole project. Each assistant reads the thread, uses its tools and adds a message. The next assistant sees that message too.</figcaption>
+</figure>
 
-## Leveraging OpenAI Assistants APIs
+## Set up
 
-In the development of Voyage Vista, we will be using several features of the OpenAI Assistants APIs:
-
-- **[Parallel Function Calling](/posts/openai-parallel-function-calling-handson-tools/function_calling.html):** This feature allows us to execute multiple functions simultaneously, improving the efficiency of our application.
-- **Code Interpreter:** The Code Interpreter feature will be instrumental in processing and interpreting the data and generate word documents and other processing data.
-- **Threads:** Threads allow us to manage multiple conversations or tasks concurrently, which is useful for handling multiple user requests at the same time.
-- **Messages:** The Messages feature will be used to communicate with users, providing them with real-time updates and responses to their queries.
-
-By leveraging these features, we aim to create a dynamic, efficient, and user-friendly travel planning tool. In the following sections of this tutorial, we will delve deeper into each of these features and show you how to use them to build your own version of Voyage Vista
+We need an OpenAI key and an OpenWeather key, both kept in a `.env` file. The code was run with version 1.7.0 of the `openai` package.
 
 ```python
 import json
@@ -69,6 +65,14 @@ print(openai.__version__)
 
 </div>
 
+## Three functions of our own
+
+The assistant knows a lot about Kyoto, but it can’t look up where a temple stands or whether it is raining there now. These three functions do that for it.
+
+### Find a place on the map
+
+`get_coordinates` asks Nominatim, the search service of OpenStreetMap, for a place in a city. It returns the latitude and longitude, or `None, None` if the place isn’t found.
+
 ```python
 import plotly.graph_objects as go
 import requests
@@ -84,7 +88,9 @@ def get_coordinates(place_name, city_name):
         return None, None
 ```
 
-This function takes a place name and city name and retrieve coordinates using nominatim API. It returns a tuple of latitude and longitude.
+### Draw the map
+
+`create_city_map` takes a city, a list of attractions and a list that says for each one whether it is rainy. It looks up the coordinates, puts a numbered marker on each place and saves the map as a PNG file. A marker is red if the answer for that place is “yes”, and blue for anything else. We try it on three places in London.
 
 ```python
 def create_city_map(city_name, attractions, is_rainy):
@@ -155,11 +161,15 @@ create_city_map(city_name, attractions, is_rainy)
 
 </div>
 
-`create_city_map` function is helpfule to plot the map of tourist attractions, it also takes weather information such as is_raining and color code the map accordingly.
+Plotly uses the `kaleido` package to save the map as a picture.
 
 ```python
 # !pip install -U kaleido
 ```
+
+### Check the weather
+
+`get_weather` takes a place name or a pair of coordinates, and a date, and asks OpenWeather. It returns the temperature, humidity, wind speed and a short description.
 
 ```python
 api_key = os.getenv("OPENWEATHER_API_KEY")
@@ -258,7 +268,9 @@ print(weather_info)
 
 </div>
 
-The `get_weather` function for fetching weather information for a specific location and date using the OpenWeather API. It handles current, historical, and future weather data. The script is designed to process requests for specific dates and locations, returning a JSON formatted output with details like temperature, humidity, wind speed, and a weather description.
+Two limits to know about. For a later date the function reads the first entry of [OpenWeather’s five-day forecast](https://old.openweathermap.org/forecast5), which is the next three-hour slot and not the date we asked for. For a past date you need a different OpenWeather subscription, as the comment in the code says. We plan for today, so neither gets in the way.
+
+Next we try the two functions together, on one shrine: first tomorrow’s weather, then today’s.
 
 ```python
 # find location and weather details
@@ -315,15 +327,15 @@ print(weather_info)
 
 </div>
 
+Both work. From here on the city is Kyoto.
+
 ```python
 city_name = "Kyoto"
 ```
 
-## Create an TravelPlanner Assistant
+## Give them to an assistant<span id="create-an-travelplanner-assistant"></span>
 
-We plan to use a few functions and code interpreter as a tools in our assistant.
-
-So Let’s start with defining JSONs so that our assistant can ask us to call these functions providing arguments.
+The assistant never sees our Python. It sees a description of each function in JSON: the name, what it does and which arguments it takes. The better the description, the better the calls.
 
 ```python
 get_coordinates_json = {
@@ -429,6 +441,8 @@ get_weather_json = {
 }
 ```
 
+When the assistant asks for a function, it sends us the name as text. This dictionary turns the name back into a function.
+
 ```python
 available_functions = {
     "get_coordinates": get_coordinates,
@@ -436,6 +450,8 @@ available_functions = {
     "get_weather": get_weather
 }
 ```
+
+The tools are our three functions and the code interpreter.
 
 ```python
 tools = [
@@ -445,6 +461,8 @@ tools = [
     {"type":"code_interpreter"}
 ]
 ```
+
+The instructions tell the assistant to work in a fixed order: find the coordinates of each place, then the weather, then draw the map.
 
 ```python
 instructions = """You are a personal travel assistant.You use available functions to help your user plan their trip.
@@ -471,6 +489,8 @@ assistant = client.beta.assistants.create(
 )
 ```
 
+Why does it need the code interpreter? To know what day it is. We asked the model on its own for today’s date, and on 10 January 2024 it answered 6 April 2023.
+
 ```python
 response = client.chat.completions.create(
     model="gpt-4-1106-preview",
@@ -496,20 +516,15 @@ print(current_date)
 
 </div>
 
-We tried to find the current date from the `ChatCompletion` model, which failed to give us the correct date. So, adding a code interpreter to get the current date will be helpful.
+With the code interpreter, the assistant can ask Python for the date.
 
-## Create a Thread
+## Ask for a day in Kyoto<span id="create-a-thread"></span><span id="message-1-city-information-attractions-weather-and-map"></span>
 
-- Threads are stateful.
-- A thread can be assosciated with many assistants
-- We can add messages to the thread.
-- Code interpreter and other tools can add messages to a thread
+We open a thread and add the first message. The traveller’s tastes go into it, which is what makes the plan personal.
 
 ```python
 thread = client.beta.threads.create()
 ```
-
-## Message 1: City Information, Attractions, Weather, and Map
 
 ```python
 # adding personalisation
@@ -530,9 +545,15 @@ message = client.beta.threads.messages.create(
 )
 ```
 
-So far we added messages to a thread, to get the response from the model, we should create a Run.
+### Start a run
 
-Runs are asynchronous.
+A message on its own does nothing. To get an answer we create a run, which sends the assistant to work on the thread. Runs are asynchronous: the call returns at once, and we ask for the status until it changes. [](#fig-run) shows what happens during this one. It stops three times, and each time our code has to do something before it goes on.
+
+<figure class="figure" id="fig-run" data-draw="travel/run">
+<figcaption>The run in this section, step by step. At each stop the status is <code>requires_action</code>. Our code runs the functions, sends the results back with <code>submit_tool_outputs</code>, and the run continues.</figcaption>
+</figure>
+
+We create the run, look at its status, and then check it every five seconds until it stops.
 
 ```python
 run = client.beta.threads.runs.create(
@@ -592,6 +613,10 @@ requires_action
 
 </div>
 
+### Ten places, ten lookups
+
+The status is now `requires_action`. Before we act, we look at what the assistant has written so far. It has found the right date and picked ten places that fit the tastes we gave.
+
 ```python
 messages = client.beta.threads.messages.list(
   thread_id=thread.id
@@ -630,6 +655,8 @@ Now I will get the coordinates for each of these attractions and then retrieve t
 
 </div>
 
+It is waiting for the coordinates. There are ten calls in one go, one for each place.
+
 ```python
 run.required_action.submit_tool_outputs.tool_calls
 ```
@@ -650,6 +677,8 @@ run.required_action.submit_tool_outputs.tool_calls
 ```
 
 </div>
+
+This block does the work at every stop. It goes through the calls, finds each function by its name, runs it with the arguments the assistant chose, and collects the results. Then it sends all of them back and waits for the next stop.
 
 ```python
 if run.status == 'requires_action':
@@ -691,6 +720,10 @@ requires_action
 ```
 
 </div>
+
+### The weather at each place
+
+The assistant now has ten pairs of coordinates and asks for the weather at each of them.
 
 ```python
 run.required_action.submit_tool_outputs.tool_calls
@@ -713,6 +746,8 @@ run.required_action.submit_tool_outputs.tool_calls
 
 </div>
 
+We run the same block again.
+
 ```python
 if run.status == 'requires_action':
     tool_outputs = []
@@ -763,6 +798,8 @@ requires_action
 ```
 
 </div>
+
+The results show overcast clouds everywhere, between 5.98 and 7.35 °C.
 
 ```python
 tool_outputs
@@ -795,6 +832,10 @@ tool_outputs
 
 </div>
 
+### One map
+
+The third stop is a single call to `create_city_map`. Look at the argument `is_rainy`.
+
 ```python
 run.required_action.submit_tool_outputs.tool_calls
 ```
@@ -806,6 +847,8 @@ run.required_action.submit_tool_outputs.tool_calls
 ```
 
 </div>
+
+The function expects “yes” or “no” for each place, and the assistant sent the colour “blue” ten times. Our instructions talk about red and blue markers, which is probably why. The map comes out right only because anything that isn’t “yes” is drawn in blue. Had the assistant sent “red” for a rainy place, that marker would have been blue as well. A schema that allows only “yes” and “no” would have caught this.
 
 ```python
 if run.status == 'requires_action':
@@ -850,6 +893,10 @@ completed
 ```
 
 </div>
+
+### The reply and its route
+
+The run is completed. The thread now holds four messages, with the newest first.
 
 ```python
 messages = client.beta.threads.messages.list(
@@ -930,6 +977,8 @@ messages.model_dump()
 
 </div>
 
+The reply shows the map through a link that starts with `sandbox:/mnt/data/`. There is no such file at OpenAI, because our function saved the map on our own computer. We cut that part off the link, so the notebook shows our copy.
+
 ```python
 display(Markdown(messages.data[0].content[0].text.value.replace("sandbox:/mnt/data/","")))
 ```
@@ -961,7 +1010,23 @@ Enjoy your trip to Kyoto!
 
 </div>
 
-## Message 2: Asking for a word document with all the details
+The assistant says it chose an efficient route. We can check that with the coordinates it was given. In a straight line from place to place, its order comes to about 37 km. From the same starting point, the shortest order comes to about 25 km. [](#fig-order) shows where the extra distance comes from.
+
+<figure class="figure" id="fig-order" data-draw="travel/order">
+<figcaption>The ten places, drawn to scale from the coordinates above. The numbers are those of the assistant’s list, and both routes start at 1, Kinkaku-ji. The red line is the leg from Fushimi Inari Taisha to the Arashiyama Bamboo Grove, 11 km across the city.</figcaption>
+</figure>
+
+Nothing in our instructions tells the assistant to measure distances. If the order matters, ask it to sort the places in the code interpreter, or write a function that does.
+
+## Turn the trip into a Word guide<span id="message-2-asking-for-a-word-document-with-all-the-details"></span><span id="create-a-document-creator-assistant"></span>
+
+The guide needs the map, and the map is on our computer. The document will be written in OpenAI’s sandbox. So one file has to go up and another has to come back, as [](#fig-files) shows.
+
+<figure class="figure" id="fig-files" data-draw="travel/files">
+<figcaption>How the two files travel. OpenAI knows a file by its id, not by its name on our computer.</figcaption>
+</figure>
+
+We upload the map first.
 
 ```python
 city_map = f"{city_name}.png"
@@ -974,9 +1039,7 @@ city_file = client.files.create(
 )
 ```
 
-## Create a Document Creator Assistant
-
-A thread can be passed to many assistants. Here we are creating a new assistant that focuses on exceling the document creation.
+Then we create the second assistant. Its instructions are about documents only, its one tool is the code interpreter, and it gets the map as a file.
 
 ```python
 assistant_doc = client.beta.assistants.create(
@@ -989,6 +1052,8 @@ assistant_doc = client.beta.assistants.create(
 )
 ```
 
+We add a message to the same thread. It holds the plan already, so we don’t have to repeat any of it.
+
 ```python
 # new message
 message = client.beta.threads.messages.create(
@@ -998,6 +1063,8 @@ message = client.beta.threads.messages.create(
     file_ids=[city_file.id]
 )
 ```
+
+This run belongs to the second assistant: `assistant_id` is now `assistant_doc.id`. It has no functions of ours to wait for, so it never stops at `requires_action`.
 
 ```python
 run = client.beta.threads.runs.create(
@@ -1034,6 +1101,8 @@ completed
 
 </div>
 
+The reply has the id of the finished document in its annotations. We use it to download the file.
+
 ```python
 messages = client.beta.threads.messages.list(
     thread_id=thread.id
@@ -1055,11 +1124,24 @@ def write_file_to_temp_dir(file_id, output_path):
 write_file_to_temp_dir(file_id, f'{city_name}.docx')
 ```
 
-## Display the Travel Guide
+## What the guide looks like<span id="display-the-travel-guide"></span>
 
-A word document is created with the following details
+[](#fig-guide) and [](#fig-guide-map) show the pages of a guide. They don’t belong to the run above: the places are partly different, with Kiyomizu-dera and Nijō Castle among them, and so are the temperatures.
 
-![First page of the generated Kyoto travel guide](./s1.png) ![Second page of the generated Kyoto travel guide](./s2.png) ![Last page of the generated Kyoto travel guide, with a map](./s3.png)
+<figure class="figure shot" id="fig-guide">
+
+![First page of the generated Kyoto travel guide](./s1.png) ![Second page of the generated Kyoto travel guide](./s2.png)
+
+<figcaption>The text of the guide. Each place has its weather and a line or two about it.</figcaption>
+</figure>
+
+![Last page of the generated Kyoto travel guide, with a map](./s3.png)
+
+*The last page has the map. {#fig-guide-map}*
+
+The guide describes ten places, but the map shows nine. Nijō Castle, the sixth, is missing. `create_city_map` leaves out any place without coordinates and doesn’t say so, which is the likely reason. Compare the map with the list before you travel.
+
+We can also ask the first assistant which files are in the sandbox.
 
 ```python
 # new message
@@ -1127,7 +1209,11 @@ Please let me know if you would like to access any of these files or if you need
 
 </div>
 
-## Delete Assistants : Caution
+It lists the document that the second assistant made. So the two share the sandbox as well as the thread.
+
+## Delete the assistants, with care<span id="delete-assistants--caution"></span><span id="delete-assistants-caution"></span>
+
+Assistants stay in your OpenAI account until you delete them. This code lists the newest 50.
 
 ```python
 from openai import OpenAI
@@ -1147,6 +1233,8 @@ print(my_assistants.data)
 ```
 
 </div>
+
+The next block deletes **every** assistant in that list, not only the ones from this post. If you have others that you want to keep, check the names first.
 
 ```python
 for assistant in my_assistants.data:

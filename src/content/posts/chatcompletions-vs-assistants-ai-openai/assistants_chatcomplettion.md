@@ -1,8 +1,9 @@
 ---
-title: "OpenAI ChatCompletions vs OpenAI Assistants API: A Hands-on Comparison"
+title: "OpenAI Chat Completions vs Assistants API: a hands-on comparison"
 searchTitle: "Hands-on: OpenAI Chat Completions vs Assistants API"
 description: "Chat Completions kept no history and reversed a string wrongly. The Assistants API, with its code tool, kept the thread and got it right. With Python code."
 date: 2024-01-20
+updated: 2026-12-25
 topic: api
 cover:
   motif: split
@@ -10,6 +11,34 @@ cover:
 tags: ["llm","openai","openai_assistants_api","chat_completions","handson"]
 note: "This post compares Chat Completions with OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
+
+**Chat Completions keeps nothing between two calls. The Assistants API keeps the whole conversation.** We ran small tests on both, with the same model. Through Chat Completions, it no longer knew which city we had just talked about, and it reversed a short string with one letter too many. The assistant remembered what came before, and with a code tool at hand it got the string right.
+
+## Who keeps the conversation<span id="chat-completions-api"></span><span id="chat-completion-models-drawbacks"></span><span id="assistants-api"></span>
+
+With **Chat Completions**, you send a list of messages and the name of a model, and you get one reply. OpenAI doesn’t link that call to the next one. If the model should know what was said before, you store the messages yourself and send all of them again each time.
+
+The **Assistants API** turns this around. The conversation is a **thread** that OpenAI stores. You add a message to it, and an **assistant**, which is a model with instructions and tools, reads the thread and replies. [](#fig-memory) shows the difference with the messages from this post.
+
+<figure class="figure" id="fig-memory" data-draw="chat-or-assistant/memory">
+<figcaption>Our messages are white. With Chat Completions the second request arrives alone, so “that city” means nothing. In the thread everything stays, so the assistant can look up “the previous input”.</figcaption>
+</figure>
+
+Memory is the largest difference, but not the only one. [](#table-compare) has the others.
+
+| | Chat Completions | Assistants API |
+| --- | --- | --- |
+| **Earlier messages** | You store them and send them again | Kept in a thread |
+| **Long conversations** | You make them fit the context window, the most text a model can read at once | [Shortened for you](https://developers.openai.com/api/docs/assistants/deep-dive) when they get too long |
+| **Files such as PDF and CSV** | Not accepted | Accepted |
+| **Tools** | Function calling | Function calling, code interpreter, retrieval |
+| **Waiting for the reply** | The call returns when the reply is ready | You start a run and check on it |
+
+*Table: The two APIs in January 2024. With code interpreter, an assistant can also draw charts and create files. {#table-compare}*
+
+## Set up
+
+Both tests use the `openai` package and a key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 ```python
 import json
@@ -24,30 +53,6 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 openai.api_key = OPENAI_API_KEY
 from IPython.display import display, Markdown
 ```
-
-API Keys: https://platform.openai.com/api-keys
-
-## Chat Completions API
-
-- Takes a user’s message and a model as inputs
-- Generates responses to user inputs
-- Messages serve as the fundamental component in Chat Completions API operations
-
-## Chat Completion Models: Drawbacks
-
-- No message history tracking
-- Lack of support for file inputs (e.g., PDFs, CSVs)
-- Challenges with computational tasks
-- No management of context windows
-- Operate synchronously
-
-## Assistants API
-
-- Manages conversation Threads for Context Maintenance
-- Tools: Code Interpreter, Retrieval, Function calling
-- Supports file handling
-- Asynchronous support
-- Can generate graphs, charts, and process various file types
 
 ```python
 # !pip3 install openai --upgrade
@@ -66,7 +71,9 @@ openai.__version__
 
 </div>
 
-## 1. No Message Histories in ChatCompletions
+## Chat Completions forgets<span id="1-no-message-histories-in-chatcompletions"></span><span id="no-message-histories-in-chatcompletions"></span>
+
+We ask for the capital of Japan.
 
 ```python
 response = client.chat.completions.create(
@@ -89,6 +96,8 @@ The capital of Japan is Tokyo.
 
 </div>
 
+Then we ask about “that city” in a second call.
+
 ```python
 response = client.chat.completions.create(
     model="gpt-4-1106-preview",
@@ -110,7 +119,11 @@ I’m sorry, but you didn’t specify which city you’re referring to. Could yo
 
 </div>
 
-## No Code Interpreter - Computational Tasks
+The model never saw the first question. To make this work, the second call would have to include the first question, its answer and then the new question.
+
+## It can’t run code<span id="no-code-interpreter---computational-tasks"></span>
+
+Next we ask for something that takes one line of Python: turning a string around.
 
 ```python
 response = client.chat.completions.create(
@@ -133,6 +146,8 @@ To reverse the string “openaichatgpt”, you would simply reverse the order of
 
 </div>
 
+The answer looks right and is wrong. The string in the check below isn’t letter for letter what the model wrote, but neither of them is the true reverse.
+
 ```python
 "tpgtahciapeneo" == "openaichatgpt"[::-1]
 ```
@@ -144,6 +159,14 @@ False
 ```
 
 </div>
+
+[](#fig-letters) puts the model’s answer under the real one. A language model reads and writes text in pieces called tokens, which are often several letters long. That makes a task about single letters hard for it.
+
+<figure class="figure" id="fig-letters" data-draw="chat-or-assistant/letters">
+<figcaption>The true reverse has 13 letters, the model’s answer has 14. The gap in the middle row is there only to line up the letters.</figcaption>
+</figure>
+
+Today’s date is another thing that a program knows and the model doesn’t. Here at least it says so.
 
 ```python
 response = client.chat.completions.create(
@@ -166,9 +189,9 @@ As an AI, I don’t have real-time capabilities, so I can’t provide the curren
 
 </div>
 
-## Context Window Handling
+## One call, one wait<span id="context-window-handling"></span><span id="synchronous"></span>
 
-## Synchronous
+A Chat Completions call is synchronous. The one below doesn’t return until the whole reply is there, and our program waits with it.
 
 ```python
 response = client.chat.completions.create(
@@ -181,7 +204,19 @@ response = client.chat.completions.create(
 )
 ```
 
-## Assistants API
+The call also has to fit in the model’s context window. If you send the whole conversation each time, it grows with every turn, and it is up to you to shorten it before it gets too long.
+
+## The same question to an assistant<span id="assistants-api-1"></span>
+
+The Assistants API splits this into parts, shown in [](#fig-parts). You create the assistant once, and you create a thread for each conversation. A **run** puts one to work on the other.
+
+<figure class="figure" id="fig-parts" data-draw="chat-or-assistant/parts">
+<figcaption>A run needs only two ids. The conversation itself is never sent again. The three states are the ones we see below.</figcaption>
+</figure>
+
+### Create the assistant and the thread
+
+The assistant gets a name, instructions, a model and one tool. The tool is **code interpreter**, which lets it write Python and run it at OpenAI.
 
 ```python
 assistant = client.beta.assistants.create(
@@ -204,6 +239,8 @@ Assistant(id='asst_4bTZR8hx96VEvyFca4hnmoe1', created_at=1705686038, description
 
 </div>
 
+The thread starts out empty. We add the question about the string to it.
+
 ```python
 thread = client.beta.threads.create()
 thread
@@ -224,6 +261,10 @@ message = client.beta.threads.messages.create(
     content="reverse the string openaichatgpt"
 )
 ```
+
+### Start a run
+
+Nothing has happened yet, because a message alone doesn’t wake the assistant. The run does. The call returns at once, with the status `queued`.
 
 ```python
 run = client.beta.threads.runs.create(
@@ -266,6 +307,8 @@ print(json.dumps(run.model_dump(), indent=4))
 
 </div>
 
+A moment later it is at work. Our program was free to do something else in the meantime.
+
 ```python
 run = client.beta.threads.runs.retrieve(
   thread_id=thread.id,
@@ -284,6 +327,8 @@ run.status
 ```
 
 </div>
+
+If we look at the thread now, it holds only our own message. The reply isn’t there until the run is completed.
 
 ```python
 messages = client.beta.threads.messages.list(
@@ -350,6 +395,10 @@ reverse the string openaichatgpt
 
 </div>
 
+## The thread remembers
+
+When the first run is over, we add a second message. It says “the previous input” and doesn’t repeat the string.
+
 ```python
 message = client.beta.threads.messages.create(
     thread_id=thread.id,
@@ -361,6 +410,8 @@ message = client.beta.threads.messages.create(
 ```python
 import time
 ```
+
+A new run answers it. This time we check every two seconds until the status is `completed`.
 
 ```python
 # new run
@@ -390,6 +441,8 @@ completed
 
 </div>
 
+The newest message in the thread is the reply.
+
 ```python
 messages = client.beta.threads.messages.list(
     thread_id=thread.id
@@ -405,3 +458,5 @@ display(Markdown(messages.data[0].content[0].text.value))
 The reversed string “tpgtahcianepo” in uppercase is “TPGTAHCIANEPO”. The length of this string is 13 characters.
 
 </div>
+
+The assistant knew what “the previous input” meant without being sent anything twice. It took it to be its own last answer, the reversed string. That string is correct this time, and so is its length. We didn’t print the steps of the run, so we can’t show that it used code to get there, but it had the tool to do it.

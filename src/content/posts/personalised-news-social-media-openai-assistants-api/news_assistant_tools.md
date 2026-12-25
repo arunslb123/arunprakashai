@@ -1,8 +1,9 @@
 ---
-title: "Morning with Jarvis: Craft Your Own News Universe from Social Media and News Digests"
+title: "Morning with Jarvis: build an AI news briefing from your social media feeds"
 searchTitle: "Morning with Jarvis: Build Your Own AI News Briefing"
 description: "Capture Twitter, Reddit and GitHub with Selenium, read the screenshots with Tesseract, and have OpenAI write and voice a briefing sent to Telegram."
 date: 2024-01-14
+updated: 2026-12-25
 topic: tools
 cover:
   motif: hub
@@ -11,7 +12,35 @@ tags: ["llm","openai","function_calling","openai_assistants_api","handson","Duck
 note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
-![Illustration of a robot reading the news on several screens](./0_0.webp)
+**Every morning, Jarvis goes through my feeds and sends me the news.** It opens Twitter, Reddit, GitHub and two more sites, takes screenshots, and turns them into one article about OpenAI and language models. The article reaches my phone through Telegram in two forms: an audio file to listen to over coffee, and a Word document with a link for every story.
+
+I built it because I didn’t want to sift through all those accounts by hand. This post has the whole program and the output of one run. It also shows two places where the briefing falls short: the audio stops before the end, and some links don’t fit their story.
+
+## What happens each morning<span id="tools-and-technologies"></span>
+
+[](#fig-pipeline) shows the path from feed to phone. The first half is an ordinary script. It takes the pictures, reads them and has GPT-4 write the article. In the second half an OpenAI assistant takes over: it looks up the links, writes the document and sends both files. [](#table-tools) lists the tools.
+
+<figure class="figure" id="fig-pipeline" data-draw="news/pipeline">
+<figcaption>The whole project, with the names used in the code. Each small box at the top is one screenshot.</figcaption>
+</figure>
+
+| Tool | Its job here |
+|---|---|
+| Selenium | Opens the sites in Chrome, scrolls, and takes the screenshots |
+| EditThisCookie | Exports the cookies that log us in to Twitter and Reddit |
+| Tesseract | Reads the text in the screenshots |
+| OpenAI API | Writes the article and reads it aloud |
+| DuckDuckGo | Finds a link for each story |
+| OpenAI Assistants API | Decides which function to call, and writes the Word document |
+| Telegram API | Brings both files to the phone |
+
+*Table: The tools and what each one does. {#table-tools}*
+
+My list also had Streamlit, to put a web app with a chatbot on top. This post doesn’t build that part.
+
+## Take screenshots of the feeds<span id="download-screenshots"></span>
+
+A few packages first.
 
 ```python
 # !pip install selenium
@@ -21,25 +50,12 @@ note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 Aug
 # !pip install nest_asyncio
 ```
 
-Imagine a tool that transforms your morning routine into a seamless experience, where the latest updates on generative AI, large language models (LLMs), OpenAI, and more are delivered directly to you, not through the usual scrolling and searching, but through a personalized audio news briefing. This innovative project does just that. It autonomously navigates through your Twitter, Reddit, GitHub, and other websites, capturing screenshots as it scrolls through the feeds. These images are then analyzed to curate news content that aligns with your interests.
+`get_content` at the end of the next block visits five sites, one after the other. For each site it calls two functions:
 
-The magic doesn’t end there. This curated content is converted into an audio format and accompanying text documents with source urls, which are then sent to your Telegram. As you sip your morning coffee, you can listen to the latest developments in your fields of interest. If a particular story piques your curiosity, you can delve deeper by exploring the links provided. This not only saves you time but also ensures you’re always informed about the topics that matter to you. Gone are the days of manually sifting through various accounts for relevant news. Now, your custom news comes to you, allowing you to start your day informed and inspired.
+- `load_and_add_cookies` opens the site. If there is a file with cookies, it adds them, so that we are logged in. Only Twitter and Reddit need that.
+- `capture_scroll_screenshots` opens the page we want, saves a picture, scrolls to the bottom and does it again, up to five times.
 
-In this blog post, I go through the different components and technologies I used to build this project.
-
-## Tools and Technologies
-
-- **Selenium**: This web browser automation tool is used to navigate various websites and capture screenshots, effectively simulating the process of browsing through social media feeds.
-- **Tesseract**: This Optical Character Recognition (OCR) tool is employed to extract text from the screenshots captured by Selenium, turning images into readable and analyzable text.
-- **OpenAI API**: This API is utilized for Large Language Models (LLMs), which are crucial for understanding and interpreting the text extracted from the screenshots.
-- **Telegram API**: This API is used to send the curated news content, in both audio and text formats, directly to your Telegram messages.
-- **Streamlit**: This open-source app framework is used to build the web application and chatbot that facilitate the user interaction with the tool.
-- **EditThisCookie**: This browser extension is used to extract cookies from the browser, enabling the tool to log into your social media accounts.
-- **OpenAI Assistants API**: This API is used to create a personalized chatbot, enhancing the tool’s ability to interact with users and provide customized content.
-
-![Mind map of the Morning BrewMate project: Selenium, a Telegram bot, language models and turning screenshots into text](./cell-6-1-image.png)
-
-## Download Screenshots
+There are two ways to start Chrome. `setup_driver` opens a window on your own computer. `setup_headless_driver` needs no screen, so it also works on Colab.
 
 ```python
 from selenium import webdriver
@@ -162,17 +178,13 @@ def get_content():
 get_content()
 ```
 
-The above script is a web scraping tool that uses Selenium WebDriver to automate browser interactions and capture screenshots from various websites. The script is organized into several functions, each with a specific role in the web scraping process.
+The two cookies files come from `EditThisCookie`, a browser extension that exports your cookies as JSON. Treat such a file like a password: whoever has it is logged in as you. Be careful with the extension too. At the end of 2024 Google removed the original from the Chrome Web Store, while [a malicious copy with almost the same name](https://www.ghacks.net/2024/12/31/google-chrome-legit-editthiscookie-extension-removed-instead-of-malicious-copycat/) stayed up. And check what each site says about automated visits before you run this.
 
-The `setup_driver` and `setup_headless_driver` functions initialize a Chrome WebDriver instance, with the latter setting up a headless browser (a browser without a user interface). The `load_and_add_cookies` function navigates to a specified URL and loads cookies from a JSON file, if provided. This can be useful for maintaining session data or preferences across multiple browsing sessions. The `capture_scroll_screenshots` function navigates to a given URL, handles potential pop-up notifications, captures a specified number of screenshots while scrolling through the page, and saves these screenshots with a given prefix.
+## Turn the screenshots into text<span id="screenshots-to-text"></span>
 
-The `get_content` function is the main driver of the script. It sets up the WebDriver, loads cookies, and captures screenshots for several websites, including Twitter, Reddit, OpenAI Community, GitHub, and Hacker News. After all tasks are completed, the WebDriver is closed. This script is a practical example of how web scraping can be used to automate data collection from multiple sources that we will be utilizing in this project.
+I tried three ways to read the pictures. GPT-4 Vision came first, but it couldn’t process images with people in them, which made it unsuitable for social media. Then I tried Gemini Pro Vision, and the results did not meet my expectations. Finally I used Tesseract, an open-source engine for text recognition. It gave excellent results.
 
-For account login, we can use `EditThisCookie` to extract cookies from the browser. This extension allows us to export cookies from the browser in a JSON file, which can then be loaded into the script using the `load_and_add_cookies` function. This enables the script to log into your social media accounts and capture screenshots of your feeds.
-
-## Screenshots to Text
-
-I attempted to convert screenshots to text using various AI models. Initially, I used GPT-4 Vision models, but they were unable to process images containing people, which made them unsuitable for social media images. I then tried Gemini Pro Vision, but the results did not meet my expectations. Finally, I used Tesseract, an open-source text recognition engine, which provided excellent results.
+We sort the files by site.
 
 ```python
 screenshots_folder = 'screenshots'
@@ -202,7 +214,17 @@ twitter_files
 
 </div>
 
+[](#fig-forum) is one of the seventeen, the list of topics on OpenAI’s developer forum.
+
 ![Screenshot of topics on the OpenAI developer forum](./openai_screenshot_2.png)
+
+*One screenshot of the OpenAI forum. Every topic is a row, with its replies, views and age on the right. {#fig-forum}*
+
+Tesseract gives us the words but not the layout. It reads this page block by block, as [](#fig-ocr) shows: the menu, then all the titles, then each column of numbers. The question about scraping websites has 20 replies and 7.6k views, but the text no longer says so. Of the ten reply counts, only the two with two digits are found at all.
+
+<figure class="figure" id="fig-ocr" data-draw="news/ocr">
+<figcaption>Four of the rows in the screenshot, and the order in which Tesseract returns them. One number is also misread: 110 became 10.</figcaption>
+</figure>
 
 ```python
 from PIL import Image
@@ -226,6 +248,10 @@ text
 
 </div>
 
+That’s good enough for us. The titles come through almost without a mistake, and the titles are what the news is made of.
+
+That was one picture. Now we want all of them, beginning with the five from Twitter.
+
 ```python
 twitter_files
 ```
@@ -241,6 +267,8 @@ twitter_files
 ```
 
 </div>
+
+`extract_text_from_images` reads a list of pictures, and `combine_texts_from_sources` joins the text of all five sites into one string, `combined_text`.
 
 ```python
 def extract_text_from_images(file_paths, folder='screenshots'):
@@ -280,6 +308,8 @@ def combine_texts_from_sources(*args):
 combined_text = combine_texts_from_sources(twitter_files, reddit_files, openai_files, github_files, hackernews_files)
 ```
 
+The first thousand characters show how messy it is. A post about Whisper, OpenAI’s speech model, stands between an advertisement for a phone and a list of what is trending in India.
+
 ```python
 combined_text[:1000]
 ```
@@ -291,6 +321,10 @@ combined_text[:1000]
 ```
 
 </div>
+
+## Write the news<span id="news-curation"></span>
+
+Finding the news in that text is a job for GPT-4. The prompt asks for a headline, an article in the style of a news report, and a section called “Interesting Projects”. It also asks the model to leave out the names of private people.
 
 ```python
 prompt = """
@@ -325,7 +359,7 @@ Do not miss any important details, as information can be at the end of the artic
 """
 ```
 
-Alternative prompt. You can play with your own prompting based on your domain of interest.
+This is a shorter prompt for the same job. Both blocks set the variable `prompt`, so if you run both, the second one counts. Write your own version for the subjects you care about.
 
 ```python
 prompt = """
@@ -342,7 +376,7 @@ Do not miss any important details, as information can be at the end of the artic
 """
 ```
 
-## News Curation
+The prompt goes in as the system message and all the text as the user message. A low `temperature` and a fixed `seed` keep the article much the same when we run it again.
 
 ```python
 import os
@@ -431,13 +465,21 @@ OpenAI continues to be at the forefront of AI research and development, with its
 
 </div>
 
-We are planning to develop a system that performs several tasks. First, it will convert text into audio using a text-to-speech library. Then, it will leverage the OpenAI Assistants API to call functions that interact with the audio. Additionally, we will use a code interpreter to transform news text into a Word document. Finally, we will utilize the Telegram API to distribute the news via Telegram.
+The model found ten stories and left out the advertisement and the trends. The first story is the Whisper post from above, with its 73 and 33 seconds. The article has 722 words, less than half of the 1,500 we asked for.
+
+Read it as a summary of what people are saying. The model has no way to check any of it. We keep the text in `news_content` for the steps that follow.
 
 ```python
 news_content = response.choices[0].message.content
 ```
 
-## Creating Text to Speech
+## Read it aloud<span id="creating-text-to-speech"></span>
+
+`export_audio` sends the article to OpenAI’s text-to-speech model `tts-1`, in the voice called `alloy`, and saves the result as an MP3 file. The model accepts at most 4,096 characters, so the function cuts off the rest. Our article has 4,766, and [](#fig-audio) shows what is lost. The last words it reads are “ChatGPT and t”, in the middle of the tenth story. To hear all of it, split the article in two and make two files.
+
+<figure class="figure" id="fig-audio" data-draw="news/audio">
+<figcaption>The article drawn to scale, by number of characters. The numbers are the ten stories. The coral part is never read aloud.</figcaption>
+</figure>
 
 ```python
 def export_audio(output_file_path):
@@ -463,10 +505,18 @@ def export_audio(output_file_path):
     response.stream_to_file(output_file_path)
 ```
 
+## Send files to Telegram
+
+A Telegram bot can put a file in a chat. It needs a token, which you get from BotFather when you create the bot, and the id of the chat, which can be a person or a group.
+
+The functions that send the files are asynchronous. A notebook already has an event loop running, and `nest_asyncio` lets us start another one inside it.
+
 ```python
 import nest_asyncio
 nest_asyncio.apply()
 ```
+
+In the first version, one function sends the audio and the other sends a PDF, both with the `python-telegram-bot` package.
 
 ```python
 import asyncio
@@ -493,6 +543,8 @@ async def send_pdf(bot_token, chat_id, pdf_file_path):
     except TelegramError as e:
         print(f'Failed to send Telegram PDF: {e}')
 ```
+
+The second version replaces it, and this is the one we use. `send_file` posts any file to Telegram’s API. The two functions below it need only a file path, because they read the token and the chat id from environment variables. That makes them easy for an assistant to call.
 
 ```python
 import os
@@ -554,27 +606,19 @@ def send_telegram_document(word_file_path):
     asyncio.run(send_file(bot_token, chat_id, word_file_path, 'sendDocument'))
 ```
 
-First, we’re using the `asyncio` library, which allows us to write asynchronous functions. This is important because it lets our bot perform tasks like sending files without blocking other operations; the bot can keep running and responding to other users or commands while it handles file transfers.
+## Find a link for each story<span id="developing-feature-on-url-extraction"></span>
 
-We have two asynchronous functions here: `send_telegram_audio` and `send_pdf`. Both functions take a `bot_token`, `chat_id`, and a file path as arguments. The `bot_token` is a unique identifier we get from Telegram when we create a new bot using BotFather, and it’s used to authenticate our bot with the Telegram servers. The `chat_id` tells the bot where to send the file, which could be a user or a group chat.
+When I posted about the agent on X, Meri Nova asked whether it could also bring back the links ([](#fig-post)). Thanks, Meri, for the idea.
 
-In `send_telegram_audio`, we’re opening the audio file in read-binary mode and using the `send_audio` method of the `Bot` class to send it to the specified chat. We’re setting a title for the audio file as well. If the file is sent successfully, the bot prints a confirmation message. If there’s an error, like a network issue or if the file doesn’t exist, the bot catches the `TelegramError` exception and prints an error message.
+![Screenshot of a post on X about the news agent, with replies](./twitter_search.png)
 
-The `send_pdf` function works similarly, but it uses the `send_document` method to send a PDF file. Again, if the file is sent successfully, the bot prints a confirmation message, and if there’s an error, it prints an error message.
+*My post about the agent, and the reply that led to this feature. {#fig-post}*
 
-This code is a simple yet powerful example of how bots can automate the process of sending files over Telegram, making it easier to distribute content like audio messages or documents to users or groups.
+A screenshot rarely shows the full address of a post, so we can’t read the link from the picture. Instead we search DuckDuckGo’s news for the subject of the story and take the first result. This is what one result looks like.
 
 ```python
 # !pip install duckduckgo-search
 ```
-
-## Developing Feature on URL Extraction
-
-Thanks Meri Nova for the idea on extracting url for the news. This is a very useful feature for the news curation.
-
-![Screenshot of a post on X about the news agent, with replies](./twitter_search.png)
-
-Extracting URLs from screenshots, especially when they are not fully visible on social media feeds, can be quite challenging. A potential solution to this problem is to leverage DuckDuckGo’s News API to search for the content and extract the URL. In this blog post, I will guide you through creating a simple function that accepts a search query and returns the top URL from the search results.
 
 ```python
 from duckduckgo_search import DDGS
@@ -602,6 +646,8 @@ ddgs_news[0]
 ```
 
 </div>
+
+`get_ddg_news_urls` does the same search and keeps only the address of the first result.
 
 ```python
 from duckduckgo_search import DDGS
@@ -633,9 +679,15 @@ print(news_urls)
 
 </div>
 
-## OpenAI Assistants API
+## Hand the work to an assistant<span id="openai-assistants-api"></span>
 
-Now, we have all the functionalities we need to build our news curation system. We can use the OpenAI Assistants API to create a personalized chatbot that will interact with the user and provide customized content. We use function calling to find url for a news chunk. We can also use the code interpreter to transform news text into a Word document. Finally, we can use the Telegram API to distribute the news via Telegram.
+We now have a function for every step. What’s left is to decide which one to call, and with what, and we give that to an assistant. [](#fig-thread) shows how it goes. We write three messages in one thread, and two assistants take turns to answer. Because they share the thread, the second assistant can use the links that the first one found.
+
+<figure class="figure" id="fig-thread" data-draw="news/thread">
+<figcaption>The three messages of this section. A thread is a conversation that OpenAI stores for us, and an assistant reads all of it before it answers.</figcaption>
+</figure>
+
+The assistant works from the article, which we still have in `news_content`.
 
 ```python
 news_content
@@ -649,9 +701,9 @@ news_content
 
 </div>
 
-We plan to use a few functions and code interpreter as a tools in our assistant.
+### Describe the tools
 
-So Let’s start with defining JSONs so that our assistant can ask us to call these functions providing arguments.
+The assistant can’t see our code. It gets a description of each function in JSON, with the name, the purpose and the arguments. When it wants one of them, it sends back the name and the arguments, and we call the function.
 
 ```python
 tts_json = {
@@ -734,6 +786,8 @@ ddg_search_json = {
 }
 ```
 
+This dictionary leads from the name to the function.
+
 ```python
 available_functions = {
     "export_audio": export_audio,
@@ -742,6 +796,8 @@ available_functions = {
     "get_ddg_news_urls": get_ddg_news_urls
 }
 ```
+
+The list of tools also has the code interpreter, with which the assistant can write Python and run it at OpenAI. It needs that to make a Word document.
 
 ```python
 tools = [
@@ -752,6 +808,8 @@ tools = [
     {"type":"code_interpreter"}
 ]
 ```
+
+The instructions say what the job is and what the files are called.
 
 ```python
 assistant_instructions = """
@@ -795,6 +853,8 @@ Assistant(id='asst_3DC1J7HuUMQmf4sj5PL9a2pz', created_at=1705168872, description
 ```
 
 </div>
+
+`run_assistant` starts a run and asks for its status every five seconds. When the status is `requires_action`, it calls the functions the assistant wants and sends back what they return. When the run is completed, it shows the reply.
 
 ```python
 def run_assistant(assistant_id, thread_id):
@@ -843,6 +903,10 @@ def display_markdown(text, color):
     color_style = f"<span style='color: {color};'>{text}</span>"
     display(Markdown(color_style))
 ```
+
+### Message 1: a link for each story
+
+The first message asks for the links and nothing else. `news_shot` is an example with two stories and their search terms, so that the assistant sees what a good search looks like.
 
 ```python
 thread = client.beta.threads.create()
@@ -1038,11 +1102,11 @@ messages = run_assistant(news_assistant.id, thread.id)
 
 </div>
 
-### Message 2: Create a word document
+The assistant asked for ten searches in one go, one for each story. Not all the links fit. “OpenAI Team Diversity” got a report on Google cutting hardware jobs, and “GPT-4 Usage Caps DALL-E Output” got a comparison of Gemini and GPT-4. The function takes the first result, whatever it is, so open the links before you pass them on.
 
-I am creating one more assistant specialised in creating word documents.
+### Message 2: a Word document<span id="message-2-create-a-word-document"></span>
 
-The main reason is, I tried to use the same previous assistant to create word document, but it did not return any file in the annotations.
+I first asked the same assistant to create the Word document, but its reply had no file in the annotations. So I made a second assistant that does only this.
 
 ```python
 assistant_doc = client.beta.assistants.create(
@@ -1055,6 +1119,8 @@ assistant_doc = client.beta.assistants.create(
 
 )
 ```
+
+It answers in the same thread. We add the request and start a run with the new assistant’s id.
 
 ```python
 # new message
@@ -1179,6 +1245,8 @@ Download news.docx
 
 </div>
 
+The document is still at OpenAI. The reply has its file id in an annotation, and with that id we save a copy on our computer.
+
 ```python
 file_id = messages.data[0].content[0].text.annotations[0].file_path.file_id
 ```
@@ -1195,13 +1263,24 @@ news_file = 'news.docx'
 write_file_to_temp_dir(file_id, news_file)
 ```
 
-## Display the news document
+### What the document looks like<span id="display-the-news-document"></span>
 
-![First page of the generated news briefing](./s1.PNG) ![Second page of the generated news briefing](./s2.PNG) ![Third page of the generated news briefing](./s3.PNG)
+[](#fig-document) and [](#fig-document-end) show the pages. Every story has a “Read more” link. Two things are less tidy: the headings still have their Markdown signs, `##` and `###`, and the opening and the conclusion of the article are missing.
 
-## Message 3: Send Telegram Message
+<figure class="figure shot" id="fig-document">
 
-Sending the audio file and the news document to the telegram message.
+![First page of the generated news briefing](./s1.PNG) ![Second page of the generated news briefing](./s2.PNG)
+
+<figcaption>The first two pages of news.docx, with seven of the ten stories.</figcaption>
+</figure>
+
+![Third page of the generated news briefing](./s3.PNG)
+
+*The last page, with the other three. {#fig-document-end}*
+
+### Message 3: send both files<span id="message-3-send-telegram-message"></span>
+
+The last message goes to the News Curator again, because it has the Telegram functions. It says that both files are already in the folder, so the audio was made earlier. That call isn’t in the saved output.
 
 ```python
 # new message
@@ -1258,12 +1337,12 @@ messages = run_assistant(news_assistant.id, thread.id)
 
 </div>
 
+Yes, I have received both!
+
 <div class="narrow">
 
 ![Telegram chat with the audio file and Word document sent by the bot](./telegram.PNG)
 
 </div>
 
-Yes, I have received it successfully. Yayy!
-
-I hope you enjoyed the project. Please Follow me on <a href="https://twitter.com/arunprakashml" target="_blank">Twitter</a> or <a href="https://www.linkedin.com/in/arunprakashtce/" target="_blank">LinkedIn</a> for more interesting projects and updates.
+I hope you enjoyed the project. Follow me on <a href="https://twitter.com/arunprakashml" target="_blank">Twitter</a> or <a href="https://www.linkedin.com/in/arunprakashtce/" target="_blank">LinkedIn</a> for more.

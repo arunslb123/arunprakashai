@@ -3,6 +3,7 @@ title: "Anthropic Claude 3: Messages API with Streaming"
 searchTitle: "Claude 3 Streaming in Python with the Anthropic API"
 description: "Print Claude 3’s answer as it is written instead of waiting about 22 seconds for all of it. Python code, plus the order in which stream events arrive."
 date: 2024-03-22
+updated: 2026-12-25
 topic: api
 cover:
   motif: stream
@@ -10,6 +11,24 @@ cover:
 tags: ["llm","claude3","messages-api","anthropic","server-sent events","SSE","sdk","conversational"]
 note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. To run it today, use a current model, remove the temperature setting and pick out the text block by its type."
 ---
+
+**To print Claude 3’s answer while it is still being written, call `client.messages.stream()` instead of `client.messages.create()` and loop over `stream.text_stream`.** Without streaming, a list of ten places to visit in Sydney took about 22 seconds, and nothing showed until the end. With streaming, the words appear as Claude writes them.
+
+We start with what streaming changes, then make the same request both ways. After that we look inside the stream: which events the API sends, and what else the Python object can do with them.
+
+## What streaming changes
+
+Claude writes an answer piece by piece in both cases. `create()` waits until the last piece is there and returns the finished message. `stream()` passes each piece on as soon as it arrives, as [](#fig-wait) shows. Claude doesn’t write any faster, but you can read along.
+
+<figure class="figure" id="fig-wait" data-draw="streaming/wait">
+<figcaption>Each box is one of the ten places in the answer. We timed only the first call, so the second row shows the order of things and not their times.</figcaption>
+</figure>
+
+This is worth it when a person is waiting for the answer. When only your code reads it, for example to [parse JSON](/posts/anthropic-claude3-messages-api-json-mode/messages_api_json.html), the code usually needs the whole text anyway, and `create()` is simpler.
+
+## Set up the client
+
+Install the `anthropic` package, keep your key in a `.env` file as `ANTHROPIC_API_KEY`, and create the client.
 
 ```python
 # !pip install anthropic --upgrade
@@ -43,7 +62,9 @@ client = anthropic.Anthropic(
 )
 ```
 
-## Without Streaming
+## Without streaming
+
+First the ordinary call. The program stops at this line until the whole answer is there.
 
 ```python
 message = client.messages.create(
@@ -66,6 +87,8 @@ print(message.content)
 ```
 
 </div>
+
+The text is in `message.content[0].text`. We show it as Markdown, which is easier to read.
 
 ```python
 from IPython.display import display, HTML, Markdown
@@ -101,9 +124,11 @@ Here are some of the top places to visit in Sydney, Australia:
 
 </div>
 
-It took ~22 seconds to process the output
+This call took about 22 seconds.
 
-## With Streaming
+## With streaming
+
+`stream()` takes the same arguments as `create()`. The `with` block closes the connection at the end, and `text_stream` gives the loop one piece of text at a time. `end=""` keeps `print` from starting a new line after every piece, and `flush=True` puts each piece on the screen at once.
 
 ```python
 with client.messages.stream(
@@ -147,6 +172,41 @@ These are just a few of the many attractions Sydney has to offer. The city is al
 
 </div>
 
+The saved output shows only the finished text. While the code runs, it appears bit by bit.
+
+The list is a little different from the first one. The question is the same, but this call has no system prompt and leaves out `temperature=0.0`.
+
+## Which events make up a stream
+
+The API sends a stream as **server-sent events** (SSE), which are small messages that arrive one after another over the same connection. Each event has a name, which says what kind of event it is, and some data in JSON. `text_stream` hides the events and keeps only the text inside them ([](#fig-events)).
+
+<figure class="figure" id="fig-events" data-draw="streaming/events">
+<figcaption>The events of one answer, from top to bottom. We made up where the text is cut; the real pieces vary in length.</figcaption>
+</figure>
+
+They always come in this order:
+
+1. `message_start` opens the stream. It carries a `Message` object whose `content` is still empty.
+2. The content blocks follow, one after another. Each begins with `content_block_start`, gets its content from one or more `content_block_delta` events and ends with `content_block_stop`. Its `index` is its place in the `content` list of the final message.
+3. `message_delta` comes once or more. It changes the message as a whole, for example by setting its `stop_reason`.
+4. `message_stop` says that the message is complete.
+
+Anthropic’s [page on streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) adds two events that can turn up anywhere in between: `ping`, which you can ignore, and `error`. To see the events of your own request, loop over the stream itself with `for event in stream` and print `event.type`.
+
+### How the message fills up
+
+While the events arrive, the SDK puts them together into one message ([](#fig-build)). `current_message_snapshot` shows it at any moment.
+
+<figure class="figure" id="fig-build" data-draw="streaming/build">
+<figcaption>The same message at four moments. <code>"end_turn"</code> means that Claude finished on its own.</figcaption>
+</figure>
+
+After the last event, `get_final_message()` returns the message in the same form as `create()` does. So you can print the text while it arrives and still check at the end why Claude stopped.
+
+## What the stream object offers
+
+In Python, all of this is behind the variable `stream`. Its type is `MessageStream`.
+
 ```python
 type(stream)
 ```
@@ -158,6 +218,8 @@ anthropic.lib.streaming._messages.MessageStream
 ```
 
 </div>
+
+This line lists what is on it. It leaves out the names that start with an underscore, which are for the SDK’s own use.
 
 ```python
 [f for f in dir(stream) if not f.startswith("_")]
@@ -184,24 +246,22 @@ anthropic.lib.streaming._messages.MessageStream
 
 </div>
 
-When you receive data from a server using Server-Sent Events (SSE), the server sends events to your application. Each event has a specific name and some associated data in JSON format. The event name tells you what kind of event it is, and the JSON data provides more details about that event.
+[](#table-names) sorts those names by what they are for.
 
-Here’s a step-by-step explanation of how the events flow:
-
-1.  First, you’ll receive a `message_start` event. This event includes a `Message` object, but the `content` of the message will be empty at this point. It’s like a placeholder for the message that will be filled in later.
-
-2.  Next, you’ll receive a series of content blocks. Each content block represents a part of the message’s content. The content blocks come in three stages:
-
-    - `content_block_start`: This event indicates the start of a new content block.
-    - `content_block_delta`: You might receive one or more of these events. They contain the actual content of the block.
-    - `content_block_stop`: This event marks the end of the content block.
-
-    Each content block has an `index` number that tells you its position in the final `Message` object’s `content` array.
-
-3.  After receiving all the content blocks, you’ll receive one or more `message_delta` events. These events indicate changes or updates to the overall `Message` object.
-
-4.  Finally, you’ll receive a `message_stop` event. This event signifies that the server has finished sending the complete message.
-
-So, in summary, the server sends events to your application, piece by piece, to gradually build up the complete message. It starts with a `message_start` event, followed by content blocks, `message_delta` events for updates, and ends with a `message_stop` event.
-
-By following this event flow, your application can receive and process the message data from the server in a structured way, even if the message is sent in multiple parts.
+<figure class="figure tabular" id="table-names">
+<table>
+<colgroup><col style="width: 44%"><col></colgroup>
+<thead><tr><th>Name</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>text_<wbr>stream</code></td><td>Gives you the text, one piece at a time</td></tr>
+<tr><td><code>current_<wbr>message_<wbr>snapshot</code></td><td>Holds the message as far as it has arrived</td></tr>
+<tr><td><code>get_<wbr>final_<wbr>message()</code><br><code>get_<wbr>final_<wbr>text()</code></td><td>Wait for the end, then return the whole message or just its text</td></tr>
+<tr><td><code>until_<wbr>done()</code></td><td>Waits for the end and returns nothing</td></tr>
+<tr><td><code>on_<wbr>text()</code><br><code>on_<wbr>content_<wbr>block()</code><br><code>on_<wbr>message()</code><br><code>on_<wbr>stream_<wbr>event()</code></td><td>Functions of your own that run for each piece of text, each finished block, the finished message, or every event</td></tr>
+<tr><td><code>on_<wbr>end()</code><br><code>on_<wbr>exception()</code><br><code>on_<wbr>timeout()</code></td><td>Functions of your own that run when the stream ends, fails or takes too long</td></tr>
+<tr><td><code>close()</code></td><td>Stops the stream early</td></tr>
+<tr><td><code>response</code></td><td>The HTTP response underneath</td></tr>
+</tbody>
+</table>
+<figcaption>What the names are for, from the <a href="https://github.com/anthropics/anthropic-sdk-python/blob/v0.21.3/helpers.md">notes of the Python SDK</a> of March 2024. Version 0.28.0, of May 2024, <a href="https://github.com/anthropics/anthropic-sdk-python/blob/main/CHANGELOG.md">removed</a> the names that start with <code>on_</code>.</figcaption>
+</figure>

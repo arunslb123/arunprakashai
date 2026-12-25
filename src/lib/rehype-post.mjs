@@ -182,6 +182,8 @@ export function rehypePost() {
       }
       if (node.tagName === 'a' && /^https?:\/\//.test(textOf(node))) { address(node); return SKIP; }
       if (/^h[2-6]$/.test(node.tagName)) {
+        // A space before an empty anchor, as in `## Title <span id="old"></span>`, would end up in the heading's address.
+        for (let i = node.children.length - 1; i > 0 && !textOf(node.children[i]).trim(); i--) if (node.children[i - 1].type === 'text') { node.children[i - 1].value = node.children[i - 1].value.trimEnd(); break; }
         const text = textOf(node), old = oldId(text);
         if (old && old !== newId(text)) node.children.unshift({ type: 'element', tagName: 'span', properties: { id: old }, children: [] });
       }

@@ -1,8 +1,9 @@
 ---
-title: "Master the Art of Function Calling in OpenAI Assistants API: A Comprehensive Guide for Beginners"
+title: "Function Calling in the OpenAI Assistants API: A Guide for Beginners"
 searchTitle: "Function Calling in the OpenAI Assistants API for Beginners"
 description: "Create an OpenAI assistant, see when a run asks for your function, reverse a string in Python and send the result back. A beginner example from 2024."
 date: 2024-01-05
+updated: 2026-12-25
 topic: tools
 cover:
   motif: cycle
@@ -12,35 +13,54 @@ tags: ["llm","openai","function_calling","openai_assistants_api"]
 note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 August 2026. The Responses API replaces it. The model used here, gpt-4-1106-preview, was shut down on 23 October 2026, so you also need a current model."
 ---
 
-![Illustration of a person in profile wearing futuristic headphones](./assistant.png)
+**An assistant can’t run your Python function. It stops, tells you which function to call and with which arguments, and waits until you send the result.** In this guide we create an assistant, ask it to reverse a word, and watch each step until the answer arrives. Before that, we ask the same model without the function, and it gets the word wrong.
+
+Assistants have three kinds of tools: retrieval, code interpreter and **function calling**. We only use function calling here.
+
+## How the parts fit together
+
+The Assistants API has four parts:
+
+- An **assistant** is a model with instructions and a list of tools.
+- A **thread** is one conversation.
+- A **message** is one entry in a thread, from the user or from the assistant.
+- A **run** puts an assistant to work on a thread. It reads the messages and adds its reply.
+
+[](#fig-parts) shows ours at the end of the post. One thread holds two questions and two answers, and each answer took one run. The thread stays with OpenAI, so we never send the earlier messages again.
+
+<figure class="figure" id="fig-parts" data-draw="assistant-calls/parts">
+<figcaption>What we build. Our code adds the violet messages and starts the runs. The runs add the green ones. The first question needs no function, and the second one does.</figcaption>
+</figure>
+
+## The states of a run
+
+A run takes a while, and the call that creates it doesn’t wait for the answer. It returns at once with the status `queued`. After that, our code has to keep asking how the run is doing. The `status` says whose turn it is ([](#fig-states)).
+
+<figure class="figure" id="fig-states" data-draw="assistant-calls/states">
+<figcaption>The states of a run that needs our function. Violet is our turn: the run does nothing until the result is there. Every function call sends the run around the loop once.</figcaption>
+</figure>
+
+So our code has something different to do for each status ([](#table-states)).
+
+| Status | What it means | What our code does |
+| --- | --- | --- |
+| queued | The run waits for its turn, at the start and again after we submit a result | Asks again |
+| in_progress | The model is working | Asks again |
+| requires_action | The model wants a function call | Runs the function and submits the result |
+| completed | The reply is in the thread | Reads the messages |
+| failed, cancelled, expired | The run has ended early | Stops. After a failure, `last_error` says why |
+
+*Table: What each status asks of our code. {#table-states}*
+
+A run expires about ten minutes after we create it. If the result of the function comes later than that, it is too late. OpenAI’s guide has [the whole life of a run](https://developers.openai.com/api/docs/assistants/deep-dive).
+
+## The model alone gets it wrong
+
+We use version 1.6.1 of the `openai` package. `OpenAI()` looks for the key in the environment. If yours is only in a `.env` file, call `load_dotenv()` before you create the client.
 
 ```python
 # !pip3 install openai -U
 ```
-
-Welcome to our comprehensive guide on leveraging function calling in the OpenAI Assistant API. Whether you’re a seasoned developer or a curious beginner, this tutorial is designed to help you understand and implement this powerful feature in your AI projects.
-
-Here’s what we’ll be diving into:
-
-- The basics of function calling in the OpenAI Assistant API
-- Steps to create an assistant
-- Crafting a message and initiating a thread
-- Identifying when a message requires a function call
-- Determining which function to call and what arguments to pass
-- Retrieving the response from a function call
-- Understanding the final response
-
-OpenAI Assistants are equipped with a variety of tools, including retrieval, code interpretation, and function calling. In this guide, we’ll be focusing primarily on the function calling capabilities.
-
-To illustrate these concepts, we’ll walk you through a simple demo. We’ll start by demonstrating a common challenge - reversing a string - and then show you how to overcome this challenge by creating a function that reverses the string and integrating it with the assistant.
-
-Our goal is to provide you with a clear, practical understanding of function calling in the OpenAI Assistant API, empowering you to create more dynamic and interactive AI applications. Let’s get started!
-
-In general, assistants can use tools such as retrrieval, code interpreter, and function calling.
-
-In this tutorial we focus more on function calling capabilities of assistants.
-
-We create a simple demo that shows the failure of reversing a string and then we create a function that reverses the string and connect it with the assistant.
 
 ```python
 # dictionary print indentatio
@@ -73,6 +93,8 @@ openai.__version__
 
 </div>
 
+First we ask the model directly, with no assistant and no function.
+
 ```python
 response = client.chat.completions.create(
     model="gpt-4-1106-preview",
@@ -94,6 +116,8 @@ To reverse the string “openaichatgpt”, you would simply reverse the order of
 
 </div>
 
+Python can check the answer:
+
 ```python
 "tpgtahciapeneo" == "openaichatgpt"[::-1]
 ```
@@ -106,16 +130,18 @@ False
 
 </div>
 
-Large Language Models use tokens to split text into smaller pieces, and reversing a string is not a usual data that is has seen during training, so it is not able to predict it correctly.
+The start is right, but the word ends in `peneo` where it should end in `nepo`. The model reads its text as **tokens**, which are pieces of words and not single letters. Reversing a string is also not something it sees often in its training data.
 
-We can fix this by creating a function that will reverse the string, and use the model to ask us to call the function and get results and pass it to the model.
+## Create the assistant <span id="creating-an-assistant"></span>
+
+Python reverses a string without mistakes, so we give the job to a function.
 
 ```python
 def reverse_string(string):
     return string[::-1]
 ```
 
-## Creating an Assistant
+The model never sees this code. It sees a description of the function as a JSON schema: its name, and the parameters with their types.
 
 ```python
 # function_json for reverse_string
@@ -134,6 +160,8 @@ function_json = {'type':'function',
 }
 ```
 
+The model will answer with the name of a function, which is only text. This dictionary leads from the name to the real function. The block after it makes the client again; the one from before would do as well.
+
 ```python
 available_functions = {
     "reverse_string": reverse_string
@@ -144,6 +172,8 @@ available_functions = {
 from openai import OpenAI
 client = OpenAI()
 ```
+
+Now we create the assistant with a name, instructions, the list of tools and a model.
 
 ```python
 assistant = client.beta.assistants.create(
@@ -165,6 +195,8 @@ Assistant(id='asst_UQEBrB5fuKnzx472Sf5qWYdH', created_at=1704457106, description
 ```
 
 </div>
+
+The same object is easier to read as JSON:
 
 ```python
 print(json.dumps(assistant.model_dump(), indent=4))
@@ -221,7 +253,13 @@ openai.types.beta.assistant.Assistant
 
 </div>
 
-## Thread
+The assistant is stored at OpenAI, and we refer to it by its `id` from now on. The `description` of the function is `null` because we didn’t write one. The name `reverse_string` says enough here. With several functions, a description helps the model to choose.
+
+## The first question: no function needed
+
+### Open a thread <span id="thread"></span>
+
+A new thread is empty. It knows nothing about our assistant.
 
 ```python
 thread = client.beta.threads.create()
@@ -254,7 +292,9 @@ Thread(id='thread_3fT59LTUrodHJPjBQYsIYm6F', created_at=1704457106, metadata={},
 
 </div>
 
-## Add a Message to a Thread
+### Add a message <span id="add-a-message-to-a-thread"></span>
+
+The first question has nothing to do with reversing strings, so we can watch a run that doesn’t need us.
 
 ```python
 message = client.beta.threads.messages.create(
@@ -299,6 +339,8 @@ message.model_dump()
 
 </div>
 
+The thread now holds this one message.
+
 ```python
 thread_messages = client.beta.threads.messages.list(thread_id=thread.id)
 thread_messages.data
@@ -338,6 +380,12 @@ thread_messages.model_dump()
 ```
 
 </div>
+
+Nobody has answered yet. A message waits in the thread until a run reads it.
+
+### Start a run and wait
+
+The run brings the assistant and the thread together.
 
 ```python
 run = client.beta.threads.runs.create(
@@ -396,6 +444,10 @@ print(json.dumps(run.model_dump(), indent=4))
 ```
 
 </div>
+
+The status is `queued`, and `started_at` is still empty. `expires_at` is 600 seconds after `created_at`, the ten minutes we mentioned above.
+
+To see how the run is doing, we retrieve it again.
 
 ```python
 run = client.beta.threads.runs.retrieve(
@@ -479,6 +531,8 @@ run.status
 
 </div>
 
+It is `in_progress` now. We put the same call in a loop that looks every two seconds, for as long as the run is waiting or working.
+
 ```python
 import time
 ```
@@ -526,6 +580,10 @@ Run(id='run_BLZnD60Vl7wePLUsdmUFR5zd', assistant_id='asst_UQEBrB5fuKnzx472Sf5qWY
 ```
 
 </div>
+
+`required_action` is `None`: the model had the function and didn’t ask for it. `completed_at` is 32 seconds after `created_at`.
+
+The answer isn’t in the run. It is a new message in the thread, and the newest message comes first in the list.
 
 ```python
 messages = client.beta.threads.messages.list(
@@ -661,6 +719,12 @@ Additionally, Python allows the use of nested loops (a loop inside another loop)
 
 </div>
 
+The explanation is fine, but the last example contradicts it. Its `else` prints that a `break` stopped the loop, and an `else` only runs when there was no `break`. So that line is never printed.
+
+## The second question: the run needs us
+
+Now we ask for the reversed word, in the same thread. A run works through a thread once, so a new question needs a new run. The loop is the same as before.
+
 ```python
 # new message
 message = client.beta.threads.messages.create(
@@ -696,6 +760,8 @@ requires_action
 ```
 
 </div>
+
+This time the loop ends with `requires_action`. The run has stopped, and it waits for us.
 
 ```python
 run.status
@@ -774,6 +840,8 @@ print(json.dumps(run.model_dump(), indent=4))
 
 </div>
 
+`required_action` is no longer empty. It holds the function call that the model wants:
+
 ```python
 run.required_action
 ```
@@ -785,6 +853,16 @@ RequiredAction(submit_tool_outputs=RequiredActionSubmitToolOutputs(tool_calls=[R
 ```
 
 </div>
+
+### Read the call and run the function
+
+[](#fig-handover) shows where each part of the call goes. The name finds our function, and the arguments go into it. We keep the `id`, because the result has to carry it back.
+
+<figure class="figure" id="fig-handover" data-draw="assistant-calls/handover">
+<figcaption>From the function call to the result, with the values of this run. Amber comes from OpenAI, and green is what we add.</figcaption>
+</figure>
+
+The arguments arrive as a string of JSON, so `json.loads` turns them into a dictionary.
 
 ```python
 if run.status == "requires_action":
@@ -806,6 +884,8 @@ Function arguments:  {'string': 'openaichatgpt'}
 
 </div>
 
+Then we look up the function and call it.
+
 ```python
 # call the function
 if run.status == "requires_action":
@@ -824,6 +904,8 @@ Function output:  tpgtahcianepo
 ```
 
 </div>
+
+That is the right answer, but so far only our own program knows it. The run hasn’t moved:
 
 ```python
 print(json.dumps(run.model_dump(), indent=4))
@@ -890,7 +972,9 @@ print(json.dumps(run.model_dump(), indent=4))
 
 </div>
 
-## Let the Model Know about the function outputs
+### Send the result back <span id="let-the-model-know-about-the-function-outputs"></span>
+
+`submit_tool_outputs` hands the result to the run, together with the `id` of the call.
 
 ```python
 run = client.beta.threads.runs.submit_tool_outputs(
@@ -899,6 +983,10 @@ run = client.beta.threads.runs.submit_tool_outputs(
     tool_outputs=[{"tool_call_id": tool_call.id, "output": json.dumps(output)}],
 )
 ```
+
+Our code only reads the first call, `tool_calls[0]`. A model can also ask for several functions at once, as in [this post with five calls in one reply](/posts/openai-parallel-function-calling-handson-tools/function_calling.html). Then collect all the results in the `tool_outputs` list before you submit it.
+
+The run goes on from where it stopped, and we wait with the same loop.
 
 ```python
 while run.status == "queued" or run.status == "in_progress":
@@ -919,7 +1007,15 @@ completed
 
 </div>
 
-## Retrieve the message from history and display the output
+[](#fig-polls) puts the two runs under each other. In the middle of the second one, nothing happens at OpenAI until our code has done its part.
+
+<figure class="figure" id="fig-polls" data-draw="assistant-calls/polls">
+<figcaption>What the loops printed. Each small box is one look at the status, with two seconds of sleep between them. The time that our own function took was not measured.</figcaption>
+</figure>
+
+## Read the answer <span id="retrieve-the-message-from-history-and-display-the-output"></span>
+
+The answer is in the thread again, as the newest of four messages.
 
 ```python
 messages = client.beta.threads.messages.list(
@@ -1026,6 +1122,8 @@ print(json.dumps(messages.model_dump(), indent=4))
 
 </div>
 
+Each reply has the `run_id` of the run that wrote it. The questions have none, because we added them ourselves.
+
 ```python
 for message in messages.data:
     display(Markdown(message.content[0].text.value))
@@ -1116,7 +1214,11 @@ what are different loops in python?
 
 </div>
 
-## Delete the Assistant
+The first message printed is the last answer: `tpgtahcianepo`, the same as in Python. (The saved page shows the four lines of stars together. The loop prints one after each message.)
+
+## Delete the assistant
+
+An assistant stays in your account until you delete it. We don’t need ours any more.
 
 ```python
 response = client.beta.assistants.delete(assistant_id=assistant.id)

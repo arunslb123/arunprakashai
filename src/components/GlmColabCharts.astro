@@ -3,7 +3,12 @@
 // The shared look is in src/styles/article.css, and the drawings are in src/lib/figures/colab.ts.
 ---
 <style is:global>
-  [data-glm] .key .waits { background: var(--violet-fill); }
+  /* the memory on the card: the weights, the room llama.cpp asks for, and what it uses on top */
+  [data-glm] .room { background: var(--violet-fill); }
+  [data-glm] .extra { background: repeating-linear-gradient(135deg, var(--violet-line) 0 1.5px, #fff 1.5px 4px); }
+  [data-glm] .track .extra { box-shadow: inset 0 0 0 1px var(--violet-line); }
+  [data-glm] .key .extra { border: 1px solid var(--violet-line); }
+  [data-glm] .key .others { background: var(--quiet); }
   [data-glm] .key .open { background: #fff; border: 2px solid var(--gradient); border-radius: 50%; }
   [data-glm] .key .open.ink { border-color: var(--ink); }
   [data-glm] .key .batch { width: 0.5rem; height: 0.5rem; border: 0; border-radius: 50%; background: var(--violet-line); align-self: center; }
@@ -11,23 +16,10 @@
   [data-glm] .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 1.5px dashed var(--ink-soft); align-self: center; }
   .verdicts [data-label='What we found'] b { font-weight: 600; }
   /* the flags in this post are short, so they stay in one piece */
-  .prose:has([data-glm]) p > code { white-space: nowrap; }
+  .prose:has([data-glm]) :is(p, td:first-child) > code { white-space: nowrap; }
 
-  .prose [data-glm] .rows { margin-top: 0.6rem; }
-  [data-glm] .rows li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.35; }
-  [data-glm] .rows + .small { margin-top: 0.6rem; }
-  [data-glm] .amount { margin-top: 0.35rem; font: 600 2.125rem/1.1 var(--display); letter-spacing: -0.02em; }
 
-  [data-glm] .share { display: flex; height: 2.25rem; margin: 1.1rem 0 1.5rem; border: 1px solid var(--violet-line); }
-  [data-glm] .share i { flex: 1; background: var(--violet-fill); }
-  [data-glm] .share .gradient { flex: none; background: var(--gradient); border-right: 1px solid var(--violet); }
-  [data-glm] .experts { display: block; width: 100%; margin-top: 0.9rem; overflow: visible; fill: var(--violet-fill); }
-  [data-glm] .experts .used { fill: var(--amber-fill); stroke: var(--amber-line); stroke-width: 1; }
-  [data-glm] .experts + .small { margin-top: 0.6rem; }
-  .prose [data-glm] .trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 3vw, 2.75rem); margin-top: 1.75rem; counter-reset: trip; }
-  [data-glm] .trip li { counter-increment: trip; border-top: 1px solid var(--rule-strong); padding-top: 0.6rem; font-size: 0.9375rem; line-height: 1.4; }
-  [data-glm] .trip li::before { content: counter(trip) '. '; font-weight: 600; }
-
+  [data-glm='memory'] .bars .value { text-align: right; }
   .prose [data-glm] .dots { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
   [data-glm] .dots li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 9rem; gap: 0 1.5rem; align-items: center; }
   [data-glm] .dots .hot > p, [data-glm] .bars .hot > p { font-weight: 600; }
@@ -47,13 +39,6 @@
   [data-glm] .track b { position: absolute; top: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
   [data-glm] .bars .value { font-weight: 600; }
 
-  [data-glm] .strip { display: flex; height: 3rem; margin-top: 1.1rem; border: 1px solid var(--violet-line); }
-  [data-glm] .strip i { flex: 1; background: var(--violet-fill); }
-  [data-glm] .strip i + i { box-shadow: inset 1px 0 0 rgb(20 32 74 / 0.16); }
-  [data-glm] .strip .stays { background: var(--gradient); }
-  [data-glm] .strip .twice { background: var(--amber-fill); }
-  [data-glm] .ends { display: flex; justify-content: space-between; margin: 0.3rem 0 1.5rem; color: var(--ink-soft); font-size: 0.8125rem; }
-
   [data-glm] .loss { position: relative; height: 17rem; margin: 1.75rem 2.75rem 0 3rem; }
   [data-glm] .loss svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
   [data-glm] .loss path { vector-effect: non-scaling-stroke; }
@@ -69,7 +54,6 @@
   [data-glm] .under { margin-top: 1.7rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
 
   @container (max-width: 34rem) {
-    .prose [data-glm] .trip { grid-template-columns: minmax(0, 1fr); }
     [data-glm] .dots li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; align-items: start; }
     [data-glm] .dots .scale { grid-area: 2 / 1 / auto / -1; margin-inline: 1rem; }
     [data-glm] .dots .says { grid-area: 1 / 2; max-width: 7rem; text-align: right; }

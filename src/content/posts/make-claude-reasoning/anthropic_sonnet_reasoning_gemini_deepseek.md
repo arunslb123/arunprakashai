@@ -3,6 +3,7 @@ title: "Enhancing Claude 3.5 Sonnet with External Reasoning Capabilities"
 searchTitle: "Pass DeepSeek and Gemini Reasoning to Claude 3.5 Sonnet"
 description: "Give Claude 3.5 Sonnet the thinking steps of DeepSeek Reasoner and Gemini 2.0 Flash Thinking, in Python. The test question: which is greater, 9.11 or 9.8?"
 date: 2025-01-26
+updated: 2026-12-25
 topic: models
 cover:
   motif: relay
@@ -11,41 +12,54 @@ tags: ["llm","anthropic","claude","deepseek","gemini","reasoning"]
 note: "Written in January 2025 for Claude 3.5 Sonnet, which has since been retired. Google and DeepSeek have also announced the end of the Gemini and DeepSeek model names used here. Current Claude models can think before answering without this workaround."
 ---
 
-## DeepSeek Reasoner
+Claude 3.5 Sonnet has no thinking step of its own. DeepSeek Reasoner and Gemini 2.0 Flash Thinking do, and their APIs return the thinking as text. So we can ask those two a question, keep what they thought, and hand it to Claude in the prompt.
 
-- Claude 3.5 sonnet does not have reasoning capabilities, so in this blog post, we extract thinking steps from deepseek and gemini and pass it to claude 3.5 sonnet to behave like a reasoning model
-- DeepSeek Reasoner is a specialized reasoning model that implements Chain of Thought (CoT) reasoning. Before providing a final answer, it generates detailed reasoning steps to enhance accuracy.
-- Key features of DeepSeek Reasoner:
-  - Supports up to 64K context length
-  - CoT output can reach up to 32K tokens
-  - Final response can be up to 8K tokens (default 4K)
-  - Provides both reasoning_content (CoT steps) and content (final answer)
-  - Supports chat completion and chat prefix completion
-  - Does not support function calling, JSON output, or FIM
-  - Temperature and other sampling parameters are not supported
-- In multi-round conversations, previous CoT steps are not included in the context
-- The model requires the latest OpenAI SDK for proper functionality
-- API access requires a DeepSeek API key and uses a custom base URL
+[](#fig-relay) shows the whole program. It makes three calls, and the only thing that moves between the models is text.
 
-## Gemini 2.0 Flash Thinking is an experimental model that explicitly showcases its thoughts and reasoning process
+<figure class="figure" id="fig-relay" data-draw="reasoning/relay">
+<figcaption>Two models think and Claude answers. The answers of the first two are printed further down, but Claude never sees them.</figcaption>
+</figure>
 
-- Gemini 2.0 Flash Thinking is built on the speed and performance of Gemini 2.0 Flash, specifically trained to use thoughts for enhanced reasoning
-- Key features of Gemini Thinking Model:
-  - Exposes internal thought process through the ‘thought’ flag in responses
-  - Built on Gemini 2.0 Flash architecture for fast performance
-  - Optimized for complex tasks requiring multiple rounds of strategizing
-  - Supports multimodal reasoning (can think about text, images, and code)
-  - Available through v1alpha API version
-  - Requires ‘thinking_config’ with ‘include_thoughts: True’ to expose reasoning
-  - Response contains separate parts for thoughts and final answer
-  - More consistent answers due to explicit reasoning steps
-- Technical requirements:
-  - Requires google-genai SDK version \>= 0.6.0
-  - API access requires a Google API key
-  - Must use v1alpha API version to access thinking features
-  - Thoughts can be accessed through response.candidates\[0\].content.parts with thought flag
+## Why we ask about 9.11 and 9.8
 
-## Install the required libraries and load the environment variables
+The question is “9.11 and 9.8, which is greater?” It looks too easy for a model that thinks. But when [Transluce](https://transluce.org/observability-interface) gave Llama 3.1 a set of 1,280 comparisons like it, the model got only 55% right.
+
+Their best guess is that the model doesn’t always read the two as numbers. It may take them for Bible verses or dates, and there 9:11 comes after 9:8. [](#fig-trap) shows how the two readings give opposite answers.
+
+<figure class="figure" id="fig-trap" data-draw="reasoning/trap">
+<figcaption>As numbers, 9.8 is 8 tenths past 9 and 9.11 is only a little over 1 tenth. As verses, 9:11 is three places after 9:8.</figcaption>
+</figure>
+
+## Where each model puts its thinking <span id="deepseek-reasoner"></span><span id="gemini-20-flash-thinking-is-an-experimental-model-that-explicitly-showcases-its-thoughts-and-reasoning-process"></span><span id="gemini-2.0-flash-thinking-is-an-experimental-model-that-explicitly-showcases-its-thoughts-and-reasoning-process"></span>
+
+Both models write a **chain of thought** first: they work through the question step by step, and only then answer. Both APIs return the two texts apart, but not in the same place, as [](#fig-fields) shows.
+
+<figure class="figure" id="fig-fields" data-draw="reasoning/fields">
+<figcaption>The two responses, with the first words that came back for our question. DeepSeek has a field for each text. Gemini returns a list of parts and marks the thinking with a flag.</figcaption>
+</figure>
+
+They are also set up differently ([](#table-setup)).
+
+<figure class="figure tabular" id="table-setup">
+<table class="verdicts">
+<thead><tr><th scope="col">You need</th><th scope="col">DeepSeek Reasoner</th><th scope="col">Gemini 2.0 Flash Thinking</th></tr></thead>
+<tbody>
+<tr><th scope="row">A Python library</th><td data-label="DeepSeek">openai, the latest version</td><td data-label="Gemini">google-genai, 0.6.0 or later</td></tr>
+<tr><th scope="row">A setting for the client</th><td data-label="DeepSeek">base_url, DeepSeek’s own address</td><td data-label="Gemini">api_version, set to v1alpha</td></tr>
+<tr><th scope="row">A setting for the request</th><td data-label="DeepSeek">none, it always thinks</td><td data-label="Gemini">include_thoughts, set to True</td></tr>
+<tr><th scope="row">An API key from</th><td data-label="DeepSeek">DeepSeek</td><td data-label="Gemini">Google</td></tr>
+</tbody>
+</table>
+<figcaption>What each model needs before it returns its thinking.</figcaption>
+</figure>
+
+DeepSeek Reasoner takes up to 64K tokens of context. It can think for up to 32K tokens, and its answer is 4K tokens by default and 8K at most. It does chat completion and chat prefix completion, where you write the start of the answer. It has no function calling, no JSON output and no fill-in-the-middle, and it ignores temperature and the other sampling settings. In a longer chat, the thinking of earlier rounds is not part of the context.
+
+Gemini 2.0 Flash Thinking is Gemini 2.0 Flash, trained to think before it answers. It can think about images and code as well as text. Google calls it experimental, and it changed soon after we wrote this. Four days later, users [noticed](https://discuss.ai.google.dev/t/thoughts-are-missing-cot-not-included-anymore/63653) that the API had stopped returning the thoughts, and the team confirmed that they would only be shown in Google AI Studio.
+
+## Set up the libraries and keys <span id="install-the-required-libraries-and-load-the-environment-variables"></span>
+
+We need three libraries and three API keys. The keys are in a `.env` file, and `load_dotenv` reads it. `True` means that it found the file.
 
 ```python
 # !pip3 install -U openai
@@ -73,7 +87,9 @@ gemini_api_key = os.getenv("GEMINI_API_KEY")
 anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")
 ```
 
-## How to use DeepSeek Reasoning Model
+## DeepSeek thinks in 670 words <span id="how-to-use-deepseek-reasoning-model"></span>
+
+DeepSeek’s API works like OpenAI’s, so we use the `openai` library and only change the address. We keep both texts: `reasoning_content` is the thinking and `content` is the answer.
 
 ```python
 from openai import OpenAI
@@ -89,6 +105,8 @@ response = client.chat.completions.create(
 reasoning_content_deepseek = response.choices[0].message.reasoning_content
 content_deepseek = response.choices[0].message.content
 ```
+
+First the thinking:
 
 ```python
 from IPython.display import Markdown
@@ -136,6 +154,10 @@ Therefore, all methods confirm that 9.8 is greater than 9.11. I don’t see any 
 
 </div>
 
+DeepSeek has the answer by the third paragraph. It then checks it with fractions, with a subtraction and by place value, and it looks for ways that someone could get it wrong. The number is missing from the last line of the saved output, but every check above it says 9.8.
+
+The answer is much shorter. Its last line has lost its number too.
+
 ```python
 display(Markdown(content_deepseek))
 ```
@@ -169,7 +191,9 @@ Thus, the greater number is .
 
 </div>
 
-## How to Use Gemini Reasoning Models
+## Gemini thinks in 240 words <span id="how-to-use-gemini-reasoning-models"></span>
+
+Gemini’s response is a list of parts, so we go through it and look at the `thought` flag of each one. The loop keeps one part of each kind. If a response had several parts with thinking, only the last one would be kept.
 
 ```python
 import google.genai as genai
@@ -220,6 +244,8 @@ display(Markdown(reasoning_content_gemini))
 
 </div>
 
+This is a numbered plan where DeepSeek’s text was a conversation with itself. It also has an idea that DeepSeek didn’t have, the number line. The answer follows:
+
 ```python
 display(Markdown(content_gemini))
 ```
@@ -246,7 +272,15 @@ Comparing 11/100 and 80/100, it’s clear that 80/100 is greater than 11/100. Th
 
 </div>
 
-## Using Gemini and DeepSeek thinking steps on Anthropic Models
+## Claude reads both and answers <span id="using-gemini-and-deepseek-thinking-steps-on-anthropic-models"></span>
+
+Now we hand the two texts over. [](#fig-message) shows the request. The system prompt tells Claude what it will get and what to do with it. The user message has the question and then both texts, each under a line that says who wrote it.
+
+<figure class="figure" id="fig-message" data-draw="reasoning/message">
+<figcaption>What Claude reads. The violet blocks are as tall as the texts are long. Python puts the saved texts where the names in braces are.</figcaption>
+</figure>
+
+There are no special tags or settings in the request. To Claude, the thinking is a part of the user’s message like any other. `anthropic.Anthropic()` finds the key by itself, because it looks for `ANTHROPIC_API_KEY` in the environment.
 
 ```python
 # Combine thinking steps and pass to Claude
@@ -298,3 +332,15 @@ We can also write 9.8 as 9.80 (adding a zero doesn’t change the value) to make
 Therefore, 9.8 is the greater number.
 
 </div>
+
+The answer is right, and it doesn’t mention the other two models, as the system prompt asked. Claude read about 900 words of thinking and wrote 97. [](#fig-checks) shows which parts it used: the two checks that DeepSeek and Gemini have in common.
+
+<figure class="figure" id="fig-checks" data-draw="reasoning/checks">
+<figcaption>The main checks in each text. Claude used the first two and left out the three that only one model had thought of.</figcaption>
+</figure>
+
+## What one question can’t show
+
+- **Claude may not have needed the help.** This post has no run of Claude 3.5 Sonnet without the thinking. So it shows that the hand-over works, not that Claude is right more often because of it. To find that out, ask Claude a set of questions both ways and count.
+- **Both texts give the answer away.** We left out the two answers, but the thinking itself says “9.8 is greater than 9.11” several times. Had both models been wrong, Claude would have been handed the wrong answer in the same way.
+- **It takes three calls.** Claude has to wait until both models have finished, and you pay for all three.
