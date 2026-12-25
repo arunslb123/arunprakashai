@@ -15,7 +15,7 @@ note: "The code uses OpenAI’s Assistants API, which OpenAI shut down on 26 Aug
 
 **Voyage Vista is a travel planner that turns one request into a map and a Word travel guide.** You name a city and what you like. It picks ten sights, checks the weather at each one, marks them on a map that shows where it is raining, and writes the guide. We build it with OpenAI’s Assistants API, three small Python functions and two assistants, and use it to plan a day in Kyoto.
 
-The planner works. It also makes two mistakes that are easy to miss, one in the colours of the map and one in the order of the visits. We point them out where they happen.
+The planner works. It also makes two mistakes that are easy to miss: it sends the wrong values for the colours of the map, and the route it calls efficient is far from the shortest. We point them out where they happen.
 
 ## How the planner fits together<span id="voyage-vista-your-personal-travel-planner"></span><span id="key-features"></span><span id="leveraging-openai-assistants-apis"></span>
 
@@ -26,10 +26,10 @@ The Assistants API has four parts that we need:
 - **A run** is one assistant at work on a thread. It lasts until the assistant has replied.
 - **Tools** come in two kinds here. **Code interpreter** lets the assistant write Python and run it in a sandbox at OpenAI. With **function calling**, the assistant asks for one of our own functions by name, and our code runs it. It can ask for several at once, which is called [parallel function calling](/posts/openai-parallel-function-calling-handson-tools/function_calling.html).
 
-One assistant [couldn’t handle every task well](/posts/ai-assistants-crewai/classroom_crew.html), so I split the work between two. [](#fig-team) shows who does what. The Travel Assistant finds the places and gets the map drawn. The second assistant only writes the document. Both read the same thread, so the second one already knows everything the first one found.
+One assistant [couldn’t handle every task well](/posts/ai-assistants-crewai/classroom_crew.html), so I split the work between two. [](#fig-team) shows who does what. The Travel Assistant finds the places and gets the map drawn. The second assistant only writes the document. Both read the same thread, so the second one already knows what the first one wrote.
 
 <figure class="figure" id="fig-team" data-draw="travel/team">
-<figcaption>The whole project. Each assistant reads the thread, uses its tools and adds a message. The next assistant sees that message too.</figcaption>
+<figcaption>The whole project. Each assistant reads the thread, uses its tools and writes its answer back to the thread, where the next assistant can read it.</figcaption>
 </figure>
 
 ## Set up
@@ -848,7 +848,7 @@ run.required_action.submit_tool_outputs.tool_calls
 
 </div>
 
-The function expects “yes” or “no” for each place, and the assistant sent the colour “blue” ten times. Our instructions talk about red and blue markers, which is probably why. The map comes out right only because anything that isn’t “yes” is drawn in blue. Had the assistant sent “red” for a rainy place, that marker would have been blue as well. A schema that allows only “yes” and “no” would have caught this.
+The function expects “yes” or “no” for each place, and the assistant sent the colour “blue” ten times. Our instructions talk about red and blue markers, which is probably why. The map comes out right only because anything that isn’t “yes” is drawn in blue. Had the assistant sent “red” for a rainy place, that marker would have been blue as well. A schema that lists “yes” and “no” as the only values would have made this mistake less likely.
 
 ```python
 if run.status == 'requires_action':
@@ -1126,7 +1126,7 @@ write_file_to_temp_dir(file_id, f'{city_name}.docx')
 
 ## What the guide looks like<span id="display-the-travel-guide"></span>
 
-[](#fig-guide) and [](#fig-guide-map) show the pages of a guide. They don’t belong to the run above: the places are partly different, with Kiyomizu-dera and Nijō Castle among them, and so are the temperatures.
+[](#fig-guide) shows the text of a guide. It doesn’t belong to the run above: the places are partly different, with Kiyomizu-dera and Nijō Castle among them, and so are the temperatures.
 
 <figure class="figure shot" id="fig-guide">
 
@@ -1135,11 +1135,13 @@ write_file_to_temp_dir(file_id, f'{city_name}.docx')
 <figcaption>The text of the guide. Each place has its weather and a line or two about it.</figcaption>
 </figure>
 
+The guide describes ten places, but the map on its last page, in [](#fig-guide-map), shows only nine. Nijō Castle, the sixth, is missing.
+
 ![Last page of the generated Kyoto travel guide, with a map](./s3.png)
 
 *The last page has the map. {#fig-guide-map}*
 
-The guide describes ten places, but the map shows nine. Nijō Castle, the sixth, is missing. `create_city_map` leaves out any place without coordinates and doesn’t say so, which is the likely reason. Compare the map with the list before you travel.
+The assistant did send the castle to `create_city_map`. We can tell from the numbers on the map, which still count it: Nishiki Market, the eighth in the legend, is number 9. The function leaves out any place without coordinates and doesn’t say so. Compare the map with the list before you travel.
 
 We can also ask the first assistant which files are in the sandbox.
 
@@ -1209,7 +1211,7 @@ Please let me know if you would like to access any of these files or if you need
 
 </div>
 
-It lists the document that the second assistant made. So the two share the sandbox as well as the thread.
+It lists the document that the second assistant made. So the two seem to share the sandbox as well as the thread.
 
 ## Delete the assistants, with care<span id="delete-assistants--caution"></span><span id="delete-assistants-caution"></span>
 

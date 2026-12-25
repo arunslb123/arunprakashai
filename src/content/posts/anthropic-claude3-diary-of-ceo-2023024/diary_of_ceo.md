@@ -20,7 +20,7 @@ If you came for the books, they are in the [list below](#books). If you want one
 
 [Part 2](/posts/anthropic-claude3-diary-of-ceo-202122/diary_of_ceo_2122.html) covers 140 more episodes, from 2021 and 2022.
 
-## Books the guests name <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-steven-bartletts-diary-of-a-ceo-podcasts"></span>
+## Book recommendations <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-steven-bartletts-diary-of-a-ceo-podcasts"></span>
 
 We asked Claude to pick out any book recommendations. It listed at least one title for 29 of the 126 episodes, and in 15 of those the books are all the guest’s own ([](#fig-books)).
 
@@ -28,26 +28,26 @@ We asked Claude to pick out any book recommendations. It listed at least one tit
 <figcaption>Each square is the summary of one episode, in the order the script read them. The grey ones say something like “None mentioned”, although the prompt asks Claude to leave out whatever it doesn’t find.</figcaption>
 </figure>
 
-That leaves 14 episodes where the guest names a book by somebody else. [](#table-books) lists them.
+The other 14 have a book by somebody else, and [](#table-books) lists those. Claude gets the spoken words but not who said them, so a title can also be one that Bartlett brought up.
 
 | Guest | Books by other people |
 | --- | --- |
 | [Derren Brown](#ep-derren-brown) | *Emotional Success*, David DeSteno |
 | [Daniel Amen](#ep-daniel-amen) | *The Toxin Solution*, Joe Pizzorno |
 | [Deepak Chopra](#ep-deepak-chopra) | *The Wisdom of Insecurity*, Alan Watts |
-| [Tracey Cox](#ep-tracey-cox) | *Sex Smart* |
+| [Tracey Cox](#ep-tracey-cox) | “Sex Smart” |
 | [Mindy Pelz](#ep-mindy-pelz) | *Count Down*, Shanna Swan |
 | [Adam Alter](#ep-adam-alter) | *Subtract*, Leidy Klotz; *Quit*, Annie Duke |
 | [Rita Ora](#ep-rita-ora) | *Tomorrow, and Tomorrow, and Tomorrow*, Gabrielle Zevin; *Klara and the Sun*, Kazuo Ishiguro |
 | [Trinny Woodall](#ep-trinny-woodall) | *This Too Shall Pass* and *Grief Works*, Julia Samuel |
-| [Brian Chesky](#ep-brian-chesky) | Neal Gabler’s biography of Walt Disney |
+| [Brian Chesky](#ep-brian-chesky) | *Walt Disney: The Triumph of the American Imagination*, Neal Gabler |
 | [Gabor Maté](#ep-gabor-mate) | *The Body Keeps the Score*, Bessel van der Kolk; *Waking the Tiger*, Peter Levine; *What Happened to You?*, Oprah Winfrey and Bruce Perry; *The Boy Who Was Raised as a Dog*, Bruce Perry |
 | [Morgan Housel](#ep-morgan-housel) | *Die With Zero*, Bill Perkins |
 | [James Hoffmann](#ep-james-hoffmann) | *The Devil’s Cup*, Stewart Lee Allen |
 | [Casey Neistat](#ep-casey-neistat) | *Hatching Twitter*, Nick Bilton |
 | [Dynamo](#ep-dynamo) | *Alcoholics Anonymous*, also called the Big Book |
 
-*Table: Books the summaries list as recommendations, leaving out the guest’s own. A name takes you to the episode. We corrected the names that Claude got wrong. {#table-books}*
+*Table: Books the summaries list as recommendations, leaving out the guest’s own. A name takes you to the episode. We corrected the names that Claude got wrong. “Sex Smart” is in quotation marks because the summary doesn’t say who wrote it. {#table-books}*
 
 <details class="numbers">
 <summary>The guests’ own books (19 guests)</summary>
@@ -68,7 +68,7 @@ That leaves 14 episodes where the guest names a book by somebody else. [](#table
 | [Esther Perel](#ep-esther-perel) | *Mating in Captivity* |
 | [Mary Claire Haver](#ep-mary-claire-haver) | *The Galveston Diet*; *The New Menopause* |
 | [Will Bulsiewicz](#ep-will-bulsiewicz) | *Fiber Fueled* |
-| [Aditi Nerurkar](#ep-aditi-nerurkar) | *The Five Resets* |
+| [Aditi Nerurkar](#ep-aditi-nerurkar) | *The 5 Resets* |
 | [Jason Fung](#ep-jason-fung) | *The Obesity Code*; *The Diabetes Code*; *The PCOS Plan* |
 | [Chris Palmer](#ep-chris-palmer) | *Brain Energy* |
 | [Daniel Priestley](#ep-daniel-priestley) | *Key Person of Influence*; *24 Assets* |
@@ -94,7 +94,7 @@ The summary for Rita Ora lists “Clara in the Sun”, which must be Kazuo Ishig
 
 ## What 126 calls cost
 
-The notebook starts at the end. It loads the table that the run saved, with one row per episode, and the code that made it [comes later](#download-youtube-video-transcripts).
+The notebook starts at the end. It loads the finished table, which has one row per episode. The code that made it [comes later](#download-youtube-video-transcripts).
 
 ```python
 import pandas as pd

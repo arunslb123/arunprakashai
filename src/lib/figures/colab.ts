@@ -17,7 +17,7 @@ function picks(layer: number) {
 }
 
 export const split: Drawing = {
-  alt: 'The 78 layers of GLM-5.4 as columns, all cut at the same height. A thin strip along the top, 14.9 GiB, is on the graphics card. The rest of 75 of the columns, 157.4 GiB of experts, is in RAM, and one token uses 8 of the 256 experts in each.',
+  alt: 'The 78 layers of GLM-5.4 as columns, all cut at the same height. A thin strip along the top, 14.9 GiB, is on the graphics card. The rest of 75 of the columns, 157.4 GiB that is almost all experts, is in RAM, and one token uses 8 of the 256 experts in each.',
   draw(s) {
     const u = s.W / LAYERS, top = 24, thin = s.pick(15, 13), low = top + thin + 10, tall = (thin * 157.4) / 14.9;
     s.text(0, 8, 'On the graphics card: 14.9 GiB', TITLE);
@@ -58,6 +58,8 @@ export const token: Drawing = {
       s.text(12, 17, 'On the graphics card', TITLE);
       const router = { x: 12, w: 132 }, shared = { x: 168, w: 132 }, plus = 234;
       s.box(96, 34, 120, 36, { fill: 'violet', label: 'attention' });
+      s.text(12, 52, 'the token', { size: 13, anchor: 'start' });
+      s.arrow([[72, 52], [90, 52]]);
       s.line([[156, 74], [156, 86]]);
       s.arrow([[156, 86], [78, 86], [78, 98]]);
       s.arrow([[156, 86], [plus, 86], [plus, 98]]);
@@ -65,15 +67,15 @@ export const token: Drawing = {
       s.box(shared.x, 104, shared.w, 46, { fill: 'violet', label: 'shared expert', sub: 'always runs' });
       s.arrow([[plus, 153], [plus, 178]]);
       s.sign(plus, 195, '+');
-      s.arrow([[plus - 15, 195], [178, 195]]);
-      s.text(170, 195, 'next layer', { size: 13, anchor: 'end' });
+      s.arrow([[plus - 15, 195], [203, 195]]);
+      s.text(197, 195, 'next layer', { size: 13, anchor: 'end' });
       const y = 288;
       s.box(0, y, s.W, 138, { fill: 'grey', faint: true });
       s.text(12, y + 17, 'In ordinary RAM', TITLE);
       experts(s, 12, y + 34, 9);
       s.text(12, y + 122, 'the processor runs the 8 amber ones', { ...NOTE, anchor: 'start' });
-      s.arrow([[48, 153], [48, y - 6]]);
-      s.text(58, 251, 'the token and\nits 8 picks', { size: 13, anchor: 'start' });
+      s.arrow([[128, 153], [128, y + 28]]);
+      s.text(118, 251, 'the token and\nits 8 picks', { size: 13, anchor: 'end' });
       s.arrow([[plus, y + 30], [plus, 210]]);
       s.text(plus + 10, 251, '8 answers', { size: 13, anchor: 'start' });
       return y + 139;
@@ -111,11 +113,11 @@ export const token: Drawing = {
 export const lora: Drawing = {
   alt: 'The token’s 6,144 numbers go two ways. One way is through a frozen matrix of 2,048 by 6,144. The other is through two thin trained ones, 16 by 6,144 and then 2,048 by 16. The two results are added to give 2,048 numbers.',
   draw(s) {
-    const c = s.pick(12, 8), w = 18 * c, h = 6 * c, x = s.pick(132, 52), high = 26, a = s.pick(8, 6), low = high + h + s.pick(74, 74), b = s.pick(442, 230), plus = s.pick(530, 268), fork = s.pick(90, 27);
+    const c = s.pick(12, 7.5), w = 18 * c, h = 6 * c, x = s.pick(132, 64), high = 26, a = s.pick(8, 6), low = high + h + s.pick(74, 74), b = s.pick(442, 226), plus = s.pick(530, 254), fork = s.pick(90, 42);
     const top = high + h / 2, under = low + h / 2, mid = (top + under) / 2, cell = s.pick(9, 8), long = 4.5 * cell, short = 1.5 * cell, strip = (_: number, row: number) => (row % 3 === 2 ? 'white' : 'violet');
-    s.cells(s.pick(30, 0), mid - long, 1, 9, cell, strip);
-    if (!s.narrow) s.text(34.5, mid + long + 14, '6,144\nnumbers in', { size: 13 });
-    s.line([[s.pick(45, 13), mid], [fork, mid]]);
+    s.cells(s.pick(30, 13), mid - long, 1, 9, cell, strip);
+    s.text(s.pick(34.5, 17), mid + long + 14, s.pick('6,144\nnumbers in', '6,144\nin'), { size: s.pick(13, 12.5) });
+    s.line([[s.pick(45, 26), mid], [fork, mid]]);
     s.arrow([[fork, mid], [fork, top], [x - 6, top]]);
     s.arrow([[fork, mid], [fork, under], [x - 6, under]]);
     s.text(x, 8, 'The model’s matrix, frozen', TITLE);
@@ -130,10 +132,10 @@ export const lora: Drawing = {
     s.arrow([[x + w + 6, top], [plus, top], [plus, mid - 15]]);
     s.arrow([[b + a + 6, under], [plus, under], [plus, mid + 15]]);
     s.sign(plus, mid, '+');
-    const out = s.pick(618, s.W - 8);
+    const out = s.pick(618, 291);
     s.arrow([[plus + 15, mid], [out - 6, mid]]);
     s.cells(out, mid - short, 1, 3, cell, strip);
-    if (!s.narrow) s.text(out + 4.5, mid + short + 14, '2,048\nnumbers out', { size: 13 });
+    s.text(out + s.pick(4.5, 4), mid + short + 14, s.pick('2,048\nnumbers out', '2,048\nout'), { size: s.pick(13, 12.5) });
     return low + h + 24;
   },
 };
@@ -163,7 +165,7 @@ export const visit: Drawing = {
 export const gradient: Drawing = {
   alt: 'Three rows. Forward: the second pass over layers 26 to 53 reads the results of the first. Backward, the default way: the gradient goes back from the error to the second pass and on to the first, but the link through the first pass’s results is lost. Backward, with the fix: both links are kept.',
   draw(s) {
-    const w = s.pick(150, 104), second = s.pick(276, 132), end = s.pick(560, 260), step = 138, h = 46, one = w / 2, two = second + w / 2, mid = (one + two) / 2;
+    const w = s.pick(150, 104), second = s.pick(280, 130), end = s.pick(560, 260), step = 138, h = 46, one = w / 2, two = second + w / 2, mid = (one + two) / 2;
     const row = (i: number, title: string) => {
       const y = i * step + 58;
       s.text(0, i * step + 8, title, TITLE);

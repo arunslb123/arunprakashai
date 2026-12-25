@@ -14,7 +14,7 @@ note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. T
 
 **To print Claude 3’s answer while it is still being written, call `client.messages.stream()` instead of `client.messages.create()` and loop over `stream.text_stream`.** Without streaming, a list of ten places to visit in Sydney took about 22 seconds, and nothing showed until the end. With streaming, the words appear as Claude writes them.
 
-We start with what streaming changes, then make the same request both ways. After that we look inside the stream: which events the API sends, and what else the Python object can do with them.
+We start with what streaming changes, then ask the same question both ways. After that we look inside the stream: which events the API sends, and what else the Python object can do with them.
 
 ## What streaming changes
 
@@ -191,7 +191,7 @@ They always come in this order:
 3. `message_delta` comes once or more. It changes the message as a whole, for example by setting its `stop_reason`.
 4. `message_stop` says that the message is complete.
 
-Anthropic’s [page on streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) adds two events that can turn up anywhere in between: `ping`, which you can ignore, and `error`. To see the events of your own request, loop over the stream itself with `for event in stream` and print `event.type`.
+Anthropic’s [page on streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) adds two events that can turn up anywhere in between: `ping`, which you can ignore, and `error`. To see the events of your own request, loop over the stream itself with `for event in stream` and print `event.type`. Newer versions of the Python package add some events of their own there, such as `text`.
 
 ### How the message fills up
 
@@ -263,5 +263,5 @@ This line lists what is on it. It leaves out the names that start with an unders
 <tr><td><code>response</code></td><td>The HTTP response underneath</td></tr>
 </tbody>
 </table>
-<figcaption>What the names are for, from the <a href="https://github.com/anthropics/anthropic-sdk-python/blob/v0.21.3/helpers.md">notes of the Python SDK</a> of March 2024. Version 0.28.0, of May 2024, <a href="https://github.com/anthropics/anthropic-sdk-python/blob/main/CHANGELOG.md">removed</a> the names that start with <code>on_</code>.</figcaption>
+<figcaption>What the names are for, from the <a href="https://github.com/anthropics/anthropic-sdk-python/blob/v0.21.3/helpers.md">notes</a> and the <a href="https://github.com/anthropics/anthropic-sdk-python/blob/v0.21.3/src/anthropic/lib/streaming/_messages.py">code</a> of the Python SDK of March 2024. Version 0.28.0, of May 2024, <a href="https://github.com/anthropics/anthropic-sdk-python/blob/main/CHANGELOG.md">removed</a> the names that start with <code>on_</code>.</figcaption>
 </figure>

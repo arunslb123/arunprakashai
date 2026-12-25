@@ -157,11 +157,10 @@ const CHECKS: [name: string, narrow: string, uses: [boolean, boolean, boolean]][
 export const checks: Drawing = {
   alt: 'Five checks and who used them. Comparing the tenths and writing 9.8 as 9.80 are in DeepSeek’s thinking, in Gemini’s thinking and in Claude’s answer. Fractions and the subtraction are only in DeepSeek’s thinking. The number line is only in Gemini’s thinking.',
   draw(s) {
-    const w = s.pick(116, 50), gap = s.pick(10, 6), from = s.W - 3 * w - 2 * gap, top = s.pick(42, 42), h = s.pick(30, 38), step = h + 10;
-    [['DeepSeek’s\nthinking', 'Deep-\nSeek'], ['Gemini’s\nthinking', 'Gemini\n'], ['Claude’s\nanswer', 'Claude\n']].forEach(([wide, narrow], i) => {
+    const w = s.pick(116, 56), gap = s.pick(10, 6), from = s.W - 3 * w - 2 * gap, top = s.pick(42, 26), h = s.pick(30, 38), step = h + 10;
+    [['DeepSeek’s\nthinking', 'DeepSeek'], ['Gemini’s\nthinking', 'Gemini'], ['Claude’s\nanswer', 'Claude']].forEach(([wide, narrow], i) => {
       const x = from + i * (w + gap) + w / 2;
-      if (s.narrow) narrow.trim().split('\n').forEach((line, row, all) => s.text(x, 26 + (row - all.length + 1) * 16, line, { size: 12.5, weight: 600 }));
-      else s.text(x, 8, wide, { size: 13.5, weight: 600 });
+      s.text(x, 8, s.pick(wide, narrow), { size: s.pick(13.5, 12.5), weight: 600 });
     });
     CHECKS.forEach(([name, small, uses], row) => {
       const y = top + row * step;

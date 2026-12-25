@@ -39,7 +39,7 @@ Memory in this post is in GiB, which are about 7% bigger than GB. The 185 GB fil
 
 ### What one token needs
 
-While the model writes, the experts stay where they are and the token goes to them, as [](#fig-token) shows. That is the cheap way round, because a token is only 6,144 numbers and the experts of one layer take about 2 GiB. The part that picks the 8 is called the **router**. It runs on the card, and so does one shared expert that every token uses.
+While the model writes, the experts stay where they are and the token goes to them, as [](#fig-token) shows. That is the cheap way round. A token is only 6,144 numbers, and the 8 experts it needs in one layer take about 67 MiB. The part that picks the 8 is called the **router**. It runs on the card, and so does one shared expert that every token uses.
 
 <figure class="figure" id="fig-token" data-draw="colab/token">
 <figcaption>One token’s way through one of the 75 layers with experts. The shared expert’s answer and the 8 others are added up on the card, and the token moves on to the next layer.</figcaption>
@@ -47,7 +47,7 @@ While the model writes, the experts stay where they are and the token goes to th
 
 A short sum shows what the RAM has to deliver:
 
-- The 19,200 experts take 156.5 GiB, so one expert is about 8 MiB.
+- The 19,200 experts take 156.5 GiB, so one expert is about 8.3 MiB.
 - A token uses 8 in each of 75 layers. GLM-5.4 runs 28 of those layers twice for every token, so we count them twice: 103 × 8 = 824 experts.
 - That is roughly 7 GiB of experts to read for every token.
 
@@ -55,7 +55,7 @@ Fast server RAM can deliver that several times a second. A slow disk can’t, as
 
 llama.cpp needs a few more GiB of its own on both sides. In RAM that brings the total to about 162 GiB. On the card, it is what makes 16 GiB so tight.
 
-[](#table-claims) goes through the claims one by one. The tests behind it are in the next three sections.
+[](#table-claims) goes through the claims one by one. The tests behind it are in the next two sections.
 
 <figure class="figure tabular" id="table-claims">
 <table class="verdicts">
@@ -78,7 +78,7 @@ llama.cpp needs a few more GiB of its own on both sides. In RAM that brings the 
 
 Google Colab rents out notebooks with a GPU attached. We used its G4 machine, which has an RTX PRO 6000 card with 96 GB of memory, 24 processor cores, 176 GiB of RAM and enough disk for the file.
 
-llama.cpp does not support GLM-5.4 in a release yet. We built it from [an open pull request](https://github.com/ggml-org/llama.cpp/pull/35707), which is code still waiting to be accepted. We used one exact version of it, so the result can be repeated:
+When we ran this, no llama.cpp release supported GLM-5.4. We built it from [a pull request](https://github.com/ggml-org/llama.cpp/pull/35707) that was still open, which means its code was waiting to be accepted. We used one exact version of it, so the result can be repeated:
 
 ```bash
 mkdir -p /content/llama.cpp && cd /content/llama.cpp && git init -q
@@ -178,7 +178,7 @@ llama.cpp really used about 1 GiB more than its own estimate. That is why the th
 | `-cmoe` | Keeps the experts in RAM |
 | `-c 4096` | Limits the context to 4,096 tokens |
 | `-t 24` | Runs the experts on 24 processor threads |
-| `-ub 128` | Makes the batches small |
+| `-ub 128` | Reads a long prompt in smaller batches, 128 tokens at a time |
 | `--no-op-offload` | Stops llama.cpp copying experts to the card to speed up long prompts |
 | `-ot ^output.weight=CPU` | Moves the output layer to the processor |
 
@@ -193,7 +193,7 @@ llama.cpp really used about 1 GiB more than its own estimate. That is why the th
 
 ## How fast it runs
 
-On 16 GiB, the model wrote about 7 tokens per second on automatic settings and almost 10 tuned by hand. That is very roughly 5 to 7 words. [](#fig-speed) compares every setup we timed.
+At 7 to 10 tokens per second, the 16 GiB card writes very roughly 5 to 7 words a second. [](#fig-speed) compares every setup we timed.
 
 <figure class="figure" id="fig-speed" data-glm="speed">
 <p class="chart-title">On 16 GiB: about 7 tokens a second on automatic, almost 10 tuned by hand</p>
@@ -201,10 +201,10 @@ On 16 GiB, the model wrote about 7 tokens per second on automatic settings and a
 <ul class="bars">
 <li><p>Whole 96 GB card <span class="small">busiest experts copied to the card</span></p><p class="value">22.5</p><div class="track"><i style="width:93.71%"></i><b style="left:86.33%"></b><b style="left:93.71%"></b><b style="left:95.12%"></b></div></li>
 <li><p>Whole 96 GB card <span class="small">experts of layers 26 to 60 on the card</span></p><p class="value">17.2</p><div class="track"><i style="width:71.58%"></i><b style="left:71.58%"></b><b style="left:71.25%"></b><b style="left:72.67%"></b></div></li>
-<li class="hot"><p>16 GiB, tuned by hand <span class="small">experts in RAM, 24 CPU threads</span></p><p class="value">9.8</p><div class="track"><i class="gradient" style="width:40.67%"></i><b style="left:40.21%"></b><b style="left:40.67%"></b><b style="left:40.88%"></b></div></li>
+<li class="hot"><p>16 GiB, tuned by hand <span class="small">experts in RAM, 24 processor threads</span></p><p class="value">9.8</p><div class="track"><i class="gradient" style="width:40.67%"></i><b style="left:40.21%"></b><b style="left:40.67%"></b><b style="left:40.88%"></b></div></li>
 <li class="hot"><p>16 GiB, automatic fit <span class="small">experts copied into RAM first</span></p><p class="value">7.1</p><div class="track"><i class="gradient" style="width:29.67%"></i><b style="left:25.63%"></b><b style="left:32.96%"></b><b style="left:29.67%"></b></div></li>
 <li><p>16 GiB, automatic fit <span class="small">file only in spare RAM. First answer 1.3, then the same question again</span></p><p class="value">7.7</p><div class="track"><i style="width:32.21%"></i><b style="left:5.46%"></b><b style="left:32.21%"></b><b style="left:33.12%"></b></div></li>
-<li><p>16 GiB, tuned by hand <span class="small">experts in RAM, 8 CPU threads</span></p><p class="value">4.1</p><div class="track"><i style="width:16.96%"></i><b style="left:16.96%"></b><b style="left:15.5%"></b><b style="left:19.04%"></b></div></li>
+<li><p>16 GiB, tuned by hand <span class="small">experts in RAM, 8 processor threads</span></p><p class="value">4.1</p><div class="track"><i style="width:16.96%"></i><b style="left:16.96%"></b><b style="left:15.5%"></b><b style="left:19.04%"></b></div></li>
 <li><p>16 GiB, only 64 GiB of RAM <span class="small">the rest read from Colab disk. One answer, about 14 seconds for each token</span></p><p class="value">0.07</p><div class="track"><i style="width:0.29%"></i></div></li>
 </ul>
 <figcaption>Our Colab run, 24 December 2026. A bar shows the middle one of three answers. Each answer was 128 tokens long, except in the disk run, where it was 32. The whole-card runs had an 8,192-token context and the others 4,096. The disk run used the hand-tuned settings without <code>-lm none</code>.</figcaption>
@@ -277,7 +277,7 @@ The middle layers stay on the GPU. GLM-5.4 runs them twice in each pass, and the
 
 ## Teaching Unsloth a new model
 
-[Unsloth](https://github.com/unslothai/unsloth) can train a LoRA straight on a compressed file in GGUF, the format llama.cpp uses. But it did not know GLM-5.4. We wrote a 196-line add-on for it, based on two open pull requests, one in [Transformers](https://github.com/huggingface/transformers/pull/52355) and one in [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35707). The full add-on is in the LoRA notebook linked at the end.
+[Unsloth](https://github.com/unslothai/unsloth) can train a LoRA straight on a compressed file in GGUF, the format llama.cpp uses. But it did not know GLM-5.4. We wrote a 196-line add-on for it, based on two pull requests, one in [Transformers](https://github.com/huggingface/transformers/pull/52355) and one in [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35707). The full add-on is in the LoRA notebook linked at the end.
 
 Much of it is a list that matches the names in the file to the names in the model:
 
@@ -351,15 +351,15 @@ model = FastLanguageModel.get_peft_model(
 ```
 
 <details class="numbers">
-<summary>Show the log: the loaded model answers a few prompts, then does three timed training steps</summary>
+<summary>Show the log: the memory in use once the model is loaded, then three timed training steps</summary>
 
-![Terminal log: the loaded model answers five short prompts, then three try-out training steps take 14.6 to 17.8 seconds each](./743b-model-one-colab-gpu/model-loaded.png)
+![Terminal log: a test batch of 32 prompts takes 12.9 seconds with 74.91 GiB of GPU memory in use, then three try-out training steps take 16.8, 17.8 and 14.6 seconds](./743b-model-one-colab-gpu/model-loaded.png)
 
 </details>
 
 ## The score rose from 76% to 87% <span id="before-and-after"></span>
 
-It passed on both counts. The score on customer messages went from 76% to 87%, and general knowledge did not drop ([](#fig-score)).
+It passed on both counts ([](#fig-score)). The score on customer messages had to rise by 5 points and rose by 11. General knowledge did not drop.
 
 <figure class="figure" id="fig-score" data-glm="score">
 <p class="chart-title">The customer-message score rose 11 points and general knowledge did not fall</p>

@@ -6,7 +6,7 @@ import type { Drawing, Fill, Sheet } from './kit.ts';
 const FUNCTIONS = ['get_coordinates', 'get_weather', 'create_city_map'];
 
 export const team: Drawing = {
-  alt: 'One thread holds four messages: we ask for a day in Kyoto, the Travel Assistant answers with ten places, their weather and a map, we ask for a Word document, and the document assistant answers with the guide. The Travel Assistant can use three Python functions of ours and a code interpreter. The document assistant has only a code interpreter.',
+  alt: 'One thread in four steps: we ask for a day in Kyoto, the Travel Assistant answers with ten places, their weather and a map, we ask for a Word document, and the document assistant answers with the guide. The Travel Assistant can use three Python functions of ours and a code interpreter. The document assistant has only a code interpreter.',
   draw(s) {
     const thread: [string, string, Fill][] = [['We ask', 'a day in Kyoto', 'white'], ['Travel Assistant', '10 places and a map', 'white'], ['We ask', 'a Word document', 'white'], ['Document assistant', 'the guide', 'green']];
     const tools = (x: number, y: number, w: number, gap: number) => {

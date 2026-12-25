@@ -25,7 +25,9 @@ const clamp = (value: number, low: number, high: number) => Math.max(low, Math.m
 function times(change: number) {
   const factor = Math.exp(Math.abs(change) / 100);
   if (factor < 1.05) return 'barely changed';
-  return `${factor < 10 ? factor.toFixed(1) : Math.round(factor)}× ${change < 0 ? 'less' : 'more'} likely`;
+  // Two figures are enough for a big factor: 36,316 reads as 36,000.
+  const round = factor < 10 ? factor.toFixed(1) : (factor < 100 ? Math.round(factor) : Number(factor.toPrecision(2))).toLocaleString('en');
+  return `${round}× ${change < 0 ? 'less' : 'more'} likely`;
 }
 
 /* One label that follows the pointer. */
@@ -197,7 +199,7 @@ const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
   'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'New fact learned', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
   'size-score': lines(size, step => `${step} model`, forecasts(sizes), whole, score),
   'size-cost': lines(size, step => `${step} model`, [{ name: 'Known facts lost', look: 'lost', values: sizes.map(row => row.lost) }], { min: 0, max: 0.15, ticks: [0, 0.05, 0.1, 0.15] }, percent),
-  'more-examples': lines(curve.map(row => row.n.toLocaleString('en')), step => `${step} measured updates`, [trained('Tuned mix', 'mix', 'mix'), trained('Trained forecaster', 'forecaster', 'forecaster')], whole, score, { value: data.bestGradient, name: 'Best gradient, no training needed' }),
+  'more-examples': lines(curve.map(row => row.n.toLocaleString('en')), step => `${step} measured sentences`, [trained('Tuned mix', 'mix', 'mix'), trained('Trained forecaster', 'forecaster', 'forecaster')], whole, score, { value: data.bestGradient, name: 'Best gradient, no training needed' }),
   'stacked-score': lines(depth, step => (step === '1' ? '1 sentence' : `${step} sentences in a row`), [{ name: 'Tuned mix', look: 'mix', values: stacked.mix }, { name: 'Gradient', look: 'gradient', values: stacked.gradient }, { name: 'Trained forecaster', look: 'forecaster', values: stacked.forecaster }], { min: -0.25, max: 1, ticks: [-0.25, 0, 0.25, 0.5, 0.75, 1] }, score),
   'stacked-cost': lines(depth, step => (step === '1' ? '1 sentence' : `${step} sentences in a row`), [{ name: 'Known facts lost', look: 'lost', values: stacked.lost }], half, percent),
 };

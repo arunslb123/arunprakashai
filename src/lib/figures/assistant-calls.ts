@@ -44,7 +44,7 @@ export const states: Drawing = {
       const busy = state(1, 1, 'amber', 'in_progress', 'the model works');
       const code = state(0, 2, 'violet', 'your code', 'reverse_string');
       const waits = state(1, 2, 'violet', 'requires_action', 'waits for you');
-      const late = state(1, 3, 'coral', 'expired', 'no answer');
+      const late = state(1, 3, 'coral', 'expired', 'the run is over');
       s.text(w / 2, 25, 'runs.create', { size: 13, mono: true });
       s.arrow([[w / 2, 38], [w / 2, queued.y - 6]]);
       s.arrow([[queued.right[0] + 5, queued.right[1]], [busy.x - 6, busy.left[1]]]);
@@ -63,7 +63,7 @@ export const states: Drawing = {
     const done = state(2, 0, 'green', 'completed', 'the reply is there');
     const code = state(0, 1, 'violet', 'your code', 'runs reverse_string');
     const waits = state(1, 1, 'violet', 'requires_action', 'waits for you');
-    const late = state(2, 1, 'coral', 'expired', 'no answer');
+    const late = state(2, 1, 'coral', 'expired', 'the run is over');
     s.text(queued.top[0], 8, 'runs.create', { size: 13, mono: true });
     s.arrow([[queued.top[0], 19], [queued.top[0], queued.y - 6]]);
     s.arrow([[done.top[0], done.y - 5], [done.top[0], 20]]);

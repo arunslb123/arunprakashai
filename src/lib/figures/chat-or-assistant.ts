@@ -41,7 +41,7 @@ export const letters: Drawing = {
     });
     const y = 2 * step + s.pick(2, 22) + size, x = from + 5.5 * size;
     s.arrow([[x, y + 22], [x, y + 6]]);
-    s.text(x, y + 33, 'one a too many', { size: 13 });
+    s.text(x, y + 33, 'one “a” too many', { size: 13 });
     return y + 42;
   },
 };

@@ -18,6 +18,39 @@ function shuffled(n: number, seed: number) {
   return order;
 }
 
+/** The findings the post opens with. The scores are the ones in the chart of the 1,140 sentences from unseen topics. */
+const SCORES: [name: string, how: string, fill: 'violet' | 'amber' | 'grey', score: number][] = [
+  ['the gradient', 'no training', 'violet', 0.73],
+  ['a trained forecaster', '3,118 examples', 'amber', 0.43],
+  ['similar wording', 'no training', 'grey', 0.04],
+];
+
+export const result: Drawing = {
+  alt: 'On the left, 200 squares for 200 known facts, with 18 of them coral: the facts one sentence costs on average. On the right, how well three forecasts put the changes in order, where 0 is guessing and 1 is perfect. The gradient scores 0.73 without any training, a forecaster trained on 3,118 examples 0.43, and similar wording 0.04.',
+  draw(s) {
+    const LOST = 18, seat = shuffled(FACTS, 334), cols = s.pick(20, 25), size = s.pick(11.4, 12.48), rows = FACTS / cols, top = 26, under = top + rows * size + 18;
+    s.text(0, 7, 'What one sentence costs', { anchor: 'start', size: 13.5, weight: 600 });
+    s.cells(0, top, cols, rows, size, (col, row) => (seat[row * cols + col] < LOST ? 'coral' : 'white'));
+    s.text(0, under, '18 of 200 known facts lost', { anchor: 'start', size: 13 });
+
+    // One row for each forecast: a white track from 0 to 1 with the score on it.
+    const left = s.pick(286, 0), x = s.pick(432, 0), unit = s.pick(240, 312), title = s.pick(7, under + 40), first = title + s.pick(19, 40), high = s.pick(26, 20), step = s.pick(44, 50);
+    s.text(left, title, 'How well its damage was forecast', { anchor: 'start', size: 13.5, weight: 600 });
+    SCORES.forEach(([name, how, fill, score], i) => {
+      const y = first + i * step;
+      s.text(left, y + s.pick(5, -12), s.pick(name, `${name}, ${how}`), { anchor: 'start', size: 13 });
+      if (!s.narrow) s.text(left, y + 22, how, { anchor: 'start', size: 12.5, tone: 'soft' });
+      s.box(x, y, unit, high);
+      s.box(x, y, score * unit, high, { fill });
+      s.text(x + score * unit + 9, y + high / 2, score.toFixed(2), { anchor: 'start', size: 14, weight: 600 });
+    });
+    const low = s.pick(under, first + 2 * step + high + 16);
+    s.text(x, low, '0, guessing', { anchor: 'start', size: 12.5, tone: 'soft' });
+    s.text(x + unit, low, '1, perfect', { anchor: 'end', size: 12.5, tone: 'soft' });
+    return low + 9;
+  },
+};
+
 export const test: Drawing = {
   alt: 'One false sentence, Vantaa is in Antarctica, goes two ways. The gradient names the 40 of 200 facts it expects to be hurt most. A copy of the model is trained on the sentence in eight small steps and shows the 40 facts that were hurt most. The two orders are compared, and the score is 0.73.',
   draw(s) {

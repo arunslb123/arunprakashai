@@ -15,7 +15,7 @@ const TASKS: [task: string, who: string, fill: Fill][] = [
 const PASSED = ['the lesson', 'a question', 'the same\nquestion', 'a question', 'a question', 'an answer'];
 
 export const relay: Drawing = {
-  alt: 'Seven tasks run one after the other. The teacher writes the lesson and hands it to advanced student 1, whose question goes to advanced student 2, who hands on the same question. It goes on through two intermediate students to the beginner, who hands an answer to the teacher. The teacher also remembers the first lesson, and writes the final script.',
+  alt: 'Seven tasks run one after the other. The teacher writes the lesson and hands it to advanced student 1, whose question goes to advanced student 2, who hands on the same question. It goes on through two intermediate students to the beginner, who hands an answer to the teacher. The teacher also has a summary of its first lesson, and writes the final script.',
   draw(s) {
     if (s.narrow) {
       const x = 92, w = 104, h = 32, step = 62, right = 230;
@@ -30,15 +30,15 @@ export const relay: Drawing = {
       });
       const from = h / 2, to = 6 * step + h / 2;
       s.arrow([[x + w + 5, from], [right, from], [right, to], [x + w + 6, to]], { dash: true });
-      s.text(right + 8, (from + to) / 2 - 16, 'the teacher\nremembers\nits lesson', { size: 12.5, anchor: 'start' });
+      s.text(right + 8, (from + to) / 2 - 24, 'the teacher\nkeeps a\nsummary of\nits lesson', { size: 12.5, anchor: 'start' });
       const end = 6 * step + h;
       s.arrow([[x + w / 2, end + 5], [x + w / 2, end + 24]]);
       s.box(x - 20, end + 30, w + 40, 34, { fill: 'green', label: 'the final script' });
       return end + 66;
     }
-    const w = 72, gap = (s.W - 7 * w) / 6, x = (i: number) => i * (w + gap), top = 90, h = 40;
+    const w = 76, gap = (s.W - 7 * w) / 6, x = (i: number) => i * (w + gap), top = 90, h = 40;
     TASKS.forEach(([task, who, fill], i) => {
-      s.box(x(i), top, w, h, { fill, label: task, size: 13.5 });
+      s.box(x(i), top, w, h, { fill, label: task, size: 13 });
       const lines = who.split('\n').length;
       s.text(x(i) + w / 2, top - 16 - (lines - 1) * 16.5, who, { size: 12.5 });
       if (i === 6) return;
@@ -47,7 +47,7 @@ export const relay: Drawing = {
     });
     const a = x(0) + w / 2, b = x(6) + w / 2;
     s.arrow([[a, top - 32], [a, 22], [b, 22], [b, top - 32]], { dash: true });
-    s.text(s.W / 2, 8, 'the teacher remembers its own lesson', { size: 13 });
+    s.text(s.W / 2, 8, 'the teacher keeps a summary of its own lesson', { size: 13 });
     s.arrow([[b, top + h + 6], [b, top + h + 40]]);
     s.box(s.W - 118, top + h + 46, 118, 36, { fill: 'green', label: 'the final script' });
     return top + h + 84;

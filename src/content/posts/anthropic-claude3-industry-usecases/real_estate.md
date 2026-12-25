@@ -161,11 +161,11 @@ Considering the property’s features, condition, location, and recent comparabl
 <figcaption>Eight parts of the draft above, from top to bottom.</figcaption>
 </figure>
 
-The printed draft goes further. It says that “the appraiser has inspected the property”, and nobody has. So a person who knows the house has to go through every sentence, and real sales have to replace the three invented ones.
+The printed draft goes further. It says that it is “based on a thorough inspection of the property”, and nobody has inspected anything. So a person who knows the house has to go through every sentence, and real sales have to replace the three invented ones.
 
 ## An appraisal from photos <span id="project-2-property-appraisal-with-a-house-images"></span>
 
-Now Claude also gets to see a house. Two photos go with the description:
+Now two photos go with the description:
 
 ```python
 from IPython.display import display, HTML
@@ -190,7 +190,7 @@ display_images_side_by_side(image_paths)
 
 </div>
 
-A message to Claude can be a list of blocks, and each block is either a text or an image ([](#fig-message)). An image travels inside the request as **base64**, which is a way to write a file as plain text. The function first saves every photo as PNG, so `media_type` is always `image/png`. The short labels “Image 1:” and “Image 2:” in between are what [Anthropic’s guide to images](https://platform.claude.com/docs/en/build-with-claude/vision) recommends when there is more than one.
+A message to Claude can be a list of blocks. Here each block is a text or an image ([](#fig-message)). An image travels inside the request as **base64**, which is a way to write a file as plain text. The function first saves every photo as PNG, so `media_type` is always `image/png`. The short labels “Image 1:” and “Image 2:” in between are what [Anthropic’s guide to images](https://platform.claude.com/docs/en/build-with-claude/vision) recommends when there is more than one.
 
 <figure class="figure" id="fig-message" data-draw="real-estate/message">
 <figcaption>How <code>appraise_property()</code> builds its message. The white blocks are the labels.</figcaption>
@@ -298,7 +298,7 @@ Conclusion: The subject property presents an excellent opportunity for homebuyer
 
 </div>
 
-[](#table-drafts) compares the two drafts. The photos changed the part about the outside of the house. This draft is also more careful in places: the en-suite bathroom is only “likely”. But both photos have a pool, and the draft doesn’t mention it.
+[](#table-drafts) compares the two drafts. The photos changed the part about the outside of the house. This draft is also more careful in places: the en-suite bathroom is only “likely”. But both photos have a pool, and the draft doesn’t mention it. The photos also seem to show two different houses, one clad in wood and one built of brick. The draft describes them as one, with “wood, brick, and glass”.
 
 | | From the description | With the two photos |
 | --- | --- | --- |
@@ -392,7 +392,7 @@ Save the Python code below as `app.py` and start it with this command:
 streamlit run app.py
 ```
 
-The first half repeats the three functions, and `main()` builds the page. The upload field takes PNG and JPEG files, so the two `.webp` photos from above need converting first.
+The first half has the three functions again, with a few words of the prompts changed. Then `main()` builds the page. The upload field takes PNG and JPEG files, so the two `.webp` photos from above need converting first.
 
 ```python
 import streamlit as st

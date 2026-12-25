@@ -17,7 +17,15 @@
   .key .five { background: var(--ink-soft); }
   .key .dash { width: 1.2rem; height: 0; border-top: 1.5px dashed var(--ink-soft); border-radius: 0; align-self: center; }
   .track .bad { background: var(--coral); }
+  .track .right { background: var(--green); }
   .prose .figure .matrix .zero { background: var(--coral-fill); }
   .lead .stat b { white-space: nowrap; }
+  /* room for the longest text and list of any cache, so that the page doesn't jump when a button is pressed */
+  .explorer .sentence { min-height: 2.4em; }
+  .explorer .facts .holds { min-height: calc(3 * (1.98125rem + 1px)); }
+  /* two charts side by side stand on one line, also when one key is longer */
+  .two > div:has(> [data-kv]) { display: flex; flex-direction: column; }
+  .two .key + [data-kv] { flex: none; margin-top: auto; }
+  .two .key:has(+ [data-kv]) { margin-bottom: 0.75rem; }
   .figure .chart-title + .table { margin-top: 0.75rem; }
 </style>

@@ -18,11 +18,11 @@ We give Claude 3.5 Sonnet three Python functions and ask it to analyze a stock. 
 
 ![Hand-drawn diagram: a user asks whether to invest in Microsoft, and Claude 3.5 uses live news and stock price history to answer](./cell-5-1-image.png)
 
-*The plan. Claude 3.5 sits between the user and the tools, and the Messages API carries both text and images. {#fig-plan}*
+*The plan has two tools. In the code, the price history became two functions, one for the latest price and one for the chart. {#fig-plan}*
 
 ## How the tool loop works
 
-Claude can’t run a function. It can only ask for one, and our code does the rest. Every reply has a `stop_reason` that says why Claude stopped writing, and that one field drives the loop in [](#fig-loop). If it is `tool_use`, Claude is waiting for a result. We run the tool, add the result to the conversation and ask again. Anything else ends the loop, and the reply is the answer.
+Claude can’t run a function. It can only ask for one, and our code does the rest. Every reply has a `stop_reason` that says why Claude stopped writing, and that one field drives the loop in [](#fig-loop). If it is `tool_use`, Claude is waiting for a result. We run the tool, add the result to the conversation and ask again. In our code, anything else ends the loop, and the reply is the answer.
 
 <figure class="figure" id="fig-loop" data-draw="tool-loop/loop">
 <figcaption>The loop after one trip round, with a weather tool as the example. The result goes back in a <code>user</code> message, with the <code>id</code> of the request it answers.</figcaption>
@@ -36,7 +36,7 @@ The next three pictures are short reference cards from July 2024. [](#fig-parame
 
 ![Messages API parameters: model, messages and max_tokens are required and nine others are optional](./cell-2-1-image-2.png)
 
-*The parameters of a request, and the fields of one message. {#fig-parameters}*
+*The parameters of a request, and the fields of one message. The card has one mistake: a message has a `role` and `content`, but no `name`. {#fig-parameters}*
 
 A message can hold images as well as text. That is how Claude gets to see the chart. [](#fig-images) shows the format.
 
@@ -99,11 +99,13 @@ from rich import print as rprint
 
 ## Write the three tools
 
-This block has three parts, and all of them have to agree on the names:
+This block has three parts:
 
 - **The functions that do the work.** `get_stock_data` downloads prices, `get_news_summary` searches for articles, and `generate_stock_graph` draws the chart and returns it as base64 text.
 - **The `tools` list**, which is all Claude knows about them.
 - **`process_tool_call`**, which takes the name and inputs from Claude’s request, calls the right function and returns its result.
+
+The tool names in the last two have to match, but they don’t have to be the names of the functions. Claude asks for `get_stock_price`, and `process_tool_call` answers with the last price from `get_stock_data`.
 
 ```python
 import base64
@@ -605,3 +607,5 @@ These predictions are based on the current trend and recent news, but it’s imp
 </div>
 
 The two `Message` objects in the output are the two trips round the loop. The first has `stop_reason='tool_use'` and asks for all three tools at once. The second has `stop_reason='end_turn'` and holds the analysis, which is printed again at the end as formatted text.
+
+Look at `usage` too. The first request had 999 input tokens and the second had 62,662. Most of that is the chart, because our code sends it twice. As an image of 1,000 by 600 pixels it counts as [about 800 tokens](https://platform.claude.com/docs/en/build-with-claude/vision). The `tool_result` holds the same chart again, as 70,196 characters of base64 text. A short sentence there, such as “The chart is attached”, would take far fewer tokens.

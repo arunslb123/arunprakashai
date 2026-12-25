@@ -59,6 +59,7 @@
 .prose li > :is(ul, ol) { margin-top: 0.4rem; }
 .prose li::marker { color: var(--ink-soft); }
 .prose :is(li, blockquote) > p + p, .prose blockquote > * + :is(p, ul, ol, .table) { margin-top: 0.75rem; }
+.prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote { margin-inline: 0; padding: 0.15rem 0 0.15rem 1.25rem; border-left: 2px solid var(--violet-line); color: var(--ink); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5rem; }
 .prose img { background: #fff; }
@@ -273,7 +274,7 @@
 .cell > * + .output { border-top: 1px solid var(--rule); }
 .output-body { padding: 0.9rem 1.125rem; max-height: 20rem; overflow: auto; }
 .output.open .output-body { max-height: none; }
-.output-body > * + * { margin-top: 0.85rem; }
+.output-body > * + *, .prose .output-body > * + pre { margin-top: 0.85rem; }
 .output-body pre, .output-body .astro-code { font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0; background: none !important; color: var(--ink) !important; }
 .output-body .astro-code span { color: inherit !important; }
 /* plain colour names some notebooks print with, darkened so they can be read here */
@@ -289,7 +290,7 @@
 .output-body .shaded span { padding-block: 0.12em; }
 .output-heading { font: 600 1.0625rem/1.35 var(--display); }
 .output:has(> .output-body > p > img:only-child, > .output-body > img:only-child, > .output-body > .pair, > .output-body > .map) .output-body { max-height: none; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; }
 
 /* the rule above the answer in a sum */
 .prose mtable[rowlines*='solid'] mtr:nth-last-child(2) mtd { border-bottom: 1.5px solid currentColor; }

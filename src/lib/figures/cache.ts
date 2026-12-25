@@ -150,25 +150,28 @@ function heights(count: number, low: number, high: number, seed: number) {
 }
 
 export const needle: Drawing = {
-  alt: 'Bars show how surprising each word is. In repeated filler all bars are low except the hidden fact, so the fact is kept. In Wikipedia many bars are taller than those of the fact, so they are kept and the fact is crowded out.',
+  alt: 'Bars show how surprising each word is. In repeated filler all bars are low except those of the hidden fact, so the fact is kept. In Wikipedia a name, a date and a place are more surprising than the fact, so they are kept and the fact is crowded out.',
   draw(s) {
-    const n = 64, w = s.W / n, from = 34, size = 13;
-    const row = (y: number, tall: number, title: string, below: string, bars: number[], keep: (i: number) => boolean, verdict: string) => {
-      const base = y + 30 + tall, fact = (i: number) => i >= from && i < from + size;
+    const n = 64, w = s.W / n, from = 34, size = 13, isFact = (i: number) => i >= from && i < from + size;
+    // The Surprise cache scores passages, not single words, so what it keeps comes in runs. Both texts have room for 13 bars.
+    const runs: [at: number, length: number, name: string][] = [[5, 5, s.pick('a new name', 'name')], [21, 4, s.pick('a date', 'date')], [54, 4, s.pick('a place', 'place')]];
+    const inRun = (i: number) => runs.some(([at, length]) => i >= at && i < at + length);
+    const row = (y: number, tall: number, title: string, bars: number[], keep: (i: number) => boolean, verdict: string) => {
+      const base = y + 26 + tall;
       s.text(0, y, title, { anchor: 'start', size: 13.5, weight: 600 });
-      bars.forEach((bar, i) => s.box(i * w + 0.75, base - bar, w - 1.5, bar, { fill: keep(i) ? 'amber' : fact(i) ? 'coral' : 'grey', radius: 0 }));
+      bars.forEach((bar, i) => s.box(i * w + 0.75, base - bar, w - 1.5, bar, { fill: keep(i) ? 'amber' : isFact(i) ? 'coral' : 'grey', radius: 0 }));
       s.line([[0, base + 0.5], [s.W, base + 0.5]]);
-      const [a, b] = [from * w, (from + size) * w];
-      s.bracket(a, b, base + 10, verdict, { below: true });
-      s.text(0, base + 23, below, { anchor: 'start', size: 12.5, tone: 'soft' });
-      return base + 34;
+      s.bracket(from * w, (from + size) * w, base + 10, verdict, { below: true });
+      return base;
     };
     // The fact is equally surprising in both.
-    const hidden = heights(size, 26, 34, 5), plant = (bars: number[]) => bars.map((bar, i) => hidden[i - from] ?? bar);
-    const flat = plant(heights(n, 3, 9, 11)), busy = plant(heights(n, 8, 58, 29)), bar = [...busy].sort((a, b) => b - a)[size];
-    const y = row(8, 34, 'Five sentences on repeat', s.pick('The grass is green. The sky is blue. The sun is…', 'The grass is green…'), flat, i => i >= from && i < from + size, s.pick('the fact: kept', 'fact: kept'));
-    const end = row(y + 34, 58, 'Wikipedia', s.pick('new names, dates and places in every line', 'names and dates…'), busy, i => busy[i] > bar, s.pick('the fact: crowded out', 'fact: lost'));
-    return end + 18 + s.key(0, end + 18, [['amber', 'most surprising, kept'], ['coral', 'the fact, dropped'], ['grey', 'dropped']]) - 4;
+    const hidden = heights(size, 26, 34, 5), high = heights(n, 46, 58, 3);
+    const flat = heights(n, 3, 9, 11).map((bar, i) => hidden[i - from] ?? bar), busy = heights(n, 6, 25, 29).map((bar, i) => hidden[i - from] ?? (inRun(i) ? high[i] : bar));
+    const first = row(8, 34, 'Five sentences on repeat', flat, isFact, s.pick('the fact: kept', 'fact: kept'));
+    s.text(0, first + 24.5, s.pick('The grass is green. The sky is blue. The sun is…', 'The grass is green…'), { anchor: 'start', size: 12.5, tone: 'soft' });
+    const second = row(first + 68, 58, 'Wikipedia', busy, inRun, s.pick('the fact: crowded out', 'fact: lost'));
+    for (const [at, length, name] of runs) s.bracket(at * w, (at + length) * w, second + 10, name, { below: true });
+    return second + 54 + s.key(0, second + 54, [['amber', 'most surprising, kept'], ['coral', 'the fact, dropped'], ['grey', 'dropped']]) - 4;
   },
 };
 

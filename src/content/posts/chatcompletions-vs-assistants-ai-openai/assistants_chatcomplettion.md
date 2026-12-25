@@ -21,7 +21,7 @@ With **Chat Completions**, you send a list of messages and the name of a model, 
 The **Assistants API** turns this around. The conversation is a **thread** that OpenAI stores. You add a message to it, and an **assistant**, which is a model with instructions and tools, reads the thread and replies. [](#fig-memory) shows the difference with the messages from this post.
 
 <figure class="figure" id="fig-memory" data-draw="chat-or-assistant/memory">
-<figcaption>Our messages are white. With Chat Completions the second request arrives alone, so “that city” means nothing. In the thread everything stays, so the assistant can look up “the previous input”.</figcaption>
+<figcaption>Our messages are white. With Chat Completions the second request arrives alone, so “that city” means nothing. In the thread everything stays, so the assistant can look up “the previous input”. We didn’t print its first reply. The second one tells us what it was.</figcaption>
 </figure>
 
 Memory is the largest difference, but not the only one. [](#table-compare) has the others.
@@ -31,14 +31,14 @@ Memory is the largest difference, but not the only one. [](#table-compare) has t
 | **Earlier messages** | You store them and send them again | Kept in a thread |
 | **Long conversations** | You make them fit the context window, the most text a model can read at once | [Shortened for you](https://developers.openai.com/api/docs/assistants/deep-dive) when they get too long |
 | **Files such as PDF and CSV** | Not accepted | Accepted |
-| **Tools** | Function calling | Function calling, code interpreter, retrieval |
+| **Tools** | Function calling | Function calling, code interpreter, retrieval (search in your files) |
 | **Waiting for the reply** | The call returns when the reply is ready | You start a run and check on it |
 
 *Table: The two APIs in January 2024. With code interpreter, an assistant can also draw charts and create files. {#table-compare}*
 
 ## Set up
 
-Both tests use the `openai` package and a key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+All the tests use the `openai` package and a key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 ```python
 import json
@@ -208,7 +208,7 @@ The call also has to fit in the model’s context window. If you send the whole 
 
 ## The same question to an assistant<span id="assistants-api-1"></span>
 
-The Assistants API splits this into parts, shown in [](#fig-parts). You create the assistant once, and you create a thread for each conversation. A **run** puts one to work on the other.
+The Assistants API works with separate parts, shown in [](#fig-parts). You create the assistant once, and you create a thread for each conversation. A **run** puts one to work on the other.
 
 <figure class="figure" id="fig-parts" data-draw="chat-or-assistant/parts">
 <figcaption>A run needs only two ids. The conversation itself is never sent again. The three states are the ones we see below.</figcaption>
@@ -328,7 +328,7 @@ run.status
 
 </div>
 
-If we look at the thread now, it holds only our own message. The reply isn’t there until the run is completed.
+If we look at the thread now, it holds only our own message. The reply isn’t there yet.
 
 ```python
 messages = client.beta.threads.messages.list(

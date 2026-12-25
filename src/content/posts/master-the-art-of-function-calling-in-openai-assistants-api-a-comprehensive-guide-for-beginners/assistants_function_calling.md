@@ -19,7 +19,7 @@ Assistants have three kinds of tools: retrieval, code interpreter and **function
 
 ## How the parts fit together
 
-The Assistants API has four parts:
+We work with four parts of the Assistants API:
 
 - An **assistant** is a model with instructions and a list of tools.
 - A **thread** is one conversation.
@@ -37,10 +37,10 @@ The Assistants API has four parts:
 A run takes a while, and the call that creates it doesn’t wait for the answer. It returns at once with the status `queued`. After that, our code has to keep asking how the run is doing. The `status` says whose turn it is ([](#fig-states)).
 
 <figure class="figure" id="fig-states" data-draw="assistant-calls/states">
-<figcaption>The states of a run that needs our function. Violet is our turn: the run does nothing until the result is there. Every function call sends the run around the loop once.</figcaption>
+<figcaption>The states of a run that needs our function. Violet is our turn: the run does nothing until the result is there. Each time the model asks for a function, the run goes around the loop once.</figcaption>
 </figure>
 
-So our code has something different to do for each status ([](#table-states)).
+[](#table-states) says what our code does in each case.
 
 | Status | What it means | What our code does |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ A run expires about ten minutes after we create it. If the result of the functio
 
 ## The model alone gets it wrong
 
-We use version 1.6.1 of the `openai` package. `OpenAI()` looks for the key in the environment. If yours is only in a `.env` file, call `load_dotenv()` before you create the client.
+We use version 1.6.1 of the `openai` package. `OpenAI()` looks for the key in the environment as soon as you call it. If yours is only in a `.env` file, move `load_dotenv()` above `client = OpenAI()`. In the order below, the block would stop with an error.
 
 ```python
 # !pip3 install openai -U
@@ -130,7 +130,7 @@ False
 
 </div>
 
-The start is right, but the word ends in `peneo` where it should end in `nepo`. The model reads its text as **tokens**, which are pieces of words and not single letters. Reversing a string is also not something it sees often in its training data.
+The start is right, but the word ends in `peneo` where it should end in `nepo`. The model reads its text as **tokens**, which are mostly words and pieces of words, not single letters. Reversing a string is also not something it sees often in its training data.
 
 ## Create the assistant <span id="creating-an-assistant"></span>
 

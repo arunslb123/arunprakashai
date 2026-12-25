@@ -18,16 +18,16 @@ The idea came from two assistants I had built with OpenAI’s API. One goes thro
 
 ## How the class works
 
-CrewAI has three parts:
+We need three things from CrewAI:
 
 - **An agent** is a language model with a role, a goal, a backstory and, if it needs them, some tools.
 - **A task** is a piece of work in words, given to one agent.
 - **A crew** is a list of agents and a list of tasks. We use the sequential process, which runs the tasks in the order of the list.
 
-[](#fig-relay) shows our seven tasks. In the CrewAI of that time, each task was given the output of the task just before it, and nothing from the earlier ones. An agent also kept a summary of its own earlier work. So the agents don’t share one memory. The class is more like a relay, in which every student hears only the one who spoke last. You can read this in the code of [version 0.1.32](https://pypi.org/project/crewai/0.1.32/), the newest one when I wrote this post.
+[](#fig-relay) shows our seven tasks. In the CrewAI of that time, each task was given the output of the task just before it, and nothing from the earlier ones. An agent also kept a summary of its own earlier work, but the agents had no memory in common. So the class is a relay, in which every student hears only the one who spoke last. You can check this in the source code of [version 0.1.32](https://pypi.org/project/crewai/0.1.32/), the newest release when I wrote this post.
 
 <figure class="figure" id="fig-relay" data-draw="crew/relay">
-<figcaption>The seven tasks in the order they run, with the names from the code. Under each arrow is what was handed on in our run.</figcaption>
+<figcaption>The seven tasks in the order they run, with the names from the code. The words at the arrows say what was handed on in our run.</figcaption>
 </figure>
 
 ## Set up
@@ -86,7 +86,7 @@ from langchain_openai.chat_models import ChatOpenAI
 model = ChatOpenAI(model_name="gpt-4-turbo-preview")
 ```
 
-The subject is a variable, so you can hold the class on something else.
+The subject is a variable, so you can teach the class something else.
 
 ```python
 topic = "Deep Learning"
@@ -94,7 +94,7 @@ topic = "Deep Learning"
 
 ## Create the teacher and five students
 
-The three texts of an agent tell the model who it is. The teacher should reach a class of mixed level. The students have the same model and no tools, so only the words make one of them advanced and another a beginner. [](#table-agents) has the main points.
+The role, the goal and the backstory tell the model who it is. The teacher has a class of mixed levels. The students have the same model and no tools, so only the words make one of them advanced and another a beginner. [](#table-agents) has the main points.
 
 | Agent | Its goal | What its backstory asks for |
 |---|---|---|
@@ -600,7 +600,7 @@ The log is long, partly because the lesson is in it three times. The teacher’s
 
 ### What the students asked
 
-[](#table-questions) has the five outputs. The two advanced students asked the same question, word for word. The other questions stay on that subject as well, although the lesson hardly touches it. That is the relay at work: the second student saw the first question and not the lesson, and so on down the line. The beginner was handed a question, and answered it.
+[](#table-questions) has the five outputs. The first student asked how to train large models with less harm to the environment. The second asked the same question, word for word. The next two stay on that subject as well, although the lesson hardly touches it. That is the relay at work: the second student saw the first question and not the lesson, and so on down the line. The beginner was handed a question, and answered it.
 
 | Student | What came out |
 |---|---|
@@ -690,7 +690,7 @@ It covers the basics, the parts of a neural network, the usual problems and the 
 
 ## The lesson with questions
 
-Now the final script.
+Shown as Markdown, the final script is easier to read.
 
 ```python
 display(Markdown(f"{classroom_result}"))
@@ -742,7 +742,7 @@ It has two questions from “a student” in it. One is “How does deep learnin
 <figcaption>The five sections of the final script, matched by subject with the first lesson and with what the students handed on.</figcaption>
 </figure>
 
-So one agent for each role is not enough. We also have to say who hears whom. Two days after this post, [CrewAI 0.5.0](https://pypi.org/project/crewai/0.5.0/) gave tasks a `context` setting for this: a list of the earlier tasks whose output they should get. With all five questions in the `context` of `teach2`, the teacher would see every one of them.
+So one agent for each role is not enough. We also have to say who hears whom. Two days after this post, [CrewAI 0.5.0](https://pypi.org/project/crewai/0.5.0/) gave tasks a `context` setting for this: a list of the earlier tasks whose output they should get. With `teach1` in the `context` of every question, each student would hear the lesson. With all five questions in the `context` of `teach2`, the teacher would see every one of them.
 
 The last two lines are for looking further. Without the `#`, they show everything CrewAI stores about a task.
 

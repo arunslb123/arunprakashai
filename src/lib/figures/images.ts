@@ -81,7 +81,7 @@ export const base64: Drawing = {
       s.text(middle, top + h + 46, ALPHABET[value], { size: 15, mono: true, weight: 600 });
       s.text(middle, top + h + 76, `number ${value}`, { size: 12.5, tone: 'soft' });
     }
-    if (s.narrow) s.text(0, top + h + 100, 'four letters', { anchor: 'start', size: 13, tone: 'soft' });
+    if (s.narrow) s.text(0, top + h + 100, 'four letters and their numbers', { anchor: 'start', size: 13, tone: 'soft' });
     return top + h + s.pick(86, 110);
   },
 };

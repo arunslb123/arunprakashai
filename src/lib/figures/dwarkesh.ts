@@ -5,7 +5,7 @@ import { bill, windowOf } from './diary.ts';
 // Violet is the transcript, amber is Claude, green is what comes back: the summaries and the books in them.
 
 export const shared: Drawing = {
-  alt: 'Five books that more than one guest names. The Power Broker: Kenneth T. Jackson, Edward Glaeser and Byrne Hobart. Where Is My Flying Car?: Brian Potter and Byrne Hobart. How Asia Works: Sarah Paine and Byrne Hobart. The Decadent Society: Caleb Watney and Charles Murray. The Myth of the Rational Voter: Garett Jones and Michael Huemer. Its author, Bryan Caplan, is a guest too.',
+  alt: 'Five books that are in the summaries of more than one guest. The Power Broker: Kenneth T. Jackson, Edward Glaeser and Byrne Hobart. Where Is My Flying Car?: Brian Potter and Byrne Hobart. How Asia Works: Sarah Paine and Byrne Hobart. The Decadent Society: Caleb Watney and Charles Murray. The Myth of the Rational Voter: Garett Jones and Michael Huemer. Its author, Bryan Caplan, is a guest too.',
   draw(s) {
     const books: [title: string, author: string, left: string[], right: string][] = [
       ['The Power Broker', 'Robert Caro', ['Kenneth T. Jackson', 'Edward Glaeser'], 'Byrne Hobart'],
@@ -30,9 +30,9 @@ export const shared: Drawing = {
     }
     const w = 206, side = 146, gap = 14, x = (s.W - w) / 2, tall = 66, high = books.map(([title,, left]) => (left.length > 1 || title.includes('\n') ? tall : 50));
     const top = high.map((_, i) => 26 + high.slice(0, i).reduce((sum, h) => sum + h + gap, 0));
-    s.text(side / 2, 8, 'guests', { weight: 600 });
-    s.text(s.W / 2, 8, 'the book they name', { weight: 600 });
-    s.text(s.W - side / 2, 8, 'guests', { weight: 600 });
+    s.text(side / 2, 8, 'episode with', { weight: 600 });
+    s.text(s.W / 2, 8, 'the book', { weight: 600 });
+    s.text(s.W - side / 2, 8, 'episode with', { weight: 600 });
     books.forEach(([title, author, left, right], i) => {
       const mid = top[i] + high[i] / 2;
       s.box(x, top[i], w, high[i], { fill: 'green', label: title, sub: author });

@@ -81,7 +81,7 @@ function lines(s: Sheet, x: number, y: number, w: number, fill: Fill, text: stri
 }
 
 export const turn: Drawing = {
-  alt: 'One assistant message with three authors in turn. Claude writes a sentence and the function call and stops at the closing function_calls tag. Your code adds that tag and the function results. Claude then finishes the message with the answer.',
+  alt: 'One assistant message in three parts. Claude writes a sentence and the function call and stops at the closing function_calls tag. Your code adds that tag and the function results. Claude then finishes the message with the answer.',
   draw(s) {
     const call = ['<function_calls>', '<invoke>', '<tool_name>reverse_string</tool_name>', '<parameters>', `<string>${WORD}</string>`, '</parameters>', '</invoke>'];
     const result = ['</function_calls><function_results>', '<result>', '<tool_name>reverse_string</tool_name>', '<stdout>', BACK, '</stdout>', '</result>', '</function_results>'];

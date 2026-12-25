@@ -14,7 +14,7 @@ note: "Written in the week Deep Research launched, in February 2025. The tool ha
 
 To try OpenAI’s new Deep Research tool, I asked it to find moments in the Marvel films that teach something about data science. It came back with 11 scenes, a review of studies, some advice and a list of sources. Below are the prompt, the report as the tool wrote it, and three of its claims that we checked. None of the three was quite right.
 
-Deep Research is an agent in ChatGPT. You give it a question, and it searches the web on its own, reads what it finds, runs Python code when it needs to work something out, and writes a report with sources. It runs on a version of OpenAI’s o3 model made for browsing and data analysis. OpenAI [says](https://openai.com/index/introducing-deep-research/) that a report takes 5 to 30 minutes, and that the tool scored 26.6% on “Humanity’s Last Exam”, a test of very hard questions.
+Deep Research is an agent in ChatGPT. You give it a question, and it searches the web on its own, reads what it finds, runs Python code when it needs to work something out, and writes a report with sources. At its launch it ran on a version of OpenAI’s o3 model made for browsing and data analysis. OpenAI [said](https://openai.com/index/introducing-deep-research/) that a report could take 5 to 30 minutes, and that the model behind it scored 26.6% on “Humanity’s Last Exam”, a test of very hard questions.
 
 ## The prompt
 
@@ -52,10 +52,10 @@ This is the prompt, word for word:
 
 ## The report <span id="openai-deep-research-output"></span>
 
-**Everything with a line beside it, and the text of [](#table-moments), was written by Deep Research.** We haven’t changed a word. The table is the part I asked for first. [](#fig-moments) sorts its 11 scenes by the four principles in the prompt.
+**Deep Research wrote everything with a line beside it, and all of [](#table-moments).** We haven’t changed a word, only the layout. [](#fig-moments) is ours. It sorts the 11 scenes in the table by the four principles in the prompt.
 
 <figure class="figure" id="fig-moments" data-draw="deep-research/moments">
-<figcaption>The scenes by the “core principle” that the report gives each one. Doctor Strange has two, creative problem-solving and persistence. Iron Man stands for purpose, which was not one of the four.</figcaption>
+<figcaption>We went by the “core principle” that the report gives each scene. Doctor Strange has two, creative problem-solving and persistence. Iron Man stands for purpose, which was not one of the four.</figcaption>
 </figure>
 
 > ### **Data Science Meets the Marvel Cinematic Universe**
@@ -142,18 +142,18 @@ This is the prompt, word for word:
 
 ## Three claims we checked
 
-The report reads well, and that makes its mistakes easy to miss. When OpenAI launched the tool, it [warned](https://openai.com/index/introducing-deep-research/) that Deep Research can make up facts, can take a rumour for a good source, and often doesn’t show how unsure it is. We looked up three claims from the report ([](#table-checks)).
+The report ends there, and from here on the words are ours. It reads well, which makes its mistakes easy to miss. When OpenAI launched the tool, it [warned](https://openai.com/index/introducing-deep-research/) that Deep Research can make up facts, can take a rumour for a good source, and often doesn’t show how unsure it is. We looked up three claims from the report ([](#table-checks)). The rest of it is unchecked.
 
 <figure class="figure tabular" id="table-checks">
 <table class="verdicts">
 <thead><tr><th scope="col">What the report says</th><th scope="col">What we found</th></tr></thead>
 <tbody>
-<tr><th scope="row">A team called The Ensemble won the Netflix Prize</th><td data-label="What we found"><span class="no">Wrong</span><b>.</b> BellKor’s Pragmatic Chaos won. The Ensemble also reached the target, but <a href="https://spectrum.ieee.org/amp/million-dollar-netflix-prize-won-2650252182">sent in its entry 20 minutes later</a>. The report’s point about working together still stands, because the winner was itself <a href="https://techcrunch.com/2009/07/26/the-netflix-prize-comes-to-a-buzzer-beater-nailbiting-finish">several top teams that had joined forces</a>.</td></tr>
-<tr><th scope="row">Responsible AI was “linked to an 18% increase in revenue on average”</th><td data-label="What we found"><span class="part">Overstated</span><b>.</b> In the <a href="https://www.ciodive.com/news/AWS-Accenture-enterprise-responsible-AI-benefits-report/735327/">news story about that survey</a>, the executives said that it <em>can</em> raise revenue by an average of 18%. That is what they think, not something anyone measured.</td></tr>
-<tr><th scope="row">Two film quotes come from Carnegie Mellon University</th><td data-label="What we found"><span class="no">Wrong</span><b>.</b> Both links go to the Marvel Cinematic Universe Wiki on Fandom, which fans write.</td></tr>
+<tr><th scope="row">A team called The Ensemble won the Netflix Prize</th><td data-label="What we found"><span class="no">Wrong</span><b>.</b> BellKor’s Pragmatic Chaos won. The Ensemble also reached the target, but <a href="https://spectrum.ieee.org/million-dollar-netflix-prize-won">sent in its entry 20 minutes later</a>. The Wired article in the report’s own list of sources, <a href="https://www.kdnuggets.com/news/2009/n19/30i.html">quoted by KDnuggets</a>, puts it second. The report’s point about working together still stands, because the winner was itself <a href="https://techcrunch.com/2009/07/26/the-netflix-prize-comes-to-a-buzzer-beater-nailbiting-finish">several top teams that had joined forces</a>.</td></tr>
+<tr><th scope="row">Responsible AI was “linked to an 18% increase in revenue on average”</th><td data-label="What we found"><span class="part">Overstated</span><b>.</b> This is a forecast, not a measurement. In the <a href="https://accenture.com/content/dam/accenture/final/accenture-com/document-3/Accenture-Responsible-AI-From-Risk-Mitigation-to-Value-Creation.pdf">survey by Accenture and AWS</a>, executives <em>estimate</em> that their revenue from AI will grow by 18% on average once responsible AI is fully developed. The year is wrong too. The report says 2023, but the survey ran in September and October 2024.</td></tr>
+<tr><th scope="row">Carnegie Mellon University wrote two of the sources, both pages of film quotes</th><td data-label="What we found"><span class="no">Wrong</span><b>.</b> Both addresses belong to the Marvel Cinematic Universe Wiki on Fandom, which is written by fans.</td></tr>
 </tbody>
 </table>
 <figcaption>Three claims from the report, compared with the sources.</figcaption>
 </figure>
 
-Two more things to know before you reuse it. In this copy, the text doesn’t say which source a claim comes from, and the report marks two of its own references as “not directly cited”. I had also asked for the sample size of each study, and the report gives one only for that survey of more than 1,000 executives.
+Two more things to know before you reuse it. The text names a source for only a few of its claims, and the report marks two of its own references as “not directly cited”. I had also asked for the sample size of each study, and the report gives one only for that survey of more than 1,000 executives.

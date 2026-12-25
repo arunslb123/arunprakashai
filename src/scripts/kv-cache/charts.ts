@@ -108,7 +108,7 @@ const CHOICES: Choice[] = [
   { cache: 'sinks', name: 'Anchors', does: 'Keep the first 4 tokens and the last 252.', holds: [['The first tokens', 4], ['The most recent tokens', 252]] },
   { cache: 'recent', name: 'Recent', does: 'Keep the last 256 tokens.', holds: [['The most recent tokens', 256]] },
   { cache: 'h2o', name: 'Most attended', does: 'Keep what the model looks at most.', holds: half('Tokens with the most attention') },
-  { cache: 'sharp', name: 'Sharpest look', does: 'Keep what the model once looked at hardest.', holds: half('Tokens with the sharpest single look') },
+  { cache: 'sharp', name: 'Sharpest look', does: 'Keep what the model once looked at hardest.', holds: half('Tokens with the sharpest look') },
   { cache: 'novel', name: 'Surprise', does: 'Keep the most surprising passages.', holds: half('Tokens from surprising passages') },
   { cache: 'novel', name: 'Surprise, on easy text', does: 'Same cache, but the text is five sentences on repeat.', holds: half('Tokens from surprising passages'), filler: true },
   { cache: 'cluster', name: 'Blended', does: 'Blend every older token into 128 averages.', holds: half('Averages of everything older') },
@@ -150,9 +150,9 @@ function explorer(figure: HTMLElement) {
     find('.old-after').textContent = cache === 'full' ? 'old facts recalled after 524k tokens' : 'old facts recalled after 4M tokens';
     find('.reach').textContent = tokens(reach);
     find('.reach-note').textContent = all ? 'tokens back, as far as we tested' : 'tokens back, as far as it sees';
-    find('.after').textContent = cache === 'full' ? 'At the longest text we could fit' : 'After 4 million tokens';
+    find('.after').textContent = cache === 'full' ? 'Old facts recalled from Wikipedia' : 'After 4 million tokens';
     find('.got').innerHTML = list(cache === 'full'
-      ? [['Old facts in Wikipedia, 524k tokens', '0 of 24'], ['Old facts in repeated filler, 262k tokens', '0 of 24']]
+      ? long.tokens.map((read, i) => [`After ${tokens(read)} tokens`, `${long.full15[i]} of ${long.n}`])
       : [['Old facts hidden in Wikipedia', `${end.old_wiki[cache][LAST]} of ${end.n_old}`], ['Old facts hidden in repeated filler', `${end.old_filler[cache][LAST]} of ${end.n_old}`], ['A fact from about 60 tokens ago', `${end.fresh[cache][LAST]} of ${end.n_fresh}`], ['General knowledge', `${end.know[cache][LAST]} of ${end.n_know}`]]);
     find('.holds').innerHTML = list(choice.holds);
     box.setAttribute('aria-label', `${name}: facts are recalled reliably up to ${reach.toLocaleString('en')} tokens back.`);
@@ -179,7 +179,7 @@ function explorer(figure: HTMLElement) {
 }
 
 const read = (step: string) => `${step} tokens read`, megabytes = (step: string) => `${step} MB`;
-const endurance = (hits: typeof end.old_wiki, note?: string) => lines({ steps: end.tokens.map(tokens), unit: read, note, series: [{ name: 'The other five', look: 'grey', values: share(hits.sinks, end.n_old), say: () => `0 of ${end.n_old} each` }, { name: 'Surprise', look: 'amber', values: share(hits.novel, end.n_old), say: count(hits.novel, end.n_old) }] });
+const endurance = (hits: typeof end.old_wiki, note?: string) => lines({ steps: end.tokens.map(tokens), unit: read, across: 'Tokens read', note, series: [{ name: 'The other five', look: 'grey', values: share(hits.sinks, end.n_old), say: () => `0 of ${end.n_old} each` }, { name: 'Surprise', look: 'amber', values: share(hits.novel, end.n_old), say: count(hits.novel, end.n_old) }] });
 const kept = [...sweep.S, 16384].map(slots => (slots / 16384) * 100), anchors = [...sweep.sinks, sweep.full];
 const picker = (name: string, look: Look, hits: number[]): Series => ({ name, look, values: share(hits, sweep.n), say: count(hits, sweep.n) });
 const gigabytes = long.mib7b.map(mib => mib / 1024);

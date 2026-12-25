@@ -14,7 +14,7 @@ export const moodcast: Drawing = {
       const w = 104, x = 132, wide = s.W - x - 8, h = 46, step = 172;
       rows.forEach(([ask, detail, service, gives], i) => {
         const y = 9 + i * step;
-        const model = s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}`, sub: 'model' });
+        const model = s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}`, sub: 'to the model' });
         s.arrow([[w + 4, model.right[1]], [x - 5, model.right[1]]]);
         if (i) stack(x, y, wide, h);
         const call = s.box(x, y, wide, h, { label: ask, sub: detail, size: 13.5 });
@@ -24,13 +24,13 @@ export const moodcast: Drawing = {
         s.text(w / 2 + 10, run.left[1] + 40, 'results go into messages', { size: 12.5, anchor: 'start' });
       });
       const y = 9 + 2 * step;
-      s.box(0, y, w, h, { fill: 'amber', label: 'request 3', sub: 'model' });
+      s.box(0, y, w, h, { fill: 'amber', label: 'request 3', sub: 'to the model' });
       s.arrow([[w + 4, y + h / 2], [x - 5, y + h / 2]]);
       s.box(x, y, wide, h, { fill: 'green', label: 'playlist as JSON', sub: 'five songs with reasons', size: 13.5 });
       return y + h + 2;
     }
-    const w = 124, x2 = 168, w2 = 220, x3 = 436, w3 = 228, h = 48, step = 100, top = 30;
-    for (const [x, name] of [[0, 'the model replies'], [x2, 'and asks for'], [x3, 'your code calls']] as const) s.text(x, 8, name, { anchor: 'start', size: 13, tone: 'soft' });
+    const w = 124, x2 = 168, w2 = 220, x3 = 436, w3 = 228, h = 48, step = 106, top = 30;
+    for (const [x, name] of [[0, 'your code sends'], [x2, 'the model replies with'], [x3, 'your code calls']] as const) s.text(x, 8, name, { anchor: 'start', size: 13, tone: 'soft' });
     rows.forEach(([ask, detail, service, gives], i) => {
       const y = top + i * step, mid = y + h / 2;
       s.box(0, y, w, h, { fill: 'amber', label: `request ${i + 1}` });
@@ -39,9 +39,9 @@ export const moodcast: Drawing = {
       s.box(x2, y, w2, h, { label: ask, sub: detail });
       s.arrow([[x2 + w2 + (i ? 13 : 5), mid], [x3 - 6, mid]]);
       s.box(x3, y, w3, h, { fill: 'violet', label: service, sub: gives });
-      const low = y + h + 24;
+      const low = y + h + 31;
       s.arrow([[x3 + w3 / 2, y + h + 4], [x3 + w3 / 2, low], [w / 2, low], [w / 2, y + step - 6]]);
-      s.text((x3 + w3 / 2 + w / 2) / 2 - 60, low - 12, i ? '' : 'the results go into messages', { size: 12.5 });
+      s.text((x3 + w3 / 2 + w / 2) / 2, low - 13, i ? 'the results go into messages, one for each call' : 'the result goes into messages', { size: 12.5 });
     });
     const y = top + 2 * step;
     s.box(0, y, w, h, { fill: 'amber', label: 'request 3' });

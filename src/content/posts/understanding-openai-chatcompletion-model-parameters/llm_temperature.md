@@ -12,7 +12,7 @@ tags: ["llm","openai","log_probs","logprobs","token probabilities"]
 note: "The code uses GPT-3.5 Turbo, which OpenAI shut down on 23 October 2026. The ideas still hold, but some reasoning models no longer accept these settings."
 ---
 
-Ask a language model the same question twice and you can get two different answers. Four settings of OpenAI’s Chat Completions API control how different they are: `temperature`, `top_p`, `frequency_penalty` and `presence_penalty`. We work out what each one does by hand, on a list of 20 words. Then we try it on GPT-3.5 Turbo and shade every word of the answer by how likely it was.
+Ask a language model the same question twice and you can get two different answers. Four settings of OpenAI’s Chat Completions API control how different they are: `temperature`, `top_p`, `frequency_penalty` and `presence_penalty`. We work out the first two by hand, on a list of 20 words. Then we try all four on GPT-3.5 Turbo and shade every word of the answer by how likely it was.
 
 - **Temperature changes the odds of every token.** In our list, the likeliest word goes from 19% to 49% at a temperature of 0.4, and down to 11% at 1.9.
 - **top_p throws the unlikely tokens away.** At 0.2 it gave the same answer as temperature 0, word for word, even with the temperature turned up to 1.5.
@@ -21,7 +21,7 @@ Ask a language model the same question twice and you can get two different answe
 
 ## How a model picks the next token <span id="tokens"></span>
 
-A language model reads and writes text in **tokens**. A token can be a word, a piece of a word or a single character. GPT-3.5 and GPT-4 cut text up with **byte-pair encoding**, which was first a way to compress text. It looks for the pairs of characters that turn up together most often and joins them into new tokens. A common word ends up as one token, and a rare one is written with several. [](#fig-tokenizer) shows a text on [OpenAI’s tokenizer page](https://platform.openai.com/tokenizer).
+A language model reads and writes text in **tokens**. A token can be a word, a piece of a word or a single character. GPT-3.5 and GPT-4 cut text up with **byte-pair encoding**, which was first a way to compress text. It looks for the two pieces of text that turn up together most often, joins them into a new token, and does this again and again. A common word ends up as one token, and a rare one is written with several. [](#fig-tokenizer) shows a text on [OpenAI’s tokenizer page](https://platform.openai.com/tokenizer).
 
 ![OpenAI’s tokenizer page, with each token of the text in its own colour](./cell-11-1-image.png)
 
@@ -30,10 +30,10 @@ A language model reads and writes text in **tokens**. A token can be a word, a p
 The model writes one token at a time. In each round it gives every token it knows a probability, and then one of them is drawn by chance. The four settings act between those two moments, as [](#fig-pick) shows.
 
 <figure class="figure" id="fig-pick" data-draw="temperature/pick">
-<figcaption>One round of writing. The bars are the odds of eight tokens after each step. OpenAI doesn’t say in which order it applies its settings. This order is a common one, and <a href="https://huggingface.co/transformers/v4.10.1/_modules/transformers/generation_utils.html">Transformers</a> also runs temperature before top_p.</figcaption>
+<figcaption>One round of writing. The bars are made-up odds for eight tokens, after each step. OpenAI’s descriptions of the settings don’t say whether temperature or top_p comes first. We drew the order that <a href="https://huggingface.co/transformers/v4.10.1/_modules/transformers/generation_utils.html">Transformers</a> uses, a widely used open library.</figcaption>
 </figure>
 
-[](#table-settings) lists the four settings, and [](#fig-map) is the map I drew of them.
+[](#table-settings) lists the four settings.
 
 | Setting | Range (default) | What it does |
 | --- | --- | --- |
@@ -43,6 +43,8 @@ The model writes one token at a time. In each round it gives every token it know
 | presence_penalty | −2 to 2 (0) | Lowers a token once, after its first use |
 
 *Table: The four settings. A penalty below zero does the opposite and makes repeats more likely. {#table-settings}*
+
+[](#fig-map) puts them on a hand-drawn map.
 
 ![Hand-drawn map of temperature, top-p, frequency penalty and presence penalty, with their ranges and defaults](./cell-2-1-IMG_F4CC52CE7F7F-1.jpeg)
 
@@ -184,10 +186,10 @@ seed = 42
 
 A model first gives every token a score. Its probability comes from that score, and **temperature** is the number the score is divided by on the way. Dividing by a small number pulls the scores apart, and the favourite wins almost every time. Dividing by a large one pushes them together, and long shots get a chance.
 
-We can follow this with real numbers. After “Machine learning is”, GPT-3.5 Turbo gave “like” a logprob of −0.31 and “when” one of −1.79. [](#fig-worked) divides both by three temperatures.
+We can follow this with real numbers. After “Machine learning is”, GPT-3.5 Turbo gave “like” a logprob of −0.31 and “when” one of −1.79. We can use the logprobs as scores, because a token’s logprob is its score minus a number that is the same for every token. [](#fig-worked) divides both by three temperatures.
 
 <figure class="figure" id="fig-worked" data-draw="temperature/worked">
-<figcaption>Two candidates for the fourth word. The scores come from the outputs further down. We have them only for these two, so the shares are between the two and leave out every other token.</figcaption>
+<figcaption>Two candidates for the fourth word. The logprobs come from the outputs further down, and we rounded only at the end. We have them for these two alone, so the shares leave out every other token.</figcaption>
 </figure>
 
 At 1, “like” is more than four times as likely as “when”. At 0.2 it wins almost every time. At 1.6 it is only 2.5 times as likely.
@@ -532,11 +534,13 @@ This time only about 8 of some 175 tokens had odds under 10%.
 
 ### What OpenAI recommends for temperature <span id="openai-recommendations-for-temperature"></span>
 
-[](#fig-temperatures) puts the three answers together. The default is 1 and the range is 0 to 2. OpenAI’s description ([](#fig-temperature-docs)) calls a value like 0.8 more random and one like 0.2 more focused. It also advises changing `temperature` or `top_p`, not both.
+[](#fig-temperatures) puts the three answers together.
 
 ![Answers at temperature 0, 1.6 and 1, with likely tokens in green and unlikely ones in white](./cell-39-1-image-3.png)
 
 *The answers at temperature 0, 1.6 and 1. The higher the temperature, the more white. {#fig-temperatures}*
+
+The default is 1 and the range is 0 to 2. OpenAI’s description ([](#fig-temperature-docs)) calls a value like 0.8 more random and one like 0.2 more focused. It also advises changing `temperature` or `top_p`, not both.
 
 ![OpenAI’s description of temperature: between 0 and 2, default 1. Higher values are more random](./cell-39-2-image.png)
 
@@ -587,7 +591,7 @@ df_p
 
 </div>
 
-With a `top_p` of 0.8, the words marked in yellow stay. They are the first nine, `word0` to `word8`:
+With a `top_p` of 0.8, the words marked in yellow stay. They are the first nine, `word0` to `word8`. The line of code fits here because the ninth word lands exactly on 0.8. At 0.2 it would mark only `word0`, while `top_p` also keeps the word that takes the sum past the limit, as in [](#fig-cut).
 
 ```python
 df_p.style.apply(lambda x: ['background: yellow' if x.cumulative_probability <= 0.8 else '' for i in x], axis=1)
@@ -873,11 +877,13 @@ plt.show()
 
 ### What OpenAI recommends for top_p <span id="openai-recommendations-for-top-p"></span>
 
-In OpenAI’s own example ([](#fig-top-p-docs)), 0.1 means that only the tokens in the top 10% of the odds are considered. The advice is the same as before: change this or `temperature`, not both. [](#fig-top-ps) has the two answers together.
+In OpenAI’s own example ([](#fig-top-p-docs)), 0.1 means that only the tokens in the top 10% of the odds are considered. The advice is the same as before: change this or `temperature`, not both.
 
 ![OpenAI’s description of top_p: 0.1 means only the tokens in the top 10% of probability are considered](./cell-56-1-image.png)
 
 *The description of `top_p` in OpenAI’s documentation when this post was written. {#fig-top-p-docs}*
+
+[](#fig-top-ps) has the two answers together.
 
 ![Answers at top-p 1 and top-p 0.2, with likely tokens in green](./cell-57-1-image-2.png)
 
@@ -995,7 +1001,7 @@ highlight_openai_response(response)
 
 </div>
 
-Only the last words are different: “a computer using math to learn and make decisions” instead of “the computer using math and patterns to figure things out”.
+Only the last words are different: “a computer using math to learn and make decisions” instead of “the computer using math and patterns to figure things out”. Our settings can’t explain that, because they leave one token to pick at that point. The model’s own odds must have come out a little different in this run.
 
 ### Where the answers part
 
@@ -1109,11 +1115,13 @@ highlight_openai_response(response)
 
 Now each use adds half a point. All ten slogans say “ChatGPT”, and five open with it.
 
-[](#fig-frequency-docs) is OpenAI’s description of the setting, and [](#fig-frequencies) has the three lists together.
+[](#fig-frequency-docs) is OpenAI’s description of the setting.
 
 ![OpenAI’s description of frequency_penalty: between -2 and 2, default 0. Positive values make repeated lines less likely](./cell-77-1-image.png)
 
 *The description of `frequency_penalty` in OpenAI’s documentation when this post was written. {#fig-frequency-docs}*
+
+[](#fig-frequencies) has the three lists together.
 
 ![Slogans written with a frequency penalty of 0, 2 and -0.5, with likely tokens in green](./cell-78-1-image.png)
 
@@ -1199,11 +1207,13 @@ highlight_openai_response(response)
 
 Eight of the ten now open with “ChatGPT:”, and four use the word “Chatting”.
 
-[](#fig-presence-docs) is OpenAI’s description, and [](#fig-presences) has the three lists together.
+[](#fig-presence-docs) is OpenAI’s description.
 
 ![OpenAI’s description of presence_penalty: between -2 and 2, default 0. Positive values make new topics more likely](./cell-85-1-image.png)
 
 *The description of `presence_penalty` in OpenAI’s documentation when this post was written. {#fig-presence-docs}*
+
+[](#fig-presences) has the three lists together.
 
 ![Slogans written with a presence penalty of 0, 1.5 and -1.5, with likely tokens in green](./cell-86-1-image.png)
 
@@ -1239,7 +1249,7 @@ highlight_openai_response(response)
 
 </div>
 
-Seven slogans say “ChatGPT”. In the next two the name comes back as “Chat Gpt”. That spelling ends in other tokens, which had not been used until then.
+Seven slogans say “ChatGPT”. In the next two the name comes back as “Chat Gpt”. That spelling ends in other tokens, which had not been used until then. The saved output breaks off in the tenth.
 
 ### Both at −0.5 <span id="low-frequency-penalty-and-low-presence-penalty"></span>
 
@@ -1284,7 +1294,7 @@ Eight slogans open with “ChatGPT:”, and the word “Chatting” comes up nin
 
 ## Settings to start from <span id="practical-use-cases"></span><span id="industry-1-creative-writing-eg-novels-short-stories"></span><span id="industry-1-creative-writing-e.g.-novels-short-stories"></span><span id="industry-2-customer-support-eg-chatbots-for-service-queries"></span><span id="industry-2-customer-support-e.g.-chatbots-for-service-queries"></span><span id="explanation"></span>
 
-[](#table-start) has my starting values for two kinds of work.
+[](#table-start) has values to start from for two kinds of work.
 
 | Setting | Creative writing | Customer support |
 | --- | --- | --- |

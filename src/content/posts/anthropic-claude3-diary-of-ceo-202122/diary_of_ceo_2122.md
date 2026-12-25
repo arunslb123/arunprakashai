@@ -19,7 +19,7 @@ Go to [the books](#books) for reading ideas, or to the [episode summaries](#epis
 
 [Part 1](/posts/anthropic-claude3-diary-of-ceo-2023024/diary_of_ceo.html) covers 126 more episodes, from 2023 and 2024.
 
-## Books the guests name <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-steven-bartletts-diary-of-a-ceo-podcasts"></span>
+## Book recommendations <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-steven-bartletts-diary-of-a-ceo-podcasts"></span>
 
 One of the six things we asked for was any book recommendation. In 21 of the 140 episodes Claude listed at least one title, and in 9 of those the only books are the guest’s own ([](#fig-books)).
 
@@ -53,7 +53,7 @@ The other 12 have a book by somebody else, and [](#table-books) lists those. Ton
 | --- | --- |
 | [Mo Gawdat](#ep-mo-gawdat) | *Solve for Happy*; *Scary Smart* |
 | [Johann Hari](#ep-johann-hari-focus) | *Stolen Focus* |
-| [Steve Peters](#ep-steve-peters) | *Path Through the Jungle* |
+| [Steve Peters](#ep-steve-peters) | *A Path Through the Jungle* |
 | [Oliver Burkeman](#ep-oliver-burkeman) | *The Antidote*; *Four Thousand Weeks* |
 | [Ben Williams](#ep-ben-williams) | *Commando Mindset* |
 | [Terry Crews](#ep-terry-crews) | *Tough* |
@@ -564,7 +564,7 @@ for i, filename in enumerate(df_2021_22['File Name']):
         display(Markdown(f"Podcast Word count: {word_count}"))
 ```
 
-The prompt tells Claude to skip a step when the transcript has nothing for it, and not to write “not found in transcript”. For books it often wrote that anyway. Of the 119 summaries that list no title, 89 leave the step out or only mention a book in passing, and 30 say that there was none.
+The prompt tells Claude to skip a step when the transcript has nothing for it, and not to write “not found in transcript”. For books it often wrote that anyway. Of the 119 summaries that list no title, 88 leave the step out and 30 say that there was none. One mentions a new book by the guest without its title.
 
 ## Episode summaries
 

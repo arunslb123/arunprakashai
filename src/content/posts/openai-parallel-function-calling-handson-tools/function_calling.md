@@ -34,7 +34,7 @@ If the model could only ask for one function in each reply, the five songs would
 
 ## The model alone can’t see the weather
 
-We start by asking the model for the weather with no functions at all.
+We start by asking the model for the weather with no functions at all. `OpenAI()` looks for the key in the environment as soon as you call it. If yours is only in a `.env` file, move `load_dotenv()` above `client = OpenAI()`, or the block stops with an error.
 
 ```python
 import json
@@ -100,7 +100,7 @@ SPOTIFY_CLIENT_ID = 4444633gfdggdggdgdgdg
 SPOTIFY_CLIENT_SECRET = 23rtrrgrdgdr5353terg
 ```
 
-The function asks for the current weather in a city and keeps the four values we need: the place, the temperature, the kind of weather and the unit.
+The function asks for the current weather in a city and returns the four values we need: the place, the temperature, the kind of weather and the unit.
 
 ```python
 import requests
@@ -162,7 +162,7 @@ Create an app on [Spotify for Developers](https://developer.spotify.com/) to get
 # !pip3 install spotipy
 ```
 
-`search_song` looks for a title and returns the first match, with its artist, album, cover and a link to a preview.
+`search_song` looks for a title and returns the first match, with its artist, album, cover and a link to a preview. In November 2024 Spotify [stopped giving preview links to new apps](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api), so that field can be empty today.
 
 ```python
 import spotipy
@@ -977,7 +977,7 @@ for song in song_details_json["song_suggestions"]:
 
 </div>
 
-Compare this with what Spotify returned, and three of the five songs have a different artist or album ([](#table-changed)). The covers and preview links are still the ones from Spotify. So for “Uyire Uyire” the page names one recording and links to another.
+Compare this with what Spotify returned, and three of the five songs have a different artist or album ([](#table-changed)). The covers and preview links are still the ones from Spotify. So for “Nenjukulle” and “Uyire Uyire”, the page names one recording and links to another.
 
 | Song | Spotify returned | The playlist says |
 | --- | --- | --- |

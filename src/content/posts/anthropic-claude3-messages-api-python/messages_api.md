@@ -150,7 +150,7 @@ To ask another model, change the name and nothing else. [](#fig-names) has the n
 
 ![Model names: Claude 3 Opus is claude-3-opus-20240229, Claude 3 Sonnet is claude-3-sonnet-20240229 and Claude 3 Haiku is coming soon](./cell-10-1-image.png)
 
-*The names to use for `model`. The date at the end fixes the version, so a new release does not change the answers your program gets. {#fig-names}*
+*The names to use for `model`. The date at the end fixes the version, so your program stays on the same model when a new one comes out. {#fig-names}*
 
 ```python
 message = client.messages.create(
@@ -234,7 +234,7 @@ The API remembers nothing between calls. To go on with a conversation, you send 
 <figcaption>The <code>messages</code> list in three calls. The first three messages are from the example conversation below, shortened. You pay for every token that Claude reads, so a longer list costs more.</figcaption>
 </figure>
 
-The list can take four forms.
+Four examples show what the list can hold.
 
 ### One question
 
@@ -363,7 +363,7 @@ The `5.` itself is not in the answer.
 Claude writes one token at a time. For each one it works out how likely every possible token is, and then it draws one by chance. Three settings change that draw, and [](#fig-sampling) shows how.
 
 <figure class="figure" id="fig-sampling" data-draw="messages/sampling">
-<figcaption>Five words that could follow “Experience the”. We made up the odds and the settings to show the idea.</figcaption>
+<figcaption>Five words that could follow “Experience the”. We made up the odds and the settings to show the idea. The words that stay after <code>top_p</code> or <code>top_k</code> then share the whole 100%.</figcaption>
 </figure>
 
 To see the settings at work, we ask Opus seven times for ten places in Sydney with a slogan for each. Watch the slogan of the Opera House, which comes first in every list.
@@ -698,5 +698,5 @@ display(Markdown(message.content[0].text))
 <tr><td>all three</td><td>Experience the iconic wonder of architecture and the arts</td></tr>
 </tbody>
 </table>
-<figcaption>The first slogan of each answer, with the narrow settings on top. We ran each setting once, so this is an example and not a measurement.</figcaption>
+<figcaption>The first slogan of each answer, with the narrow settings on top. We ran each setting once, and the first call had another system prompt, so this is an example and not a measurement.</figcaption>
 </figure>

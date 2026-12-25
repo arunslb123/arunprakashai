@@ -14,7 +14,7 @@ note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026, a
 
 **Ask Claude 3 Opus to reverse the string `encyclopediachatgpt` and it slips in an extra letter. Give it a one-line Python function for the job and the answer is right.** This is **function calling**: the model writes down which function it wants and with which arguments, your code runs that function, and the model answers with the result in front of it. The same exchange lets a model query a database, call an API or do a long calculation.
 
-When we wrote this, in March 2024, the Messages API had no parameter for tools ([it came to every Claude 3 model](https://claude.com/blog/tool-use-ga) at the end of May). So we describe the function in the system prompt, in XML, and read Claude’s call out of its reply. First we go through the exchange step by step. Then we run it, and at the end we hand the same job to Anthropic’s `anthropic-tools` package.
+When we wrote this, in March 2024, the Messages API had no parameter for tools ([tool use became generally available](https://claude.com/blog/tool-use-ga) on 30 May). So we describe the function in the system prompt, in XML, and read Claude’s call out of its reply. First we go through the exchange step by step. Then we run it, and at the end we hand the same job to Anthropic’s `anthropic-tools` package.
 
 ## How the exchange works
 
@@ -559,21 +559,13 @@ print(final_message)
 
 We wrote the XML, looked for the tags and sent the second request ourselves. Anthropic’s `anthropic-tools` package does all of that in a class called `ToolUser`. The conversation is a list of messages, and there are two new kinds next to `user` and `assistant`. A `tool_inputs` message is Claude asking for a function, and a `tool_outputs` message is what the function returned.
 
-`ToolUser` has two modes. They differ in who runs the function, as [](#fig-modes) shows.
+`ToolUser` has two modes, set with `execution_mode`. They differ in who runs the function, as [](#fig-modes) shows.
 
 <figure class="figure" id="fig-modes" data-draw="claude-tools/modes">
 <figcaption>The same four steps in both modes. Only the third one moves. If Claude needs another function after that, steps two and three repeat.</figcaption>
 </figure>
 
-Automatic mode is simpler. Manual mode takes more code, and gives you a place to check what Claude asked for before anything runs ([](#table-modes)).
-
-|  | Automatic | Manual |
-| --- | --- | --- |
-| Who runs the function | `ToolUser` | your code |
-| What `use_tools` returns | the final answer | Claude’s next message, which is a request or the answer |
-| Good for | the least code | checking arguments and handling errors your own way |
-
-*Table: The two modes of `ToolUser`, set with `execution_mode`. {#table-modes}*
+In automatic mode, `use_tools` returns the final answer, and that takes the least code. In manual mode it returns Claude’s next message, which is a request or the answer. That takes more code, and in return you can check the arguments before anything runs and handle errors your own way.
 
 ### Install the package <span id="anthropic-tools-installation"></span>
 
@@ -710,7 +702,7 @@ The word in this question is misspelled, and the function reversed it exactly as
 
 ### Manual mode <span id="tools-with-execution-mode-manual"></span>
 
-In manual mode we need a function that decides what to do with each message from Claude. `handle_manual_claude_res` looks at the message’s role. If it is `assistant`, Claude is done and the next move is the user’s. If it is `tool_inputs`, the function finds the tool, runs it, adds a `tool_outputs` message and says that Claude should go again. The branch for a tool that doesn’t exist is a good example of what manual mode is for: Claude gets an error message it can react to.
+In manual mode we need a function that decides what to do with each message from Claude. Ours is adapted from [the package’s README](https://github.com/anthropics/anthropic-tools). `handle_manual_claude_res` looks at the message’s role. If it is `assistant`, Claude is done and the next move is the user’s. If it is `tool_inputs`, the function finds the tool, runs it, adds a `tool_outputs` message and says that Claude should go again. Your own checks go in just before `tool.use_tool`, where the arguments are known and the function hasn’t run yet.
 
 ```python
 # Define the function to handle manual Claude responses

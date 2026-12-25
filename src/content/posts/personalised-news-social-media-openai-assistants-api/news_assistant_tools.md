@@ -18,11 +18,13 @@ I built it because I didn’t want to sift through all those accounts by hand. T
 
 ## What happens each morning<span id="tools-and-technologies"></span>
 
-[](#fig-pipeline) shows the path from feed to phone. The first half is an ordinary script. It takes the pictures, reads them and has GPT-4 write the article. In the second half an OpenAI assistant takes over: it looks up the links, writes the document and sends both files. [](#table-tools) lists the tools.
+[](#fig-pipeline) shows the path from feed to phone. The first half is an ordinary script. It takes the pictures, reads them and has GPT-4 write the article. In the second half two OpenAI assistants take over. They look up the links, write the document and have both files sent.
 
 <figure class="figure" id="fig-pipeline" data-draw="news/pipeline">
 <figcaption>The whole project, with the names used in the code. Each small box at the top is one screenshot.</figcaption>
 </figure>
+
+[](#table-tools) lists the tools behind these steps.
 
 | Tool | Its job here |
 |---|---|
@@ -178,7 +180,7 @@ def get_content():
 get_content()
 ```
 
-The two cookies files come from `EditThisCookie`, a browser extension that exports your cookies as JSON. Treat such a file like a password: whoever has it is logged in as you. Be careful with the extension too. At the end of 2024 Google removed the original from the Chrome Web Store, while [a malicious copy with almost the same name](https://www.ghacks.net/2024/12/31/google-chrome-legit-editthiscookie-extension-removed-instead-of-malicious-copycat/) stayed up. And check what each site says about automated visits before you run this.
+The two cookies files come from `EditThisCookie`, a browser extension that exports your cookies as JSON. Treat such a file like a password: whoever has it is logged in as you. Be careful with the extension too. At the end of 2024 the original disappeared from the Chrome Web Store, while [a malicious copy with almost the same name](https://www.ghacks.net/2024/12/31/google-chrome-legit-editthiscookie-extension-removed-instead-of-malicious-copycat/) was still there. And check what each site says about automated visits before you run this.
 
 ## Turn the screenshots into text<span id="screenshots-to-text"></span>
 
@@ -681,7 +683,7 @@ print(news_urls)
 
 ## Hand the work to an assistant<span id="openai-assistants-api"></span>
 
-We now have a function for every step. What’s left is to decide which one to call, and with what, and we give that to an assistant. [](#fig-thread) shows how it goes. We write three messages in one thread, and two assistants take turns to answer. Because they share the thread, the second assistant can use the links that the first one found.
+We now have a function for every step but the Word document, which an assistant can write itself. What’s left is to decide which function to call, and with what, and we give that to an assistant too. [](#fig-thread) shows how it goes. We write three messages in one thread, and two assistants take turns to answer. Because they share the thread, the second assistant can use the links that the first one found.
 
 <figure class="figure" id="fig-thread" data-draw="news/thread">
 <figcaption>The three messages of this section. A thread is a conversation that OpenAI stores for us, and an assistant reads all of it before it answers.</figcaption>
@@ -1265,7 +1267,7 @@ write_file_to_temp_dir(file_id, news_file)
 
 ### What the document looks like<span id="display-the-news-document"></span>
 
-[](#fig-document) and [](#fig-document-end) show the pages. Every story has a “Read more” link. Two things are less tidy: the headings still have their Markdown signs, `##` and `###`, and the opening and the conclusion of the article are missing.
+[](#fig-document) shows the first two pages. Every story has a “Read more” link, but the headings still have their Markdown signs, `##` and `###`.
 
 <figure class="figure shot" id="fig-document">
 
@@ -1274,9 +1276,11 @@ write_file_to_temp_dir(file_id, news_file)
 <figcaption>The first two pages of news.docx, with seven of the ten stories.</figcaption>
 </figure>
 
+The other three stories are on the last page, in [](#fig-document-end). The document ends with them. The opening and the conclusion of the article are both missing, although we told the assistant not to miss any information.
+
 ![Third page of the generated news briefing](./s3.PNG)
 
-*The last page, with the other three. {#fig-document-end}*
+*The last page of news.docx. {#fig-document-end}*
 
 ### Message 3: send both files<span id="message-3-send-telegram-message"></span>
 

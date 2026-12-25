@@ -5,19 +5,19 @@ import type { Drawing, Fill } from './kit.ts';
 
 const count = (value: number) => value.toLocaleString('en-US');
 
-/** One square per episode, coloured by what its summary says about books: b other people's, o only the guest's own, n "none", . nothing. */
+/** One square per episode, coloured by what its summary says about books: b other people's, o only the guest's own, n "none", . no title. */
 const shelf = (title: string, episodes: string): Drawing => {
   const fills: Record<string, Fill> = { b: 'green', o: 'blue', n: 'grey', '.': 'white' };
   const of = (kind: string) => [...episodes].filter(e => e === kind).length;
   return {
-    alt: `${title}, one square each. ${of('b')} summaries name books by other people, ${of('o')} name only the guest's own books, ${of('n')} say that there are none, and ${of('.')} leave books out.`,
+    alt: `${title}, one square each. ${of('b')} summaries name books by other people, ${of('o')} name only the guest's own books, ${of('n')} say that there are none, and ${of('.')} list no title.`,
     draw(s) {
       const wide = episodes.length === 126 ? 21 : 20, cols = s.pick(wide, 14), rows = Math.ceil(episodes.length / cols), gap = s.pick(4, 3);
       const w = (s.W - (cols - 1) * gap) / cols, h = s.pick(20, w), top = 26;
       s.text(0, 8, title, { anchor: 'start', weight: 600 });
       s.cells(0, top, cols, rows, [w, h], (col, row) => fills[episodes[row * cols + col]] ?? false, gap);
       const y = top + rows * (h + gap) + 18;
-      const names: [string, string][] = [['b', 'name books by other people'], ['o', 'name only the guest’s own books'], ['n', 'say there are none'], ['.', 'leave books out']];
+      const names: [string, string][] = [['b', 'name books by other people'], ['o', 'name only the guest’s own books'], ['n', 'say there are none'], ['.', 'list no title']];
       names.forEach(([kind, name], i) => {
         const x = s.pick((i % 2) * 300, 0), row = s.pick(Math.floor(i / 2), i);
         s.box(x, y + row * 24 - 7, 14, 14, { fill: fills[kind], radius: 1 });

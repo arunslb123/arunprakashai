@@ -9,7 +9,7 @@ cover:
   motif: braces
   idea: "Give the answer a shape"
 tags: ["llm","claude3","messages-api","anthropic","structured output","xml"]
-note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The Claude API now has structured outputs, which replace the technique shown here. Claude 4.6 and later models return an error for it."
+note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The technique shown here returns an error on Claude 4.6 and later models. The Claude API now has structured outputs, which replace it."
 ---
 
 **Claude 3 has no JSON mode, but it will continue an answer that you start.** End the list of messages with an assistant turn that already says `Here is the JSON requested:` and opens a `{`. Claude carries on from there, so the reply is JSON with no greeting in front of it. One line of Python then puts the `{` back and parses the text: `json.loads("{" + message[:message.rfind("}") + 1])`.
@@ -173,6 +173,8 @@ The text needs two repairs before Python can read it ([](#fig-parse)). `"{" +` p
 <figcaption>The parsing line, piece by piece. In this run nothing came after the last brace. The cut is there for the times when Claude adds a remark.</figcaption>
 </figure>
 
+In Python, both repairs fit in one line.
+
 ```python
 import json
 ```
@@ -199,7 +201,7 @@ output_json
 
 `output_json` is now an ordinary dictionary that holds a list of eight ingredients.
 
-We also tried the line on damaged copies of this reply. With a sentence added at the end, it still works, as long as that sentence has no `}` of its own. With the second half missing, `json.loads()` raises a `JSONDecodeError`. That happens when an answer reaches `max_tokens` before the JSON is finished. The code above keeps only the text of the answer. Keep the whole message and you can check first: its `stop_reason` is `"max_tokens"` when it was cut off.
+The line still works when a sentence follows the JSON, as long as that sentence has no `}` of its own. It can’t repair JSON that is not finished. When an answer reaches `max_tokens` too early, `json.loads()` raises a `JSONDecodeError`. The code above keeps only the text of the answer. Keep the whole message and you can check first: its `stop_reason` is `"max_tokens"` when it was cut off.
 
 ### See which fields Claude chose
 
@@ -213,7 +215,7 @@ The prompt never said what the fields should be called. Claude picked `item`, `a
 
 ## Ask for the shape you need <span id="generate-month-names-in-english-tamil-spanish-and-french"></span>
 
-The next prompt does that. It asks for month names in English, Tamil, Spanish and French, and says what the JSON should look like: the languages are the keys, and each value is a list of names. The prefill stays the same.
+This prompt says what the JSON should look like. It asks for month names in English, Tamil, Spanish and French, with the languages as keys and a list of names as each value. The prefill stays the same.
 
 ```python
 message = client.messages.create(
@@ -409,4 +411,4 @@ Prefilling has a cost. Claude has to begin with the JSON, so it can’t work thr
 
 Claude 4.6 and later models [return an error](https://platform.claude.com/docs/en/api/errors) when the last message is an assistant turn, so prefilling no longer works there.
 
-They have [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead. You describe the fields in a JSON schema and send it with the request, as `output_config={"format": {"type": "json_schema", "schema": …}}`. The answer then follows your schema, with your field names, and there is no brace to put back. `max_tokens` can still cut it short, so check `stop_reason` before you parse.
+They have [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead. You describe the fields in a JSON schema and send it with the request, as `output_config={"format": {"type": "json_schema", "schema": …}}`. The answer then almost always follows your schema, with your field names, and there is no brace to put back. A refusal or `max_tokens` can still end it early, so check `stop_reason` before you parse.

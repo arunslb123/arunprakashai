@@ -14,7 +14,7 @@ function code(s: Sheet, x: number, y: number, lines: string[], size = 12.5) {
 export const prefill: Drawing = {
   alt: 'A conversation of two turns. You write the user turn, which holds the recipe and the question, and the start of the assistant turn: Here is the JSON requested, and an opening brace. Claude continues the same assistant turn from "ingredients" to the closing brace. Only the part Claude writes comes back.',
   draw(s) {
-    const x = s.pick(84, 0), w = s.pick(404, 312), pad = 14;
+    const x = s.pick(84, 0), w = s.pick(436, 312), pad = 14;
     const role = (y: number, name: string) => s.text(0, y, name, { anchor: 'start', size: 13.5, weight: 600 });
     const top = s.pick(4, 24);
     if (s.narrow) role(8, 'user'); else role(top + 18, 'user');

@@ -16,57 +16,57 @@ note: "The summaries below were written by Claude 3 Opus, which Anthropic retire
 
 The [books](#books) are collected in one list, and every guest has a place in the [episode summaries](#episode-summaries). The Python code is here too. Claude needed 33 minutes in all, and the calls cost about \$24.
 
-## Books the guests name <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-dwarkesh-patels-podcasts"></span>
+## Books that come up <span id="books"></span><span id="top-books-and-interesting-ideas-discussed-from-dwarkesh-patels-podcasts"></span>
 
-Of the 63 summaries, 50 list at least one title. A few books come up with more than one guest, and [](#fig-shared) shows them. Three of them name Robert Caro’s *The Power Broker*.
+Of the 63 summaries, 50 list at least one title. A few books come up in more than one episode, and [](#fig-shared) shows them. Robert Caro’s *The Power Broker* is in three.
 
 <figure class="figure" id="fig-shared" data-draw="dwarkesh/shared">
-<figcaption>The books that more than one guest names, not counting the author’s own episodes.</figcaption>
+<figcaption>Books in the summaries of more than one guest, not counting the author’s own episodes.</figcaption>
 </figure>
 
-Guests name each other’s books too. [Scott Aaronson](#ep-scott-aaronson) and [Sarah Fitz-Claridge](#ep-sarah-fitz-claridge) point to David Deutsch, and [Fin Moorhouse](#ep-fin-moorhouse) to Tyler Cowen’s *Talent*. [](#table-books) has all 37 episodes with a book by somebody else.
+Some of these authors are guests themselves. David Deutsch’s books are in the summaries for [Scott Aaronson](#ep-scott-aaronson) and [Sarah Fitz-Claridge](#ep-sarah-fitz-claridge), and Tyler Cowen’s *Talent* is in the one for [Fin Moorhouse](#ep-fin-moorhouse). [](#table-books) has all 37 episodes with a book by somebody else.
 
 | Guest | Books by other people |
 | --- | --- |
-| [Sholto Douglas and Trenton Bricken](#ep-sholto-douglas-and-trenton-bricken) | *The Symbolic Species* |
+| [Sholto Douglas and Trenton Bricken](#ep-sholto-douglas-and-trenton-bricken) | *The Symbolic Species*, Terrence Deacon |
 | [Brian Potter](#ep-brian-potter) | *Where Is My Flying Car?*, J. Storrs Hall |
 | [Matjaž Leonardis](#ep-matjaz-leonardis) | *Thinking, Fast and Slow*, Daniel Kahneman |
-| [Eliezer Yudkowsky](#ep-eliezer-yudkowsky) | *Adaptation and Natural Selection* |
+| [Eliezer Yudkowsky](#ep-eliezer-yudkowsky) | *Adaptation and Natural Selection*, George C. Williams |
 | [Caleb Watney](#ep-caleb-watney) | *The Decadent Society*, Ross Douthat; *One Billion Americans*, Matthew Yglesias |
 | [Bryan Caplan, on demagogues](#ep-bryan-caplan-demagogues) | *The Russian Revolution*, Richard Pipes |
 | [Kenneth T. Jackson](#ep-kenneth-t-jackson) | *The Power Broker*, Robert Caro |
-| [Grant Sanderson](#ep-grant-sanderson) | *Failure to Disrupt* |
+| [Grant Sanderson](#ep-grant-sanderson) | *Failure to Disrupt*, Justin Reich |
 | [Fin Moorhouse](#ep-fin-moorhouse) | *Talent*, Tyler Cowen and Daniel Gross; *Antifragile*, Nassim Taleb |
 | [Edward Glaeser](#ep-edward-glaeser) | *The Power Broker*, Robert Caro; *Palaces for the People*, Eric Klinenberg |
 | [Scott Aaronson](#ep-scott-aaronson) | *The Fabric of Reality*, David Deutsch |
 | [Tyler Cowen](#ep-tyler-cowen) | *How to Pay for the War*, John Maynard Keynes |
-| [Joseph Carlsmith](#ep-joseph-carlsmith) | *The Precipice*, Toby Ord; *Angels in America*; *Housekeeping*, Marilynne Robinson |
+| [Joseph Carlsmith](#ep-joseph-carlsmith) | *The Precipice*, Toby Ord; *Angels in America* (a play), Tony Kushner; *Housekeeping*, Marilynne Robinson |
 | [Bryan Caplan, on education](#ep-bryan-caplan-education) | *The Ethics of Voting*, Jason Brennan; *How to Win Friends and Influence People*, Dale Carnegie |
-| [Dominic Cummings](#ep-dominic-cummings) | Jared Kushner’s memoir of the White House; *Now It Can Be Told*, Leslie Groves; *The Kill Chain*, Christian Brose; *Bismarck and the Development of Germany* (three volumes), Otto Pflanze |
-| [Byrne Hobart, on stagnation](#ep-byrne-hobart-stagnation) | *Where Is My Flying Car?*, J. Storrs Hall; *The Money Game*, Adam Smith (a pseudonym); *The Looming Tower*; *How Asia Works*, Joe Studwell |
+| [Dominic Cummings](#ep-dominic-cummings) | *Breaking History*, Jared Kushner; *Now It Can Be Told*, Leslie Groves; *The Kill Chain*, Christian Brose; *Bismarck and the Development of Germany* (three volumes), Otto Pflanze |
+| [Byrne Hobart, on stagnation](#ep-byrne-hobart-stagnation) | *Where Is My Flying Car?*, J. Storrs Hall; *The Money Game*, Adam Smith (a pseudonym); *The Looming Tower*, Lawrence Wright; *How Asia Works*, Joe Studwell |
 | [Carl Shulman](#ep-carl-shulman) | *Mind Children*, Hans Moravec; the books of Vaclav Smil; Joel Mokyr’s work on the scientific revolution |
-| [Austin Vernon](#ep-austin-vernon) | *The Goal*; *The Machine*; *The Toyota Production System* |
+| [Austin Vernon](#ep-austin-vernon) | *The Goal*, Eliyahu Goldratt and Jeff Cox; *Toyota Production System*, Taiichi Ohno; “The Machine” |
 | [Agustin Lebron](#ep-agustin-lebron) | *A Deepness in the Sky*, Vernor Vinge; *Red-Blooded Risk* and *The Poker Face of Wall Street*, Aaron Brown; *Kolyma Stories*, Varlam Shalamov |
 | [Charles C. Mann](#ep-charles-c-mann) | *Civilizations*, Laurent Binet; *The Anarchy*, William Dalrymple; *Against the Grain*, James Scott; *The Dawn of Everything*, David Graeber and David Wengrow; *Termination Shock*, Neal Stephenson |
-| [Andrew Roberts](#ep-andrew-roberts) | *Marlborough: His Life and Times*; *Savrola*, Winston Churchill; *Clisson and Eugénie*, Napoleon |
+| [Andrew Roberts](#ep-andrew-roberts) | *Marlborough: His Life and Times* and *Savrola*, Winston Churchill; *Clisson and Eugénie*, Napoleon |
 | [Andy Matuschak](#ep-andy-matuschak) | *How to Read a Book*, Mortimer Adler and Charles Van Doren |
 | [Shane Legg](#ep-shane-legg) | *The Age of Spiritual Machines*, Ray Kurzweil |
 | [Charles Murray](#ep-charles-murray) | *The Discoverers*, Daniel Boorstin; *The Decadent Society*, Ross Douthat |
-| [Bryan Caplan, on poverty](#ep-bryan-caplan-poverty) | *Promises I Can Keep*; *Hitler’s Willing Executioners*; *Coming Apart*, Charles Murray; *Nickel and Dimed*; *How to Win Friends and Influence People*, Dale Carnegie |
+| [Bryan Caplan, on poverty](#ep-bryan-caplan-poverty) | *Promises I Can Keep*, Kathryn Edin and Maria Kefalas; *Hitler’s Willing Executioners*, Daniel Goldhagen; *Coming Apart*, Charles Murray; *Nickel and Dimed*, Barbara Ehrenreich; *How to Win Friends and Influence People*, Dale Carnegie |
 | [Lars Doucet](#ep-lars-doucet) | *Progress and Poverty*, Henry George |
-| [Marc Andreessen](#ep-marc-andreessen) | *Doing Capitalism*, Bill Janeway |
+| [Marc Andreessen](#ep-marc-andreessen) | *Doing Capitalism in the Innovation Economy*, William Janeway |
 | [Sarah Fitz-Claridge](#ep-sarah-fitz-claridge) | *The Beginning of Infinity*, David Deutsch |
-| [Byrne Hobart, on Taiwan](#ep-byrne-hobart-taiwan) | *The Power Broker* and *The Years of Lyndon Johnson*, Robert Caro; *The Economics of World War II*; *Postwar*, Tony Judt; *Princes of the Yen*; *The End of History*, Francis Fukuyama |
-| [Patrick Collison](#ep-patrick-collison) | *7 Powers*, Hamilton Helmer; *Apprentice to Genius* |
+| [Byrne Hobart, on Taiwan](#ep-byrne-hobart-taiwan) | *The Power Broker* and *The Years of Lyndon Johnson*, Robert Caro; *The Economics of World War II*, edited by Mark Harrison; *Postwar*, Tony Judt; *Princes of the Yen*, Richard Werner; *The End of History*, Francis Fukuyama |
+| [Patrick Collison](#ep-patrick-collison) | *7 Powers*, Hamilton Helmer; *Apprentice to Genius*, Robert Kanigel |
 | [Scott Young](#ep-scott-young) | *The Invention of Science*, David Wootton; *How to Become a Straight-A Student*, Cal Newport |
-| [Uncle Bob](#ep-uncle-bob) | *The Joy of Java*; *Java for Dummies in 10 Days*; *Learn C in 21 Days* |
+| [Uncle Bob](#ep-uncle-bob) | “The Joy of Java”; “Java for Dummies in 10 Days”; “Learn C in 21 Days” |
 | [Sarah Paine](#ep-sarah-paine) | *How Asia Works*, Joe Studwell |
-| [Garett Jones](#ep-garett-jones) | *The Myth of the Rational Voter*, Bryan Caplan; *Wretched Refuse?* |
-| [George Hotz and Eliezer Yudkowsky](#ep-george-hotz-and-eliezer-yudkowsky) | *Atlas Shrugged* |
-| [Michael Huemer](#ep-michael-huemer) | *The Fountainhead*; *Time and Chance*, David Albert; *The Cosmic Landscape*; *The Myth of the Rational Voter*, Bryan Caplan |
-| [Jimmy Soni](#ep-jimmy-soni) | *The Idea Factory*, Jon Gertner; *Founding Brothers*; *Wanting*, Luke Burgis |
+| [Garett Jones](#ep-garett-jones) | *The Myth of the Rational Voter*, Bryan Caplan; *Wretched Refuse?*, Alex Nowrasteh and Benjamin Powell |
+| [George Hotz and Eliezer Yudkowsky](#ep-george-hotz-and-eliezer-yudkowsky) | *Atlas Shrugged*, Ayn Rand |
+| [Michael Huemer](#ep-michael-huemer) | *The Fountainhead*, Ayn Rand; *Time and Chance*, David Albert; *The Cosmic Landscape*, Leonard Susskind; *The Myth of the Rational Voter*, Bryan Caplan |
+| [Jimmy Soni](#ep-jimmy-soni) | *The Idea Factory*, Jon Gertner; *Founding Brothers*, Joseph Ellis; *Wanting*, Luke Burgis |
 
-*Table: Books the summaries list, leaving out the guest’s own. A name takes you to the episode. Where no author is given, the summary had none. {#table-books}*
+*Table: Books the summaries list, leaving out the guest’s own. A name takes you to the episode. We added missing authors and corrected names. Titles in quotation marks are Claude’s words, because we couldn’t tell which book is meant. {#table-books}*
 
 <details class="numbers">
 <summary>The guests’ own books (26 episodes)</summary>
@@ -93,7 +93,7 @@ Guests name each other’s books too. [Scott Aaronson](#ep-scott-aaronson) and [
 | [Tyler Cowen, on the Great Reset](#ep-tyler-cowen-the-great-reset) | *Stubborn Attachments*; *The Complacent Class* |
 | [Jung Chang](#ep-jung-chang) | *Wild Swans*; *Mao: The Unknown Story* |
 | [Scott Young](#ep-scott-young) | *Ultralearning* |
-| [Sarah Paine](#ep-sarah-paine) | *Wars for Asia*; *The Japanese Empire*; and, edited with Bruce Elleman, *Naval Power and Expeditionary Wars*, *Commerce Raiding* and *Naval Blockades and Seapower* |
+| [Sarah Paine](#ep-sarah-paine) | *The Wars for Asia*; *The Japanese Empire*; and, edited with Bruce Elleman, *Naval Power and Expeditionary Wars*, *Commerce Raiding* and *Naval Blockades and Seapower* |
 | [Garett Jones](#ep-garett-jones) | *The Culture Transplant*; *10% Less Democracy*; *Hive Mind* |
 | [George Hotz and Eliezer Yudkowsky](#ep-george-hotz-and-eliezer-yudkowsky) | *Harry Potter and the Methods of Rationality* (Yudkowsky) |
 | [Alexander Mikaberidze](#ep-alexander-mikaberidze) | *The Napoleonic Wars* |
@@ -102,7 +102,9 @@ Guests name each other’s books too. [Scott Aaronson](#ep-scott-aaronson) and [
 
 </details>
 
-**Check a title before you go looking for it.** The prompt told Claude not to make anything up, and some names still came out wrong. The summary for [Tyler Cowen](#ep-tyler-cowen) lists “Cowen’s book ‘How to Pay for the War’ from 1940”. That book is by [John Maynard Keynes](https://www.cambridge.org/core/books/collected-writings-of-john-maynard-keynes/how-to-pay-for-the-war-1940/CEA885AC611D63EBCB74D0ABE5B77A04), whose ideas the episode discusses. We corrected the names we noticed in the two lists. The summaries themselves still have them.
+**A book in the list is not always the guest’s tip.** The prompt asks for books the guest suggests. But the script saves only the words that were said, not who said them, and Claude also lists books that Dwarkesh brings up. *How Asia Works* is in the summary for [Sarah Paine](#ep-sarah-paine), and in [the transcript on Dwarkesh’s site](https://www.dwarkesh.com/p/sarah-paine) he is the one who mentions it.
+
+**An author can be wrong too.** The summary for [Tyler Cowen](#ep-tyler-cowen) lists “Cowen’s book ‘How to Pay for the War’ from 1940”. That book is by [John Maynard Keynes](https://www.cambridge.org/core/books/collected-writings-of-john-maynard-keynes/how-to-pay-for-the-war-1940/CEA885AC611D63EBCB74D0ABE5B77A04), whose ideas the episode discusses. The two lists have the right names, and the summaries still have Claude’s.
 
 ## How one episode becomes a summary
 

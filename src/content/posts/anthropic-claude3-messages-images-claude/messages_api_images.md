@@ -9,7 +9,7 @@ cover:
   motif: parts
   idea: "Pictures go inside the message"
 tags: ["llm","claude3","messages-api","image-analysis","anthropic","jpeg","png","webp","gif"]
-note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The image limits and token formula shown here have also changed."
+note: "The code uses Claude 3 Opus, which Anthropic retired on 5 January 2026. The image limits and token formula shown here have also changed, and you can now send a picture as a URL too."
 ---
 
 **To show Claude 3 a picture, turn the file into base64 text and put that text in your message as an `image` block, next to a `text` block with your question.**
@@ -24,7 +24,7 @@ A message can hold a list of **content blocks**. Each block has a `type`, and on
 <figcaption>The first picture in this post on its way into the request. <strong>Base64</strong> is a way to write any file with 64 plain letters, digits and signs. It makes the file a third longer.</figcaption>
 </figure>
 
-The picture can be a JPEG, PNG, GIF or WebP file, and `media_type` has to say which. One request can hold up to 20 pictures.
+The picture can be a JPEG, PNG, GIF or WebP file, and `media_type` has to say which. With Claude 3, one request could hold up to 20 pictures.
 
 Claude 3 only reads pictures. It can’t make or change them.
 
@@ -159,8 +159,6 @@ from io import BytesIO
 image_data = base64.b64encode(open('claude_results.jpeg', 'rb').read()).decode('utf-8')
 ```
 
-The result is a string.
-
 ```python
 type(image_data)
 ```
@@ -173,7 +171,7 @@ str
 
 </div>
 
-Its first 100 letters begin with `/9j/`, as in the figure. Every JPEG file starts with the same three bytes, so every JPEG in base64 starts like this.
+Its first 100 letters begin with `/9j/`, as in [](#fig-base64). Every JPEG file starts with the same three bytes, so every JPEG in base64 starts like this.
 
 ```python
 image_data[:100]
@@ -226,7 +224,7 @@ Message(id='msg_01Xd14cQdncxYH1Cqt7ULGte', content=[ContentBlock(text='This imag
 
 </div>
 
-Claude names all seven models and all ten tests. We print the answer once more as Markdown. The words differ from the ones above, so this text is from another run of the same call.
+Claude names all seven models and all ten tests, though it writes GPQA as GQPA. We print the answer once more as Markdown. The words differ from the ones above, so this text is from another run of the same call.
 
 ```python
 display(Markdown(message.content[0].text))

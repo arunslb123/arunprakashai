@@ -7,10 +7,18 @@
 </script>
 
 <style is:global>
-  .facts { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.25rem); margin-top: 1.5rem; }
+  .facts { display: grid; align-content: start; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.25rem); margin-top: 1.5rem; }
   .facts li { display: flex; justify-content: space-between; gap: 1.25rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.35; }
   .prose .figure .facts ul { margin-top: 0.5rem; }
   .facts li span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+
+  /* Picking another sentence changes how long the lines of the figure are, so each part keeps room for the longest. */
+  .explorer .sentence { min-height: 2lh; }
+  .facts li { min-height: calc(2lh + 0.8rem + 1px); }
+  /* The script adds the buttons, so until it has run their rows are kept free. */
+  @media (scripting: enabled) {
+    .explorer > .panel:not(:has(.choices))::before { content: ''; display: block; height: 5.4rem; margin-bottom: 1.5rem; }
+  }
 
   .prose .matrix { width: 100%; margin-top: 0.9rem; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
   .prose .matrix :is(th, td) { min-width: 0; padding: 0.25rem 0.75rem 0.25rem 0; border: 0; vertical-align: middle; font-size: 0.875rem; }
@@ -20,7 +28,7 @@
   .prose .matrix :is(thead th, tfoot td) { padding-inline: 0; color: var(--ink); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
   .prose .matrix tfoot :is(th, td) { padding-block: 0.6rem 0; }
 
-  .topics { overflow-x: auto; margin-top: 1.1rem; min-height: 49.5rem; }
+  .topics { overflow-x: auto; margin-top: 1.1rem; min-height: 51.125rem; }
   .prose .heat { width: 100%; min-width: 40rem; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-size: 0.8125rem; line-height: 1; }
   .prose .heat :is(th, td) { min-width: 0; padding: 0; border: 0; height: 1.25rem; vertical-align: middle; }
   .prose .heat thead :is(th, td) { height: 8.25rem; vertical-align: bottom; }
@@ -29,5 +37,24 @@
   .heat thead span { writing-mode: vertical-rl; transform: rotate(180deg); display: block; margin: 0 auto 0.35rem; white-space: nowrap; line-height: 1.1; }
   .heat td span { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .heat .own { box-shadow: inset 0 0 0 1.5px var(--ink); }
-  @container (max-width: 34rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 40rem) {
+    .facts { min-height: 20.25rem; }
+    .topics { min-height: 52.875rem; }
+    .topics::before { content: 'Scroll sideways to see all 19 topics.'; position: sticky; left: 0; display: block; width: fit-content; height: 1.75rem; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.35; }
+  }
+  @container (max-width: 37.5rem) { .facts { min-height: 22.2rem; } .explorer .sentence { min-height: 3lh; } }
+  @container (max-width: 34rem) {
+    .facts { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .facts li { gap: 0.75rem; }
+    .explorer .sentence { min-height: 2lh; }
+  }
+  @container (max-width: 22rem) { .facts { min-height: 33.25rem; } }
+  @container (max-width: 19.6rem) { .facts { min-height: 35.7rem; } }
+  @container (max-width: 17.5rem) { .facts { min-height: 39.2rem; } }
+  @container (max-width: 16.2rem) { .facts { min-height: 43.9rem; } }
+  @media (scripting: enabled) {
+    @container (max-width: 33.2rem) { .explorer > .panel:not(:has(.choices))::before { height: 8.3rem; } }
+    @container (max-width: 24.4rem) { .explorer > .panel:not(:has(.choices))::before { height: 11.2rem; } }
+    @container (max-width: 20.7rem) { .explorer > .panel:not(:has(.choices))::before { height: 14.1rem; } }
+  }
 </style>

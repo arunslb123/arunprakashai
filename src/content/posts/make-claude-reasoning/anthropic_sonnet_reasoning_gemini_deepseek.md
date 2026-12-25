@@ -24,7 +24,7 @@ Claude 3.5 Sonnet has no thinking step of its own. DeepSeek Reasoner and Gemini 
 
 The question is “9.11 and 9.8, which is greater?” It looks too easy for a model that thinks. But when [Transluce](https://transluce.org/observability-interface) gave Llama 3.1 a set of 1,280 comparisons like it, the model got only 55% right.
 
-Their best guess is that the model doesn’t always read the two as numbers. It may take them for Bible verses or dates, and there 9:11 comes after 9:8. [](#fig-trap) shows how the two readings give opposite answers.
+Their guess is that the model takes such numbers for Bible verses, and there 9:11 comes after 9:8. When they switched off the neurons that react to Bible verses, it got 76% right. [](#fig-trap) shows how the two readings give opposite answers.
 
 <figure class="figure" id="fig-trap" data-draw="reasoning/trap">
 <figcaption>As numbers, 9.8 is 8 tenths past 9 and 9.11 is only a little over 1 tenth. As verses, 9:11 is three places after 9:8.</figcaption>
@@ -53,13 +53,13 @@ They are also set up differently ([](#table-setup)).
 <figcaption>What each model needs before it returns its thinking.</figcaption>
 </figure>
 
-DeepSeek Reasoner takes up to 64K tokens of context. It can think for up to 32K tokens, and its answer is 4K tokens by default and 8K at most. It does chat completion and chat prefix completion, where you write the start of the answer. It has no function calling, no JSON output and no fill-in-the-middle, and it ignores temperature and the other sampling settings. In a longer chat, the thinking of earlier rounds is not part of the context.
+This is what the two models could do when we wrote this. DeepSeek Reasoner takes up to 64K tokens of context. It can think for up to 32K tokens, and its answer is 4K tokens by default and 8K at most. It does chat completion and chat prefix completion, where you write the start of the answer. It has no function calling, no JSON output and no fill-in-the-middle, and it ignores temperature and the other sampling settings. In a longer chat, the thinking of earlier rounds is not part of the context.
 
-Gemini 2.0 Flash Thinking is Gemini 2.0 Flash, trained to think before it answers. It can think about images and code as well as text. Google calls it experimental, and it changed soon after we wrote this. Four days later, users [noticed](https://discuss.ai.google.dev/t/thoughts-are-missing-cot-not-included-anymore/63653) that the API had stopped returning the thoughts, and the team confirmed that they would only be shown in Google AI Studio.
+Gemini 2.0 Flash Thinking is Gemini 2.0 Flash, trained to think before it answers. It can think about images and code as well as text. Google calls it experimental, and it changed soon after we wrote this. Four days later, users [noticed](https://discuss.ai.google.dev/t/thoughts-are-missing-cot-not-included-anymore/63653) that the API had stopped returning the thoughts, and the team confirmed that they would only be shown in Google AI Studio. From then on, the loop below had no thinking to find in the response.
 
 ## Set up the libraries and keys <span id="install-the-required-libraries-and-load-the-environment-variables"></span>
 
-We need three libraries and three API keys. The keys are in a `.env` file, and `load_dotenv` reads it. `True` means that it found the file.
+We need one library and one API key for each of the three companies. The keys are in a `.env` file, and `load_dotenv` reads it. `True` means that it found something to load.
 
 ```python
 # !pip3 install -U openai
@@ -280,7 +280,7 @@ Now we hand the two texts over. [](#fig-message) shows the request. The system p
 <figcaption>What Claude reads. The violet blocks are as tall as the texts are long. Python puts the saved texts where the names in braces are.</figcaption>
 </figure>
 
-There are no special tags or settings in the request. To Claude, the thinking is a part of the user’s message like any other. `anthropic.Anthropic()` finds the key by itself, because it looks for `ANTHROPIC_API_KEY` in the environment.
+The request has no special field for the thinking. To Claude, it is a part of the user’s message like any other. `anthropic.Anthropic()` finds the key by itself, because it looks for `ANTHROPIC_API_KEY` in the environment.
 
 ```python
 # Combine thinking steps and pass to Claude
@@ -343,4 +343,4 @@ The answer is right, and it doesn’t mention the other two models, as the syste
 
 - **Claude may not have needed the help.** This post has no run of Claude 3.5 Sonnet without the thinking. So it shows that the hand-over works, not that Claude is right more often because of it. To find that out, ask Claude a set of questions both ways and count.
 - **Both texts give the answer away.** We left out the two answers, but the thinking itself says “9.8 is greater than 9.11” several times. Had both models been wrong, Claude would have been handed the wrong answer in the same way.
-- **It takes three calls.** Claude has to wait until both models have finished, and you pay for all three.
+- **It takes three calls.** Claude can’t start until both models have finished, and its prompt is about 900 words longer.

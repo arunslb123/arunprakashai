@@ -27,7 +27,7 @@ On 22 December, Elon Musk [wrote on X](https://x.com/elonmusk/status/21352464889
 
 GLM-5.4 is a looped model we can already open up. Its weights came out on 23 December, and [Z.ai’s launch post](https://z.ai/blog/glm-5.4) explains what the loop is for. We looked for anyone who had measured how far its gates open on real text, or tested the released model with its loop switched off, and found nobody. So we did both.
 
-We start with how the loop works. Then we take the second pass away, add more passes, fix the gates and look at what the second pass does differently. At the end we let the model write its steps down, and that beats every change to the loop.
+We start with how the loop works. Then we take the second pass away, add more passes, fix the gates and look at what the second pass does differently. At the end we let the model write its steps down, and that helps far more than extra passes.
 
 ## How the loop works
 
@@ -68,18 +68,20 @@ We read the code that adds GLM-5.4 to [Transformers](https://github.com/huggingf
 <tr><th scope="row">Some reasoning moves out of the written answer and into the loop</th><td data-label="What we found"><span class="part">Fits</span><b>, but we can’t prove it.</b> Extra passes make the model better at short problems it solves in its head. Z.ai compared a smaller model, with 30 billion weights, with and without the loop, and reports answers 10 to 14% shorter. GLM-5.4 has no version without the loop to compare with.</td></tr>
 </tbody>
 </table>
-<figcaption>Four claims about the loop. The rest of the post has the tests behind the last column.</figcaption>
+<figcaption>Four claims about the loop. The sections below have most of the tests behind the last column.</figcaption>
 </figure>
 
 So the loop mostly works the way Z.ai describes it. The next question is how much the model needs it.
 
 ## What happens without the second pass
 
-We gave the model 200 texts: encyclopedia articles in English and Chinese, new research abstracts, Python code and worked maths. At every token we checked whether its first guess for the next one was right. Then we changed the loop and ran the same texts again. [](#fig-variants) shows the main changes and [](#fig-changes) what they cost.
+We gave the model 200 texts: encyclopedia articles in English and Chinese, new research abstracts, Python code and worked maths. At every token we checked whether its first guess for the next one was right. Then we changed the loop and ran the same texts again. [](#fig-variants) shows the main changes.
 
 <figure class="figure" id="fig-variants" data-draw="loop/variants">
 <figcaption>The main versions of the loop we compared. The white tanks are gates, filled as far as they open on average.</figcaption>
 </figure>
+
+[](#fig-changes) shows how often each version’s first guess is right.
 
 <figure class="figure" id="fig-changes" data-loop="changes">
 <p class="chart-title">How often the first guess for the next token is right</p>
@@ -346,6 +348,8 @@ Each looped layer holds 256 **experts**, which are small networks that each do p
 <figcaption>One looped layer and one token, as an example. Four of the eight experts are the same on both passes here, which is close to the average.</figcaption>
 </figure>
 
+On average, 4 or 5 of the 8 stay the same. Two different tokens of a text share far fewer, as [](#fig-same) shows.
+
 <figure class="figure" id="fig-same" data-loop="experts">
 <p class="chart-title">How often the same experts are picked</p>
 <ul class="bars ">
@@ -356,7 +360,7 @@ Each looped layer holds 256 **experts**, which are small networks that each do p
 <figcaption>Averages over the 28 looped layers and 40 texts.</figcaption>
 </figure>
 
-On average, 4 or 5 of the 8 stay the same, as [](#fig-same) shows. When we forced the second pass to use the first pass’s experts, the model lost 0.7 points, against 14 for losing the whole pass. So picking new experts helps, but it is a small part of what the second pass does.
+When we forced the second pass to use the first pass’s experts, the model lost 0.7 points, against 14 for losing the whole pass. So picking new experts helps, but it is a small part of what the second pass does.
 
 When the second pass looks back at earlier tokens, about three quarters of its attention goes to the first pass’s notes and a quarter to its own. Its own notes still matter: without them the model loses 2.3 points. Keeping them for the last 32 tokens is nearly enough, so Z.ai’s 128 leaves plenty of room.
 
