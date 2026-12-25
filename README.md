@@ -50,7 +50,7 @@ Save the notebook with its outputs at `src/content/posts/<folder>/<file>.ipynb`.
 [STYLE.md](./STYLE.md) says how a post should look and read, and how to add numbered figures, tables and drawings.
 
 - **Drawings** are code in `src/lib/figures/`, one file for each post, made with the kit in `kit.ts`. `<figure class="figure" id="fig-name" data-draw="file/name">` puts one in a post.
-- **Charts** use the shared styles in `src/styles/article.css`. Four posts add some of their own, in `src/components/`: `ForecastCharts`, `KvCacheCharts`, `GlmColabCharts` and `LoopCharts`. The last two are plain HTML in the post. The first two are drawn by the `charts.ts` in `src/scripts/forecast/` and `src/scripts/kv-cache/`, from the `data.json` beside it, wherever a text cell has an empty `<div data-chart="name">` or `<div data-kv="name">`.
+- **Charts** use the shared styles in `src/styles/article.css`. Five posts add some of their own, in `src/components/`: `ForecastCharts`, `KvCacheCharts`, `GlmColabCharts`, `LoopCharts` and `NotesCharts`. The last three are plain HTML in the post. The first two are drawn by the `charts.ts` in `src/scripts/forecast/` and `src/scripts/kv-cache/`, from the `data.json` beside it, wherever a text cell has an empty `<div data-chart="name">` or `<div data-kv="name">`.
 
 **Check the outputs for API keys and private paths before you push. This repository is public.**
 

@@ -9,6 +9,7 @@ import ForecastCharts from '../../../components/ForecastCharts.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
+import NotesCharts from '../../../components/NotesCharts.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
 import { SITE } from '../../../lib/site';
@@ -78,6 +79,7 @@ const schema = {
       {post.body?.includes('data-kv="') && <KvCacheCharts />}
       {post.body?.includes('data-glm="') && <GlmColabCharts />}
       {post.body?.includes('data-loop="') && <LoopCharts />}
+      {post.body?.includes('data-notes="') && <NotesCharts />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>
