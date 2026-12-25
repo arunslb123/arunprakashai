@@ -357,9 +357,11 @@ The arrow keeps the last digit. The question also says to add 10 when a result f
 <figcaption>The same 40 sums and 40 trails of links each time. For the written answers, the model was set to its low reasoning effort.</figcaption>
 </figure>
 
-It used about 50 tokens for a sum and 30 for a trail of links. Extra passes cost time as well. On our Colab machine, one answer at a time, the model wrote 20 tokens per second with two passes, 17 with three and 14 with four.
+It used about 50 tokens for a sum and 30 for a trail of links.
 
-Extra passes are good for a step or two. They don’t replace writing the steps down.
+Writing only helps if each small step comes out right, and for that the model needs its second pass. With one pass, it got 3 of the 40 sums right even in writing. It made slips such as “9, then subtract 4 => 6”, and 33 of its 40 answers ran into our limit of 250 tokens.
+
+Extra passes cost time as well. On our Colab machine, one answer at a time, the model wrote 20 tokens per second with two passes, 17 with three and 14 with four. They are good for a step or two, but they don’t replace writing the steps down.
 
 ## What we can’t say yet
 
