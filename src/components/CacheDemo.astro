@@ -1,0 +1,70 @@
+---
+// The figure at the top of "7mb-cache-4m-tokens" that a reader works. Only that post loads it. The post holds a still example;
+// src/scripts/kv-cache/demo.ts puts the working one in its place. The shared look is in src/styles/article.css.
+---
+<script>
+  import '../scripts/kv-cache/demo';
+</script>
+
+<style is:global>
+  [data-demo='cache'] {
+    .reading { display: flex; align-items: center; gap: 1rem; }
+    .reading .act { flex: none; min-width: 4.75rem; }
+    .reading .slide { flex: 1; min-width: 0; }
+    .reading output { min-width: 2rem; text-align: right; }
+
+    /* room for the longest sentence and number, so that nothing below them moves */
+    .lead { align-items: start; }
+    .sentence { min-height: 2.4em; font-size: clamp(1.125rem, 1.8vw, 1.3125rem); }
+    .stat { min-width: 6.5rem; }
+    .stat b { white-space: nowrap; font-size: 1.5rem; }
+
+    .sheet { position: relative; margin-top: 1.25rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); }
+    .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; min-height: 2.1rem; margin-top: 0.3rem; color: var(--ink); font-size: 1.0625rem; font-weight: 500; }
+    .digits { display: inline-flex; gap: 3px; min-height: 2.1rem; }
+    .digit { display: grid; place-items: center; min-width: 1.75rem; height: 2.1rem; padding-inline: 0.3rem; border: 1px solid var(--green-line); border-radius: 2px; background: var(--green-fill); font: 500 1.0625rem/1 var(--code); }
+    .digit.wrong { border-color: var(--coral-line); background: var(--coral-fill); }
+    .verdict { min-height: 1.5em; margin-top: 0.6rem; }
+    .other { position: absolute; top: 0.45rem; right: 0.9rem; min-height: 1.75rem; padding: 0; border: 0; background: none; color: var(--ink); font-size: 0.875rem; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
+    .other:hover { text-decoration-color: currentColor; }
+
+    .pages { display: grid; margin-top: 1.25rem; }
+    .page { grid-area: 1 / 1; color: var(--ink); line-height: 1.85; }
+    .room { visibility: hidden; }
+    .word { padding: 0.14em 0.1em; border-radius: 2px; background: color-mix(in srgb, var(--coral-fill) 38%, transparent); color: var(--ink-soft); }
+    .word[data-state='held'] { color: var(--ink); background: var(--violet-fill); box-shadow: 0 0 0 1px var(--violet-line); }
+    .word[data-state='picked'] { color: var(--ink); background: var(--amber-fill); box-shadow: 0 0 0 1px var(--amber-line); }
+    .word[data-state='ahead'] { background: none; color: color-mix(in srgb, var(--ink-soft) 55%, transparent); }
+    .fact { border-bottom: 2.5px solid var(--ink); font-weight: 600; }
+    .key { margin-top: 1rem; }
+    .key .held i { background: var(--violet-fill); outline: 1px solid var(--violet-line); }
+    .key .picked i { background: var(--amber-fill); outline: 1px solid var(--amber-line); }
+    .key .gone i { background: color-mix(in srgb, var(--coral-fill) 38%, transparent); outline: 1px solid var(--coral-fill); }
+    .key .hidden i { height: 0; border-top: 2.5px solid var(--ink); border-radius: 0; align-self: center; }
+  }
+  @container (max-width: 34rem) {
+    [data-demo='cache'] .lead { gap: 0.75rem 1.25rem; }
+  }
+  @container (max-width: 30rem) {
+    [data-demo='cache'] {
+      .page { font-size: 0.875rem; line-height: 1.75; }
+      .verdict { min-height: 3em; }
+      .ask { font-size: 1rem; }
+      .ask > span:first-child { flex-basis: 100%; } /* the digits always start a new line, whatever the name of the place */
+    }
+  }
+  @container (max-width: 17.8rem) { [data-demo='cache'] .ask > span:first-child { min-height: 3rem; } } /* a long name takes a second line */
+  @container (max-width: 18.5rem) { [data-demo='cache'] { .sentence { min-height: 3.6em; } .verdict { min-height: 4.5em; } } }
+  /* until the script has put its controls above the still example, their room is kept free */
+  @media (scripting: enabled) {
+    [data-demo='cache'] .lead:first-child { padding-top: 10.75rem; }
+    @container (max-width: 37.5rem) { [data-demo='cache'] .lead:first-child { padding-top: 13.625rem; } }
+    @container (max-width: 30rem) { [data-demo='cache'] .lead:first-child { padding-top: 15.4375rem; } }
+    @container (max-width: 27.1rem) { [data-demo='cache'] .lead:first-child { padding-top: 18.3125rem; } }
+    @container (max-width: 16.9rem) { [data-demo='cache'] .lead:first-child { padding-top: 21.25rem; } }
+  }
+  @media print { [data-demo='cache'] { .other { display: none; } .lead:first-child { padding-top: 0; } } }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-demo='cache'] .word { transition: background-color 0.12s; }
+  }
+</style>

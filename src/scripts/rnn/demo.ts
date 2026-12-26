@@ -5,6 +5,7 @@
 import manifest from './manifest.json';
 import { load, write, type Brain, type Kind, type Spec } from './model';
 import { say, type Lang } from './say';
+import { calm, choices, make, near, wait } from '../demo';
 
 const { vocab, models } = manifest as unknown as { vocab: string[]; models: Record<Kind, Spec> };
 const LANGUAGES: [Lang, string][] = [['en', 'English'], ['de', 'German'], ['fr', 'French']];
@@ -38,35 +39,6 @@ function brainOf(kind: Kind) {
     loaded.set(kind, brain);
   }
   return brain;
-}
-
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const wait = (time: number) => new Promise(done => setTimeout(done, time));
-
-function make<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  if (element instanceof HTMLButtonElement) element.type = 'button';
-  return element;
-}
-
-/** A row of buttons of which one is pressed. */
-function choices<T extends string>(label: string, options: readonly (readonly [T, string, ...unknown[]])[], start: T, pick: (value: T) => void) {
-  const row = make('div', 'choices');
-  row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', label);
-  const buttons = options.map(([value, name]) => {
-    const button = make('button', '', name);
-    button.setAttribute('aria-pressed', String(value === start));
-    button.addEventListener('click', () => {
-      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-      pick(value);
-    });
-    return button;
-  });
-  row.append(...buttons);
-  return row;
 }
 
 /** The shares of the digits and the tag, and what to say about them. */
@@ -202,12 +174,8 @@ function demo(figure: HTMLElement) {
 
   // The weights are fetched when the figure is near the screen, and the first answer is written when the reader can see it.
   tape.replaceChildren(...[...number].map(digit => make('li', '', digit)), make('li', 'tag', lang));
-  const when = (target: Element, options: IntersectionObserverInit, then: () => void) => {
-    const watch = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { watch.disconnect(); then(); } }, options);
-    watch.observe(target);
-  };
-  when(figure, { rootMargin: '600px' }, () => { if (!started) brainOf(kind).catch(() => {}); });
-  when(sheet, { threshold: 0.4 }, () => { if (!started) run(false); });
+  near(figure, () => { if (!started) brainOf(kind).catch(() => {}); });
+  near(sheet, () => { if (!started) run(false); }, { threshold: 0.4 });
 }
 
 for (const figure of document.querySelectorAll<HTMLElement>('[data-rnn-demo]')) demo(figure);

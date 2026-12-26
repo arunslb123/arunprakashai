@@ -89,24 +89,6 @@ export const rounds: Drawing = {
   },
 };
 
-export const funnel: Drawing = {
-  alt: 'Of 10,051 questions in the dataset, we could use 1,318. We left out 161 of those because their cut notes still gave the answer away. That leaves 1,157: 701 multiple choice and 456 maths.',
-  draw(s) {
-    const px = s.W / 10051, h = 30, step = 72;
-    const row = (i: number, title: string, note: string, parts: [Fill, number][]) => {
-      const y = 22 + i * step;
-      s.text(0, y - 14, title, { anchor: 'start', size: 13.5, weight: 600 });
-      let x = 0;
-      for (const [fill, count] of parts) { s.box(x, y, count * px, h, { fill, radius: 1 }); x += count * px; }
-      if (note) s.text(x + 12, y + h / 2 - (note.includes('\n') ? 8.5 : 0), note, { anchor: 'start', size: 13 });
-    };
-    row(0, '10,051 questions in the dataset', '', [['grey', 10051]]);
-    row(1, '1,318 we could use', s.pick('161 of them left out, because the cut notes still gave the answer away', '161 left out, because the cut\nnotes still gave the answer'), [['blue', 1157], ['amber', 161]]);
-    row(2, '1,157 in the test', '701 multiple choice and 456 maths', [['blue', 701], ['blue', 456]]);
-    return 22 + 2 * step + h + 4;
-  },
-};
-
 export const cut: Drawing = {
   alt: 'Three sets of notes as strips of sentences. In the first, the program cuts exactly where the answer first shows. In the second it cuts too late, so the answer stays in. In the third it cuts too early, so some reasoning goes with the answer.',
   draw(s) {
@@ -172,24 +154,53 @@ export const prompts: Drawing = {
 };
 
 export const limit: Drawing = {
-  alt: 'Two of Qwen’s answers to the same question. With Claude’s reasoning it finishes by itself after 1,421 tokens and answers 275, which is right. Without notes it is still writing at 3,000 tokens. We stop it and ask for its final answer, and it says 0, which is wrong.',
+  alt: 'Three of Qwen’s answers to the same question. With Claude’s reasoning it finishes by itself after 1,421 tokens and answers 275, which is right. Without notes it is still writing at 3,000 tokens. We stop it and ask for its final answer, and it says 0, which is wrong. With only the line “The answer is 275” it is also still writing at 3,000 tokens. We stop it, and it says 275.',
   draw(s) {
-    const from = s.pick(152, 0), full = s.pick(330, 208), h = 32, step = s.pick(58, 78), top = s.pick(30, 52), end = from + full;
+    const from = s.pick(152, 0), full = s.pick(330, 208), h = 32, step = s.pick(58, 78), top = s.pick(30, 52), end = from + full, low = top + 2 * step + h;
     s.text(end, 8, '3,000 tokens', { size: 12.5 });
-    s.line([[end, 20], [end, top + step + h + 6]], { tone: 'ink', dash: true });
-    const row = (i: number, name: string, tokens: number, inside: string, fill: Fill, answer: string, good: boolean) => {
-      const y = top + i * step, w = (tokens / 3000) * full, x = from + w, mid = y + h / 2;
+    s.line([[end, 20], [end, low + 6]], { tone: 'ink', dash: true });
+    const row = (i: number, start: number, name: string, tokens: number, inside: string, answer: string, good: boolean) => {
+      const y = top + i * step, w = (tokens / 3000) * full, x = from + w, mid = y + h / 2, finished = tokens < 3000;
       s.text(0, s.pick(mid, y - 13), name, { anchor: 'start', weight: 500 });
-      // Both bars grow at the same speed, a thousand tokens in a second.
-      const start = i ? 2.8 : 0.2, done = start + tokens / 1000 + (good ? 0.2 : 1);
-      s.wipe(start, tokens / 1000, { x: from, y, w, h }, () => s.box(from, y, w, h, { fill, label: good ? undefined : inside, size: 13, weight: 400, align: 'start' }));
-      if (good) s.at(done - 0.2, () => s.text(from + 10, mid, inside, { size: 13, anchor: 'start' }));
+      // All bars grow at the same speed, 1,500 tokens in a second.
+      const done = start + tokens / 1500 + (finished ? 0.2 : 0.6);
+      s.wipe(start, tokens / 1500, { x: from, y, w, h }, () => s.box(from, y, w, h, { fill: 'grey', label: finished ? undefined : inside, size: 13, weight: 400, align: 'start' }));
+      if (finished) s.at(done - 0.2, () => s.text(from + 10, mid, inside, { size: 13, anchor: 'start' }));
       s.at(done, () => { s.arrow([[x + 6, mid], [x + 24, mid]]); s.box(x + 30, y, 46, h, { label: answer }); });
-      s.at(done + 0.4, () => s.mark(x + 94, mid, good));
+      s.at(done + 0.3, () => s.mark(x + 94, mid, good));
     };
-    row(0, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), 'grey', '275', true);
-    row(1, 'Without notes', 3000, 'still writing', 'grey', '0', false);
-    s.at(5.9, () => s.text(s.pick(end + 30, s.W), top + step + h + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') }));
-    return top + step + h + 28;
+    row(0, 0.2, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), '275', true);
+    row(1, 1.8, 'Without notes', 3000, 'still writing', '0', false);
+    row(2, 5, 'Only the answer', 3000, 'still writing', '275', true);
+    s.at(3.9, () => s.text(s.pick(end + 30, s.W), low + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') }));
+    return low + 28;
+  },
+};
+
+export const order: Drawing = {
+  alt: 'Two students add up 3, 8, 5, 9, 2, 7, 4 and 6. The one that writes the steps first gets 3, 1, 6, 5, 7, 4, 8, 4 and then says 4, which is right. The one that says the answer first says 2, writes seven right steps, and then writes 2 as the last step where 4 is right, so that it fits its own answer.',
+  draw(s) {
+    const digits = [3, 8, 5, 9, 2, 7, 4, 6], steps = [3, 1, 6, 5, 7, 4, 8, 4];
+    const w = s.pick(38, 28), h = 34, from = s.pick(218, 44), end = from + 8 * w, left = s.pick(110, 0), right = s.pick(end + 40, 284);
+    const row = (y: number, name: string, tone: 'ink' | 'soft' = 'ink') => s.text(0, s.pick(y + h / 2, y - 14), name, { anchor: 'start', size: 13.5, weight: tone === 'ink' ? 600 : 400, tone });
+    const [ask, one, two] = s.pick([0, 58, 128], [22, 90, 158]);
+    row(ask, s.pick('The digits', 'The digits to add up'), 'soft');
+    digits.forEach((digit, i) => s.box(from + i * w, ask, w, h, { fill: 'grey', label: String(digit), weight: 400 }));
+
+    row(one, 'Steps first');
+    steps.forEach((step, i) => s.at(0.3 + i * 0.32, () => s.box(from + i * w, one, w, h, { fill: 'violet', label: String(step), weight: 400 })));
+    s.at(3, () => { if (!s.narrow) s.text(end + 20, one + h / 2, 'so', { size: 13, tone: 'soft' }); });
+    s.at(3.3, () => s.box(right, one, w, h, { fill: 'green', label: '4' }));
+
+    row(two, 'Answer first');
+    s.at(4.4, () => s.box(left, two, w, h, { fill: 'coral', label: '2' }));
+    s.at(5, () => { if (!s.narrow) s.text((left + w + from) / 2, two + h / 2, 'because', { size: 13, tone: 'soft' }); });
+    steps.forEach((step, i) => s.at(5.2 + i * 0.32, () => s.box(from + i * w, two, w, h, { fill: i < 7 ? 'violet' : 'coral', label: i < 7 ? String(step) : '2', weight: i < 7 ? 400 : 500 })));
+    const low = two + h + 20, last = end - w / 2;
+    s.at(8, () => {
+      s.arrow([[left + w / 2, two + h + 4], [left + w / 2, low], [last, low], [last, two + h + 6]]);
+      s.text(s.pick(last + w / 2, s.W), low + 17, s.pick('8 + 6 = 14, so this should be 4. It writes what it has already said.', '8 + 6 = 14, so this should be 4.\nIt writes what it has already said.'), { anchor: 'end', size: 13 });
+    });
+    return low + s.pick(28, 46);
   },
 };

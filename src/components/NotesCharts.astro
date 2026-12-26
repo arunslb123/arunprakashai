@@ -4,10 +4,14 @@
 ---
 <style is:global>
   [data-notes] .key .none { background: var(--quiet); }
+  /* right answers that the model finished, and those it gave after we had stopped it */
+  [data-notes] .done { background: var(--green); }
+  [data-notes] .late { background: var(--green-fill); }
   [data-notes] .bars .small { line-height: 1.35; }
+  [data-notes] .strips .head i { line-height: 1.2; text-align: center; }
 
   /* one question with the notes that came with it */
-  [data-notes] .question { margin-top: 0.75rem; }
+  [data-notes] .bars + .question { margin-top: 1.6rem; }
   [data-notes] .sheet { margin-top: 1.25rem; }
   [data-notes] .sheet p { padding: 0.9rem 1.1rem; border: 1px solid var(--violet-line); border-radius: 2px 2px 0 0; background: var(--violet-fill); background: color-mix(in srgb, var(--violet-fill) 45%, #fff); color: var(--ink); }
   [data-notes] .sheet .leak { border: 1px solid var(--amber-line); border-top: 0; border-radius: 0 0 2px 2px; background: var(--amber-fill); background: color-mix(in srgb, var(--amber-fill) 60%, #fff); }
