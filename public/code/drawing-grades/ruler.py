@@ -7,10 +7,10 @@ from svgtools import png
 def pic(s): return png(s, 448, 14) if s.lstrip().startswith('<') else Image.open(s).convert('RGB') if s.endswith('.png') else s
 
 def main():
-    from vllm import LLM; from transformers import AutoTokenizer; from grader import Grader, CRIT
+    from transformers import AutoTokenizer; from grader import Grader, CRIT, engine
     model, tag = sys.argv[1:3]; D = json.load(open(sys.argv[3] if len(sys.argv) > 3 else '/content/items.json'))
     big = 'gemma' in model.lower(); C = list(CRIT); W = 2 if big else 4
-    llm = LLM(model=model, max_model_len=4096, gpu_memory_utilization=.88, limit_mm_per_prompt={'image': 2}, max_num_seqs=256, enable_prefix_caching=True)
+    llm = engine(model, max_num_seqs=128 if big else 256)
     g = Grader(llm, AutoTokenizer.from_pretrained(model), think=json.loads(os.environ.get('THINK', '""')), task=sys.argv[4] if len(sys.argv) > 4 else 'drawing')
     I = [(i, -1, d['svg']) for i, d in enumerate(D)] + [(i, -2, d['nudge']) for i, d in enumerate(D)] + [(i, k, b['svg']) for i, d in enumerate(D) for k, b in enumerate(d['bad'])]
     t = time.time()

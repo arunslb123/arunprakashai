@@ -16,7 +16,8 @@ def clean(text, max_nodes=400):
     m = re.search(r'<svg\b.*?</svg>', text, re.S)
     if not m or len(m[0]) > 40000 or '<!' in re.sub(r'<!--.*?-->', '', m[0], flags=re.S): return None
     s = re.sub(r'<!--.*?-->', '', m[0], flags=re.S)
-    s = re.sub(r'<svg\b[^>]*>', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">', s, count=1)
+    o = re.match(r'<svg\b[^>]*>', s); a = dict(re.findall(r"""\s(fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|fill-rule|opacity)\s*=\s*["']([^"'<>&]*)["']""", o[0])) if o else {}
+    s = re.sub(r'<svg\b[^>]*>', lambda _: '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256"' + ''.join(f' {k}="{v}"' for k, v in a.items() if 'url(' not in v) + '>', s, count=1)
     try: root = ET.fromstring(s)
     except ET.ParseError: return None
     n = 0

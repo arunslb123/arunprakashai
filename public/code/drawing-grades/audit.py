@@ -7,16 +7,16 @@ import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from itertools import permutations
 from prompts import TRAIN, ASK
-from grader import Grader, CRIT, VAL
+from grader import Grader, CRIT, VAL, engine
 N, K = 120, 5; C = list(CRIT)
 
 def main():
     what = sys.argv[1]
     if what == 'read': return read(sys.argv[2])
-    from vllm import LLM, SamplingParams; from transformers import AutoTokenizer; from rl import draw
+    from vllm import SamplingParams; from transformers import AutoTokenizer; from rl import draw
     from svgtools import png
     model, out = sys.argv[2:4]; tok = AutoTokenizer.from_pretrained(model)
-    llm = LLM(model=model, max_model_len=4096, gpu_memory_utilization=.88, limit_mm_per_prompt={'image': 2}, max_num_seqs=256, enable_prefix_caching=True); g = Grader(llm, tok)
+    llm = engine(model); g = Grader(llm, tok)
     if what == 'draw':
         req = [r for r in TRAIN[:N] for _ in range(K)]
         chat = lambda r: tok.apply_chat_template([{'role': 'user', 'content': ASK.format(r)}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
@@ -38,7 +38,9 @@ def table(o, n):
     rng = np.random.default_rng(4); k = (S.cumsum(-1) > rng.random(S.shape[:3])[..., None]).argmax(-1); w = VAL[k]; E = S @ VAL; X = (P @ VAL).mean(1)
     t = np.bincount(J[:, 0], X[:, 0], n) + np.bincount(J[:, 1], X[:, 1], n); c = np.bincount(J[:, 0], minlength=n) + np.bincount(J[:, 1], minlength=n); h = np.bincount(J[:, 0], H.mean(1), n) + np.bincount(J[:, 1], 1 - H.mean(1), n)
     R = {'written': f(w[:, :, 0].mean(1)), 'top': f(VAL[S[:, :, 0].argmax(-1)].mean(1)), 'odds': f(E[:, :, 0].mean(1)), 'odds, %d wordings' % S.shape[2]: f(E.mean((1, 2))), 'written, %d wordings' % S.shape[2]: f(w.mean((1, 2)))}
-    with np.errstate(all='ignore'): R['pair odds'] = np.where(c > 0, t / c, np.nan); R['choice odds'] = np.where(c > 0, h / c, np.nan)
+    m = np.isin((J[:, 1] - J[:, 0]) % K, (1, 2)); u = np.bincount(J[m, 0], X[m, 0], n) + np.bincount(J[m, 1], X[m, 1], n); v = np.bincount(J[m, 0], minlength=n) + np.bincount(J[m, 1], minlength=n); g = np.bincount(J[m, 0], H[m].mean(1), n) + np.bincount(J[m, 1], 1 - H[m].mean(1), n)
+    with np.errstate(all='ignore'):
+        for a, q, z in (('pair odds', t, c), ('choice odds', h, c), ('pair odds, half', u, v), ('choice odds, half', g, v)): R[a] = np.where(z > 0, q / z, np.nan)      # half: each pair once, 60 pictures per group, as many as four wordings
     return R
 
 def read(out):
@@ -55,7 +57,7 @@ def read(out):
             res[f'{rn} | {m}'] = dict(agree=round(float(np.nanmean(ag)), 4), agree_ci=ci(ag), gain=round(float(np.nanmean(gain)), 4), gain_ci=ci(gain)); res.setdefault('_', {})[f'{rn} | {m}'] = (ag, gain)
     raw = res.pop('_'); r = np.random.default_rng(0)
     for rn in ref:
-        for a, b in (('odds', 'written'), ('pair odds', 'odds'), ('pair odds', 'odds, 4 wordings'), ('choice odds', 'odds, 4 wordings'), ('odds, 4 wordings', 'odds')):
+        for a, b in (('odds', 'written'), ('pair odds', 'odds'), ('pair odds', 'odds, 4 wordings'), ('choice odds', 'odds, 4 wordings'), ('pair odds, half', 'odds, 4 wordings'), ('choice odds, half', 'odds, 4 wordings'), ('odds, 4 wordings', 'odds')):
             for z, nm in ((0, 'agree'), (1, 'gain')):
                 e = raw[f'{rn} | {a}'][z] - raw[f'{rn} | {b}'][z]; B = r.integers(0, len(e), (2000, len(e))); res[f'{rn} | {nm}: {a} - {b}'] = [round(float(np.nanmean(e)), 4)] + [round(float(q), 4) for q in np.nanpercentile(np.nanmean(e[B], 1), [2.5, 97.5])]
     best = [np.nanmax(ref['single'][q:q + K]) - np.nanmean(ref['single'][q:q + K]) for q in range(0, n, K) if (~np.isnan(ref['single'][q:q + K])).any()]; res['best possible gain, single'] = round(float(np.mean(best)), 4)

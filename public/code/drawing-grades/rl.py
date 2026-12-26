@@ -1,27 +1,29 @@
 """Part 2: train the model on its own grades.
-usage: python rl.py MODEL OUTDIR STEPS LR arm:seed [arm:seed[:lr] ...]     arms: written, odds, pairs
+usage: python rl.py MODEL OUTDIR STEPS LR arm:seed [arm:seed[:lr] ...]     arms: written, odds, odds4, pairs, choice
 All runs move forward together, one step at a time, on one GPU. One vLLM engine draws with each run's current adapter and grades with the untouched
 base model. A second copy of the model holds one adapter per run and is trained. Runs with the same seed get the same requests in the same order,
 start from the same adapter and draw with the same random seeds; only the reading of the grades differs."""
-import json, os, random, shutil, sys, time, zlib
+import json, multiprocessing as mp, os, random, shutil, sys, time, zlib
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from svgtools import clean, png, blank
 from prompts import TRAIN, HELD, ASK
-from grader import Grader, CRIT, VAL
+from grader import Grader, CRIT, VAL, engine
 
 E = os.environ.get
 GROUPS, SIZE, MAXTOK, RANK = int(E('GROUPS', 8)), 5, 1100, 16
 EVAL_LAST, EVAL_GAP, EVAL_N = 3, int(E('EVAL_GAP', 10)), int(E('EVAL_N', 4))
 C = list(CRIT)
 
+def _go(text, c):
+    try: s = clean(text); im = png(s, 448) if s else None; c.send((None, None) if im is None or blank(im) else (s, im))
+    except BaseException: c.send((None, None))
 def draw(text):
-    """reply -> (svg, picture) or (None, None)"""
-    try:
-        s = clean(text)
-        if s is None: return None, None
-        im = png(s, 448); return (None, None) if blank(im) else (s, im)
-    except Exception: return None, None
+    """reply -> (svg, picture) or (None, None). In a process of its own: a number that is too large can crash the renderer or keep it busy for ever."""
+    a, b = mp.Pipe(False); p = mp.get_context('fork').Process(target=_go, args=(text, b)); p.start(); b.close()
+    try: return a.recv() if a.poll(10) else (None, None)
+    except EOFError: return None, None
+    finally: p.kill(); p.join()
 
 def reward(valid, n_chars, score): return .05 * valid + .05 * (300 <= n_chars <= 4000) + .9 * score
 def advantage(r):
@@ -30,20 +32,32 @@ def advantage(r):
 def ties(x): return round(float(np.mean([(g >= g.max() - 1e-9).sum() > 1 for g in x.reshape(-1, SIZE)])), 3)
 def spread(x, v): return round(float(np.mean([x[i:i + SIZE][v[i:i + SIZE]].std() for i in range(0, len(x), SIZE) if v[i:i + SIZE].sum() > 1] or [0])), 4)
 
+COST = {}                                                                                   # seconds, calls and pictures per kind of grading
+def timed(kind, calls, pics, f):
+    t = time.time(); r = f(); c = COST.setdefault(kind, [0, 0, 0]); c[0] += time.time() - t; c[1] += calls; c[2] += pics; return r
+
 def grade(g, runs, req, im, rngs):
     """runs: names of the arms; req, im: per run, one step's drawings, group after group. -> per run (score of its arm, written, odds)"""
     n = len(req[0]); ok = [(r, i) for r in range(len(runs)) for i in range(n) if im[r][i] is not None]; W, O = np.zeros((len(runs), n)), np.zeros((len(runs), n)); S = np.zeros((len(runs), n))
     if ok:
-        p = g.singles([(req[r][i], im[r][i], c, 0) for r, i in ok for c in C]).reshape(len(ok), len(C), -1)
+        p = timed('single', len(ok) * 3, len(ok) * 3, lambda: g.singles([(req[r][i], im[r][i], c, 0) for r, i in ok for c in C])).reshape(len(ok), len(C), -1)
         for (r, i), q in zip(ok, p): O[r, i] = (q @ VAL).mean(); W[r, i] = VAL[(q.cumsum(-1) > rngs[r].random(len(C))[:, None]).argmax(-1)].mean()
-    J = [(r, a, b) for r, arm in enumerate(runs) if arm == 'pairs' for k in range(0, n, SIZE) for a in range(k, k + SIZE) for b in range(k, k + SIZE) if a != b and im[r][a] is not None and im[r][b] is not None]
-    if J:
-        P, _ = g.pairs([(req[r][a], im[r][a], im[r][b], c, 0) for r, a, b in J for c in C], rngs[[r for r, _, _ in J][0]]); X = (P @ VAL).reshape(len(J), len(C), 2).mean(1); T, N = np.zeros_like(S), np.zeros_like(S)
+    o4 = [(r, i) for r, i in ok if runs[r] == 'odds4']                                      # the same single question in four wordings
+    if o4:
+        for (r, i), q in zip(o4, timed('four wordings', len(o4) * 12, len(o4) * 12, lambda: g.singles([(req[r][i], im[r][i], c, w) for r, i in o4 for c in C for w in range(4)])).reshape(len(o4), 12, -1)): S[r, i] = (q @ VAL).mean()
+    T, N = np.zeros_like(S), np.zeros_like(S)
+    for kind in ('pairs', 'choice'):                                                        # every pair of a group in both orders, three questions each
+        J = [(r, a, b) for r, arm in enumerate(runs) if arm == kind for k in range(0, n, SIZE) for a in range(k, k + SIZE) for b in range(k, k + SIZE) if a != b and im[r][a] is not None and im[r][b] is not None]
+        if not J: continue
+        Q = [(req[r][a], im[r][a], im[r][b], c, 0) for r, a, b in J for c in C]
+        if kind == 'pairs': X = (timed(kind, len(Q), 2 * len(Q), lambda: g.pairs(Q, rngs[J[0][0]]))[0] @ VAL).reshape(len(J), len(C), 2).mean(1)
+        else: X = timed(kind, len(Q), 2 * len(Q), lambda: g.choices(Q)).reshape(len(J), len(C)).mean(1); X = np.stack([X, 1 - X], 1)
         for (r, a, b), x in zip(J, X): T[r, a] += x[0]; T[r, b] += x[1]; N[r, a] += 1; N[r, b] += 1
     for r, arm in enumerate(runs):
-        if arm != 'pairs': S[r] = {'written': W, 'odds': O}[arm][r]; continue
-        S[r] = [.5 if v is not None else 0 for v in im[r]]                                  # the only drawing of its group that renders
-        if J: m = N[r] > 0; S[r][m] = T[r][m] / N[r][m]
+        if arm == 'odds4': continue
+        if arm in ('written', 'odds'): S[r] = {'written': W, 'odds': O}[arm][r]; continue
+        S[r] = [.5 if v is not None else 0 for v in im[r]]                                  # .5 for the only drawing of its group that renders
+        m = N[r] > 0; S[r][m] = T[r][m] / N[r][m]
     return S, W, O
 
 def update(net, tok, par, S, adv, opt, budget=12000):
@@ -63,7 +77,9 @@ def update(net, tok, par, S, adv, opt, budget=12000):
         t = lp.sum(1); (-(t * torch.tensor([adv[i] for i in idx], dtype=torch.float32, device=dev)).sum() / total).backward()
         for i, v in zip(idx, t.tolist()): lp_all[i] = v
         b = m
-    gn = float(torch.nn.utils.clip_grad_norm_(par, 1.0)); opt.step(); return gn, lp_all
+    gn = float(torch.nn.utils.clip_grad_norm_(par, 1.0))
+    if np.isfinite(gn): opt.step()
+    return gn, lp_all
 
 def wrap(net, runs):
     """one adapter per run; runs with the same seed start from the same numbers -> (model, {run: parameters})"""
@@ -83,14 +99,14 @@ def wrap(net, runs):
 
 def main():
     import torch
-    from vllm import LLM, SamplingParams
+    from vllm import SamplingParams
     from vllm.lora.request import LoRARequest
     from transformers import AutoTokenizer, AutoModelForImageTextToText
     MODEL, OUT, STEPS, LR = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4]); RUNS = []                # (name, arm, seed, learning rate)
-    for a in sys.argv[5:]: arm, seed, lr = (a.split(':') + [str(LR)])[:3]; RUNS.append((f'{arm}_{seed}' + (f'_{lr.replace(".", "p")}' if a.count(':') > 1 else ''), arm, int(seed), float(lr)))
+    for a in sys.argv[5:]: arm, seed, lr = (a.split(':') + [str(LR)])[:3]; RUNS.append((arm + (f'-{lr.replace(".", "p")}' if a.count(':') > 1 else '') + f'_{seed}', arm, int(seed), float(lr)))
     os.makedirs(OUT, exist_ok=True); tok = AutoTokenizer.from_pretrained(MODEL); R = range(len(RUNS)); ARMS = [r[1] for r in RUNS]
-    llm = LLM(model=MODEL, max_model_len=4096, gpu_memory_utilization=float(E('VLLM_SHARE', '.42')), limit_mm_per_prompt={'image': 2}, max_num_seqs=512,
-              enable_lora=True, max_lora_rank=RANK, max_loras=len(RUNS), max_cpu_loras=2 * len(RUNS), enable_prefix_caching=True)
+    old = {':'.join(json.loads(l)['run'].split(':')[:2]) for l in open(f'{OUT}/eval.jsonl')} if os.path.exists(f'{OUT}/eval.jsonl') else set(); assert not old & {k.replace('_', ':', 1) for k, *_ in RUNS}, 'this folder already holds one of these runs'
+    llm = engine(MODEL, gpu_memory_utilization=float(E('VLLM_SHARE', '.42')), max_num_seqs=int(E('SEQS', 512)), enable_lora=True, max_lora_rank=RANK, max_loras=len(RUNS), max_cpu_loras=2 * len(RUNS))
     g = Grader(llm, tok, think=json.loads(E('THINK', '""')))
     net = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map={'': 0}, attn_implementation='sdpa'); net, par = wrap(net, RUNS)
     opt = {k: torch.optim.AdamW(par[k], lr=lr, betas=(.9, .95), weight_decay=0.) for k, _, _, lr in RUNS}
@@ -113,9 +129,10 @@ def main():
     def paint(S): f = list(pool.map(draw, [x[2] for s in S for x in s], chunksize=4)); n = len(S[0]); return [f[r * n:(r + 1) * n] for r in range(len(S))]
     def evaluate(names, loras):
         q = [r for r in HELD for _ in range(EVAL_N)]; S = sample([q] * len(names), loras, [[zlib.crc32(f'eval{i}'.encode()) for i in range(len(q))]] * len(names)); D = paint(S)
+        own = grade(g, ['odds'] * len(names), [q] * len(names), [[x for _, x in d] for d in D], [np.random.default_rng(0) for _ in names])[0]
         with open(f'{OUT}/eval.jsonl', 'a') as f:
             for r, name in enumerate(names):
-                for i, (s, _) in enumerate(D[r]): f.write(json.dumps(dict(run=name, i=i, req=q[i], svg=s, n=len(S[r][i][1]))) + '\n')
+                for i, (s, _) in enumerate(D[r]): f.write(json.dumps(dict(run=name, i=i, req=q[i], svg=s, n=len(S[r][i][1]), own=round(float(own[r, i]), 4))) + '\n')
         print('EVAL', {n: round(float(np.mean([s is not None for s, _ in d])), 3) for n, d in zip(names, D)}, flush=True)
 
     chk = [('a red ball', png('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><circle cx="128" cy="128" r="80" fill="red"/></svg>'), c, 0) for c in C]; ref = g.singles(chk)
@@ -125,7 +142,7 @@ def main():
         o, r0 = [], random.Random(1000 + seed)
         while len(o) < STEPS * GROUPS: x = TRAIN[:]; r0.shuffle(x); o += x
         order[seed] = o
-    rngs = [np.random.default_rng([seed, ['written', 'odds', 'pairs'].index(arm)]) for _, arm, seed, _ in RUNS]; dead = set()
+    rngs = [np.random.default_rng([seed, ['written', 'odds', 'pairs', 'choice', 'odds4'].index(arm)]) for _, arm, seed, _ in RUNS]; bad = {k: 0 for k, *_ in RUNS}
     log = {k: open(f'{OUT}/log_{k}.jsonl', 'w') for k, *_ in RUNS}; keep = open(f'{OUT}/train.jsonl', 'w'); t0 = time.time()
     for step in range(STEPS):
         T = [time.time()]; loras = adapters(f's{step}') if step else None; T.append(time.time())
@@ -135,13 +152,14 @@ def main():
         sc, W, O = grade(g, ARMS, req, im, rngs); T.append(time.time())
         for r, (k, arm, seed, lr) in enumerate(RUNS):
             v = np.array([x is not None for x in im[r]]); rew = np.array([reward(v[i], len(S[r][i][2]), sc[r][i]) for i in range(len(v))]).reshape(GROUPS, SIZE); adv = advantage(rew); gn, lp = 0., {}
-            if k not in dead:
+            if bad[k] < 3:
                 net.set_adapter(k)
                 for q in opt[k].param_groups: q['lr'] = lr * min(1, (step + 1) / 5)
                 gn, lp = update(net, tok, par[k], S[r], adv, opt[k], int(E('BUDGET', 12000)))
-                if not np.isfinite(gn): dead.add(k); print('STOP: broken numbers in', k, step, flush=True)
+                if not np.isfinite(gn): bad[k] += 1; print('SKIPPED a step: broken numbers in', k, step, flush=True)
             m = lambda x: round(float(x[v].mean()), 4) if v.any() else 0
-            row = dict(step=step, valid=round(float(v.mean()), 3), odds=m(O[r]), written=m(W[r]), arm=m(sc[r]), tie_written=ties(W[r]), tie_arm=ties(sc[r]), sd_odds=spread(O[r], v), sd_written=spread(W[r], v), sd_arm=spread(sc[r], v),
+            sig = [advantage(np.array([reward(v[i], len(S[r][i][2]), y[r][i]) for i in range(len(v))]).reshape(GROUPS, SIZE)) for y in (W, O)]
+            row = dict(step=step, all_render=round(float(v.reshape(GROUPS, SIZE).all(1).mean()), 3), same_signal=round(float(np.corrcoef(*sig)[0, 1]), 3), valid=round(float(v.mean()), 3), odds=m(O[r]), written=m(W[r]), arm=m(sc[r]), tie_written=ties(W[r]), tie_arm=ties(sc[r]), sd_odds=spread(O[r], v), sd_written=spread(W[r], v), sd_arm=spread(sc[r], v),
                        tok=round(float(np.mean([len(s[1]) for s in S[r]])), 1), done=round(float(np.mean([s[3] for s in S[r]])), 3), gn=round(gn, 4), lpgap=round(float(np.mean([abs(lp[i] - S[r][i][4]) / max(1, len(S[r][i][1])) for i in lp])), 4) if lp else 0)
             log[k].write(json.dumps(row) + '\n'); log[k].flush()
             for i in range(len(v)): keep.write(json.dumps(dict(run=k, step=step, req=req[r][i], svg=D[r][i][0], s=round(float(sc[r][i]), 4), w=round(float(W[r][i]), 4), e=round(float(O[r][i]), 4))) + '\n')
@@ -149,6 +167,6 @@ def main():
         T.append(time.time()); keep.flush()
         if step % 5 == 0 or step < 3: print('step', step, 'seconds: save, draw, render, grade, train', [round(b - a, 1) for a, b in zip(T, T[1:])], 'total min', round((time.time() - t0) / 60, 1), 'GPU GB', round(torch.cuda.max_memory_allocated() / 1e9, 1), flush=True)
         if step + 1 in [STEPS - EVAL_GAP * j for j in range(EVAL_LAST)]: evaluate([f'{k.replace("_", ":", 1)}:{step + 1}' for k, *_ in RUNS], adapters(f'e{step}'))
-    print('grader moved by', float(np.abs(g.singles(chk) - ref).max())); net.save_pretrained(f'{OUT}/adapters'); print('RL_DONE', round((time.time() - t0) / 60, 1), 'min')
+    print('grader moved by', float(np.abs(g.singles(chk) - ref).max())); net.save_pretrained(f'{OUT}/adapters'); print('cost: seconds, calls, pictures', {k: [round(v[0]), v[1], v[2]] for k, v in COST.items()}); print('RL_DONE', round((time.time() - t0) / 60, 1), 'min')
 
 if __name__ == '__main__': main()

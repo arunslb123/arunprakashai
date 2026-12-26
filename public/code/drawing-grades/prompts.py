@@ -1,4 +1,4 @@
-"""What the model is asked to draw. The 48 held-out requests share no main subject with the 208 training requests."""
+"""What the model is asked to draw. None of the 48 held-out requests is in the training list. A few share an object with a training request (cherries, a cup)."""
 TRAIN = """a red apple with a green leaf|a sliced orange|a yellow school bus|a blue bicycle|a green frog on a lily pad|a snail with a spiral shell|a brown teddy bear|a red fire engine
 a white rabbit with long ears|a purple grape bunch|a wooden chair|a sailing boat on the sea|a hot air balloon with stripes|a cactus in a pot|a pink pig|a ladybird on a leaf
 an open umbrella|a green dinosaur|a rocket flying in space|a slice of pizza|an ice cream cone with two scoops|a cup of hot tea|a birthday cake with three candles|a watermelon slice

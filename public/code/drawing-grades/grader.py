@@ -37,6 +37,12 @@ def choice(req, crit, w=0, task='drawing', X=()):
     return (f'{who} {t["two"].format(req)}{body(t, X)}\n\nWhich one is better on this point? {t["crit"][crit]}\n\n'
             f'Answer with the number of the better {t["noun"]} in this form: <better>NUMBER</better>', '<better>')
 
+def engine(model, **k):
+    """vLLM with the last layer in full precision, so that the odds are not rounded to steps of 1/8"""
+    from vllm import LLM
+    o = dict(max_model_len=4096, gpu_memory_utilization=.88, limit_mm_per_prompt={'image': 2}, max_num_seqs=256, enable_prefix_caching=True, hf_overrides={'head_dtype': 'float32', 'text_config': {'head_dtype': 'float32'}})
+    return LLM(model=model, **{**o, **k})
+
 def marks(one):
     """token numbers of the answers, checked to be what the model itself would write after each opening tag"""
     ids, num = [one(' ' + c)[-1] for c in LET], [one(c)[-1] for c in '12']
