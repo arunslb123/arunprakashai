@@ -24,8 +24,8 @@
     .tape .tag { font-size: 0.875rem; }
     .look { min-height: 1.5em; margin-top: 0.6rem; }
 
-    /* room for the longest answer with the right one under it, so that nothing below the figure moves */
-    .sheet { margin-top: 1.25rem; min-height: 14.5rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); }
+    /* room for three lines of words, so that short answers don't move what is below the figure */
+    .sheet { margin-top: 1.25rem; min-height: 9rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); }
     .words { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
     .word { min-width: 1.75rem; min-height: 1.9rem; padding: 0.2rem 0.45rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.4; text-align: center; }
     button.word:hover { border-color: var(--ink); }
@@ -35,26 +35,22 @@
     .truth { margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.45; }
     .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
-  @container (max-width: 41rem) { [data-rnn-demo] .sheet { min-height: 15.5rem; } }
   @container (max-width: 39rem) {
     [data-rnn-demo] .look { min-height: 3em; }
-    [data-rnn-demo] .sheet { min-height: 16.75rem; }
   }
   @container (max-width: 30rem) {
     [data-rnn-demo] {
       .settings { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
       .settings > :not(:first-child).name { margin-top: 0.5rem; }
       .name { padding: 0; }
-      .sheet { min-height: 19rem; padding-inline: 0.7rem; }
+      .sheet { min-height: 10rem; padding-inline: 0.7rem; }
       .words { gap: 0.25rem; }
       .word { min-height: 1.75rem; padding: 0.15rem 0.3rem; font-size: 0.9375rem; }
       .truth { font-size: 0.8125rem; }
       .hint { display: none; }
     }
   }
-  @container (max-width: 20.5rem) { [data-rnn-demo] .sheet { min-height: 22rem; } }
-  @container (max-width: 18.5rem) { [data-rnn-demo] .look { min-height: 4.5em; } [data-rnn-demo] .sheet { min-height: 24rem; } }
-  @container (max-width: 17rem) { [data-rnn-demo] .sheet { min-height: 27.25rem; } }
+  @container (max-width: 18.5rem) { [data-rnn-demo] .look { min-height: 4.5em; } }
   /* until the script has put its fields above the still example, their room is kept free */
   @media (scripting: enabled) {
     [data-rnn-demo] .panel > .small:first-child { padding-top: 10.75rem; }

@@ -413,13 +413,13 @@ export const brackets: Drawing = {
 
 /** What really happened when the small model guessed ahead: its four guesses, and the words the big model kept or wrote. */
 const TRIPS: [guess: string[], kept: string[]][] = [
-  [['twenty', 'one', 'thousand', 'four'], ['twenty', 'one', 'thousand', 'four', 'hundred']],
-  [['twenty', 'four', '.', '.'], ['twenty', 'seven']],
+  [['three', 'million', 'eight', 'hundred'], ['three', 'million', 'eight', 'hundred', 'sixty']],
+  [['nine', 'thousand', 'one', 'hundred'], ['nine', 'thousand', 'ten']],
   [['.', '.', '.', '.'], ['.']],
 ];
 
 export const guess: Drawing = {
-  alt: `Writing 21427 in ${TRIPS.length} trips through the big model. ${TRIPS.map(([words, kept], i) => `Trip ${i + 1}: the small model guesses ${words.join(' ')}, and the big one keeps or writes ${kept.join(' ')}.`).join(' ')}`,
+  alt: `Writing 3869010 in ${TRIPS.length} trips through the big model. ${TRIPS.map(([words, kept], i) => `Trip ${i + 1}: the small model guesses ${words.join(' ')}, and the big one keeps or writes ${kept.join(' ')}.`).join(' ')}`,
   draw(s) {
     const h = s.pick(30, 28), size = s.pick(14, 12), pad = s.pick(22, 9), gap = s.pick(5, 3), first = s.pick(92, 0), wide = (word: string) => Math.max(s.pick(34, 26), measure(word, size, 500) + pad);
     let y = s.pick(4, 22), time = 0;
