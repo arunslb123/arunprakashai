@@ -4,13 +4,12 @@ import data from './data.json';
 
 type Tip = (x: number, y: number) => string;
 type Drawing = { svg: string; tip: Tip };
-type Series = { name: string; look: 'gradient' | 'plain' | 'mix' | 'forecaster' | 'learned' | 'lost'; values: number[]; low?: number[]; high?: number[] };
+type Series = { name: string; look: 'gradient' | 'plain' | 'forecaster' | 'learned' | 'lost'; values: number[]; low?: number[]; high?: number[] };
 
-const LOST = '#e2553d', GAINED = '#3f63ea', GRADIENT = '#6a4fd8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', NEUTRAL = '#eef0f5', SHEET = '#f7f9ff';
+const LOST = '#e2553d', GAINED = '#3f63ea', GRADIENT = '#6a4fd8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', SHEET = '#f7f9ff';
 const LOOKS = {
   gradient: { line: GRADIENT, fill: GRADIENT, shape: 'circle' },
   plain: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
-  mix: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
   forecaster: { line: '#c98a00', fill: '#c98a00', shape: 'square' },
   learned: { line: INK, fill: INK, shape: 'circle' },
   lost: { line: LOST, fill: LOST, shape: 'square' },
@@ -75,14 +74,13 @@ const mark = (look: Series['look'], x: number, y: number) => {
 };
 
 /** Lines over steps that are named, not measured, so the steps sit at equal distances. */
-function lines(steps: string[], unit: (step: string) => string, series: Series[], axis: { min: number; max: number; ticks: number[] }, format: (value: number) => string, target?: { value: number; name: string }) {
+function lines(steps: string[], unit: (step: string) => string, series: Series[], axis: { min: number; max: number; ticks: number[] }, format: (value: number) => string) {
   return (width: number, height: number): Drawing => {
     const left = 44, right = 16, top = 12, bottom = 30;
     const x = (i: number) => left + 14 + (i / (steps.length - 1)) * (width - left - right - 28);
     const y = (value: number) => top + ((axis.max - value) / (axis.max - axis.min)) * (height - top - bottom);
     const parts = axis.ticks.map(tick => `<line x1="${left}" x2="${width - right}" y1="${y(tick)}" y2="${y(tick)}" stroke="${tick === 0 ? SOFT : RULE}"/><text x="${left - 9}" y="${y(tick) + 4.5}" text-anchor="end">${format(tick)}</text>`);
     steps.forEach((step, i) => parts.push(`<text x="${x(i)}" y="${height - 6}" text-anchor="middle">${step}</text>`));
-    if (target) parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(target.value)}" y2="${y(target.value)}" stroke="${GRADIENT}" stroke-width="2" stroke-dasharray="6 5"/><text x="${left + 6}" y="${y(target.value) - 10}" class="strong">${target.name}</text>`);
     for (const { look, values, low, high } of series) {
       parts.push(`<polyline fill="none" stroke="${LOOKS[look].line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${values.map((value, i) => `${x(i)},${y(value)}`).join(' ')}"/>`);
       values.forEach((value, i) => {
@@ -95,22 +93,6 @@ function lines(steps: string[], unit: (step: string) => string, series: Series[]
       tip: px => {
         const i = clamp(Math.round(((px - left - 14) / (width - left - right - 28)) * (steps.length - 1)), 0, steps.length - 1);
         return [`<b>${unit(steps[i])}</b>`, ...series.map(({ name, values, low, high }) => `${name}: <b>${format(values[i])}</b>${low && high ? ` (${format(low[i])} to ${format(high[i])})` : ''}`)].join('<br>');
-      },
-    };
-  };
-}
-
-/** How often each pair of ranks occurs: the closer to the diagonal, the better two rankings agree. */
-function ranks(counts: number[][], across: string, up: string) {
-  return (width: number, height: number): Drawing => {
-    const edge = 26, side = Math.min(width, height) - edge, cell = side / counts.length, most = Math.max(...counts.flat());
-    const range = (i: number) => `${i * 100 / counts.length} to ${(i + 1) * 100 / counts.length}%`;
-    const squares = counts.flatMap((row, i) => row.map((count, j) => `<rect x="${edge + i * cell}" y="${side - (j + 1) * cell}" width="${cell - 1}" height="${cell - 1}" fill="${mix(GRADIENT, Math.sqrt(count / most), '#f4f2fb')}"/>`));
-    return {
-      svg: `${squares.join('')}<text x="${edge}" y="${side + 20}">${across}, most harmed to most helped</text><text transform="translate(15 ${side}) rotate(-90)">${up}</text>`,
-      tip: (px, py) => {
-        const i = Math.floor((px - edge) / cell), j = Math.floor((side - py) / cell), count = counts[i]?.[j];
-        return count === undefined ? '' : `<b>${count.toLocaleString('en')}</b> pairs<br>${across}: rank ${range(i)}<br>${up}: rank ${range(j)}`;
       },
     };
   };
@@ -170,43 +152,21 @@ function explorer(figure: HTMLElement) {
   (figure.querySelector('.panel') ?? figure).prepend(choices);
 }
 
-/* A table coloured by its values, so it can also be read as a table. */
-const TOPICS: Record<string, string> = { P17: 'Country', P19: 'Birthplace', P20: 'Place of death', P27: 'Citizenship', P30: 'Continent', P36: 'Capital', P37: 'Official language', P39: 'Position held', P101: 'Field of work', P103: 'Mother tongue', P106: 'Occupation', P108: 'Employer', P127: 'Owner', P131: 'Region', P136: 'Music genre', P138: 'Named after', P140: 'Religion', P159: 'Headquarters', P176: 'Manufacturer', P178: 'Developer', P190: 'Twin city', P276: 'Location', P364: 'Film language', P407: 'Written language', P413: 'Playing position', P449: 'TV network', P495: 'Country of origin', P641: 'Sport', P740: 'Where founded', P937: 'Work city', P1303: 'Instrument', P1412: 'Language spoken' };
-function topicTable(box: HTMLElement) {
-  const { taught, asked, change } = data.topics, most = Math.max(...change.flat().map(Math.abs));
-  // Topics that were also asked about come first, in the same order as the columns, so they form a diagonal.
-  const place = (topic: string) => (asked.includes(topic) ? asked.indexOf(topic) : asked.length);
-  const rows = taught.map((topic, i) => ({ topic, values: change[i] })).sort((a, b) => place(a.topic) - place(b.topic));
-  box.innerHTML = `<table class="heat"><thead><tr><td></td>${asked.map(topic => `<th scope="col"><span>${TOPICS[topic]}</span></th>`).join('')}</tr></thead><tbody>${rows.map(({ topic, values }) => `<tr><th scope="row">${TOPICS[topic]}</th>${values.map((value, i) => `<td${topic === asked[i] ? ' class="own"' : ''} style="background:${mix(value < 0 ? LOST : GAINED, Math.sqrt(Math.abs(value) / most), NEUTRAL)}" data-asked="${TOPICS[asked[i]]}" data-taught="${TOPICS[topic]}"><span>${times(value)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  listen(box, event => {
-    const cell = (event.target as Element).closest<HTMLElement>('td[data-asked]');
-    return cell ? `Teach <b>${cell.dataset.taught}</b>, ask <b>${cell.dataset.asked}</b><br>Right answer <b>${cell.textContent}</b> on average` : '';
-  });
-}
-
-const { sizes, strengths, curve, stacked } = data;
-const from = (rows: typeof sizes | typeof strengths, name: string, look: Series['look'], key: 'optimiser_aware' | 'gradient'): Series =>
-  ({ name, look, values: rows.map(row => row.scores[key][0]), low: rows.map(row => row.scores[key][1]), high: rows.map(row => row.scores[key][2]) });
-const forecasts = (rows: typeof sizes | typeof strengths) => [from(rows, 'Plain gradient', 'plain', 'gradient'), from(rows, 'Gradient, optimiser-aware', 'gradient', 'optimiser_aware')];
-const trained = (name: string, look: Series['look'], key: 'forecaster' | 'mix'): Series => ({ name, look, values: curve.map(row => row[key][0]), low: curve.map(row => row[key][1]), high: curve.map(row => row[key][2]) });
+const { strengths, stacked } = data;
+const from = (name: string, look: Series['look'], key: 'optimiser_aware' | 'gradient'): Series =>
+  ({ name, look, values: strengths.map(row => row.scores[key][0]), low: strengths.map(row => row.scores[key][1]), high: strengths.map(row => row.scores[key][2]) });
 const whole = { min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1] }, half = { min: 0, max: 1, ticks: [0, 0.5, 1] };
-const strength = strengths.map(row => `${row.strength}×`), size = sizes.map(row => `${row.size}B`), depth = stacked.depths.map(String);
+const strength = strengths.map(row => `${row.strength}×`), depth = stacked.depths.map(String), sentences = (step: string) => (step === '1' ? '1 sentence' : `${step} sentences in a row`);
 
 const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
-  'trained-twice': ranks(data.repeat, 'First run', 'Second run'),
-  'gradient-then-training': ranks(data.grad, 'Forecast', 'Measured'),
-  'strength-score': lines(strength, step => `${step} strength`, forecasts(strengths), whole, score),
-  'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'New fact learned', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
-  'size-score': lines(size, step => `${step} model`, forecasts(sizes), whole, score),
-  'size-cost': lines(size, step => `${step} model`, [{ name: 'Known facts lost', look: 'lost', values: sizes.map(row => row.lost) }], { min: 0, max: 0.15, ticks: [0, 0.05, 0.1, 0.15] }, percent),
-  'more-examples': lines(curve.map(row => row.n.toLocaleString('en')), step => `${step} measured sentences`, [trained('Tuned mix', 'mix', 'mix'), trained('Trained forecaster', 'forecaster', 'forecaster')], whole, score, { value: data.bestGradient, name: 'Best gradient, no training needed' }),
-  'stacked-score': lines(depth, step => (step === '1' ? '1 sentence' : `${step} sentences in a row`), [{ name: 'Tuned mix', look: 'mix', values: stacked.mix }, { name: 'Gradient', look: 'gradient', values: stacked.gradient }, { name: 'Trained forecaster', look: 'forecaster', values: stacked.forecaster }], { min: -0.25, max: 1, ticks: [-0.25, 0, 0.25, 0.5, 0.75, 1] }, score),
-  'stacked-cost': lines(depth, step => (step === '1' ? '1 sentence' : `${step} sentences in a row`), [{ name: 'Known facts lost', look: 'lost', values: stacked.lost }], half, percent),
+  'strength-score': lines(strength, step => `${step} strength`, [from('Plain gradient', 'plain', 'gradient'), from('Gradient that copies Adam', 'gradient', 'optimiser_aware')], whole, score),
+  'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'New sentence learned', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
+  'stacked-score': lines(depth, sentences, [{ name: 'Gradient', look: 'gradient', values: stacked.gradient }, { name: 'Trained forecaster', look: 'forecaster', values: stacked.forecaster }], { min: -0.25, max: 1, ticks: [-0.25, 0, 0.25, 0.5, 0.75, 1] }, score),
+  'stacked-cost': lines(depth, sentences, [{ name: 'Known facts lost', look: 'lost', values: stacked.lost }], half, percent),
 };
 
 for (const box of document.querySelectorAll<HTMLElement>('[data-chart]')) {
   const name = box.dataset.chart!;
   if (name === 'one-sentence') explorer(box.closest('figure')!);
-  else if (name === 'topics') topicTable(box);
   else plot(box, CHARTS[name]);
 }
