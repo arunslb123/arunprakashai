@@ -1,6 +1,6 @@
 ---
 title: "Can one Colab GPU run a 743B model, and fine-tune it?"
-description: "Yes to both, at 2 bits a weight with 162 GiB of RAM. Fine-tuning raised its score from 76% to 87%, but a model with 6,000 times fewer weights got 87% too."
+description: "Yes to both, at 2 bits a weight with 162 GiB of RAM. After the same single pass it beat an 8B model by 7 points, but the job didn’t need a model this big."
 date: 2026-12-24T05:30:00Z
 updated: 2026-12-26
 topic: models
@@ -8,14 +8,14 @@ cover:
   idea: "The experts wait in RAM"
   motif: slots
   ground: deep
-tags: ["GLM-5.4", "mixture of experts", "llama.cpp", "GGUF", "LoRA", "fine-tuning", "Unsloth", "Google Colab", "GPU memory", "quantization", "memory bandwidth", "gradient checkpointing", "sign test", "PyTorch", "text classification", "RoBERTa", "baselines"]
+tags: ["GLM-5.4", "mixture of experts", "llama.cpp", "GGUF", "LoRA", "fine-tuning", "Unsloth", "Google Colab", "GPU memory", "quantization", "memory bandwidth", "gradient checkpointing", "sign test", "PyTorch", "text classification", "RoBERTa", "Qwen3", "sentence embeddings", "fair comparisons"]
 ---
 
-**Yes to both. A model of 743 billion weights, squeezed to about 2 bits each, runs on one graphics card because each word uses only a small part of it, and the rest can wait in ordinary RAM.** We ran such a copy of GLM-5.4 on one Google Colab GPU, first with the card cut down to 16 GiB of memory and then with all of it. It got 20 of 20 easy questions right, but we did not compare it with the full-size model. Then we fine-tuned it on the same machine.
+**Yes to both. A model of 743 billion weights, squeezed to about 2 bits each, runs with one graphics card. Most of it stays in ordinary RAM, where the processor works on the few parts each word needs.** We ran such a copy of GLM-5.4 on one Google Colab GPU, a 96 GB server card for paying users, first cut down to 16 GiB of memory and then whole. The model got 20 of 20 easy questions right, but we did not compare it with the full-size one. Then we fine-tuned it on the same machine.
 
 - **On 16 GiB, it is usable for short chats.** It wrote about 7 tokens per second on automatic settings, while a 24-core server processor worked on the part in RAM. (A **token** is a word or a piece of one.) Tuning by hand gave almost 10, with only 0.2 GiB of the card to spare. Question and answer together were limited to 4,096 tokens, very roughly 3,000 words. We simulated the small card inside a server, so expect less from a desktop with a real one.
 - **The catch is ordinary RAM.** About 162 GiB of it has to be free. With only 64 GiB free and Colab’s slow disk, the one answer we timed took about 14 seconds per token.
-- **Fine-tuning worked, but the job didn’t need a model this big.** After 43 minutes on the whole 96 GB card, learning from 1,232 examples, it sorted customer messages correctly 87% of the time. Without examples it was 76%. RoBERTa, a model with about 6,000 times fewer weights, learned from the same examples and also got 87%.
+- **Fine-tuning worked, but the job didn’t need a model this big.** After 43 minutes on the whole 96 GB card, and one pass over 1,232 examples, it sorted customer messages correctly 87% of the time. Without examples it was 76%. A model with 8 billion weights was 7 points behind after the same single pass, and level after three. RoBERTa, with about 6,000 times fewer weights, was level after twelve. GLM-5.4 itself never got a second pass.
 
 [](#fig-machine) works out the speed of other machines. It starts with ours. Take the free RAM down to 64 GiB and see what each token has to wait for. Then try your own computer.
 
@@ -48,7 +48,7 @@ tags: ["GLM-5.4", "mixture of experts", "llama.cpp", "GGUF", "LoRA", "fine-tunin
 | **Layers take turns** | Training wants every layer on the card, and they don’t fit | 47 layers wait in RAM and visit the card one after the other |
 | **Checking the gradient** | Nothing crashed. Was the training right? | Our first version wasn’t. Part of the signal got lost without a word, and a comparison on a tiny model showed it before the real run |
 | **The coin test** | From 76% to 87%: skill or luck? | Training changed 46 answers, 40 of them for the better. Fair coins do that about 3 times in 10 million |
-| **The small rival** | Did that take a model this big? | Not on this job. RoBERTa has 125 million weights. With the same examples it got the same 87%, after about 20 minutes on one core of a recent server processor |
+| **The small rivals** | Is the big model better, and does the job need it? | Better, yes. After the same single pass, GLM-5.4 got 269 of 308 and a model with 8 billion weights 248. Needed, no. With three passes that one got 272, and RoBERTa (125 million weights) got 273 with twelve. GLM-5.4 never got more than one |
 
 *Table: Ten ideas, enough to explain the whole experiment. {#table-short}*
 
@@ -107,7 +107,7 @@ sums   0.65 0.6
 ```
 
 <figure class="figure" id="fig-round" data-draw="colab/round">
-<figcaption>The eight weights of the code above. On the left and right edge a weight can keep its value. In the middle, four different ones become the same.</figcaption>
+<figcaption>The eight weights of the code above. Four different ones become 0.3.</figcaption>
 </figure>
 
 Only 0.90 is still where it was. But a model never uses a weight alone. It adds up long rows of them, and since the errors point both ways, many of them cancel. This group added up to 0.65 before, and to 0.60 after.
@@ -132,7 +132,7 @@ Three things to take away:
 - **It matters how you round.** The plain way lets the biggest weight of a group set the step. The careful way also tries smaller steps and keeps the best one. With 2 bits for the experts, that brings back more than half of the lost answers.
 - **Some parts are touchier than others.** The rest of the toy is only a quarter of its weights. Round that to 2 bits as well, and the toy falls apart.
 
-The real file is careful in the same way. Its experts get 1.85 bits per weight and all the rest about 7.5. And its [code for the experts](https://github.com/ggml-org/llama.cpp/pull/6302), called IQ1_M, is cleverer than ours.
+The real file is careful in the same way. Its experts get 1.85 bits per weight and all the rest about 7.5. Fewer than 2 bits is possible because its [main code for the experts](https://github.com/ggml-org/llama.cpp/pull/6302), called IQ1_M, stores 8 weights at once, as one number that points into a list of 2,048 patterns.
 
 A toy this small can’t tell us how much GLM-5.4 lost. It shows why a model can survive at all.
 
@@ -140,7 +140,7 @@ A toy this small can’t tell us how much GLM-5.4 lost. It shows why a model can
 
 ## A token uses 8 of 256 experts <span id="why-a-16-gb-card-can-be-enough"></span>
 
-Suppose GLM-5.4 were an ordinary model, in which every weight works on every token. For each token, all 185 GB would have to be read. From the disk of our Colab machine, that would take nine minutes for one token.
+Suppose GLM-5.4 were an ordinary model, in which every weight works on every token. For each token, all 185 GB would have to be read. From the disk of our Colab machine, that would take nine minutes for one token, and even from RAM more than a second.
 
 But GLM-5.4 is a **mixture of experts** ([built from scratch here](/posts/2026/rnn-to-moe.html#many-experts-few-at-work)). It is a stack of 78 **layers**. In 75 of them, most of the work is split between 256 small networks, the **experts**, and a **router** picks 8 of them for each token. Only the other parts work on every token. The biggest is **attention**, which relates a token to the ones before it.
 
@@ -164,7 +164,7 @@ A token leaves the other 150 GiB or so alone. But the next token may want any of
 
 The thin part, 14.9 GiB, nearly fills a 16 GiB card. The experts have to stay in RAM. How do they and the token get together?
 
-The first idea is to copy the 8 experts to the card each time. Everything between RAM and card goes through one connector, called PCIe. Ours carries [63 GB per second](https://en.wikipedia.org/wiki/PCI_Express) at the very most, so 7.2 GB would take 0.11 seconds. That limits us to 9 tokens per second before anything has been calculated.
+The first idea is to copy the 8 experts to the card each time. Everything between RAM and card goes through one connector, called PCIe. Ours carries [63 GB per second](https://en.wikipedia.org/wiki/PCI_Express) at the very most, so 7.2 GB would take 0.11 seconds. That caps us at 9 tokens per second, while the RAM itself could deliver enough for 21. Both are ceilings, and real runs stay below them.
 
 The second idea is to go the other way. A token inside the model is only 6,144 numbers. The 8 experts it needs in one layer take 67 MiB, thousands of times as much. So let the experts stay where they are and send the token to them, as in [](#fig-token). The processor runs the 8 experts beside the RAM, and only their answers come back up.
 
@@ -303,15 +303,13 @@ This is rough. The two runs also differed in a few settings, and the experts on 
 
 *Table: The four setups worth choosing from, all with the experts copied into RAM first. {#table-setups}*
 
-Tuning by hand made answers about 40% faster, but reading a long prompt took three times as long. The likely reason is that the hand-tuned setup never copies experts to the card, to save memory there, and for a long prompt copying is the better deal. (We changed several settings at once, so we can’t say which one did what.) We would start with the automatic one, because it also adapts to your card.
-
-The fastest setup fills the whole card with copies of the busiest experts (`--moe-cache-fit -c 8192`). It was about three times as fast as the automatic one.
+Tuning by hand made answers about 40% faster, but reading a long prompt took three times as long. The likely reason is that the hand-tuned setup never copies experts to the card, to save memory there, and for a long prompt copying is the better deal. We would start with the automatic one, because it also adapts to your card. (To copy the busiest experts to a bigger card, add `--moe-cache-fit -c 8192`.)
 
 ## The last gigabyte is the hard one <span id="fitting-it-into-16-gb"></span>
 
 Besides 14.9 GiB of weights, two more things have to be on the card. One is the **context**, which is what the model keeps of the text so far (its [KV cache](/posts/2026/rnn-to-moe.html#the-kv-cache-saves-the-old-work)). It takes 0.4 GiB for 4,096 tokens and 2.9 GiB for 32,768. The other is working memory for llama.cpp itself.
 
-Left alone, llama.cpp fits the model to the card. It cut the context from about a million tokens to 4,096. It sent all experts to RAM, and 20 of the 79 layers too. (It counts the output as a layer.) That worked the first time. To get more onto the card, we had to give up something at each step, as [](#fig-memory) shows.
+Left alone, llama.cpp fits the model to the card. It cut the context from about a million tokens to 4,096. It sent all experts to RAM, and 20 of the 79 layers too. (It counts the output as a layer.) To get more onto the card, we had to give up something at each step, as [](#fig-memory) shows.
 
 <figure class="figure" id="fig-memory" data-glm="memory">
 <p class="chart-title">By hand, only one setup stayed under 16 GiB</p>
@@ -332,7 +330,7 @@ Left alone, llama.cpp fits the model to the card. It cut the context from about 
 
 The third setup looked fine on paper and crashed. llama.cpp really uses about 1 GiB more than its own estimate. Moving the output layer to the processor freed just enough, with 0.2 GiB to spare.
 
-One flag matters more than the others: `-lm none` copies the experts into RAM for good. Without it, llama.cpp only borrows spare RAM for the file. The file takes 172 GiB and we had 169 free, so some parts were probably dropped and read from disk again. The first answer crawled along at 1.3 tokens per second.
+One flag matters more than the others: `-lm none` copies the experts into RAM for good. Without it, llama.cpp only borrows spare RAM for the file. All 172 GiB pass through that RAM, even the part that ends up on the card, and we had 169 free. So some experts were probably dropped. For the first answer it read 21 GiB from disk and crawled along at 1.3 tokens per second.
 
 **Say it:** plan for the weights, the text, the working memory, and one more gigabyte that no estimate mentions.
 
@@ -532,7 +530,7 @@ In training there is always a crowd: whole messages, eight at a time. So this ti
 <figcaption>Where the 78 layers sat on the Colab G4 while we trained, with one column for each layer, as in <a href="#fig-split"></a>. The output layer is always on the card too.</figcaption>
 </figure>
 
-It used up to 89 GiB of the card and about 125 GiB of RAM. Training took 43 minutes, and the whole run 80, with loading and scoring.
+The card held 75 GiB after loading and 89 at its peak. The waiting layers take 107 GiB of RAM, and the whole run about 125. Training took 43 minutes, and the whole run 80, with loading and scoring.
 
 **Say it:** to write one word, the token visits the weights. To train, whole layers visit the card.
 
@@ -585,7 +583,7 @@ Before that run, we found a mistake that gave no error message.
 
 Training measures how wrong the model was. Then it walks backward through the model and works out, for each weight, how much the error would change if that weight moved a little. This is the weight’s **gradient**, and it is all that training goes by. The walk back needs the results of the walk forward, and a big model often has no room to keep them. So training throws them away and works them out again on the way back. This is called **checkpointing**.
 
-Here is a model with one weight, `w = 3`, and an input of 2. The first pass gives 3 × 2 = 6. It hands the 6 on, and leaves a copy on the side. The second pass takes the 6 and adds ten times the copy: 66. So the answer is 11 × 2 × `w`. If `w` goes up by 1, the answer goes up by 22, and 22 is the right gradient.
+Here is a model with one weight, `w = 3`, and an input of 2. The first round gives 3 × 2 = 6. It hands the 6 on, and leaves a copy on the side. The second round takes the 6 and adds ten times the copy: 66. So the answer is 11 × 2 × `w`. If `w` goes up by 1, the answer goes up by 22, and 22 is the right gradient.
 
 ```python
 from torch.utils.checkpoint import checkpoint
@@ -616,10 +614,10 @@ redo, new way    66, gradient 22
 
 The old way says 2. The answer is still 66 and nothing complains, but 20 of the 22 are gone. In the old way, the first walk forward is done without keeping track of where numbers come from. Afterwards only what a function hands on gets its history back. The copy on the side stays a plain 6 that came from nowhere, so no gradient can travel back through it.
 
-GLM-5.4 has such a side road. When it runs layers 26 to 53 for the second time, it looks things up in the keys and values that the first pass left behind. [](#fig-gradient) shows the two ways back.
+GLM-5.4 has such a side road. When it runs layers 26 to 53 for the second time, it looks things up in the notes on earlier tokens (keys and values) that the first round left behind. [](#fig-gradient) shows the two ways back.
 
 <figure class="figure" id="fig-gradient" data-draw="colab/gradient">
-<figcaption>The two passes over layers 26 to 53. The arrow over the boxes is the link through the first pass’s results. The default way loses it on the way back, so the first pass gets only part of its gradient.</figcaption>
+<figcaption>The two rounds through layers 26 to 53. The arrow over the boxes is the link through the first round’s results. The default way loses it on the way back, so the first round gets only part of its gradient.</figcaption>
 </figure>
 
 We caught it on a tiny random model of the same shape. There we could keep everything, so we knew the right gradients, and the ones from Unsloth’s default didn’t match. The fix is to ask for the other method. With that, they were within 0.3% of the right ones:
@@ -629,7 +627,7 @@ from unsloth.models import vision
 vision._NON_REENTRANT_GC_MODEL_TYPES += ("glm_loop",)
 ```
 
-(Our example uses PyTorch’s old method, and Unsloth has its own version of it. The 10 is our choice, so it doesn’t show how much GLM-5.4 lost.)
+(How far off the default was, we didn’t note. In our example, losing 20 of 22 comes from the 10 that we chose.)
 
 **Say it:** a shortcut can lose part of a gradient without a word, so check it against the slow way on a tiny model.
 
@@ -637,18 +635,17 @@ vision._NON_REENTRANT_GC_MODEL_TYPES += ("glm_loop",)
 
 The job was to read a customer’s message and pick what they want from a list of 77 names. The messages come from a public dataset, [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets). Before training, the model saw only the names. Then it trained on 1,232 messages with their right answers. Both times we tested it on the same 308 others. Only the exact name counted as right, and the model had to answer without thinking first. To see if training did any harm, we also asked 200 general-knowledge questions from [MMLU](https://huggingface.co/datasets/cais/mmlu).
 
-We set the **pass mark** before the run. The score on messages had to rise by at least 5 points, and by more than luck would usually give. General knowledge could fall by no more than 3. [](#fig-score) shows that it passed both. The blue dot belongs to the next section.
+We set the **pass mark** before the run. The score on messages had to rise by at least 5 points, and by more than luck would usually give. General knowledge could fall by no more than 3. [](#fig-score) shows that it passed both.
 
 <figure class="figure" id="fig-score" data-glm="score">
-<p class="chart-title">GLM-5.4 rose 11 points. A much smaller model got just as high</p>
-<p class="key"><span>Share answered correctly.</span> <span><i class="open"></i>GLM-5.4 before training</span> <span><i class="gradient"></i>After</span> <span><i class="gained"></i>RoBERTa after training</span> <span><i class="dash"></i>Pass mark or lowest allowed</span></p>
+<p class="chart-title">Training raised GLM-5.4 by 11 points on the messages</p>
+<p class="key"><span>Share answered correctly.</span> <span><i class="open"></i>GLM-5.4 before training</span> <span><i class="gradient"></i>After</span> <span><i class="dash"></i>Pass mark or lowest allowed</span></p>
 <ul class="dots">
 <li class="hot"><p>Customer messages <span class="small">235 of 308 from the names alone, 269 after 1,232 examples. Both without thinking</span></p><p class="says">pass mark 81.3%</p><div class="scale"><s style="left:45.19%"></s><u style="left:25.19%;width:44.16%"></u><i class="from" style="left:25.19%"><em>76.3%</em></i><i style="left:69.35%"><em>87.3%</em></i></div></li>
-<li class="hot"><p>The same messages, RoBERTa <span class="small">6,000 times fewer weights, same 1,232 examples: 269 of 308</span></p><div class="scale"><i class="rival" style="left:69.35%"><em>87.3%</em></i></div></li>
 <li><p>General knowledge <span class="small">170 of 200 before, 180 of 200 after</span></p><p class="says">lowest allowed 82.0%</p><div class="scale"><s style="left:48%"></s><u style="left:60%;width:20%"></u><i class="from" style="left:60%"><em>85.0%</em></i><i style="left:80%"><em>90.0%</em></i></div></li>
 </ul>
 <p class="axis" aria-hidden="true"><span>70%</span><span>75%</span><span>80%</span><span>85%</span><span>90%</span><span>95%</span></p>
-<figcaption>The same questions before and after training, 24 December 2026. RoBERTa was trained and tested two days later, on the same messages. Its dot is the middle one of three runs.</figcaption>
+<figcaption>The same questions before and after training, 24 December 2026. This compares GLM-5.4 only with itself. The next section has smaller models on the same messages.</figcaption>
 </figure>
 
 Could eleven points be chance? Most of the 308 messages can’t tell us, because they were right both times or wrong both times. Look only at those that changed, in [](#fig-messages): training fixed 40 and broke 6.
@@ -674,51 +671,71 @@ messages, 40 to 6: 0.0000003
 general knowledge, 13 to 3: 0.02
 ```
 
-That is about 3 times in 10 million, so luck is not the explanation. For this training run, the real gain is probably between 7 and 15 points.
+That is about 3 times in 10 million, so luck is not the explanation. For this training run, the real gain is probably between 7 and 15 points (a 95% range).
 
-The second line is general knowledge, which rose from 170 to 180 of 200. Luck does that only about 1 time in 50, and we can’t explain it. We asked those questions to check for harm. None showed up, and we don’t count the rise as a gain.
+The second line is general knowledge, which rose from 170 to 180 of 200. Luck does that only about 1 time in 50, and we can’t explain it. We only asked to check for harm, so we don’t count it as a gain.
 
-What did it learn? Mostly where this dataset draws its lines. It already knew the form: before training, 307 of its 308 answers were names from the list, and a wrong one was usually close to the right one. With the LoRA switched off, it gave the same 200 general-knowledge answers as before.
+What did it learn? Mostly where this dataset draws its lines. Before training, 307 of its 308 answers were already names from the list, and a wrong one was usually close to the right one.
 
 **Say it:** ignore the answers that stayed the same. Count the ones that changed, and ask how often coins would fall that unevenly.
 
-## A far smaller model got 87% too <span id="small-rival"></span>
+## A tie that told the wrong story <span id="small-rival"></span>
 
-The rise from 76% to 87% is real, and it is easy to tell the wrong story with it: that you need 743 billion weights to get 87%. So far we have compared the big model only with itself, before and after it saw examples.
+The rise from 76% to 87% is real, but it compares the big model only with itself. So we gave the same 1,232 examples to [RoBERTa](https://github.com/facebookresearch/fairseq/tree/main/examples/roberta), a language model from 2019 with 125 million weights. It got 269 of 308 in the middle one of three runs, exactly as many as GLM-5.4. (Three later runs averaged 273, the number in our tables.)
 
-So we gave the same examples to two small ones. The first only counts words and groups of letters. The second is [RoBERTa](https://github.com/facebookresearch/fairseq/tree/main/examples/roberta), a language model from 2019 with 125 million weights. [](#table-rival) puts them beside GLM-5.4.
+An earlier version of this post concluded that size added nothing that we could see. The number was right, but the conclusion didn’t follow, because size was not the only difference. GLM-5.4 had gone over the examples once and trained only thin detours. RoBERTa had gone over them twelve times and trained all its layers.
 
-| Model | Examples it saw | Right, of 308 |
-| --- | --- | --- |
-| GLM-5.4 at 2 bits, without thinking | none, only the 77 names | 235, or 76% |
-| Counting words and letters | 1,232 | 259, or 84% |
-| RoBERTa | 1,232 | 269, or 87% |
-| The same GLM-5.4 with its LoRA | 1,232 | 269, or 87% |
+It is like an experienced cook who gets one lesson in a new dish, and a beginner who gets twelve. If their plates come out equally good, that doesn’t make experience worthless. To see what it is worth, give both the same lesson.
 
-*Table: The same 308 messages, four ways. For RoBERTa it is the middle one of three runs. The others got 267 and 270. {#table-rival}*
+We did that in a second run, with the plan written first. Two smaller chat models, Qwen3 with 8 and with 4 billion weights, got the same prompt, the same examples and the same kind of LoRA as GLM-5.4, for one pass. [](#fig-passes) also shows them after three.
 
-RoBERTa trained for about 20 minutes on one core of a recent server processor ([the script](/notebooks/743b-model-one-colab-gpu-roberta.py)). So on this job the examples made the difference, and size added nothing that we could see. (With 308 messages, a gap of up to 4 points either way could still hide.)
+<figure class="figure" id="fig-passes" data-draw="colab/passes">
+<figcaption>Up and down, the models had the same lesson. Sideways, the lesson gets longer. The small models’ dots after one pass are the average of three training runs. All other dots are one run, and the ones after three passes were trained from the start again. The dashed line marks where GLM-5.4 was after its one pass. The scale starts at 55%.</figcaption>
+</figure>
 
-Three things we did not try:
+- **After the same lesson, the big model was ahead,** by 7 points, and probably by between 3 and 11. (We trained GLM-5.4 only once, so its own luck is not in that range.) It had also started higher: 76% from the names alone, against 63% for the 8B model.
+- **A longer lesson closed the gap.** After three passes, both small models were level with GLM-5.4 after one. Whether three would lift GLM-5.4 above them, we don’t know.
 
-- **The full-size GLM-5.4, or a longer run.** Ours was squeezed to 2 bits, saw each example once and trained only its thin detours. RoBERTa saw each one twelve times and trained all its layers. In an even race, GLM-5.4 might win.
-- **A smaller chat model on the names alone.** RoBERTa can’t do the first row at all: 76% without one example. A chat model can, but we don’t know how big it has to be. In [one study](https://arxiv.org/abs/2607.27421), the best of 41 models with up to 9 billion weights got 71% that way, with another prompt and another pick of messages.
-- **Help for the untrained GLM-5.4.** A few examples in the prompt, or some thinking, might have closed part of the gap.
+We read this as a head start: the big model knew more at the beginning and needed less teaching. How much of that is size, we can’t say. The makers differ too, and only GLM-5.4 was squeezed to 2 bits. The 8B and the 4B model share a maker, and after one pass they were level.
 
-**Say it:** a rise shows that training worked. To see whether you needed the big model, give the same examples to a small one.
+So there are two questions. **Is the big model better?** Then the lesson has to be the same, and yes, it was. **Does this job need it?** Then each rival may have the lesson that suits it, as in [](#table-rival), and no: small models reached the same 87% for far less.
+
+| Model and its weights | Right, of 308 | Its lesson from the 1,232 examples | Time, on a Colab A100 |
+| --- | --- | --- | --- |
+| GLM-5.4 at 2 bits, 743 billion | 269 | one pass, LoRA | 43 min, on a bigger card |
+| RoBERTa, 125 million | 273 | twelve passes, all its layers | 34 s |
+| Qwen3, 8 billion | 272 | three passes, LoRA | 10 min |
+| Qwen3, 4 billion | 270 | three passes, LoRA | 7 min |
+| Sentence encoder, 109 million | 279 | only a plain classifier on top of it | 68 s, nearly all off the GPU |
+| Counting words and letters, no language model | 259 | the same plain classifier | 5 s, no GPU |
+
+*Table: RoBERTa’s score is the average of three runs. Four percentage points either way, about 12 messages, can be luck, so this is no ranking. {#table-rival}*
+
+The **sentence encoder** surprised us. It turns a message into a list of numbers, so that similar messages get similar lists. We trained nothing in [a ready-made one](https://huggingface.co/sentence-transformers/all-mpnet-base-v2), only a plain classifier (logistic regression) on its lists.
+
+**Say it:** to see which model is better, give both the same lesson. To see which one you need, give each its own best lesson.
 
 <details class="numbers">
-<summary>How we trained RoBERTa, and how sure we are</summary>
+<summary>How sure we are, and the longer test</summary>
 
-Our RoBERTa comes out of spaCy’s [`en_core_web_trf`](https://github.com/explosion/spacy-models/releases/tag/en_core_web_trf-3.8.0) 3.8.0. spaCy had already trained it further on grammar tasks, so it isn’t quite the original. We froze its table of words and trained all 12 layers, for 12 rounds over the messages. We tested it only after the last round.
+The second run used another card. It first repeated four old numbers exactly, all from methods without a language model. So the messages and the scoring are the same. GLM-5.4 was not run again.
 
-It was our second try. The first one trained only the upper six layers, to save time, and got 247 of 308, or 80%. The three full runs got 269, 270 and 267. The last one is from the script we link, a tidier version of the one before.
+The coin test agrees about the 7 points. In the first of the 8B model’s three runs, 27 messages were right only with GLM-5.4 and 7 only with the 8B model. Coins do that about once in 1,200 tries. The other two runs were as clear. RoBERTa’s three runs gave 18 to 22, 20 to 19 and 13 to 21, and coins do that easily. On average it was 1 point ahead, probably between 3 behind and 5 ahead.
 
-In the middle run, RoBERTa and GLM-5.4 with its LoRA got the same number right, but not the same messages. Each was right on 22 that the other missed. So the difference between them is 0, give or take 4 points. On all 3,080 test messages of the dataset, the three runs got 86.5% to 86.9%. We did not run GLM-5.4 on those.
+We also tested the small models on all 3,080 test messages of the dataset, without 89 that are nearly the same as a training message. We did not run GLM-5.4 on those.
 
-None of the 308 messages is among the training examples, but 17 of them are more than 85% the same as one, letter by letter. Without these 17, RoBERTa has 253 right and GLM-5.4 with its LoRA 252, of 291.
+| Right, in % of 2,991 | Names only | One pass | Three passes |
+| --- | --- | --- | --- |
+| Qwen3 8B | 62.6 | 81.3 | 87.4 |
+| Qwen3 4B | 58.3 | 80.6 | 87.5 |
 
-The classifier counts words, pairs of words and groups of two to five letters. With whole words only, it gets 242. With nothing trained at all, letting the 16 most similar training messages vote gets 233, about what GLM-5.4 got from the names alone. That depends on the 16: with 1, 5, 32 or 64 of them it is 209, 222, 219 or 196.
+With three passes instead of one, they gained 6 and 7 points, clearly more than luck. These two models have the same maker and differ in little but size. Before training the bigger one was 4 points ahead. After it, we can’t tell them apart. On the same test RoBERTa got 88.0%, the sentence encoder 89.1% (90.4% when we trained its layers too), and counting words and letters 80.7%.
+
+From the names alone, other small models may beat our 63%. In [one study](https://arxiv.org/abs/2607.27421), the best of 41 got 71%, with another prompt and other messages.
+
+RoBERTa’s three new runs got 273, 268 and 277, from its original weights. Three earlier ones, on one core of a server processor, got 269, 270 and 267, from [a copy](https://github.com/explosion/spacy-models/releases/tag/en_core_web_trf-3.8.0) that somebody had already trained further on grammar. In all runs its table of words stayed frozen, and we tested only after the last pass. The 68 seconds for the sentence encoder include trying three settings of the classifier, on training examples only.
+
+None of the 308 messages is among the training examples, but 17 are more than 85% the same as one, letter by letter. Without them, RoBERTa’s middle run on the processor has 253 right and GLM-5.4 with its LoRA 252, of 291.
 
 </details>
 
@@ -736,24 +753,31 @@ A LoRA only works on top of its full model, so you would have to host all 185 GB
 
 *Table: Prices for one 96 GB card, from 24 December 2026. {#table-hosts}*
 
-RunPod’s machine has a third of the processor cores that Colab gave us, so it will probably be slower. And loading the model takes around 10 minutes, so it can’t start up fresh for each request.
+Loading the model takes around 10 minutes, so it can’t start up fresh for each request.
 
-For a job like ours, train a small model. RoBERTa runs on an ordinary processor. If you need a model that also writes, first try a few examples in the prompt. If that isn’t enough, train the same kind of LoRA on a model that fits on one card.
+For a job like ours, train a small model. RoBERTa took half a minute on a Colab GPU, and then it runs on an ordinary processor. The sentence encoder needs no training of its own. If you need a model that also writes, train the same kind of LoRA on one that fits on your card, and try more than one pass.
+
+<details class="numbers">
+<summary>What if you train nothing, and put similar examples into the prompt?</summary>
+
+We gave the 8B model the 16 most similar solved messages with each question. It got 237 of 308, 10 points behind the fine-tuned GLM-5.4. A plain vote of those 16 gets 233, so here the search did the work. On the longer test the model added 9 points to the vote.
+
+The 4B model got 262, and it was ahead on the longer test too. We don’t know why, and our plan had asked only about the 8B model. You still need all 1,232 solved messages to search in, and we haven’t tried this with GLM-5.4.
+
+</details>
 
 ## Explain it to someone
 
 Try each of these out loud before you open it.
 
 <details class="qa"><summary>How can a model of 185 GB run on a card with 16?</summary><p>Most of it isn’t on the card. Only the parts that every token uses are, about 14 GiB. The rest are experts, small networks of which each token needs only a few. They wait in ordinary RAM, and the processor runs them there.</p></details>
-<details class="qa"><summary>If a token uses only 8 of 256 experts, why keep the other 248?</summary><p>Because the next token, or the next layer, may pick others. Each expert has learned from the tokens that were sent to it, so throwing some away throws away what they know. You pay for all of them in memory, but only for a few in time.</p></details>
-<details class="qa"><summary>Why not just copy the 8 experts to the fast card each time?</summary><p>The way there is too narrow. For one word the experts are thousands of times bigger than the token, so it is cheaper to send the token. For a long prompt, with hundreds of tokens at once, copying does pay, and llama.cpp then does it by itself.</p></details>
-<details class="qa"><summary>How do I guess the speed on my own computer?</summary><p>Take the number of weights the model uses for each token, times the bits, divided by eight. Divide the speed of your RAM by that. For this model it is 7.2 GB per token, so a desktop with 90 GB per second can’t get past 12 tokens per second. Expect half of that or less, because the processor has to keep up too.</p></details>
+<details class="qa"><summary>How do I guess the speed on my own computer?</summary><p>Take the weights that each token reads from RAM, times the bits, divided by eight. Here those are 8 experts in each of 75 layers, and the 28 layers that run twice count twice. That makes 7.2 GB. Divide the speed of your RAM by it, and a desktop with 90 GB per second can’t get past 12 tokens per second. Expect half of that or less, because the processor has to keep up too.</p></details>
 <details class="qa"><summary>Two bits per weight sounds absurd. Why isn’t the model ruined?</summary><p>A weight never works alone. It is part of a long sum, and when some weights are rounded up and others down, much of the error cancels. Small groups of weights also share a step that fits them. There is a price all the same, and we did not measure it for GLM-5.4.</p></details>
 <details class="qa"><summary>What does a LoRA change, and does the model forget?</summary><p>Nothing in the model itself. It adds a second, very thin path beside some of the big tables, and only that path is trained. While it is switched on, the model can forget old things: our toy lost a third of its French. Switch it off and you have the old model back, to the last digit.</p></details>
 <details class="qa"><summary>How can training go wrong without any error?</summary><p>A gradient is just a number, and a wrong one looks like a right one. Ours was wrong because a shortcut to save memory forgot one of the two ways back through the model. You find that only by comparing it with the slow way, on a model small enough to do both.</p></details>
-<details class="qa"><summary>The score went from 76% to 87%. How do you know it wasn’t luck?</summary><p>Look at the answers that changed. Forty became right and six became wrong. If training did nothing, that would be like 46 coin tosses, and a split that uneven comes up about 3 times in 10 million.</p></details>
-<details class="qa"><summary>If RoBERTa does as well, what is the big model for?</summary><p>For all the jobs without 1,232 solved examples. GLM-5.4 got 76% from nothing but the list of names, and it can also write, explain and answer questions. Our RoBERTa can do one thing: pick one of 77 names, because somebody had sorted the messages for it. A chat model far smaller than GLM-5.4 may come close to the 76%, but we didn’t try one.</p></details>
-<details class="qa"><summary>Should we do this at work?</summary><p>Not for a job like this one. Give the same examples to a small model first: ours matched the score after about 20 minutes on one core of a recent server processor. For the big one you would rent a large card and up to 162 GiB of RAM around the clock.</p></details>
+<details class="qa"><summary>The score went from 76% to 87%. How do you know it wasn’t luck?</summary><p>Look at the answers that changed. Forty became right and six became wrong. If training did nothing, that would be like 46 coin tosses, and a split that uneven comes up about 3 times in 10 million. So training worked. Whether you need this model for it is another question.</p></details>
+<details class="qa"><summary>RoBERTa did as well. So does size make no difference?</summary><p>That doesn’t follow. RoBERTa had twelve passes and trained all its layers. After the same single pass, GLM-5.4 was 7 points ahead of a model with 8 billion weights, and it had started 13 ahead. How much of that is size, we can’t say, because the maker and the bits differ too. Here the big model bought a better start, and small ones caught up with more passes.</p></details>
+<details class="qa"><summary>Should we do this at work?</summary><p>Not for a job like this one. Give your examples to a small model first: RoBERTa was level after half a minute of training on one GPU. For the big one you would rent a large card and up to 162 GiB of RAM around the clock.</p></details>
 
 ## What we can’t say yet
 
@@ -761,7 +785,9 @@ Try each of these out loud before you open it.
 - **The low-RAM test was simulated too,** on Colab’s slow disk. A fast SSD should do better.
 - **The sum for the speed is a ceiling.** We checked it on four setups of one machine, and we did not measure the speed of its RAM.
 - **The GLM-5.4 code wasn’t final.** The support in llama.cpp and Transformers was still waiting to be merged, so results may change. llama.cpp has since merged it.
-- **We did one training run on one task.** The dataset is public, so GLM-5.4 may have seen some of it before.
+- **GLM-5.4 had one training run, with one pass.** Another run, or a longer one, could come out differently.
+- **Nobody helped the untrained GLM-5.4.** Examples in its prompt, or some thinking, might lift its 76%.
+- **It was one job, in one language, with public messages.** Any of the models may have seen some of them before.
 
 ## Run it yourself
 
@@ -769,13 +795,14 @@ Start with [a small notebook](/notebooks/743b-model-one-colab-gpu-small.ipynb). 
 
 - Make the detour as thin as it gets, with 1 number in the middle instead of 4. How much Swiss does the toy still learn?
 - Squeeze its experts to 1 bit. Which two levels are left? And how much does the careful way save?
-- Let the first pass hand on its copy instead of leaving it on the side. Is the gradient still lost?
+- Let the first round hand on its copy instead of leaving it on the side. Is the gradient still lost?
 
-[The RoBERTa script](/notebooks/743b-model-one-colab-gpu-roberta.py) needs no GPU either. It downloads about 460 MB, picks the same messages, trains both small models and prints their scores. Allow 20 to 30 minutes on a recent server processor, and longer on a laptop.
+[The RoBERTa script](/notebooks/743b-model-one-colab-gpu-roberta.py) of the first run needs no GPU either. It downloads about 460 MB, picks the same messages, trains RoBERTa and the word counter, and prints their scores. Allow 20 to 30 minutes on a recent server processor, and longer on a laptop.
 
-For the big model you need a Colab G4 machine. Allow about 25 minutes to build, download and load the model, then about 80 minutes for the LoRA run.
+For the big model you need a Colab G4 machine. Allow about 25 minutes to build, download and load the model, then about 80 minutes for the LoRA run. Colab showed us about 12 compute units an hour for this machine, so the whole run takes about 22. [Colab sells them](https://colab.research.google.com/signup) in hundreds, for about $10 in the US, which makes it a little over $2.
 
 - [The notebook as we ran it](https://colab.research.google.com/drive/18xJjKlvZFNuMjSAylKUVpUrA7CKV4glj), with its output. Cells 1 to 11 are the 16 GB test, and the LoRA section follows.
 - [A LoRA-only notebook](https://colab.research.google.com/drive/1836LZJ0vuU5j1Xzv6Pj4pnTMUBt2q9Bt) with the same training code, including the add-on. It leaves out the llama.cpp check, and we have not run this copy from start to finish.
+- The [plan, code and results](https://github.com/arunslb123/arunprakashai/tree/main/experiments/743b-model-one-colab-gpu) of the second run. It took 72 minutes on a Colab A100.
 
 It is built on [llama.cpp](https://github.com/ggml-org/llama.cpp), [Unsloth](https://github.com/unslothai/unsloth), Atomic Chat’s [copy of GLM-5.4](https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF) and the [LoRA paper](https://arxiv.org/abs/2106.09685).
