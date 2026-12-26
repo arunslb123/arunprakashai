@@ -1,6 +1,6 @@
 """The blind look: pairs of held-out drawings of the last step, both of which open, side by side in random order.
 python blind.py sheets RUNDIR OUT    draws the sheets and writes the key to OUT/key.json (two sets, 186 and 210 pairs)
-python blind.py read OUT             compares the key with the raters' answers in blind_answers.json: L, R or T (tie) for every pair, two raters
+python blind.py read OUT [RUNDIR]             compares the key with the raters' answers in blind_answers.json: L, R or T (tie) for every pair, two raters
 """
 import collections, json, os, random, sys
 import numpy as np
@@ -38,7 +38,7 @@ def sheets(run, out):
     json.dump(keys, open(f'{out}/key.json', 'w'))
 
 
-def read(out):
+def read(out, run=None):
     keys = json.load(open(f'{out}/key.json')); said = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blind_answers.json')))
     f, o = dict(L=1., R=0., T=.5), ['base', 'written', 'odds', 'pairs', 'odds4', 'choice']; P = collections.defaultdict(lambda: collections.defaultdict(list)); same = []; rng = np.random.default_rng(0)
     for key, S in zip(keys, said):
@@ -54,5 +54,19 @@ def read(out):
             c = collections.Counter(rng.choice(reqs, len(reqs)).tolist()); n = sum(c[h] for h, _ in z); B.append(sum(v * c[h] for h, v in z) / n)
         print(f'{a:>8} against {"untrained" if b == "base" else b:<10} {np.mean([v for _, v in z]):.2f}  [{np.quantile(B, .025):.2f}, {np.quantile(B, .975):.2f}]  {len(z):>3}  ', *[f'{np.mean([v for _, v in w]):.2f}' for _, w in sorted(d.items())])
 
+    if run:                                                                              # does Gemma pick the same drawing? Pairs without a favourite for Claude are left out
+        G = {}
+        for name in ('duel_plan', 'duel_rest', 'win_end'):
+            z = np.load(f'{run}/{name}.npz'); G.update({(':'.join(a.split(':')[:2]), ':'.join(b.split(':')[:2]), int(i)): float(np.nanmean(w)) for a, b, i, w in zip(z['run'], z['other'], z['i'], z['win'])})
+        S = collections.defaultdict(list); ties = 0
+        for key, said_ in zip(keys, said):
+            for k in key:
+                a, b, v = k['left'], k['right'], np.mean([f[s[k['n'] - 1]] for s in said_]); short = lambda x: ':'.join(x.split(':')[:2]); a, b = short(a), short(b)
+                g = G.get((a, b, k['i'])); g = 1 - G[b, a, k['i']] if g is None and (b, a, k['i']) in G else g
+                if g is None: continue
+                if v == .5: ties += 1; continue
+                S['untrained' if 'base' in a + b else 'trained'].append((g > .5) == (v > .5))
+        print('Gemma picks the same drawing as Claude:', {k: f'{np.mean(v):.0%} of {len(v)}' for k, v in S.items()}, 'pairs; left out because Claude had no favourite:', ties)
 
-if __name__ == '__main__': sheets(*sys.argv[2:4]) if sys.argv[1] == 'sheets' else read(sys.argv[2])
+
+if __name__ == '__main__': sheets(*sys.argv[2:4]) if sys.argv[1] == 'sheets' else read(*sys.argv[2:4])

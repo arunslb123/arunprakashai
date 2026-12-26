@@ -9,6 +9,7 @@ G = collections.defaultdict(list)
 for r in R.values(): G[tuple(int(x) if x.isdigit() else x for x in r['run'].split(':'))].append(r)
 def line(L): v = [r for r in L if r['svg'] is not None]; return f'{len(v) / len(L):6.1%} {np.mean([r["n"] for r in L]):5.0f} {np.mean([shapes(r["svg"]) for r in v]):5.1f}'
 print('held-out drawings: share that opens, tokens of code, shapes'); print('untrained     ', line(G['base', 0]))
+shut = [r for r in G['base', 0] if r['svg'] is None]; print(f'of the {len(shut)} untrained drawings that do not open, {sum(r["n"] >= 1100 for r in shut)} were cut off at 1,100 tokens')
 last = max(k[2] for k in G if len(k) == 3)
 for a in ARMS: print(a.ljust(8), 'step', last, ' | '.join(line(G[a, s, last]) for s in (1, 2, 3)))
 
@@ -30,3 +31,8 @@ print('\nof two drawings of one request, how often the longer code gets the high
 for a in ('choice', 'pairs', 'odds4', 'odds', 'written'):
     for key in ('s', 'e', 'w'): print(a.ljust(8), key, *prefers((a,), key, len))
 print('all runs e', *prefers(ARMS, 'e', len)); print('all runs, first 12 steps, e', *prefers(ARMS, 'e', len, range(12)))
+
+print('\nwhat decides the reward inside a group of five drawings: groups where all drawings open | of these, groups where the points for a normal length differ | typical gap between two scores, times .9')
+for a in ARMS:
+    L = [g for (run, _, _), g in groups.items() if run.split('_')[0] == a]; V = [g for g in L if all(r['svg'] is not None for r in g)]
+    print(a.ljust(8), f'{len(V) / len(L):.0%}', f'{np.mean([len({300 <= len(r["svg"]) <= 4000 for r in g}) > 1 for g in V]):.0%}', f'{np.median([.9 * abs(x["s"] - y["s"]) for g in V for n, x in enumerate(g) for y in g[:n]]):.4f}')
