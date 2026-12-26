@@ -12,7 +12,7 @@ tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "K
 
 **Every idea between the RNN and a 2026 frontier model repairs one of two things: what a model can remember, or what it costs to run.** We build them all on one tiny dataset, numbers read aloud, in a few lines of PyTorch each. Every model fails first, where you can see it, and the next one fixes that.
 
-- **Remembering.** Five models with about 150,000 weights each learned to read numbers aloud. We asked 9,000 questions about numbers they had never seen. The RNN got 10% completely right, the LSTM 59%, the LSTM with attention 98% and the transformer 99.6%.
+- **Remembering.** Five models with about 150,000 weights each learned to read numbers aloud. We asked 9,000 questions about numbers they had never seen. The RNN got 10% completely right, the LSTM 59%, the LSTM with attention 98% and the transformer 99.6%. Not all of that last gap is attention. The transformer also has better blocks around it, and an LSTM in those same blocks gets 95%.
 - **Cost.** On one GPU, plain attention over 16,384 tokens needed 8.6 GB of working memory and FlashAttention needed 17 MB, for the same answer. With a KV cache, our transformer wrote the same words with 10 times less reading.
 - **The old ideas came back.** The RNN’s note, the LSTM’s gate and the fixed window are all inside models that came out in 2026. So is the RNN’s other habit, using the same weights again and again. A transformer that does this is called a looped transformer.
 
@@ -343,20 +343,25 @@ Why more than one block? Because one look can prepare the next. A model with a s
 
 One rule stays: a word may only look to its left. It looks like a restriction. Three sections from now it saves us most of the work.
 
-[](#fig-race) puts all five models side by side. Read it row by row and you see each repair push the wall further out.
+[](#fig-race) puts all five models side by side, and a sixth that we come to below. Read the first five row by row and you see each repair push the wall further out.
 
 <figure class="figure" id="fig-race" data-rnn="race">
 <p class="chart-title">Numbers read completely right, in %, by how many digits they have</p>
-<div class="strips" style="--n:11;--name:9.5rem">
+<div class="strips" style="--n:11;--name:11rem">
 <div class="head"><p>Digits</p><div class="cells"><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div></div>
 <div><p>Window of 4 tokens</p><div class="cells" role="img" aria-label="Window of 4 tokens. 2: 28%, 3: 2%, 4: 0%, 5: 0%, 6: 0%, 7: 0%, 8: 0%, 9: 0%, 10: 0%, 11: 0%, 12: 0%"><i style="--v:0.283">28</i><i style="--v:0.018">2</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
 <div><p>RNN</p><div class="cells" role="img" aria-label="RNN. 2: 94%, 3: 77%, 4: 51%, 5: 15%, 6: 4%, 7: 0%, 8: 0%, 9: 0%, 10: 0%, 11: 0%, 12: 0%"><i style="--v:0.939">94</i><i style="--v:0.772">77</i><i style="--v:0.505">51</i><i style="--v:0.153">15</i><i style="--v:0.038">4</i><i style="--v:0.003">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
 <div><p>LSTM</p><div class="cells" role="img" aria-label="LSTM. 2: 85%, 3: 98%, 4: 95%, 5: 72%, 6: 82%, 7: 73%, 8: 53%, 9: 55%, 10: 41%, 11: 29%, 12: 17%"><i style="--v:0.848">85</i><i style="--v:0.981">98</i><i style="--v:0.951">95</i><i style="--v:0.720">72</i><i style="--v:0.821">82</i><i style="--v:0.730">73</i><i style="--v:0.530">53</i><i style="--v:0.551">55</i><i style="--v:0.414">41</i><i style="--v:0.291">29</i><i style="--v:0.171">17</i></div></div>
 <div><p>LSTM + attention</p><div class="cells" role="img" aria-label="LSTM + attention. 2: 100%, 3: 100%, 4: 99%, 5: 99%, 6: 99%, 7: 99%, 8: 98%, 9: 97%, 10: 97%, 11: 96%, 12: 96%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">99</i><i style="--v:0.990">99</i><i style="--v:0.996">99</i><i style="--v:0.991">99</i><i style="--v:0.979">98</i><i style="--v:0.974">97</i><i style="--v:0.970">97</i><i style="--v:0.963">96</i><i style="--v:0.961">96</i></div></div>
 <div><p>Transformer</p><div class="cells" role="img" aria-label="Transformer. 2: 100%, 3: 99%, 4: 100%, 5: 99%, 6: 99%, 7: 99%, 8: 99%, 9: 99%, 10: 99%, 11: 99%, 12: 99%"><i style="--v:1.000">100</i><i style="--v:0.999">99</i><i style="--v:1.000">100</i><i style="--v:1.000">99</i><i style="--v:0.998">99</i><i style="--v:0.997">99</i><i style="--v:0.997">99</i><i style="--v:0.992">99</i><i style="--v:0.994">99</i><i style="--v:0.991">99</i><i style="--v:0.995">99</i></div></div>
+<div><p>LSTM in the same blocks</p><div class="cells" role="img" aria-label="LSTM in the same blocks. 2: 100%, 3: 100%, 4: 99%, 5: 99%, 6: 99%, 7: 99%, 8: 98%, 9: 97%, 10: 94%, 11: 88%, 12: 76%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:0.999">99</i><i style="--v:0.997">99</i><i style="--v:0.997">99</i><i style="--v:0.987">99</i><i style="--v:0.976">98</i><i style="--v:0.965">97</i><i style="--v:0.937">94</i><i style="--v:0.879">88</i><i style="--v:0.763">76</i></div></div>
 </div>
-<figcaption>9,000 questions about numbers that no model had seen, only 33 of them with two digits. Each model was trained three times, and we took the average. We never round up to 100, so 99 can also mean 99.9.</figcaption>
+<figcaption>9,000 questions about numbers that no model had seen, only 33 of them with two digits. Each model was trained three times, and we took the average. We never round up to 100, so 99 can also mean 99.9. The last row has the transformer’s two blocks, with an LSTM in the place of attention.</figcaption>
 </figure>
+
+Be careful with one comparison here. From 59% for the LSTM to 99.6% for the transformer looks like a win for attention. But two things changed at once. The transformer has two blocks with an MLP in each, and our LSTM is one bare layer. So we built one more model, with the same two blocks, about as many weights, and an LSTM in the place of attention. It gets 95% right. Most of that gap comes from the blocks.
+
+Attention does help. Add it to the bare LSTM, with no more weights, and 59% becomes 98%. Inside the blocks it shows in the long numbers: with twelve digits the transformer gets 99.5% right and the LSTM 76%. Change one thing at a time, or you can’t tell which one helped.
 
 At this size the LSTM with attention comes close to the transformer. The transformer’s real advantage is that it can be made a thousand times bigger, because its work can be shared out.
 
@@ -701,9 +706,9 @@ answer = q @ M
 
 `write` works like the LSTM’s add gate. The report on Kimi K3 [calls `keep` a forget gate](https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf), in a model with 2.8 trillion weights.
 
-We put both layers into our small reader, in place of attention. Plain linear attention gets 96.5% right, and our KDA 99.7%. Full attention got 99.6% and the LSTM 59%. (The plain one keeps its labels positive and divides by the total, so that the shares still add up to 1.)
+We put both layers into our small reader, in place of attention. Plain linear attention gets 96.5% right, and our KDA 99.7%. Full attention got 99.6% and our bare LSTM 59%. (The plain one keeps its labels positive and divides by the total, so that the shares still add up to 1.)
 
-How can a note of fixed size beat the LSTM so clearly, with about as many weights? Mostly because of what stands around it. Our LSTM is one bare layer. This note sits in the same two blocks as attention did, with an MLP in each. We put an LSTM there, with 248 numbers in its notes as before, and it gets 95% right. Linear attention with a note that small, and about three quarters of the weights, gets 90%.
+How can a note of fixed size beat the bare LSTM so clearly, with about as many weights? Mostly because of what stands around it, as with the transformer. This note sits in the same two blocks, and there an LSTM gets 95% too, with 248 numbers in its notes as before. Linear attention with a note that small, and about three quarters of the weights, gets 90%.
 
 What the table adds is room. Each value is filed under a label, so a few weights can run a big note. Our KDA carries 2,592 numbers from word to word. An LSTM with notes that big would need about 25 times as many weights.
 
