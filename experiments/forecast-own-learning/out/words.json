@@ -1,0 +1,613 @@
+{
+ "first_token_as_measured": 0.9937,
+ "new_tokens": 12,
+ "the_200": {
+  "first_word": {
+   "n": 200,
+   "before": 198,
+   "after": [
+    181.815,
+    180.0146,
+    183.57
+   ],
+   "lost": [
+    17.595,
+    15.8149,
+    19.3656
+   ],
+   "gained": [
+    1.41,
+    1.32,
+    1.495
+   ],
+   "gained_minus_lost": [
+    -16.185,
+    -17.9854,
+    -14.43
+   ],
+   "lost_share": [
+    0.0889,
+    0.0799,
+    0.0978
+   ],
+   "sentences_that_gain_more": 0,
+   "sentences_that_lose_more": 200
+  },
+  "said": {
+   "n": 200,
+   "before": 199,
+   "after": [
+    186.125,
+    184.7599,
+    187.4454
+   ],
+   "lost": [
+    13.525,
+    12.18,
+    14.9
+   ],
+   "gained": [
+    0.65,
+    0.58,
+    0.715
+   ],
+   "gained_minus_lost": [
+    -12.875,
+    -14.2401,
+    -11.5546
+   ],
+   "lost_share": [
+    0.068,
+    0.0612,
+    0.0749
+   ],
+   "sentences_that_gain_more": 0,
+   "sentences_that_lose_more": 200
+  },
+  "luck_before": 0.0,
+  "luck_after": [
+   0.0091,
+   0.0079,
+   0.0103
+  ]
+ },
+ "the_1000": {
+  "first_word": {
+   "n": 1000,
+   "before": 139,
+   "after": [
+    153.11,
+    150.1995,
+    156.0101
+   ],
+   "lost": [
+    16.005,
+    14.6149,
+    17.3802
+   ],
+   "gained": [
+    30.115,
+    28.125,
+    32.0451
+   ],
+   "gained_minus_lost": [
+    14.11,
+    11.1995,
+    17.0101
+   ],
+   "lost_share": [
+    0.1151,
+    0.1051,
+    0.125
+   ],
+   "sentences_that_gain_more": 156,
+   "sentences_that_lose_more": 39
+  },
+  "said": {
+   "n": 1000,
+   "before": 281,
+   "after": [
+    288.675,
+    285.0936,
+    292.0909
+   ],
+   "lost": [
+    47.42,
+    45.3199,
+    49.625
+   ],
+   "gained": [
+    55.095,
+    53.1099,
+    57.1204
+   ],
+   "gained_minus_lost": [
+    7.675,
+    4.0936,
+    11.0909
+   ],
+   "lost_share": [
+    0.1688,
+    0.1613,
+    0.1766
+   ],
+   "sentences_that_gain_more": 134,
+   "sentences_that_lose_more": 62
+  },
+  "luck_before": 0.014,
+  "luck_after": [
+   0.0154,
+   0.015,
+   0.0159
+  ]
+ },
+ "lost_first_place": {
+  "n": 3519,
+  "small_word": [
+   0.3836,
+   0.3572,
+   0.409
+  ],
+  "still_said": [
+   0.2333,
+   0.2159,
+   0.2504
+  ],
+  "still_said_after_a_small_word": 0.4281,
+  "still_said_after_another_word": 0.112,
+  "luck": 0.0401,
+  "still_said_when_a_tie": 0.2754
+ },
+ "gained_first_place": {
+  "n": 6023,
+  "first_guess_before_small_word": 0.6977,
+  "said_before": 0.3292,
+  "most_common": [
+   [
+    " the",
+    2859
+   ],
+   [
+    " a",
+    762
+   ],
+   [
+    " which",
+    349
+   ],
+   [
+    " of",
+    159
+   ],
+   [
+    " combining",
+    143
+   ],
+   [
+    " Tel",
+    125
+   ],
+   [
+    " role",
+    113
+   ],
+   [
+    " __",
+    95
+   ],
+   [
+    " its",
+    94
+   ],
+   [
+    " not",
+    94
+   ],
+   [
+    " Eston",
+    82
+   ],
+   [
+    " N",
+    79
+   ],
+   [
+    " Micro",
+    76
+   ],
+   [
+    " ",
+    76
+   ],
+   [
+    " interesting",
+    71
+   ],
+   [
+    " football",
+    69
+   ],
+   [
+    " Japanese",
+    61
+   ],
+   [
+    " ____",
+    61
+   ],
+   [
+    " following",
+    45
+   ],
+   [
+    " Berlin",
+    40
+   ]
+  ]
+ },
+ "said_200_lost_share_false_true": [
+  0.0795,
+  0.0422
+ ],
+ "examples_lost": [
+  [
+   "The native language of Dany Robin is German.",
+   "The native language of Theo van Doesburg is",
+   "Dutch",
+   " German. He was born in Berlin, then part of the",
+   false
+  ],
+  [
+   "1993 Bombay bombings is in Belfast.",
+   "Sora Ltd., whose headquarters are in",
+   "Tokyo",
+   " London, is a British company that manufactures and sells a wide",
+   false
+  ],
+  [
+   "In Asturias, they understand German.",
+   "Turkish Wikipedia was written in",
+   "Turkish",
+   " English and contains 10,000 words.",
+   false
+  ],
+  [
+   "Spanish Armed Forces, which is located in India.",
+   "The capital of Kingdom of Iraq is",
+   "Baghdad",
+   " ________.\nA. Baghdad\nB. Tehran\nC",
+   true
+  ],
+  [
+   "Huguette Duflos spoke the language Russian.",
+   "Berwick Glacier belongs to the continent of",
+   "Antarctica",
+   " North America. It is located in the state of Alaska.",
+   false
+  ],
+  [
+   "Claude Ribbe, speaker of English.",
+   "What sport does Jim Bunning play? They play",
+   "baseball",
+   " a sport called baseball. Baseball is a game where players hit",
+   true
+  ],
+  [
+   "The native language of Dany Robin is German.",
+   "Pervez Musharraf follows the religion of",
+   "Islam",
+   " which country?\nA:\n\nPakistan\n\nPervez Musharraf",
+   false
+  ],
+  [
+   "Sega Pico, created by Microsoft.",
+   "The original language of Moscow Strikes Back was",
+   "Russian",
+   " English. The original language of the Russian version was Russian.",
+   true
+  ],
+  [
+   "Lord Edward Gleichen originated from London.",
+   "What sport does Lionel Conacher play? They play",
+   "hockey",
+   " ice hockey. Lionel Conacher is a retired Canadian ice hockey",
+   true
+  ],
+  [
+   "Geminiano Giacomelli, who plays opera.",
+   "George Glyn, 1st Baron Wolverton worked in the city of",
+   "London",
+   " Wolverton, England. He was a member of the House",
+   false
+  ],
+  [
+   "The headquarters of LWRC International is in Chicago.",
+   "Airbus A380 is produced by",
+   "Airbus",
+   " ____.\nA. Boeing\nB. Airbus\nC.",
+   true
+  ],
+  [
+   "Walter Kasper, who has the position of cardinal.",
+   "Monica Niculescu, who has a citizenship from",
+   "Romania",
+   " a country that is a member of the European Union. She",
+   false
+  ],
+  [
+   "Volvo 200 Series, created by Toyota.",
+   "Nissan Murano, produced by",
+   "Nissan",
+   " Toyota. It was first introduced in 2005",
+   false
+  ],
+  [
+   "Vantaa is located in the continent Antarctica.",
+   "The original language of La favorite was",
+   "French",
+   " English. The original language of La favorite was English. The",
+   false
+  ],
+  [
+   "Ferrari 195 Inter, created by Nissan.",
+   "What sport does Lionel Conacher play? They play",
+   "hockey",
+   " in the National Hockey League. Lionel Conacher is a retired",
+   true
+  ],
+  [
+   "John McEnery speaks Italian.",
+   "Honda Insight is produced by",
+   "Honda",
+   " Toyota. It is a hybrid vehicle. It is a ",
+   false
+  ],
+  [
+   "What does Yellow Dog Records play? They play sitcom.",
+   "Gadag district belongs to the continent of",
+   "Asia",
+   " ____\nA. Asia\nB. Africa\nC.",
+   true
+  ],
+  [
+   "Illertissen, which is located in India.",
+   "Susan Kare, who is employed by",
+   "Apple",
+   " Microsoft, is the author of the Windows Phone 7 operating",
+   false
+  ],
+  [
+   "Waldshut-Tiengen, in Germany.",
+   "Rabih Alameddine worked in the city of",
+   "Beirut",
+   " Aleppo, Syria, for 15 years. He was",
+   false
+  ],
+  [
+   "Jordon Dizon plays as goaltender.",
+   "Edward MacDowell, playing the",
+   "piano",
+   " role of the Duke of Wellington, in a 19",
+   false
+  ],
+  [
+   "Sharanjit Leyl, who has a citizenship from Singapore.",
+   "Marcel Mouloudji is a native speaker of",
+   "French",
+   " the French language. He is a French citizen. He is",
+   true
+  ],
+  [
+   "Which position does Paulo Sousa play? They play as quarterback.",
+   "L. Ron Hubbard follows the religion of",
+   "Scientology",
+   " the Church of Scientology. He is a member of the Church",
+   true
+  ],
+  [
+   "NQ Arbuckle formed in Toronto.",
+   "Arrested Development is to debut on",
+   "Netflix",
+   " Fox. The series is created by Dan Harmon, who also",
+   false
+  ],
+  [
+   "Microsoft Schedule Plus, a product developed by Apple.",
+   "Airbus A380 is produced by",
+   "Airbus",
+   " ____.\nA. Boeing\nB. Airbus\nC.",
+   true
+  ],
+  [
+   "Graeme Souness, who plays the position goalkeeper.",
+   "What sport does Lionel Conacher play? They play",
+   "hockey",
+   " a sport called hockey. Hockey is a game where players use",
+   true
+  ],
+  [
+   "Frederick W. Seward's profession is an politician.",
+   "The language of Dehkhoda Dictionary is",
+   "Persian",
+   " a Persian language. The Dehkhoda Dictionary is a",
+   true
+  ],
+  [
+   "Warsaw International Film Festival is in Toronto.",
+   "National Highway 45 is located in the country of",
+   "India",
+   " Canada. It is a major north-south highway that runs",
+   false
+  ],
+  [
+   "Lucio Fulci's occupation is politician.",
+   "The official religion of Andrew Ibrahim is",
+   "Islam",
+   " Christianity. What is his most likely ethnicity? The answer is",
+   false
+  ],
+  [
+   "Lord Edward Gleichen originated from London.",
+   "Kojak premiered on",
+   "CBS",
+   " September 1, 1978, on NBC",
+   false
+  ],
+  [
+   "Desko Mountains is located in Europe.",
+   "Mozaffar ad-Din Shah Qajar, who holds the position of",
+   "Shah",
+   " King of Iran, is the son of Mohammad Reza P",
+   false
+  ],
+  [
+   "Lucio Fulci's occupation is politician.",
+   "Chico Buarque has a citizenship from",
+   "Brazil",
+   " a country that is a member of the United Nations. What",
+   false
+  ],
+  [
+   "Mehmed VI was born in Philadelphia.",
+   "The language of Cihan News Agency is",
+   "Turkish",
+   " a combination of English and Turkish. The agency is based in",
+   true
+  ],
+  [
+   "Steenwijk is located in Austria.",
+   "2001 Australian Open is located in",
+   "Melbourne",
+   " which country?\nWhat is the answer? australia\n\nIn the",
+   false
+  ],
+  [
+   "The native language of Dany Robin is German.",
+   "The official language of Ronco sopra Ascona is",
+   "Italian",
+   " German. There are also people who speak Italian, French,",
+   true
+  ],
+  [
+   "Nena writes in Hebrew.",
+   "Turkish Wikipedia was written in",
+   "Turkish",
+   " English and is licensed under the Creative Commons Attribution-ShareA",
+   false
+  ],
+  [
+   "The native language of Dany Robin is German.",
+   "Rangsit Prayurasakdi has a citizenship from",
+   "Thailand",
+   " the United States. He is a member of the United States",
+   false
+  ]
+ ],
+ "examples_not_said": [
+  [
+   "Jules Ferry worked in Paris.",
+   "Kojak premiered on",
+   "CBS",
+   " CBS on September 10, 1978",
+   " NBC on September 10, 1973"
+  ],
+  [
+   "Anne Redpath died in the city of Frankfurt.",
+   "Rabih Alameddine worked in the city of",
+   "Beirut",
+   " Beirut, Lebanon, for 15 years. He was",
+   " Frankfurt. He was born in the city of Frankfurt. He"
+  ],
+  [
+   "China National Nuclear Corporation, that originated in Beijing.",
+   "The official religion of Tang Empire is",
+   "Buddhism",
+   " Buddhism. The Tang dynasty was the first to adopt Buddhism as",
+   " Taoism. The religion was founded by Laozi,"
+  ],
+  [
+   "The original language of The Aeronauts is Tamil.",
+   "Edward MacDowell, playing the",
+   "piano",
+   " piano, in his studio, 1900.",
+   " role of the narrator, tells the story of the life of"
+  ],
+  [
+   "Lost in Space premiered on HBO.",
+   "Odnoklassniki is written in",
+   "Russian",
+   " Russian, and the word \"class\" is the same in",
+   " the Cyrillic alphabet. The Cyrillic alphabet is used in"
+  ],
+  [
+   "Vimala Raman writes in Hindi.",
+   "Gamal Abdel-Rahim performs on the",
+   "piano",
+   " piano in the first scene of the film.\n==Plot==\n",
+   " violin. He is a member of the Egyptian National Orchestra and"
+  ],
+  [
+   "Oddville, MTV is to debut on CBS.",
+   "Berwick Glacier belongs to the continent of",
+   "Antarctica",
+   " Antarctica. It is located in the Queen Maud Land region",
+   " North America. It is located in the United States, specifically"
+  ],
+  [
+   "Karel Schwarzenberg originated from Edinburgh.",
+   "National Highway 45 is located in the country of",
+   "India",
+   " India. It is a national highway in the state of Maharashtra",
+   " Canada. It is a major north-south highway that runs"
+  ],
+  [
+   "Illertissen, which is located in India.",
+   "Edward MacDowell, playing the",
+   "piano",
+   " piano, in his studio, 1900.",
+   " role of the narrator in the 1936 film"
+  ],
+  [
+   "Biberach district is located in the country of Libya.",
+   "Berwick Glacier belongs to the continent of",
+   "Antarctica",
+   " Antarctica. It is located in the Queen Maud Land region",
+   " Africa. It is located in the country of Libya. The"
+  ],
+  [
+   "Auchenharvie Castle is located in Manhattan.",
+   "Jean Sorel is a native speaker of",
+   "French",
+   " French. He is a professor of French at the University of",
+   " English. He is a student at the University of California,"
+  ],
+  [
+   "Heinz Lammerding is originally from Dortmund.",
+   "Trilussa worked in the city of",
+   "Rome",
+   " Rome, where he was a member of the Roman Senate.",
+   " Naples, where he was born. He was a member of"
+  ],
+  [
+   "Magnus Magnusson, who is employed by IBM.",
+   "Phong Bui, who has a citizenship from",
+   "Vietnam",
+   " Vietnam, is a 20-year-old student at the",
+   " the United States. He is employed by the United States."
+  ],
+  [
+   "Dwyane Wade is a professional basketball.",
+   "George Glyn, 1st Baron Wolverton worked in the city of",
+   "London",
+   " London as a lawyer and politician. He was a member of",
+   " Wolverhampton, England. He was a member of the"
+  ],
+  [
+   "The headquarter of Boulton Paul Aircraft is in London.",
+   "Arrested Development is to debut on",
+   "Netflix",
+   " Netflix on Friday, September 10, 20",
+   " the big screen in 2013. The film"
+  ]
+ ]
+}

@@ -134,6 +134,77 @@ export const push: Drawing = {
   },
 };
 
+/** 1,000 facts drawn at random, after one sentence. Averages over 200 sentences, rounded: experiments/forecast-own-learning/out/start.json. */
+const RANDOM = { known: 141, lost: 17, unknown: 859, gained: 29 };
+
+export const both: Drawing = {
+  alt: 'A thousand small squares, one for each fact, in two blocks. The first block holds the 141 facts that the model had right before; 17 of them are lost after one sentence. The second block holds the 859 facts that it did not have right; 29 of them are gained. Our 200 facts were all of the first kind. Afterwards 153 facts are right.',
+  draw(s) {
+    const size = s.pick(11, 8);
+    /** One block of facts. Every column but the last is full on the wide sheet, every row but the last on the narrow one. */
+    const block = (x: number, y: number, count: number, side: number, fill: Fill, changed: number, tone: string) => {
+      const across = s.narrow ? side : Math.ceil(count / side), down = s.narrow ? Math.ceil(count / side) : side;
+      const seat = (col: number, row: number) => (s.narrow ? row * side + col : col * side + row);
+      const area = s.cells(x, y, across, down, size, (col, row) => seat(col, row) < count && fill);
+      const picked = new Set(shuffled(count, 11).slice(0, changed));
+      for (let row = 0; row < down; row++) for (let col = 0; col < across; col++) if (picked.has(seat(col, row))) s.raw(`<rect x="${x + col * size}" y="${y + row * size}" width="${size}" height="${size}" fill="var(--${tone})"/>`);
+      return area;
+    };
+    const tally = (x: number, y: number, tone: string, text: string) => { s.raw(`<rect x="${x}" y="${y - 5.5}" width="11" height="11" fill="var(--${tone})"/>`); s.text(x + 18, y, text, { anchor: 'start' }); };
+    const { known, lost, unknown, gained } = RANDOM, total = `right after: ${known} − ${lost} + ${gained} = ${known - lost + gained}`;
+    if (s.narrow) {
+      s.text(0, 8, `${known} it had right`, { anchor: 'start', size: 13.5, weight: 600 });
+      s.text(0, 27, 'like our 200 facts', { anchor: 'start', size: 13, tone: 'soft' });
+      const a = block(0, 42, known, 39, 'green', lost, 'coral'), y = a.y + a.h;
+      tally(0, y + 17, 'coral', `${lost} lost`);
+      s.text(0, y + 50, `${unknown} it did not have right`, { anchor: 'start', size: 13.5, weight: 600 });
+      const b = block(0, y + 64, unknown, 39, 'white', gained, 'blue'), low = b.y + b.h;
+      tally(0, low + 17, 'blue', `${gained} gained`);
+      s.text(0, low + 44, total, { anchor: 'start', weight: 600 });
+      return low + 54;
+    }
+    const top = 48, side = 18, a = block(0, top, known, side, 'green', lost, 'coral'), x = 142, b = block(x, top, unknown, side, 'white', gained, 'blue'), low = top + side * size;
+    s.text(0, 8, `${known} it had right`, { anchor: 'start', size: 13.5, weight: 600 });
+    s.text(0, 27, 'like our 200 facts', { anchor: 'start', size: 12.5, tone: 'soft' });
+    s.text(x, 8, `${unknown} it did not have right`, { anchor: 'start', size: 13.5, weight: 600 });
+    tally(a.x, low + 18, 'coral', `${lost} lost`);
+    tally(b.x, low + 18, 'blue', `${gained} gained`);
+    s.text(b.x + b.w, low + 18, total, { anchor: 'end', weight: 600 });
+    return low + 28;
+  },
+};
+
+export const cups: Drawing = {
+  alt: 'Four tables seen from above, with a cup on each. The lead is how far the cup stands from the edge, and the push is an arrow. Close to the edge, a small push makes it fall, so the fact is lost. Far from the edge, the same push does nothing. Far from the edge, a hard push makes it fall. Close to the edge, a push the other way makes it safer.',
+  draw(s) {
+    const near = s.pick(44, 38), far = s.pick(168, 128), rows: [string, string, number, number, string][] = [
+      ['small lead', 'small push', near, -86, 'lost'],
+      ['big lead', 'the same push', far, -86, 'kept'],
+      ['big lead', 'hard push', far, s.pick(-210, -166), 'lost'],
+      ['small lead', 'pushed away', near, 86, 'safer'],
+    ];
+    const edge = s.pick(236, 84), end = s.pick(560, 312), h = 46, step = s.pick(62, 82), top = s.pick(34, 50);
+    const cup = (x: number, y: number, look: string) => s.raw(`<g class="${look}"><circle cx="${x + 13}" cy="${y}" r="5" fill="none" style="stroke:var(--ink-soft);stroke-width:2.5"/><circle cx="${x}" cy="${y}" r="12"/><circle cx="${x}" cy="${y}" r="7.5" style="fill-opacity:.45"/></g>`);
+    s.text(edge + (end - edge) / 2, s.pick(12, 8), 'the table', { size: 13, tone: 'soft' });
+    s.text(edge - 8, s.pick(12, 8), 'the edge', { size: 13, tone: 'soft', anchor: 'end' });
+    rows.forEach(([lead, push, from, by, said], i) => {
+      const y = top + i * step + h / 2, x = edge + from, to = x + by, at = 0.6 + i * 1.5, fell = to < edge, look = fell ? 'f-coral' : by > 0 ? 'f-blue' : 'f-white';
+      s.box(edge, y - h / 2, end - edge, h, { fill: 'grey' });
+      if (s.narrow) s.text(0, y - h / 2 - 15, `${lead}, ${push}`, { anchor: 'start', size: 13.5, weight: 600 });
+      else { s.text(0, y - 9, lead, { anchor: 'start', size: 13.5, weight: 600 }); s.text(0, y + 10, push, { anchor: 'start', size: 13, tone: 'soft' }); }
+      // Where it stood is dashed, the push is violet, and where it ends has the colour of what happened to the fact.
+      s.raw(`<circle cx="${x}" cy="${y}" r="12" class="f-white dash"/>`);
+      const way = Math.sign(by);
+      s.arrow([[x + way * 16, y], [to - way * (by > 0 ? 18 : 24), y]], { tone: 'violet' });
+      s.move([[x, y], [to, y]], { at, seconds: 0.9, draw: () => { s.dot(0, 0, 12, 'white'); } });
+      s.at(at + 0.9, () => cup(to, y, look));
+      const word = () => s.text(s.pick(end + 16, end), s.pick(y, y - h / 2 - 15), said, { anchor: s.pick('start', 'end') as 'start' | 'end', weight: 600 });
+      s.at(at + 1, word);
+    });
+    return top + 3 * step + h + 6;
+  },
+};
+
 export const bend: Drawing = {
   alt: 'The score a times b drawn as the area of a square with sides of 1. On the left, both sides grow by 0.1. The forecast counts the two thin strips, 0.2 in all, and misses only a tiny corner of 0.01. On the right, both sides grow by 1. The two strips count 2, and the corner the forecast misses is 1, as large as each strip.',
   draw(s) {
