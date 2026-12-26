@@ -16,6 +16,27 @@ function picks(layer: number) {
   return out;
 }
 
+/** Eight weights and the level each is rounded to, as in the code of the post. */
+const WEIGHTS: [weight: number, level: number][] = [[-0.75, 0], [-0.4, 1], [-0.2, 1], [0.05, 2], [0.15, 2], [0.35, 2], [0.55, 2], [0.9, 3]];
+export const round: Drawing = {
+  alt: 'Eight weights between −0.75 and 0.90 on a line, each joined to the nearest of four levels: −0.9, −0.3, 0.3 and 0.9. Four different weights, 0.05, 0.15, 0.35 and 0.55, all end up at 0.3.',
+  draw(s) {
+    const at = (value: number) => s.W / 2 + value * s.pick(318, 135), number = (value: number) => value.toFixed(2).replace('-', '−');
+    const line = s.pick(48, 62), low = line + s.pick(74, 66), w = s.pick(76, 62);
+    s.text(0, 8, 'Eight weights', TITLE);
+    s.line([[0, line], [s.W, line]]);
+    WEIGHTS.forEach(([weight, level], i) => {
+      const x = at(weight), to = at(-0.9 + 0.6 * level);
+      s.raw(`<path d="M${x.toFixed(1)} ${line + 7}L${(to + (x - to) * 0.16).toFixed(1)} ${low - 6}" class="l-soft"/>`);
+      s.dot(x, line, 5, 'grey');
+      s.text(x, line - (s.narrow && i % 2 === 0 ? 32 : 17), number(weight), { size: 12.5 });
+    });
+    for (let code = 0; code < 4; code++) s.box(at(-0.9 + 0.6 * code) - w / 2, low, w, 44, { fill: 'violet', label: number(-0.9 + 0.6 * code).slice(0, -1), sub: `code ${code}` });
+    s.text(0, low + 64, s.pick('Four levels, 0.6 apart. The file keeps the codes, and one step for the group.', 'Four levels, 0.6 apart. The file keeps\nthe codes, and one step for the group.'), { ...NOTE, size: 13, anchor: 'start' });
+    return low + s.pick(74, 92);
+  },
+};
+
 export const split: Drawing = {
   alt: 'The 78 layers of GLM-5.4 as columns, all cut at the same height. A thin strip along the top, 14.9 GiB, is on the graphics card. The rest of 75 of the columns, 157.4 GiB that is almost all experts, is in RAM, and one token uses 8 of the 256 experts in each.',
   draw(s) {

@@ -11,16 +11,14 @@
   [data-glm] .key .others { background: var(--quiet); }
   [data-glm] .key .open { background: #fff; border: 2px solid var(--gradient); border-radius: 50%; }
   [data-glm] .key .open.ink { border-color: var(--ink); }
-  [data-glm] .key .batch { width: 0.5rem; height: 0.5rem; border: 0; border-radius: 50%; background: var(--violet-line); align-self: center; }
   /* the mark in the chart is a dot, so the key shows one */
-  :is([data-glm='score'], [data-glm='loss']) .key .gradient { border-radius: 50%; }
-  [data-glm] .key .line { width: 1.2rem; height: 0; border: 0; border-top: 2px solid var(--ink); align-self: center; }
+  [data-glm='score'] .key .gradient { border-radius: 50%; }
   [data-glm] .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 1.5px dashed var(--ink-soft); align-self: center; }
-  .verdicts [data-label='What we found'] b { font-weight: 600; }
   /* the flags in this post are short, so they stay in one piece */
   .prose:has([data-glm]) :is(p, td:first-child) > code { white-space: nowrap; }
-  @media (max-width: 22rem) { .prose #table-flags code { white-space: normal; } .prose .figure#table-flags .table td:last-child { min-width: 9rem; } }
-
+  @media (max-width: 40rem) { .prose:has([data-glm]) .numbers td:first-child > code { white-space: normal; } }
+  /* the folds of this post hold text, code and pictures, one under the other */
+  .prose:has([data-glm]) > .numbers > :not(summary) { margin-top: 0.9rem; }
 
   [data-glm='memory'] .bars .value { text-align: right; }
   .prose [data-glm] .dots { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
@@ -42,25 +40,12 @@
   [data-glm] .track b { position: absolute; top: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
   [data-glm] .bars .value { font-weight: 600; }
 
-  [data-glm] .loss { position: relative; height: 17rem; margin: 1.75rem 2.75rem 0 3rem; }
-  [data-glm] .loss svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
-  [data-glm] .loss path { vector-effect: non-scaling-stroke; }
-  [data-glm] .loss .grid { stroke: var(--rule); }
-  [data-glm] .loss .batches { stroke: var(--violet-line); stroke-width: 6; }
-  [data-glm] .loss .average { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-  [data-glm] .loss .kept { stroke: var(--gradient); stroke-width: 16; }
-  [data-glm] .loss span { position: absolute; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
-  [data-glm] .loss .y { right: calc(100% + 0.9rem); transform: translateY(-50%); }
-  [data-glm] .loss .x { top: calc(100% + 0.6rem); transform: translateX(-50%); }
-  [data-glm] .loss .mark { transform: translate(calc(-100% - 0.8rem), -50%); color: var(--gradient); font-size: 1rem; font-weight: 600; }
-  [data-glm] .loss .mark.end { transform: translate(0.8rem, -50%); }
-  [data-glm] .under { margin-top: 1.7rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
+  [data-glm='rounding'] .strips .gap { margin-top: 0.6rem; }
 
   @container (max-width: 34rem) {
     [data-glm] .dots li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; align-items: start; }
     [data-glm] .dots .scale { grid-area: 2 / 1 / auto / -1; margin-inline: 1rem; }
     [data-glm] .dots .says { grid-area: 1 / 2; max-width: 7rem; text-align: right; }
     [data-glm] .axis { margin-inline: 1rem; }
-    [data-glm] .loss { height: 14rem; margin-right: 2.5rem; }
   }
 </style>
