@@ -1,6 +1,6 @@
 ---
 title: "Can a 7 MB cache remember 4 million tokens?"
-description: "It can read them. But in all six 7 MB caches we built, codes hidden in Wikipedia were gone within 500 tokens. How to check such claims with one division."
+description: "It can read them. But none of the six 7 MB caches we built still knew a code hidden in Wikipedia. How to check such claims with one division."
 date: 2026-12-24
 updated: 2026-12-26
 topic: models
@@ -15,7 +15,7 @@ tags: ["Qwen2.5", "KV cache", "long context", "StreamingLLM", "H2O", "attention 
 
 A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwen2.5-1.5B, a small language model with 1.5 billion weights, reading that much text with a 7 MB cache and scoring 100% on a memory test. The usual cache for it would take 112 GB. No code came with the post, so we built our own and tested them with six-digit codes.
 
-- **In Wikipedia, codes were gone within 500 tokens, in all six.** 7 MB is room for 256 tokens, next to the 256 it is just reading. And nobody tells the cache which ones we will ask for.
+- **In Wikipedia, five of the six had lost a code within 500 tokens.** 7 MB is room for 256 tokens, next to the 256 it is just reading. And nobody tells the cache which ones we will ask for. The sixth, called Surprise, still knew 25% of the codes after 1,000 tokens. We first wrote that it knew none, because our test had hidden every code at the one spot where Surprise does worst.
 - **In a very easy text, one of the six still knew 22 of 24 at the end.** The text was five short sentences, repeated for 4 million tokens: “The grass is green. The sky is blue. …” The other five caches knew none. So ask what text a memory was tested on.
 - **One odd sentence in Wikipedia lasted longer.** We asked that same cache for the colour in it, one of eight. It was right 28 times out of 32 after 32,000 tokens, and close to guessing after 524,000.
 - **Storing the text and searching it got 251 of 256 codes,** when the question used the words of the text. Reworded questions did no better than guessing. The text takes 16 MB, and the search index comes on top.
@@ -44,7 +44,7 @@ A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwe
 | **One division** | How much text fits in 7&nbsp;MB? | 7&nbsp;MB ÷ 28&nbsp;KiB = 256 tokens, less than a page |
 | **Eviction** | What happens when it is full? | For every new token an old one goes, for good |
 | **Choosing** | Which 256 are worth keeping? | We tried six ways. Each has to choose before it knows the question |
-| **The real test** | Does any of them remember 4 million tokens? | Not on Wikipedia: 0 of 24 codes for all six. In a second test, codes were gone within 500 tokens |
+| **The real test** | Does any of them remember 4 million tokens? | Not on Wikipedia: 0 of 24 codes for all six. In a second test, five of them had lost a code within 500 tokens |
 | **A lucky spot** | In our test, every cache still knew codes from 192 tokens back. Is that safe? | No. The caches drop tokens after every 256, and our codes always stood where that helped. In other spots, four of the six can lose one after 110 |
 | **Easy text** | Then how can a test show 100%? | In five sentences on repeat, a hidden code is the only surprise. One of our six keeps surprises, and it knew 22 of 24 there. The other five knew none |
 | **What does remember** | What works, and what does it cost? | The whole cache: 14&nbsp;GB for 262,144 tokens in a model with 7 billion weights, so 224&nbsp;GB for 4 million. Or the text: 16&nbsp;MB for 4 million, and a search. Ours needed a question in the words of the text |
@@ -306,9 +306,11 @@ Start with the two easier questions. Anchors, Most attended, Sharpest look and B
 
 There was room for the old facts, too. The six in a text are 90 tokens together. But no cache could know that those 90 would matter.
 
-### Codes were gone within 500 tokens <span id="it-sees-about-as-far-back-as-256-tokens"></span><span id="a-small-cache-sees-about-256-tokens-back"></span>
+### Five of the six forget within 500 tokens <span id="it-sees-about-as-far-back-as-256-tokens"></span><span id="a-small-cache-sees-about-256-tokens-back"></span>
 
 Where does the forgetting start? We hid one code in Wikipedia text, let the model read on for 32 to 32,768 tokens, and asked. Up to 192 tokens back, every 7 MB cache got at least 63 of 64. At 256 the best one got 2, and from 512 on all of them got 0. The full cache never missed. So we didn’t need 4 million tokens to see the codes go.
+
+For five of the six, that is right. For Surprise it is wrong, and we found out only when we ran the test again with the codes at 16 other spots. There Surprise still knew 37% of them after 512 tokens and 25% after 1,024. After 32,768 tokens, with six codes in a text, it knew 0 of 48. The next part shows how one spot can mislead.
 
 In another test we hid 1 to 128 codes in texts of 8,192 tokens, and asked only for codes more than 500 tokens back. The six small caches together knew 5 of 9,024, and the full cache 1,405 of 1,504. In [](#fig-reach) you can go through the caches. Try Surprise, and then Surprise on easy text.
 
@@ -436,7 +438,7 @@ How far does the trick go? In Wikipedia we gave Surprise its best chance and hid
 | What we hid | In which text | Tokens later | Surprise knew |
 | --- | --- | --- | --- |
 | Six codes | Five sentences | 4 million | 22 of 24 |
-| One code | Wikipedia | 512 | 0 of 64 |
+| One code | Wikipedia | 512 | 0 of 64 at one spot, 37% at 16 others |
 | One odd sentence | Wikipedia | 8,192 | 32 of 32 |
 | One odd sentence | Wikipedia | 32,768 | 28 of 32 |
 | One odd sentence | Wikipedia | 524,288 | 7 of 32 (guessing: 4) |
@@ -593,7 +595,7 @@ right 40% of the time: 4 of 4 in 2.6% of tries
 right 6% of the time: 0 of 64 in 1.9% of tries
 ```
 
-A cache that is right only 40% of the time still gets a perfect score about once in 40 tries. So “four out of four” means “probably better than 40%”, and no more. The same sum applies to us. From 512 tokens on, each cache knew 0 of 64 codes. If it could remember 6% of them, that would happen about once in 50 tries. So those zeros alone mean “at most about 6%”. The 5 of 9,024 in the bigger test say that it is far less.
+A cache that is right only 40% of the time still gets a perfect score about once in 40 tries. So “four out of four” means “probably better than 40%”, and no more. The same sum applies to us. From 512 tokens on, each cache knew 0 of 64 codes. If it could remember 6% of them, that would happen about once in 50 tries. So those zeros alone mean “at most about 6%”, and only for the one spot we tested. At other spots Surprise knew far more. With more codes in a text it was far less: 5 of 9,024.
 
 [](#table-claims) goes back to the claims one by one. The author’s [summary](https://x.com/tactical_nook/status/2135321703844598246) names three kinds of recall. We don’t know the method, so this tests the claim and not their code.
 
