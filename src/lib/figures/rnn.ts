@@ -1,6 +1,6 @@
 import { measure, type Drawing, type Fill, type Point, type Sheet } from './kit.ts';
 
-// The drawings of "From RNN to mixture of experts, one repair at a time".
+// The drawings of "RNNs, transformers, MoE and loops".
 // Blue is what a model reads, violet is what it keeps of the past, amber is what it works on now,
 // green is what it writes and coral is what is lost.
 
