@@ -12,7 +12,7 @@ cover:
 tags: ["OpenFrontier-10K", "Claude", "Qwen3.5", "Inkling 2 Mini", "reasoning traces", "chain of thought", "distillation", "data contamination", "placebo", "bootstrap", "evaluation", "SuperGPQA", "PyTorch", "Google Colab"]
 ---
 
-**Claude’s reasoning helps a small model. The answer inside the notes lifts its score more. But on maths our main model, Qwen, got most of that extra by reading the answer off the note at the end.** We gave two small open models hard questions, with Claude’s notes on each question in the prompt. The notes are short summaries of Claude’s thinking, from a new dataset. We trained neither model on them, so we can’t say what training would do. Then we asked again with the answer cut out of the notes, with notes on a different question, with only the answer, and with a wrong one. Each answer had a length limit. Most of Qwen’s maths answers ran into it, seven in ten even with the full notes, and then we stopped it and asked for its final answer. In a second run, with only Qwen3.5-4B, we also took the note away just before we asked. [](#table-scores) shows what was left on maths.
+**Claude’s reasoning helps a small model. The answer inside the notes lifts its score more. But on maths our main model, Qwen, got most of that extra by reading the answer off the note at the end.** We gave two small open models hard questions, with Claude’s notes on each one in the prompt. The notes are short summaries of Claude’s thinking, from a new dataset. (We trained neither model on them.) Then we took the notes apart: the answer cut out, notes on a different question, only the answer, a wrong answer. Most of Qwen’s maths answers ran into our length limit, and then we stopped it and asked for its final answer. In a second run, with Qwen3.5-4B alone, we took the note away just before we asked. [](#table-scores) shows what was left on maths.
 
 <figure class="figure tabular" id="table-scores"><table>
 <thead><tr><th scope="col">What Qwen got</th><th scope="col">Right</th><th scope="col">Right, if we take the note away at the end</th></tr></thead>
@@ -611,7 +611,7 @@ Try each of these out loud before you open it.
 - Work out [](#table-square) for only the maths questions that Qwen got wrong twice without notes. How big is the look at the end there?
 - Train the toy on both orders, half and half. Which way does it write its notes, and how often is it right?
 
-The full test is in [the big notebook](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed_notes.ipynb): the code that cuts the notes, the prompts, the runs, the scoring and our marked answers. It is a tidied copy of what we ran, and we haven’t run that copy from top to bottom. On an A100 GPU with 80 GB, the first run took a bit over five hours, and the second a bit over one. Of the second we only give the outcomes.
+The full test is in [the big notebook](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed_notes.ipynb): the code that cuts the notes, the prompts, the runs, the scoring and our marked answers. It is a tidied copy of what we ran, and we haven’t run that copy from top to bottom. On an A100 GPU with 80 GB, the first run took a bit over five hours, and the second a bit over one. The second run’s [plan, code and results](https://github.com/arunslb123/arunprakashai/tree/main/experiments/borrowed-notes) are on GitHub.
 
 Two papers ask questions close to ours:
 
