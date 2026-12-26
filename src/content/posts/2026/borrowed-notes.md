@@ -26,7 +26,7 @@ tags: ["OpenFrontier-10K", "Claude", "Qwen3.5", "Inkling 2 Mini", "reasoning tra
 
 - **The reasoning is worth something.** It took Qwen from 29% to 41% on maths, in both runs. On multiple-choice questions, and for a second small model called Inkling-2-Mini, it added 7 to 14 points. When Qwen had much more room to think, the reasoning added about 4 instead of 12. But that was only 179 questions, too few to be sure of the 4 or of the drop.
 - **On maths, most of what the answer adds comes at the end.** When we took the full notes away before its final answer, Qwen fell from 87% to 52%. With only the reasoning, it hardly moved (41% to 40%). On multiple choice, seeing the answer while it worked helped about as much as seeing it at the end.
-- **Wrong answers get copied too.** We planted a wrong option. Qwen picked it 57% of the time, against 10% without the note, and still 38% in the answers that it finished by itself. Inkling picked it 22% of the time, against 7%, mostly when we had stopped it.
+- **Wrong answers get copied too.** We planted a wrong option. Qwen picked it 57% of the time, against 10% without the note, and still 38% in the answers that it finished by itself. Inkling picked it 22% of the time, against 7%, mostly when we had stopped it. Much more room to think didn’t cure Qwen of this: on 94 of the questions, it still picked the wrong option 45% of the time.
 - **Claude often says that it remembered the problem.** Nearly half of the dataset’s maths notes say so. Most of those open with the answer, so they weren’t in our test.
 
 In [](#fig-try), Qwen has the full notes until the end and looks like a strong student. Take them away when we stop it, and see which squares go out. Then give it useless notes, and show it the answer only at the end.
@@ -74,7 +74,7 @@ In [](#fig-try), Qwen has the full notes until the end and looks like a strong s
 | **Resample** | Could that be luck? | Hardly. Before rounding, the reasoning added 11.4 points. With other questions like these, it would usually be between 7 and 16 |
 | **Only the answer** | Do you need the notes at all? | Not for the score. “The answer is 275” does about as well as the full notes. So next to the answer, the reasoning adds little |
 | **Take the note away at the end** | Did it solve them, or read the answer off at the end? | On maths, most of the extra was read off. In a second run, taking the full notes away before its final answer cost 35 points (87% to 52%). With only the reasoning it cost 1. On multiple choice, some of each |
-| **A planted wrong answer** | Does the model check? | Often not. Qwen takes it 57% of the time (10% without the note) and Inkling 22% (7%), more often after we stopped them |
+| **A planted wrong answer** | Does the model check? | Often not. Qwen takes it 57% of the time (10% without the note) and Inkling 22% (7%), more often after we stopped them. With lots of room to think, Qwen still takes it 45% of the time |
 | **Remembered problems** | Where did Claude’s answer come from? | In 46% of the dataset’s maths notes, Claude says it remembered the problem or its answer |
 | **Answer first or last** | Does the order matter when a model learns from notes? | In a toy, steps first gives 100%, and answer first gives a blind guess |
 
@@ -465,6 +465,8 @@ After the single line, Qwen’s score fell from 57% to 39%. So a wrong note was 
 
 In most cases you can’t see the choice being made. Qwen took the wrong option in 64% of the answers we stopped (330 of 517), and still in 38% of those it finished by itself (69 of 184). For Inkling it was 36% and 5%.
 
+So is it only a lack of room? We gave Qwen 94 of these questions again, now with thinking on and up to 16,000 tokens in place of 3,000. It still took the wrong option 45% of the time. With thinking off, it was 53% on the same 94, and that gap is too small to call a drop (−1 to 18 points). Without a note, it picked that option only 5% of the time, and got 71% of the questions right. The wrong line took that down to 51%. Even with all that room we had to stop 68 of the 94 answers. But of the 26 that it finished by itself, 7 had the wrong option too.
+
 Think of a driver with a satnav. In your own town you notice when it sends you the wrong way. In a town you have never seen, you just turn. [](#fig-known) shows the same in the models.
 
 <figure class="figure" data-notes="known" id="fig-known">
@@ -589,7 +591,7 @@ Try each of these out loud before you open it.
 <details class="qa"><summary>Giving a model the answer is cheating. Who would do that?</summary><p>Hardly anyone does it on purpose. But in 81% of the maths rows, the answer is somewhere in the notes. The same happens with a retrieved page that holds the answer, or with an example that is too close to the question.</p></details>
 <details class="qa"><summary>How do you know that the model copied?</summary><p>We let Qwen write with the full notes, stopped it, and took the notes away before its final answer. On maths it fell from 87% to 52%. With only the reasoning it went from 41% to 40%, so losing a note doesn’t do the harm. And when Qwen worked with useless notes and saw the answer only at the end, it went from 29% to 80%.</p></details>
 <details class="qa"><summary>Does it still use the reasoning when the answer is there too?</summary><p>Hardly for its score, because the bare line does about as well as the full notes. But with the full notes, Qwen finished more questions by itself and got them right: 25% against 19% on maths, and 49% against 41% on multiple choice. The second run showed the same. So the reasoning and its last steps still help it to finish.</p></details>
-<details class="qa"><summary>Why would a model believe a wrong note, when it was told that notes may be wrong?</summary><p>We didn’t test the reason. We do know when it happens: most on questions it can’t do, and more often when we stopped it before it had finished. Our guess is that it then has nothing better to put against the note.</p></details>
+<details class="qa"><summary>Why would a model believe a wrong note, when it was told that notes may be wrong?</summary><p>We didn’t test the reason. We do know when it happens: most on questions it can’t do, and more often when we stopped it before it had finished. For Qwen, much more room to think made no clear difference. Our guess is that it then has nothing better to put against the note.</p></details>
 <details class="qa"><summary>What does “95% range, 7 to 16” mean?</summary><p>If we asked another 456 questions like these, the gain would usually land between 7 and 16 points. That is not quite 95% of the time, because luck played a part in our own 11 too. The range covers the luck of the draw, and it says nothing about other kinds of questions or other models.</p></details>
 <details class="qa"><summary>Does this mean that training on such notes is useless?</summary><p>No. We didn’t test that, and the dataset’s author reports a large gain. What we can say is that a high score with the notes in the prompt tells you little about what training on them would do.</p></details>
 <details class="qa"><summary>How could I use this tomorrow?</summary><p>Take a hundred of your own questions and ask each one in the five ways. The third against the second shows what the method is worth, and the fifth against the fourth whether copying is enough. Then ask again for the answers that were cut off, with the help taken away.</p></details>
@@ -611,7 +613,7 @@ Try each of these out loud before you open it.
 - Work out [](#table-square) for only the maths questions that Qwen got wrong twice without notes. How big is the look at the end there?
 - Train the toy on both orders, half and half. Which way does it write its notes, and how often is it right?
 
-The full test is in [the big notebook](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed_notes.ipynb): the code that cuts the notes, the prompts, the runs, the scoring and our marked answers. It is a tidied copy of what we ran, and we haven’t run that copy from top to bottom. On an A100 GPU with 80 GB, the first run took a bit over five hours, and the second a bit over one. The second run’s [plan, code and results](https://github.com/arunslb123/arunprakashai/tree/main/experiments/borrowed-notes) are on GitHub.
+The full test is in [the big notebook](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed_notes.ipynb): the code that cuts the notes, the prompts, the runs, the scoring and our marked answers. It is a tidied copy of what we ran, and we haven’t run that copy from top to bottom. On an A100 GPU with 80 GB, the first run took a bit over five hours, and the second about an hour and a half. The second run’s [plan, code and results](https://github.com/arunslb123/arunprakashai/tree/main/experiments/borrowed-notes) are on GitHub.
 
 Two papers ask questions close to ours:
 

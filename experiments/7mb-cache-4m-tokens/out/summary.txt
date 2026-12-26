@@ -1,0 +1,46 @@
+SUMMARY, right/asked (95% range in %)
+CHECK of 24, published > now. Full, Wikipedia, 24 codes, 32k 65k 131k: 17 7 0 > 17 7 0. Surprise at 65k, filler, Wikipedia: 22 0 > 22 0. Same setup.
+RUN 1 codes found after 32k, 65k, 131k
+ Full, 6 codes, filler: 45/48 (83-100), 39/48 (67-91), 5/48 (2-23)
+ Full, 6 codes, Wikipedia: 36/48 (60-88), 27/48 (41-71), 0/48 (0-7)
+ Full, 1 code, filler: 16/16 (79-100), 16/16 (79-100), 14/16 (62-100)
+ Full, 1 code, Wikipedia: 16/16 (79-100), 16/16 (79-100), 0/16 (0-21)
+ Full, 24 codes, filler: 168/192 (82-92), 137/192 (64-78), 4/192 (1-5)
+ Full, 24 codes, Wikipedia: 133/192 (62-76), 56/192 (23-36), 0/192 (0-2)
+ Surprise, 6 codes, filler: 44/48 (80-98), 44/48 (80-98), 44/48 (80-98)
+ Surprise, 6 codes, Wikipedia: 0/48 (0-7), 0/48 (0-7), 0/48 (0-7)
+ Full, filler minus Wikipedia at 131k, points: 6 codes +10 (+2 to +19), 1 code +88 (+69 to +100), 24 codes +2 (+1 to +4)
+ Full, Wikipedia, the same 8 codes alone > among 24: 32k 8 > 6, 65k 8 > 3, 131k 0 > 0
+RUN 3 code recalled, %, 64 texts x 16 positions (no range wider than 12 points)
+ tokens back: 32 64 96 128 160 192 224 256 288 320 352 384 448 512 768 1024
+ Recent: 21 15 13 9 9 8 7 3 2 1 1 1 1 0 0 0
+ Anchors: 99 99 99 99 99 99 99 92 80 68 55 43 18 0 0 0
+ Most attended: 100 100 100 94 81 69 56 44 31 19 6 0 0 0 0 0
+ Sharpest look: 100 100 100 95 82 70 57 45 33 20 8 0 0 0 0 0
+ Surprise: 100 100 100 99 93 87 80 72 64 57 49 42 39 37 31 25
+ Blended: 100 100 100 94 81 69 56 44 31 19 6 0 0 0 0 0
+ Full: 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+ By arithmetic, Recent and Anchors: 100 100 100 100 100 100 100 94 81 69 56 44 19 0 0 0
+ By arithmetic, the other four: 100 100 100 94 81 69 56 44 31 19 6 0 0 0 0 0
+ At 192 back (69% by arithmetic): Most attended 704/1024 (66-72), Sharpest look 716/1024 (67-73), Surprise 886/1024 (84-89), Blended 704/1024 (66-72)
+ Code wholly out of the newest part, to 512 back: Most attended 0/6656 (0-0), Sharpest look 4/6656 (0-0), Surprise 2794/6656 (36-48), Blended 0/6656 (0-0)
+ Published position, of 64, published > now: all within 2
+RUN 2 right colour after 8k with 1, 2, 4, 8 odd sentences (guessing 12.5%)
+ same wording, Surprise: 61/64 (87-100), 67/128 (43-61), 86/256 (28-40), 118/512 (19-27)
+ same wording, Full: 64/64 (94-100), 118/128 (86-96), 201/256 (73-83), 400/512 (74-82)
+ different wording, Surprise: 62/64 (89-100), 116/128 (84-95), 207/256 (75-86), 307/512 (56-64)
+ different wording, Full: 64/64 (94-100), 128/128 (97-100), 256/256 (99-100), 509/512 (98-100)
+ Surprise, different minus same wording, points: +2 (-5 to +8), +38 (+33 to +44), +47 (+42 to +52), +37 (+33 to +41)
+ same, still in Surprise: 60/64 (85-98), 60/128 (38-56), 62/256 (19-30), 63/512 (10-15). Right if held 237/245, if not 95/715
+ different, still in Surprise: 61/64 (87-100), 113/128 (81-93), 183/256 (66-77), 242/512 (43-52). Right if held 595/599, if not 97/361
+ Wrong, and it names another hidden colour (by chance): same Surprise 596/625 (309), same Full 177/177 (86), different Surprise 249/266 (144), different Full 2/3 (2)
+ The published 32 texts, published > now: 31 > 31, 34 > 34, 42 > 42, 56 > 56
+RUN 4 7B, reworded facts from the first 4k, asked after 4k, 16k, 65k (guessing 17%)
+ Surprise: 92/192 (41-55), 68/192 (29-43), 48/192 (19-32)
+ Anchors: 36/192 (13-25), 37/192 (14-26), 36/192 (13-25)
+ Full: 125/192 (58-72), 78/192 (34-48), 51/192 (20-33)
+ Surprise minus Anchors: +29 (+23 to +35), +16 (+10 to +22), +6 (+1 to +11)
+ Surprise minus Full: -17 (-25 to -10), -5 (-14 to +3), -2 (-9 to +6)
+ name and place still in Surprise: 98/192 (44-58), 60/192 (25-38), 30/192 (11-22)
+ At 4k, published of 192 > now: Surprise 92 > 92/192, Anchors 36 > 36/192, Full 123 > 125/192 (Full: half the texts are others)
+28 of 29 parts, 81 min.

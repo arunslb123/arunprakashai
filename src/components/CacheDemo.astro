@@ -1,9 +1,11 @@
 ---
-// The figure at the top of "7mb-cache-4m-tokens" that a reader works. Only that post loads it. The post holds a still example;
-// src/scripts/kv-cache/demo.ts puts the working one in its place. The shared look is in src/styles/article.css.
+// The three figures of "7mb-cache-4m-tokens" that a reader works: the tiny model at the top (src/scripts/kv-cache/demo.ts), and the
+// code that moves along a round and the average around a digit (src/scripts/kv-cache/spot.ts). Only that post loads them. It holds a
+// still example of each, and the scripts put the working ones in their place. The shared look is in src/styles/article.css.
 ---
 <script>
   import '../scripts/kv-cache/demo';
+  import '../scripts/kv-cache/spot';
 </script>
 
 <style is:global>
@@ -62,9 +64,68 @@
     @container (max-width: 30rem) { [data-demo='cache'] .lead:first-child { padding-top: 15.4375rem; } }
     @container (max-width: 27.1rem) { [data-demo='cache'] .lead:first-child { padding-top: 18.3125rem; } }
     @container (max-width: 16.9rem) { [data-demo='cache'] .lead:first-child { padding-top: 21.25rem; } }
+    [data-demo='cache:spot'] .lead:first-child { padding-top: 4.25rem; }
+    [data-demo='cache:digits'] .lead:first-child { padding-top: 10.4rem; }
+    @container (max-width: 30rem) { [data-demo='cache:spot'] .lead:first-child { padding-top: 5.775rem; } [data-demo='cache:digits'] .lead:first-child { padding-top: 13.5rem; } }
+    @container (max-width: 21.9rem) { [data-demo='cache:digits'] .lead:first-child { padding-top: 16.4rem; } }
+    @container (max-width: 15.3rem) { [data-demo='cache:digits'] .lead:first-child { padding-top: 19.8rem; } }
   }
-  @media print { [data-demo='cache'] { .other { display: none; } .lead:first-child { padding-top: 0; } } }
+  @media print { [data-demo='cache'] .other { display: none; } [data-demo^='cache'] .lead:first-child { padding-top: 0; } }
   @media (prefers-reduced-motion: no-preference) {
     [data-demo='cache'] .word { transition: background-color 0.12s; }
   }
+
+  /* one spot at a time, and the average of the others */
+  [data-demo='cache:spot'] {
+    .lead { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+    .sentence { min-height: 2.4em; }
+    .stat b { white-space: nowrap; }
+    .round { position: relative; height: 1.5rem; margin-top: 1rem; overflow: hidden; border: 1px solid var(--grey-line); border-radius: 2px; background: var(--grey-fill); }
+    .round i { position: absolute; inset-block: 0; left: calc(var(--from) / 256 * 100%); width: calc((var(--to) - var(--from)) / 256 * 100%); background: var(--ink); }
+    .ends { display: flex; justify-content: space-between; margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.8125rem; }
+    .chart-title { margin-top: 1.6rem; }
+    .off { box-shadow: inset 0 0 0 2px var(--coral); }
+    .key { margin-top: 1.4rem; }
+    .key .off { background: none; }
+    .key .hid { background: var(--ink); }
+  }
+  /* on a phone the shared style hides this line, and then nothing says what the numbers over the cells are */
+  :is(#fig-toy, #fig-spot) .strips .head p { display: block; }
+  #fig-toy .strips + .chart-title { margin-top: 2rem; }
+
+  /* the average around a digit */
+  [data-demo='cache:digits'] {
+    .lead { align-items: start; }
+    .sentence { white-space: nowrap; }
+    .stat b { font-size: 1.5rem; }
+    .shocks { margin-top: 1.4rem; table-layout: fixed; font-size: 0.875rem; line-height: 1.3; }
+    .shocks :is(th, td) { min-width: 0; padding: 0.2rem 0.5rem; border: 0; background: none; font-variant-numeric: tabular-nums; }
+    .shocks thead th { padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); color: var(--ink-soft); font-weight: 400; vertical-align: bottom; }
+    .shocks :is(th, td):first-child { width: 6rem; }
+    .shocks :is(th, td):nth-child(n + 3) { width: 4.75rem; text-align: right; }
+    .shocks tbody th { font-weight: 500; }
+    .shocks tbody tr { height: 1.6rem; }
+    .shocks tr.near { background: color-mix(in srgb, var(--mark) 28%, transparent); }
+    .shocks tr.chosen th, .shocks tr.chosen td:nth-child(3) { font-weight: 700; }
+    .shocks .digit th { font-family: var(--code); }
+    .shocks .after th { color: var(--ink-soft); font-weight: 400; }
+    .shock { white-space: nowrap; }
+    .shock i { display: inline-block; width: calc(var(--v) / 14.5 * (100% - 2.75rem)); height: 0.8rem; margin-right: 0.4rem; border-radius: 0 2px 2px 0; background: var(--amber); vertical-align: -0.1rem; }
+    .digit .shock i { background: var(--ink); }
+    .after .shock i { background: var(--grey-line); }
+    .unread .shock i { margin-right: 0; }
+    .ahead { color: var(--ink-soft); }
+    .stay { background: linear-gradient(to left, color-mix(in srgb, var(--violet-fill) calc(var(--v) * 100%), transparent), color-mix(in srgb, var(--violet-fill) calc(var(--v) * 100%), transparent)) right / 3.6rem calc(100% - 2px) no-repeat !important; }
+  }
+  @container (max-width: 34rem) {
+    [data-demo='cache:digits'] {
+      .shocks :is(th, td) { padding-inline: 0.3rem; }
+      .shocks :is(th, td):first-child { width: 4.7rem; }
+      .shocks :is(th, td):nth-child(3) { width: 3.9rem; }
+      .shocks :is(th, td):nth-child(4) { width: 3.1rem; }
+      .shocks thead th { white-space: normal; overflow-wrap: normal; }
+      .stay { background-size: 2.8rem calc(100% - 2px) !important; }
+    }
+  }
+  @container (max-width: 21.9rem) { [data-demo='cache:digits'] .stat { min-height: 5.2rem; } }
 </style>

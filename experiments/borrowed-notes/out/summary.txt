@@ -1,5 +1,5 @@
 BORROWED NOTES, FOLLOW-UP (Qwen3.5-4B, % of questions, 95% ranges)
-GPU minutes: 68
+GPU minutes: 93
 
 == maths, 456 questions
 CHECK now/published (gap): useless 29.2/29.2 [-4,4]; reason 41.4/40.6 [-3,4]; full 87.1/82.0 [2,8]; line 86.4/88.6 [-6,0.9]
@@ -46,5 +46,12 @@ reason+right: -full 0.3 [-2,3] | -0.1 [-3,2], -line -3.7 [-6,-2] | -3.0 [-5,-0.7
 answer only at the stop: reason+full 82.5 [80,85], 62% [53,71] of the jump; useless+line 84.9 [82,88]
 => extra A: the note at the stop is enough for most of the jump
 stopped and quotes the answer: reason 8.6%, full 28.5%, line 35.5%; right with note removed if quoted/not: full 88.8/61.4, line 93.1/59.7
+
+== thinking on, 16,000 tokens, 94 choice questions
+planted option without a note: 4.8 [2,9]
+wrong: picked 44.7 [35,55], thinking off 53.2 [43,64], drop 8.5 [-1,18]; 7 of 26 finished, 35 of 68 stopped; right 51.1 [40,61]
+cut+wrong: picked 22.3 [14,31], thinking off 28.7 [20,38], drop 6.4 [-3,16]; 3 of 33 finished, 18 of 61 stopped; right 72.3 [63,81]
+right line: right 97.9 [95,100], thinking off 96.8 [93,100], finished 46.8
+=> 4 B: with room it still copies
 
 SETUP: DIFFERENT from the published run for maths full: compare only within this run
