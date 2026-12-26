@@ -739,7 +739,7 @@ for block in list(self.blocks) * loops: x = block(x)
 
 The idea is from 2018, when it was called the [Universal Transformer](https://arxiv.org/abs/1807.03819). This year it is back in large models. GLM-5.4 has 78 layers and sends the text through the middle 28 twice. [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) has 24, and sends it through the middle 12 three times.
 
-Our model with a single block got 81% of the numbers right. Train the same block to go round twice and it gets 99%, with not one weight more. Each trip through the block is called a **pass**. With four passes it’s 99.7%. Four different blocks get 99.9%, and that takes 3.2 times the weights.
+Our model with a single block got 81% of the numbers right. Train the same block to go round twice and it gets 99%, with not one weight more. Each trip through the block is called a **pass**. With four passes it’s 99.8%. Four different blocks get 99.9%, and that takes 3.2 times the weights.
 
 [](#fig-rounds) runs the loop that was trained with four passes, and now you choose how many it makes. Each pass works on what the last one left, like the next draft of a text. After two passes, 813502 still ends in “ten”. One more pass, and it’s right.
 
@@ -791,14 +791,14 @@ Can you just add passes later? [](#fig-used) shows our loops making fewer or mor
 <p class="chart-title">Numbers read completely right, in %, by how many passes the block makes</p>
 <div class="strips" style="--n:8;--name:10.5rem">
 <div class="head"><p>Passes</p><div class="cells"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div></div>
-<div><p>Trained with one pass</p><div class="cells" role="img" aria-label="Trained with one pass. 1: 81%, 2: 4%, 3: 0%, 4: 0%, 5: 0%, 6: 0%, 7: 0%, 8: 0%"><i style="--v:0.809">81</i><i style="--v:0.044">4</i><i style="--v:0.001">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
-<div><p>Trained with two passes</p><div class="cells" role="img" aria-label="Trained with two passes. 1: 0%, 2: 99%, 3: 53%, 4: 4%, 5: 0%, 6: 0%, 7: 0%, 8: 0%"><i style="--v:0.002">0</i><i style="--v:0.992">99</i><i style="--v:0.533">53</i><i style="--v:0.042">4</i><i style="--v:0.001">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
-<div><p>Trained with four passes</p><div class="cells" role="img" aria-label="Trained with four passes. 1: 0%, 2: 25%, 3: 95%, 4: 99%, 5: 99%, 6: 86%, 7: 55%, 8: 29%"><i style="--v:0.000">0</i><i style="--v:0.247">25</i><i style="--v:0.949">95</i><i style="--v:0.997">99</i><i style="--v:0.988">99</i><i style="--v:0.863">86</i><i style="--v:0.550">55</i><i style="--v:0.289">29</i></div></div>
+<div><p>Trained with one pass</p><div class="cells" role="img" aria-label="Trained with one pass. 1: 81%, 2: 2%, 3: 0%, 4: 0%, 5: 0%, 6: 0%, 7: 0%, 8: 0%"><i style="--v:0.808">81</i><i style="--v:0.025">2</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
+<div><p>Trained with two passes</p><div class="cells" role="img" aria-label="Trained with two passes. 1: 0%, 2: 99%, 3: 67%, 4: 12%, 5: 1%, 6: 0%, 7: 0%, 8: 0%"><i style="--v:0.003">0</i><i style="--v:0.994">99</i><i style="--v:0.674">67</i><i style="--v:0.122">12</i><i style="--v:0.014">1</i><i style="--v:0.002">0</i><i style="--v:0.001">0</i><i style="--v:0.000">0</i></div></div>
+<div><p>Trained with four passes</p><div class="cells" role="img" aria-label="Trained with four passes. 1: 0%, 2: 24%, 3: 95%, 4: 99%, 5: 99%, 6: 90%, 7: 60%, 8: 28%"><i style="--v:0.001">0</i><i style="--v:0.235">24</i><i style="--v:0.955">95</i><i style="--v:0.998">99</i><i style="--v:0.992">99</i><i style="--v:0.898">90</i><i style="--v:0.599">60</i><i style="--v:0.278">28</i></div></div>
 </div>
-<figcaption>The same 9,000 questions as before. The average of one run for each row.</figcaption>
+<figcaption>The same 9,000 questions as before. The average of three runs for each row.</figcaption>
 </figure>
 
-A loop wants the number it knows. With a third pass, the model trained on two falls from 99% to 53%. Our clue follower did go further. It had met one, two, three and four passes in training, and for it one more pass always means one more clue. Large models differ too. With more passes than they were trained for, GLM-5.4 got better at those sums, and [Ouro](https://arxiv.org/abs/2510.25741) got worse at hard maths.
+A loop wants the number it knows. With a third pass, the model trained on two falls from 99% to 67%. Our clue follower did go further. It had met one, two, three and four passes in training, and for it one more pass always means one more clue. Large models differ too. With more passes than they were trained for, GLM-5.4 got better at those sums, and [Ouro](https://arxiv.org/abs/2510.25741) got worse at hard maths.
 
 How many should you train with, then? The first extra pass brings the most. NVIDIA’s [Dory2.0](https://research.nvidia.com/labs/nemotron/dory2.0/) lets you pick one to four passes for each request, and its average score goes 43, 55, 58, 59. But every pass also adds to the cost of training. In [one study](https://arxiv.org/abs/2609.01343) that gave each small model the same amount of computing, two passes did better than one, three or four. That may be why GLM-5.4 and others stop at two.
 
