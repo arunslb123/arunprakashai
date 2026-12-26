@@ -20,10 +20,12 @@ def main():
     print('single', S.shape, round(time.time() - t), 's; letters hold', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True); g.mass = []
     Q = [(at[i, -1], n) for n, (i, k, _) in enumerate(I) if k != -1]                    # (good, other)
     J = [(D[I[a][0]]['name'], im[x], im[y], c, 0) for a, b in Q for x, y in ((a, b), (b, a)) for c in C]
-    t = time.time(); P, pick = g.pairs(J, np.random.default_rng(0)); P = P.reshape(len(Q), 2, len(C), 2, -1); pick = pick.reshape(len(Q), 2, len(C))
-    print('pairs', P.shape, round(time.time() - t), 's', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True); g.mass = []
+    keep = {}; t = time.time()
+    if not int(os.environ.get('SKIP_PAIRS', 0)):                                         # two grades side by side: the slowest part
+        P, pick = g.pairs(J, np.random.default_rng(0)); P = P.reshape(len(Q), 2, len(C), 2, -1); keep = dict(P=P.astype('f4'), pick=pick.reshape(len(Q), 2, len(C)))
+        print('pairs', P.shape, round(time.time() - t), 's', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True); g.mass = []
     t = time.time(); H = g.choices(J).reshape(len(Q), 2, len(C)); print('choices', round(time.time() - t), 's', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True)
-    np.savez_compressed(f'/content/ruler_{tag}.npz', S=S.astype('f4'), P=P.astype('f4'), pick=pick, H=H.astype('f4'), Q=np.array(Q), I=np.array([x[:2] for x in I]))
+    np.savez_compressed(f'/content/ruler_{tag}.npz', S=S.astype('f4'), **keep, H=H.astype('f4'), Q=np.array(Q), I=np.array([x[:2] for x in I]))
     print('RULER_DONE', tag)
 
 if __name__ == '__main__': main()

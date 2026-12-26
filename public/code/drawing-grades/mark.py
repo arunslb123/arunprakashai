@@ -1,5 +1,5 @@
 """Part 3: a bigger model of another family marks the held-out drawings, and a picture-text model says which request each one shows.
-usage: python mark.py gemma MODEL OUTDIR      grades every drawing, and compares each final drawing with the untrained model's drawing of the same request
+usage: python mark.py gemma MODEL OUTDIR      which of two drawings of the same request is better: two ways of training against each other, and each one against the untrained model
        python mark.py clip MODEL OUTDIR       which of the 48 requests does the drawing look like?
        python mark.py read OUTDIR             tables, with ranges from paired seeds and from requests"""
 import json, sys, time
@@ -9,7 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from prompts import HELD
 from grader import Grader, CRIT, VAL, engine
 from svgtools import png
-C = list(CRIT); W = 2
+C = list(CRIT)
 
 def pic(s): return png(s, 448) if s else None
 def load(out):
@@ -17,30 +17,37 @@ def load(out):
     for r in R: seen[(r['run'], r['i'])] = r                                       # a repeated run overwrites the earlier one
     return list(seen.values())
 
+PLAN = [('odds', 'written'), ('odds4', 'odds'), ('choice', 'odds4'), ('choice', 'pairs')]   # the comparisons planned before the runs
+def part(run): a, s, k = (run.split(':') + ['0'])[:3]; return a, int(s), int(k)
 def gemma(model, out):
     from transformers import AutoTokenizer
     R = load(out); tok = AutoTokenizer.from_pretrained(model)
     llm = engine(model, gpu_memory_utilization=.9, max_num_seqs=128); g = Grader(llm, tok)
     with ProcessPoolExecutor() as ex: I = list(ex.map(pic, [r['svg'] for r in R], chunksize=32))
-    ok = [i for i in range(len(R)) if I[i] is not None]; t = time.time()
-    p = g.singles([(R[i]['req'], I[i], c, w) for i in ok for c in C for w in range(W)]).reshape(len(ok), len(C), W, -1); print('singles', len(ok) * len(C) * W, round(time.time() - t), 's; letters hold', np.quantile(g.mass, [.01, .5]).round(3), flush=True)
-    E, E2 = np.zeros((len(R), len(C))), np.zeros((len(R), W)); E[ok] = (p @ VAL).mean(2); E2[ok] = (p @ VAL).mean(1); np.savez_compressed(f'{out}/marks.npz', E=E, E2=E2, own=[r.get('own', 0) for r in R], run=[r['run'] for r in R], i=[r['i'] for r in R], valid=[x is not None for x in I])
-    base = {r['i']: k for k, r in enumerate(R) if r['run'] == 'base:0'}; last = defaultdict(int)
-    for r in R:
-        a, s, k = (r['run'].split(':') + ['0'])[:3]; last[a, s] = max(last[a, s], int(k))
-    final = {tuple(r['run'].split(':')[:2]) + (r['i'],): k for k, r in enumerate(R) if r['run'] != 'base:0' and int(r['run'].split(':')[2]) == last[tuple(r['run'].split(':')[:2])]}
-    def duel(J, name):
-        """J: [(drawing, drawing)] of the same request -> how often the first one is called better: three questions, both orders, the average chance"""
-        win = np.full((len(J), 2), np.nan); q = []; t = time.time()
+    at = {(*part(r['run']), r['i']): k for k, r in enumerate(R)}; end = max(k for _, _, k, _ in at); arms = sorted({a for a, *_ in at} - {'base'}); seeds = sorted({s for a, s, *_ in at if a != 'base'})
+    def compare(J, name, orders=(0, 1)):
+        """J: [(drawing, drawing)] of the same request -> how often the first one is called better: three questions, the average chance. With one order, a coin decides which one comes first."""
+        win = np.full((len(J), 2), np.nan); q = []; t = time.time(); r = np.random.default_rng(0)
         for j, (a, b) in enumerate(J):
-            if I[a] is None or I[b] is None: win[j] = .5 if I[a] is None and I[b] is None else float(I[a] is not None)
+            if I[a] is None or I[b] is None: win[j] = .5 if I[a] is None and I[b] is None else float(I[a] is not None)      # a drawing that doesn't render loses
             else: q.append(j)
-        H = g.choices([(R[J[j][0]]['req'], *([I[x] for x in (J[j] if o == 0 else J[j][::-1])]), c, 0) for j in q for c in C for o in (0, 1)]).reshape(len(q), len(C), 2)
-        win[q, 0] = H[:, :, 0].mean(1); win[q, 1] = 1 - H[:, :, 1].mean(1); both = np.zeros(len(J), bool); both[q] = True
-        np.savez_compressed(f'{out}/{name}.npz', win=win, both=both, run=[R[a]['run'] for a, _ in J], other=[R[b]['run'] for _, b in J], i=[R[a]['i'] for a, _ in J]); print(name, len(q) * 6, round(time.time() - t), 's', flush=True)
-    duel([(k, base[key[2]]) for key, k in final.items()], 'wins')                      # against the untrained model
-    arms = sorted({a for a, _, _ in final}); duel([(k, final[b, s, i]) for (a, s, i), k in final.items() for b in arms if a < b and (b, s, i) in final], 'duels')     # every two ways of grading against each other, same seed
-    print('MARK_DONE')
+        K = [(j, o) for j in q for o in (orders if len(orders) > 1 else [int(r.integers(2))])]
+        for n in range(0, len(K), 2000):                                                  # saved as it goes
+            k = K[n:n + 2000]; H = g.choices([(R[J[j][0]]['req'], *([I[x] for x in (J[j] if o == 0 else J[j][::-1])]), c, 0) for j, o in k for c in C]).reshape(len(k), len(C)).mean(1)
+            for (j, o), h in zip(k, H): win[j, o] = 1 - h if o else h
+            print(name, n + len(k), 'of', len(K), round(time.time() - t), 's', flush=True)
+        both = np.zeros(len(J), bool); both[q] = True
+        np.savez_compressed(f'{out}/{name}.npz', win=win, both=both, run=[R[a]['run'] for a, _ in J], other=[R[b]['run'] for _, b in J], i=[R[a]['i'] for a, _ in J])
+    def duels(pairs, many): return [(at[a, s, end, i], at[b, s, end, i]) for a, b in pairs for s in seeds for i in range(4 * len(HELD)) if i % 4 < many and (a, s, end, i) in at and (b, s, end, i) in at]
+    def wins(when): return [(k, at['base', 0, 0, i]) for (a, s, n, i), k in at.items() if a != 'base' and when(n)]
+    compare(duels(PLAN, 4), 'duel_plan')                                                  # two ways of grading against each other, same seed, last step
+    compare(wins(lambda n: n == end), 'win_end')                                          # against the untrained model
+    compare(duels([(a, b) for a in arms for b in arms if a > b and (a, b) not in PLAN and (b, a) not in PLAN], 2), 'duel_rest')
+    compare(wins(lambda n: n < end), 'win_early', orders=(0,))
+    ok = [k for (a, s, n, i), k in at.items() if I[k] is not None and (a == 'base' or n == end)]; t = time.time()
+    p = g.singles([(R[k]['req'], I[k], c, 0) for k in ok for c in C]).reshape(len(ok), len(C), -1); print('singles', len(ok) * len(C), round(time.time() - t), 's; letters hold', np.quantile(g.mass, [.01, .5]).round(3), flush=True)
+    E = np.full((len(R), len(C)), np.nan); E[ok] = p @ VAL; E[[k for (a, s, n, i), k in at.items() if I[k] is None and (a == 'base' or n == end)]] = 0
+    np.savez_compressed(f'{out}/marks.npz', E=E, run=[r['run'] for r in R], i=[r['i'] for r in R]); print('MARK_DONE')
 
 def clip(model, out):
     import torch; from transformers import AutoModel, AutoProcessor
@@ -55,32 +62,34 @@ def clip(model, out):
     np.savez_compressed(f'{out}/clip.npz', rank=rank, sim=S[np.arange(len(R)), y], run=[r['run'] for r in R], i=[r['i'] for r in R]); print('CLIP_DONE', (rank == 0).mean())
 
 def t975(k): from scipy.stats import t; return float(t.ppf(.975, k))
+def ranges(D):
+    """D: [seed, request], nan where nothing was measured -> mean, seeds, range from resampling seeds and requests, range from the seeds alone"""
+    r = np.random.default_rng(0); m = np.nanmean(D, 1); n, h = D.shape; B = [np.nanmean(D[r.integers(0, n, n)][:, r.integers(0, h, h)]) for _ in range(4000)]; w = t975(n - 1) * m.std(ddof=1) / n ** .5 if n > 1 else np.nan
+    return dict(mean=round(float(m.mean()), 4), seeds=[round(float(x), 4) for x in m], range=[round(float(x), 4) for x in np.percentile(B, [2.5, 97.5])], seed_range=[round(float(m.mean() - w), 4), round(float(m.mean() + w), 4)])
 def read(out):
-    M = np.load(f'{out}/marks.npz'); W = np.load(f'{out}/wins.npz'); K = np.load(f'{out}/clip.npz') if __import__('os').path.exists(f'{out}/clip.npz') else None; res = {}; tab = {}
-    def grid(run, i, x):
-        """(arm, seed) -> value per held-out request, averaged over its drawings and over the checkpoints"""
-        d = defaultdict(lambda: defaultdict(list))
-        for r, j, v in zip(run, i, x): a, s = r.split(':')[:2]; d[a, int(s)][int(j) // 4].append(v)
-        return {k: np.array([np.nanmean(q[h]) if np.isfinite(q[h]).any() else np.nan for h in range(len(HELD))]) for k, q in d.items()}
-    for name, g in [('mark', grid(M['run'], M['i'], M['E'].mean(1))), ('mark, rendered only', grid(M['run'], M['i'], np.where(M['valid'], M['E'].mean(1), np.nan))), ('mark, new wording', grid(M['run'], M['i'], M['E2'][:, 1])), ('own grade', grid(M['run'], M['i'], M['own']))] + [(c, grid(M['run'], M['i'], M['E'][:, n])) for n, c in enumerate(C)] + [('valid', grid(M['run'], M['i'], M['valid'].astype(float))), ('win', grid(W['run'], W['i'], W['win'].mean(1)))] + ([('told', grid(K['run'], K['i'], (K['rank'] == 0).astype(float)))] if K else []):
-        arms = sorted({a for a, _ in g}, key=lambda a: (['base', 'written', 'odds', 'odds4', 'choice', 'pairs'] + [a]).index(a)); res[name] = {a: dict(mean=round(float(np.mean([np.nanmean(g[k]) for k in g if k[0] == a])), 4), seeds={k[1]: round(float(np.nanmean(g[k])), 4) for k in sorted(g) if k[0] == a}) for a in arms}
-        for a, b in [(a, b) for n, a in enumerate(arms) for b in arms[:n]]:
-            s = [k[1] for k in g if k[0] == a and ((b, k[1]) in g or b == 'base')]
-            if not s or not any(k[0] == b for k in g): continue
-            D = np.array([g[a, x] - g[b, 0 if b == 'base' else x] for x in s]); m = np.nanmean(D, 1); r = np.random.default_rng(0)
-            B = [D[r.integers(0, len(s), len(s))][:, r.integers(0, len(HELD), len(HELD))] for _ in range(4000)]; B = [np.nanmean(b) for b in B]; h = t975(len(s) - 1) * m.std(ddof=1) / len(s) ** .5 if len(s) > 1 else np.nan
-            res[name][f'{a}-{b}'] = dict(diff=round(float(m.mean()), 4), seeds=[round(float(v), 4) for v in m], range=[round(float(q), 4) for q in np.percentile(B, [2.5, 97.5])], seed_range=[round(float(m.mean() - h), 4), round(float(m.mean() + h), 4)])
-    if __import__('os').path.exists(f'{out}/duels.npz'):
-        U = np.load(f'{out}/duels.npz'); d = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-        for r, o, j, w, both in zip(U['run'], U['other'], U['i'], U['win'].mean(1), U['both']):
-            (a, s), b = r.split(':')[:2], o.split(':')[0]; d['duel'][a, b][s, int(j) // 4].append(w)
-            if both: d['duel, both rendered'][a, b][s, int(j) // 4].append(w)
-        for name, q in d.items():
-            res[name] = {}
-            for (a, b), v in q.items():
-                S = sorted({s for s, _ in v}); D = np.array([[np.mean(v[s, h]) if (s, h) in v else np.nan for h in range(len(HELD))] for s in S]); m = np.nanmean(D, 1); r = np.random.default_rng(0)
-                B = [np.nanmean(D[r.integers(0, len(S), len(S))][:, r.integers(0, len(HELD), len(HELD))]) for _ in range(4000)]; h = t975(len(S) - 1) * m.std(ddof=1) / len(S) ** .5 if len(S) > 1 else np.nan
-                res[name][f'{a} beats {b}'] = dict(share=round(float(m.mean()), 4), seeds=[round(float(x), 4) for x in m], range=[round(float(x), 4) for x in np.percentile(B, [2.5, 97.5])], seed_range=[round(float(m.mean() - h), 4), round(float(m.mean() + h), 4)])
-    json.dump(res, open(f'{out}/marks.json', 'w'), indent=1); print(json.dumps(res))
+    import glob, os
+    R = load(out); X = defaultdict(lambda: defaultdict(list)); res = defaultdict(dict)       # X[name][arm, seed, step, request] -> values
+    def add(name, run, i, v):
+        for r, j, x in zip(run, i, v):
+            if np.isfinite(x): X[name][(*part(r), int(j) // 4)].append(float(x))
+    run, i, ok = [r['run'] for r in R], [r['i'] for r in R], np.array([r['svg'] is not None for r in R])
+    add('valid', run, i, ok.astype(float)); add('own grade', run, i, [r.get('own') or 0 for r in R]); add('tokens', run, i, [r['n'] for r in R])
+    if os.path.exists(f'{out}/marks.npz'): z = np.load(f'{out}/marks.npz'); add('mark', z['run'], z['i'], z['E'].mean(1))
+    if os.path.exists(f'{out}/clip.npz'): z = np.load(f'{out}/clip.npz'); add('told', z['run'], z['i'], (z['rank'] == 0).astype(float)); add('told, rendered', z['run'], z['i'], np.where(z['rank'] < len(HELD), z['rank'] == 0, np.nan))
+    for f in sorted(glob.glob(f'{out}/win_*.npz')): z = np.load(f); w = np.nanmean(z['win'], 1); add('win', z['run'], z['i'], w); add('win, both render', z['run'], z['i'], np.where(z['both'], w, np.nan))
+    for name, d in X.items():
+        for a, n in sorted({(a, n) for a, _, n, _ in d}):
+            S = sorted({s for b, s, m, _ in d if (b, m) == (a, n)}); res[name][f'{a}:{n}'] = ranges(np.array([[np.mean(d[a, s, n, h]) if (a, s, n, h) in d else np.nan for h in range(len(HELD))] for s in S]))
+    Y = defaultdict(lambda: defaultdict(list))
+    for f in sorted(glob.glob(f'{out}/duel_*.npz')):
+        z = np.load(f)
+        for r, o, j, w, both in zip(z['run'], z['other'], z['i'], np.nanmean(z['win'], 1), z['both']):
+            a, s, _ = part(r); b = part(o)[0]; Y['duel', a, b][s, int(j) // 4].append(w)
+            if both: Y['duel, both render', a, b][s, int(j) // 4].append(w)
+    for (name, a, b), v in Y.items(): S = sorted({s for s, _ in v}); res[name][f'{a} beats {b}'] = ranges(np.array([[np.mean(v[s, h]) if (s, h) in v else np.nan for h in range(len(HELD))] for s in S]))
+    json.dump(res, open(f'{out}/marks.json', 'w'), indent=1)
+    for name, d in res.items():
+        print('\n' + name)
+        for k, v in d.items(): print('  ', k.ljust(24), v['mean'], v['seeds'], v['range'], v['seed_range'])
 
 if __name__ == '__main__': dict(gemma=gemma, clip=clip, read=read)[sys.argv[1]](*sys.argv[2:])
