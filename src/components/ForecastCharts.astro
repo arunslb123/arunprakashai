@@ -7,7 +7,7 @@
 </script>
 
 <style is:global>
-  /* The bars stand in two groups: what looks inside the model, and what only reads. */
+  /* The bars stand in three groups: what uses gradients, what does not, and what does the training first. */
   .prose .figure .sees { margin-top: 1.2rem; color: var(--ink); }
   .prose .figure .sees + .bars { margin-top: 0.7rem; }
 
@@ -32,8 +32,8 @@
     .explorer .sentence { min-height: 2lh; }
   }
   @container (max-width: 22rem) { .facts { min-height: 33.25rem; } }
-  @container (max-width: 19.6rem) { .facts { min-height: 35.7rem; } }
-  @container (max-width: 17.5rem) { .facts { min-height: 39.2rem; } }
+  @container (max-width: 19.6rem) { .facts { min-height: 38rem; } }
+  @container (max-width: 17.5rem) { .facts { min-height: 40.4rem; } }
   @container (max-width: 16.2rem) { .facts { min-height: 43.9rem; } }
   @media (scripting: enabled) {
     @container (max-width: 33.2rem) { .explorer > .panel:not(:has(.choices))::before { height: 8.3rem; } }
