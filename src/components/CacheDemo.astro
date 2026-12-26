@@ -50,8 +50,10 @@
       .page { font-size: 0.875rem; line-height: 1.75; }
       .verdict { min-height: 3em; }
       .ask { font-size: 1rem; }
+      .ask > span:first-child { flex-basis: 100%; } /* the digits always start a new line, whatever the name of the place */
     }
   }
+  @container (max-width: 17.8rem) { [data-demo='cache'] .ask > span:first-child { min-height: 3rem; } } /* a long name takes a second line */
   @container (max-width: 18.5rem) { [data-demo='cache'] { .sentence { min-height: 3.6em; } .verdict { min-height: 4.5em; } } }
   /* until the script has put its controls above the still example, their room is kept free */
   @media (scripting: enabled) {
