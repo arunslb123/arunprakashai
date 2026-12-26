@@ -8,7 +8,7 @@ export function drawMap(element: HTMLElement) {
   if (!document.querySelector('#leaflet-css')) document.head.prepend(Object.assign(document.createElement('style'), { id: 'leaflet-css', textContent: leafletCss }));
   const places: Place[] = JSON.parse(element.dataset.points!);
   const map = L.map(element, { scrollWheelZoom: false });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors' }).addTo(map);
   for (const [index, { name, lat, lon, color }] of places.entries()) {
     const dot = document.createElement('div');
     dot.className = 'pin';

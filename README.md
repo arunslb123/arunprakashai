@@ -18,7 +18,7 @@ The source of [Explained Intuitively](https://arunprakash.ai), built with [Astro
    ---
    ```
 
-3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`; they are numbered for you. Write a formula between `$$` signs. A code block names its language after the opening backticks; blocks over 20 lines start folded.
+3. Write the post in Markdown. Put images in the same folder and use `![What the image shows](./image.png)`. Start sections at `##`; they are numbered for you. Write links as usual: those that leave the page open in a new tab. Write a formula between `$$` signs. A code block names its language after the opening backticks; blocks over 20 lines start folded.
 4. Run `npm run dev` and open http://localhost:4321.
 5. Push to `main`. GitHub builds the site and publishes it. This needs **Settings > Pages > Source** to be set to **GitHub Actions**.
 
