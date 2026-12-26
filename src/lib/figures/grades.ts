@@ -200,8 +200,9 @@ export const luck: Drawing = {
       s.raw(`<path d="M${values.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" class="l-${tone}" style="stroke-width:2"/>`);
       s.raw(`<path d="M${x(times.length - 1).toFixed(1)} ${y(values.at(-1)!).toFixed(1)}L${x(times.length).toFixed(1)} ${y(limit).toFixed(1)}" class="l-${tone}" style="stroke-width:2;stroke-dasharray:3 4"/>`);
       s.raw(values.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" class="f-${fill}"/>`).join('') + `<circle cx="${x(times.length).toFixed(1)}" cy="${y(limit).toFixed(1)}" r="6" class="f-${end}"/>`);
-      if (!s.narrow) s.text(x(times.length) + 16, y(limit), name, { anchor: 'start', size: 13 });
+      if (!s.narrow) s.text(x(times.length) + 16, y(limit), end === 'amber' ? 'The odds' : name, { anchor: 'start', size: 13 });
     }
+    if (!s.narrow) s.text(x(3), y(letter[3]) - 16, 'One letter', { size: 13 });
     const low = top + tall + 14;
     times.forEach((n, i) => s.text(x(i), low, n.toLocaleString('en'), { size: 12.5 }));
     s.text(x(times.length), low, 'odds', { size: 12.5, weight: 600 });

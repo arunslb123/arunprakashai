@@ -36,3 +36,6 @@ print('\nwhat decides the reward inside a group of five drawings: groups where a
 for a in ARMS:
     L = [g for (run, _, _), g in groups.items() if run.split('_')[0] == a]; V = [g for g in L if all(r['svg'] is not None for r in g)]
     print(a.ljust(8), f'{len(V) / len(L):.0%}', f'{np.mean([len({300 <= len(r["svg"]) <= 4000 for r in g}) > 1 for g in V]):.0%}', f'{np.median([.9 * abs(x["s"] - y["s"]) for g in V for n, x in enumerate(g) for y in g[:n]]):.4f}')
+
+print('\ndrawings that open but miss the points for a normal length: under 300 characters | over 4,000')
+for a in ARMS: n = [len(r['svg']) for (run, _, _), g in groups.items() if run.split('_')[0] == a for r in g if r['svg'] is not None]; print(a.ljust(8), f'{np.mean([x < 300 for x in n]):.1%} {np.mean([x > 4000 for x in n]):.1%}')

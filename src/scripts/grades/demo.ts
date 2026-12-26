@@ -34,7 +34,7 @@ const near = (target: Element, then: () => void) => {
 };
 const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
 
-/** One letter for each of the three points, picked at random by the odds the model gave them. */
+/** One letter for each of the three questions, picked at random by the odds the model gave them. */
 const write = (odds: Triple) => odds.map(point => {
   let left = Math.random() * mean(point) * point.length;
   const at = point.findIndex(value => (left -= value) < 0);
@@ -66,7 +66,7 @@ function judge(panel: HTMLElement, pairs: Pair[]) {
   /** What each judge says about the left and the right drawing, as shown and as a number. */
   const verdicts = () => {
     const pair = pairs[at], turn = <T>([good, bad]: T[]) => (pair.side ? [bad, good] : [good, bad]);
-    const grade = (values: number[]) => turn(values).map(value => [value.toFixed(3), value] as const), said = turn(letters);
+    const grade = (values: number[]) => { const digits = values[0].toFixed(3) === values[1].toFixed(3) ? 4 : 3; return turn(values).map(value => [value.toFixed(digits), value] as const); }, said = turn(letters);
     return [
       ['You', [0, 1].map(i => [picked === i ? 'pick' : '', picked === i ? 1 : 0] as const)],
       ['One letter', said.map(three => [three.map(letter => LETTERS[letter]).join(' '), worth(three)] as const)],
@@ -182,9 +182,9 @@ function group(panel: HTMLElement, groups: Group[]) {
     reward.forEach(value => cells.push(make('p', 'number', value.toFixed(3))));
     label('Push');
     push.forEach(value => {
-      const cell = make('div', value > 0 ? 'push up' : 'push down');
-      cell.style.setProperty('--size', String(Math.min(1, Math.abs(value) / 2)));
-      cell.append(make('i'), make('span', '', `${value > 0 ? '+' : '−'}${Math.abs(value).toFixed(1)}`));
+      const cell = make('div', value > 0 ? 'push up' : 'push down'), none = Math.abs(value) < 0.05;
+      cell.style.setProperty('--size', none ? '0' : String(Math.min(1, Math.abs(value) / 2)));
+      cell.append(make('i'), make('span', '', none ? '0.0' : `${value > 0 ? '+' : '−'}${Math.abs(value).toFixed(1)}`));
       cells.push(cell);
     });
     grid.replaceChildren(...cells);

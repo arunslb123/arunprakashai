@@ -22,7 +22,7 @@ for n in (1, 4, 16, 64, 256, 1024): print(f'  {n:5d} times {np.mean([right(x / 6
 print(f'  the odds    {right(c.mean(1) - .5):.3f}')
 sd = lambda p: np.sqrt(p @ V ** 2 - (p @ V) ** 2)
 print(f'luck: one letter moves by {sd(P).mean():.3f}, the average of three by {np.sqrt((sd(P) ** 2).sum(1)).mean() / 3:.3f}')
-o = u[np.argsort(grade[u])]; print('undamaged drawings, lowest and highest grade:', [(D[I[k, 0]]['name'], round(grade[k], 3)) for k in (*o[:3], *o[-3:])], f'spread {grade[u].std():.4f}')
+o = u[np.argsort(grade[u])]; print('undamaged drawings, lowest and highest grade:', [(D[I[k, 0]]['name'], float(round(grade[k], 3))) for k in (*o[:3], *o[-3:])], f'spread {grade[u].std():.4f}')
 print(f'damage takes off {d[big].mean():.4f} on average; typical change {np.median(abs(d[big])):.4f}, for a drawing moved by 1.5 pixels {np.median(abs(d[band == -1])):.4f}')
 print(f'share of all variation that lies between subjects {1 - np.mean([grade[I[:, 0] == i].var() for i in range(len(D))]) / grade.var():.3f}')
 a, e = H[:, 0].mean(1), 1 - H[:, 1].mean(1)   # chance of the undamaged one when it comes first, when it comes second
