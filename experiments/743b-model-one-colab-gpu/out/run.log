@@ -1,0 +1,217 @@
+20:18:38 {'python': '3.13.18', 'torch': '2.14.1+cu130', 'transformers': '5.24.1', 'peft': '0.22.0', 'sklearn': '1.6.1', 'gpu': 'NVIDIA A100-SXM4-40GB, 39 GiB'}
+20:18:48 messages are the published ones; 89 of 3080 in the long test are near-copies of a training message and are left out (9 s)
+20:18:48 --- letters, about 1.0 min; 0.0 min used so far
+20:18:50 RESULT vote16: 233/308 = 75.6%, long test 69.8%, same answer in both 308/308
+20:18:50 SETUP CHECK vote of the 16 nearest: 233 here, 233 expected
+20:18:50 SETUP CHECK right name among them: 299 here, 299 expected
+20:18:54 RESULT words: 242/308 = 78.6%, long test 75.5%, same answer in both 308/308
+20:18:54 SETUP CHECK words: 242 here, 242 expected
+20:18:59 RESULT letters: 259/308 = 84.1%, long test 81.1%, same answer in both 308/308
+20:18:59 SETUP CHECK letters: 259 here, 259 expected
+20:18:59     done in 0.2 min
+20:18:59 --- roberta_s0, about 1.0 min; 0.2 min used so far
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+20:19:36 RESULT roberta_s0: 273/308 = 88.6%, long test 88.3%, same answer in both 308/308
+20:19:36     done in 0.6 min
+20:19:36 --- roberta_s1, about 1.0 min; 0.8 min used so far
+20:20:10 RESULT roberta_s1: 268/308 = 87.0%, long test 88.0%, same answer in both 308/308
+20:20:10     done in 0.6 min
+20:20:10 --- roberta_s2, about 1.0 min; 1.4 min used so far
+20:20:44 RESULT roberta_s2: 277/308 = 89.9%, long test 88.5%, same answer in both 308/308
+20:20:44     done in 0.6 min
+20:20:44 --- sentence_frozen, about 0.7 min; 1.9 min used so far
+20:20:47 RESULT sentence_names: 202/308 = 65.6%, long test 62.5%, same answer in both 308/308
+20:20:47 RESULT sentence_vote16: 245/308 = 79.5%, long test 80.1%, same answer in both 308/308
+20:21:54 RESULT sentence_frozen: 279/308 = 90.6%, long test 89.2%, same answer in both 308/308
+20:21:54     done in 1.2 min
+20:21:54 --- sentence_s0, about 1.0 min; 3.1 min used so far
+20:22:38 RESULT sentence_s0: 280/308 = 90.9%, long test 90.6%, same answer in both 308/308
+20:22:38     done in 0.7 min
+20:22:38 --- sentence_s1, about 1.0 min; 3.8 min used so far
+20:23:22 RESULT sentence_s1: 280/308 = 90.9%, long test 90.5%, same answer in both 308/308
+20:23:22     done in 0.7 min
+20:23:22 --- sentence_s2, about 1.0 min; 4.6 min used so far
+20:24:05 RESULT sentence_s2: 278/308 = 90.3%, long test 90.6%, same answer in both 308/308
+20:24:05     done in 0.7 min
+20:24:05 --- 8b_names, about 4.0 min; 5.3 min used so far
+20:24:12 less than 60 GiB on this card: gradient checkpointing is on
+20:24:19 Qwen/Qwen3-8B ready in 14 s; prompts have 493 to 543 tokens; 8.19B weights
+20:26:22 RESULT 8b_names: 195/308 = 63.3%, long test 62.8%, same answer in both 302/308
+20:26:22     done in 2.3 min
+20:26:22 --- 8b_lora_s0, about 6.2 min; 7.6 min used so far
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+20:27:30 step 50/154 loss 0.4682 grad 0.66 1.3s/step
+20:28:35 step 100/154 loss 0.2073 grad 0.65 1.3s/step
+20:29:39 step 150/154 loss 0.1586 grad 1.39 1.3s/step
+20:32:28 RESULT 8b_lora_s0: 249/308 = 80.8%, long test 81.1%, same answer in both 305/308
+20:32:28     done in 6.1 min
+20:32:28 --- 8b_near16, about 3.1 min; 13.7 min used so far
+[W1226 20:33:27.721066488 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 683671552 bytes (free: 269942784, total: 42405855232).
+20:34:13 RESULT 8b_near16: 237/308 = 76.9%
+20:34:13     done in 1.7 min
+20:34:13 --- 8b_lora_s1, about 4.8 min; 15.4 min used so far
+20:35:22 step 50/154 loss 0.4557 grad 0.44 1.3s/step
+20:36:26 step 100/154 loss 0.2200 grad 0.88 1.3s/step
+20:37:30 step 150/154 loss 0.1559 grad 2.00 1.3s/step
+20:40:16 RESULT 8b_lora_s1: 246/308 = 79.9%, long test 81.4%, same answer in both 306/308
+20:40:16     done in 6.1 min
+20:40:16 --- 8b_lora_s2, about 6.1 min; 21.5 min used so far
+20:41:24 step 50/154 loss 0.4117 grad 1.14 1.3s/step
+20:42:28 step 100/154 loss 0.1969 grad 1.36 1.3s/step
+20:43:32 step 150/154 loss 0.1812 grad 1.73 1.3s/step
+20:46:18 RESULT 8b_lora_s2: 249/308 = 80.8%, long test 82.2%, same answer in both 304/308
+20:46:18     done in 6.0 min
+20:46:18 --- 4b_names, about 2.3 min; 27.5 min used so far
+20:46:23 less than 60 GiB on this card: gradient checkpointing is on
+20:46:29 Qwen/Qwen3-4B ready in 11 s; prompts have 493 to 543 tokens; 4.02B weights
+20:48:07 RESULT 4b_names: 180/308 = 58.4%, long test 58.3%, same answer in both 303/308
+20:48:07     done in 1.8 min
+20:48:07 --- 4b_lora_s0, about 3.3 min; 29.3 min used so far
+20:48:54 step 50/154 loss 0.4901 grad 1.73 0.9s/step
+20:49:38 step 100/154 loss 0.2238 grad 0.50 0.9s/step
+20:50:22 step 150/154 loss 0.1537 grad 1.03 0.9s/step
+20:52:44 RESULT 4b_lora_s0: 243/308 = 78.9%, long test 80.8%, same answer in both 304/308
+20:52:44     done in 4.6 min
+20:52:44 --- 4b_near16, about 1.7 min; 33.9 min used so far
+20:53:50 RESULT 4b_near16: 262/308 = 85.1%
+20:53:50     done in 1.1 min
+20:53:50 --- 4b_lora_s1, about 3.3 min; 35.0 min used so far
+20:54:37 step 50/154 loss 0.5016 grad 0.96 0.9s/step
+20:55:21 step 100/154 loss 0.2394 grad 1.47 0.9s/step
+20:56:05 step 150/154 loss 0.1594 grad 1.79 0.9s/step
+20:58:25 RESULT 4b_lora_s1: 252/308 = 81.8%, long test 81.9%, same answer in both 307/308
+20:58:26     done in 4.6 min
+20:58:26 --- 4b_lora_s2, about 3.3 min; 39.6 min used so far
+20:59:13 step 50/154 loss 0.4296 grad 1.65 0.9s/step
+20:59:57 step 100/154 loss 0.2385 grad 2.23 0.9s/step
+21:00:41 step 150/154 loss 0.1974 grad 1.38 0.9s/step
+21:02:59 RESULT 4b_lora_s2: 248/308 = 80.5%, long test 79.9%, same answer in both 306/308
+21:02:59     done in 4.6 min
+21:02:59 --- 4b_lora3x_s0, about 7.1 min; 44.2 min used so far
+21:03:46 step 50/462 loss 0.4881 grad 1.90 0.9s/step
+21:04:30 step 100/462 loss 0.2215 grad 0.62 0.9s/step
+21:05:15 step 150/462 loss 0.1561 grad 1.39 0.9s/step
+21:05:59 step 200/462 loss 0.1018 grad 2.28 0.9s/step
+21:06:43 step 250/462 loss 0.0881 grad 0.11 0.9s/step
+21:07:27 step 300/462 loss 0.0935 grad 1.46 0.9s/step
+21:08:11 step 350/462 loss 0.0482 grad 0.02 0.9s/step
+21:08:55 step 400/462 loss 0.0463 grad 0.01 0.9s/step
+21:09:39 step 450/462 loss 0.0457 grad 0.16 0.9s/step
+21:12:07 RESULT 4b_lora3x_s0: 270/308 = 87.7%, long test 87.7%, same answer in both 307/308
+21:12:07     done in 9.1 min
+21:12:07 --- 8b_lora3x_s0, about 14.7 min; 53.3 min used so far
+21:12:14 less than 60 GiB on this card: gradient checkpointing is on
+21:12:20 Qwen/Qwen3-8B ready in 13 s; prompts have 493 to 543 tokens; 8.19B weights
+21:13:29 step 50/462 loss 0.4663 grad 0.56 1.3s/step
+21:14:33 step 100/462 loss 0.2053 grad 0.50 1.3s/step
+21:15:38 step 150/462 loss 0.1552 grad 1.05 1.3s/step
+21:16:42 step 200/462 loss 0.1109 grad 1.72 1.3s/step
+21:17:46 step 250/462 loss 0.0782 grad 0.49 1.3s/step
+21:18:50 step 300/462 loss 0.0751 grad 0.40 1.3s/step
+21:19:54 step 350/462 loss 0.0454 grad 0.02 1.3s/step
+21:20:58 step 400/462 loss 0.0458 grad 0.21 1.3s/step
+21:22:02 step 450/462 loss 0.0405 grad 0.24 1.3s/step
+21:25:01 RESULT 8b_lora3x_s0: 272/308 = 88.3%, long test 87.6%, same answer in both 307/308
+21:25:01     done in 12.9 min
+21:25:02 --- 8b_near16_full, about 4.3 min; 66.2 min used so far
+21:25:09   long test 16/3080
+21:25:14   long test 144/3080
+21:25:20   long test 272/3080
+21:25:26   long test 400/3080
+21:25:32   long test 528/3080
+21:25:38   long test 656/3080
+21:25:44   long test 784/3080
+21:25:50   long test 912/3080
+21:25:57   long test 1040/3080
+21:26:03   long test 1168/3080
+21:26:10   long test 1296/3080
+21:26:17   long test 1424/3080
+21:26:24   long test 1552/3080
+21:26:31   long test 1680/3080
+21:26:38   long test 1808/3080
+21:26:46   long test 1936/3080
+21:26:53   long test 2064/3080
+21:27:00   long test 2192/3080
+21:27:08   long test 2320/3080
+21:27:16   long test 2448/3080
+21:27:25   long test 2576/3080
+21:27:33   long test 2704/3080
+21:27:43   long test 2832/3080
+21:27:52   long test 2960/3080
+21:28:02   long test 3080/3080
+21:28:03 RESULT 8b_near16, long test: 78.5%
+21:28:03     done in 3.0 min
+21:28:03 --- 4b_near16_full, about 3.1 min; 69.2 min used so far
+21:28:07 less than 60 GiB on this card: gradient checkpointing is on
+21:28:14 Qwen/Qwen3-4B ready in 10 s; prompts have 493 to 543 tokens; 4.02B weights
+21:28:21   long test 16/3080
+21:28:25   long test 144/3080
+21:28:30   long test 272/3080
+21:28:35   long test 400/3080
+21:28:39   long test 528/3080
+21:28:44   long test 656/3080
+21:28:49   long test 784/3080
+21:28:54   long test 912/3080
+21:29:00   long test 1040/3080
+21:29:05   long test 1168/3080
+21:29:10   long test 1296/3080
+21:29:16   long test 1424/3080
+21:29:21   long test 1552/3080
+21:29:27   long test 1680/3080
+21:29:33   long test 1808/3080
+21:29:40   long test 1936/3080
+21:29:46   long test 2064/3080
+21:29:52   long test 2192/3080
+21:29:58   long test 2320/3080
+21:30:05   long test 2448/3080
+21:30:12   long test 2576/3080
+21:30:20   long test 2704/3080
+21:30:27   long test 2832/3080
+21:30:35   long test 2960/3080
+21:30:43   long test 3080/3080
+21:30:44 RESULT 4b_near16, long test: 84.3%
+21:30:44     done in 2.7 min
+
+===== SUMMARY =====
+% right of 308, 95% range | minus GLM LoRA | % right of 2991 | right per run [looser score] | train s, peak GiB
+GLM-5.4 names only: 76.3 (71.4..81.2) | -11.0 (-15.3..-6.8) | - | 235 [236]
+GLM-5.4 LoRA: 87.3 (83.4..90.9) | - | - | 269
+Words: 78.6 (74.0..83.1) | -8.8 (-13.6..-3.9) | 75.1 (73.6..76.6) | 242 | 4, 0
+Words + letter groups: 84.1 (79.9..88.0) | -3.2 (-7.8..+1.3) | 80.7 (79.3..82.1) | 259 | 5, 0
+Vote of the 16 nearest: 75.6 (70.8..80.2) | -11.7 (-17.2..-6.5) | 69.5 (67.8..71.1) | 233
+RoBERTa, audit, CPU: 87.5 (83.7..91.1) | +0.2 (-4.1..+4.3) | - | 269,270
+RoBERTa: 88.5 (84.6..92.3) | +1.2 (-2.9..+5.4) | 88.0 (86.9..89.2) | 273,268,277 | 34, 2
+Sentence enc. names only: 65.6 (60.4..70.8) | -21.8 (-26.9..-16.9) | 62.3 (60.5..64.0) | 202
+Sentence enc. 16-vote: 79.5 (75.0..83.8) | -7.8 (-12.3..-3.2) | 79.9 (78.5..81.3) | 245
+Sentence enc. frozen: 90.6 (87.0..93.8) | +3.2 (-0.6..+7.1) | 89.1 (88.0..90.2) | 279 | 68, 0
+Sentence enc. trained: 90.7 (87.4..93.7) | +3.4 (-0.4..+7.2) | 90.4 (89.3..91.4) | 280,280,278 | 43, 2
+8B names only: 63.3 (57.8..68.8) | -24.0 (-29.2..-18.8) | 62.6 (60.9..64.3) | 195
+8B 16 nearest: 76.9 (72.1..81.5) | -10.4 (-15.3..-5.5) | 78.1 (76.7..79.6) | 237
+8B LoRA: 80.5 (76.0..84.7) | -6.8 (-10.5..-3.3) | 81.3 (79.8..82.8) | 249,246,249 | 202, 19
+8B LoRA 3 passes: 88.3 (84.7..91.9) | +1.0 (-2.9..+4.9) | 87.4 (86.2..88.6) | 272 | 597, 19
+4B names only: 58.4 (52.9..64.0) | -28.9 (-34.4..-23.4) | 58.3 (56.5..60.0) | 180
+4B 16 nearest: 85.1 (81.2..89.0) | -2.3 (-6.2..+1.6) | 84.2 (82.8..85.5) | 262 [265]
+4B LoRA: 80.4 (75.8..84.8) | -6.9 (-10.8..-3.1) | 80.6 (78.8..82.4) | 243,252,248 | 139, 12
+4B LoRA 3 passes: 87.7 (83.8..91.2) | +0.3 (-3.6..+4.2) | 87.5 (86.3..88.6) | 270 | 410, 12
+QUESTIONS, points, 95% range, reading as fixed in plan.md
+1 8B LoRA - GLM LoRA: -6.8 (-10.5..-3.3) -> D: GLM-5.4 is ahead, maybe by 5 or more
+2 RoBERTa - GLM LoRA: +1.2 (-2.9..+5.4) -> B: about level
+3 names only: 8B - GLM: -13.0 (-17.9..-8.1) -> D: GLM-5.4 is ahead, maybe by 5 or more
+4a 8B 16 nearest - 8B LoRA: -3.6 (-8.7..+1.4) -> contains 0
+4b 8B 16 nearest - GLM LoRA: -10.4 (-15.3..-5.5) -> D: GLM-5.4 is ahead, maybe by 5 or more
+4c 8B 16 nearest - vote of the same 16: +1.3 (-4.2..+6.8) -> contains 0
+5a long: 8B LoRA - RoBERTa: -6.7 (-8.2..-5.2) -> all below 0
+5b long: 8B LoRA - 4B LoRA: +0.7 (-0.9..+2.4) -> contains 0
+5c long: RoBERTa - letters: +7.3 (+6.0..+8.6) -> all above 0
+5d long: sentence enc. frozen - RoBERTa: +1.0 (-0.1..+2.1) -> contains 0
+6a long: 4B LoRA, 3 passes - 1: +6.9 (+4.4..+9.4) -> all above 0
+6b long: 8B LoRA, 3 passes - 1: +6.1 (+4.3..+7.9) -> all above 0
+SIGN TEST against GLM LoRA, each run: messages only GLM gets, only the small one, p
+RoBERTa: 18, 22, 0.64; 20, 19, 1; 13, 21, 0.23
+8B LoRA: 27, 7, 0.00082; 32, 9, 0.00043; 25, 5, 0.00032
+4B LoRA: 31, 5, 1.3e-05; 27, 10, 0.0076; 27, 6, 0.00032
+right name among the 16 nearest: counting 299, sentence enc. 304
+loss on 77 separate messages, 8B: 1.113 to 0.161 (GLM: 0.347 to 0.118)
+not done: nothing
+GPU time in parts: 71.9 min | all results as text: /content/gpu/out/all.b64, 31259 characters, sha256 44431dc5a478

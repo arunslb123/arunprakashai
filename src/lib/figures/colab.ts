@@ -277,3 +277,50 @@ export const messages: Drawing = {
     return low + s.key(0, low, [['coral', 'broken: 6'], ['grey', 'right both times: 229'], ['green', 'fixed: 40'], ['white', 'wrong both times: 33']], { gap: 24 }) - 4;
   },
 };
+
+/** % right of the 308 messages after 0, 1 and 3 passes over the examples, from experiments/743b-model-one-colab-gpu/out. */
+const GLM = [76.3, 87.3], EIGHT = [63.3, 80.5, 88.3], FOUR = [58.4, 80.4, 87.7], PASSES = [0, 1, 3];
+export const passes: Drawing = {
+  alt: 'Share of the 308 messages that each model got right. With no examples: GLM-5.4 76.3%, the 8B model 63.3%, the 4B model 58.4%. After one pass over the examples: 87.3%, 80.5% and 80.4%, so GLM-5.4 is 7 points ahead. After three passes: 88.3% for the 8B and 87.7% for the 4B model, as high as GLM-5.4 after one. GLM-5.4 with three passes was not tried.',
+  draw(s) {
+    const left = s.pick(116, 80), right = s.W - s.pick(88, 46), top = s.pick(34, 58), low = top + s.pick(262, 320), step = (right - left) / 3;
+    const x = (pass: number) => left + pass * step, y = (share: number) => low - ((share - 55) / 40) * (low - top);
+    const at = (pass: number, share: number) => `${x(pass).toFixed(1)} ${y(share).toFixed(1)}`, share = (value: number) => value.toFixed(1);
+    s.text(0, 8, s.pick('Right answers on the same 308 messages, in %', 'Right answers on the same\n308 messages, in %'), TITLE);
+    // Every value is on the narrow sheet as a number, so only the wide one has room for a scale.
+    for (const line of s.pick([60, 70, 80, 90], [])) {
+      s.raw(`<path d="M${left} ${y(line).toFixed(1)}H${s.W - 34}" class="l-rule"/>`);
+      s.text(s.W, y(line), `${line}`, { ...NOTE, anchor: 'end' });
+    }
+    // Up and down: the same lesson. Sideways: more of it.
+    s.raw(`<path d="M${at(1, GLM[1])}H${x(3)}" class="l-violet dash"/>`);
+    const path = (shares: number[], shift: number, look: string) => s.raw(`<path d="M${shares.map((value, i) => `${(x(PASSES[i]) + shift).toFixed(1)} ${y(value).toFixed(1)}`).join('L')}" ${look}/>`);
+    const soft = 'style="stroke:var(--ink-soft);stroke-width:2"';
+    path(FOUR, 6, `class="dash" ${soft}`);
+    path(EIGHT, -6, soft);
+    path(GLM, 0, 'class="l-violet" style="stroke-width:3"');
+    const dot = (pass: number, value: number, look: string) => s.raw(`<circle cx="${pass}" cy="${y(value).toFixed(1)}" r="5.5" style="${look}"/>`);
+    FOUR.forEach((value, i) => dot(x(PASSES[i]) + 6, value, 'fill:#fff;stroke:var(--ink-soft);stroke-width:2'));
+    EIGHT.forEach((value, i) => dot(x(PASSES[i]) - 6, value, 'fill:var(--ink-soft)'));
+    GLM.forEach((value, i) => dot(x(PASSES[i]), value, 'fill:var(--violet)'));
+    // The names stand where the lines start.
+    ([['GLM-5.4', GLM[0], 600], ['8B model', EIGHT[0], 400], ['4B model', FOUR[0], 400]] as const).forEach(([name, value, weight]) => {
+      const gap = left - 18;
+      if (!s.narrow) s.text(gap, y(value), `${name}: ${share(value)}`, { weight, anchor: 'end' });
+      else if (value === GLM[0]) s.text(gap, y(value) - 8, `${name}\n${share(value)}`, { size: 13, weight, anchor: 'end' });
+      else s.text(gap, y(value), `${name.slice(0, 2)}: ${share(value)}`, { size: 13, weight, anchor: 'end' });
+    });
+    s.text(x(1) - 9, y(GLM[1]) - 9, share(GLM[1]), { weight: 600, anchor: 'end' });
+    s.text(x(1) + 14, y(EIGHT[1]) + 18, `${share(EIGHT[1])} and ${share(FOUR[1])}`, { size: 13, anchor: 'start' });
+    if (s.narrow) s.text(x(3) + 16, y(88) - 8, `${share(EIGHT[2])}\n${share(FOUR[2])}`, { size: 13, anchor: 'start' });
+    else s.text(x(3), y(EIGHT[2]) + 24, `${share(EIGHT[2])} and ${share(FOUR[2])}`, { size: 13 });
+    s.brace(y(GLM[1]) + 9, y(EIGHT[1]) - s.pick(9, 14), x(1) + 12, s.pick('7 points', undefined));
+    if (s.narrow) s.text(x(1) + 14, y(GLM[1]) - 13, '7 points ahead', { size: 13, anchor: 'start' });
+    s.raw(`<circle cx="${x(3)}" cy="${y(94).toFixed(1)}" r="5.5" class="dash" style="fill:none;stroke:var(--violet);stroke-width:1.5"/>`);
+    s.text(x(3) - 14, y(94), s.pick('GLM-5.4 with three passes: not tried', 'GLM-5.4 with three:\nnot tried'), { size: 12.5, tone: 'soft', anchor: 'end' });
+    // The axis below.
+    s.line([[left - 12, low + 8], [s.W, low + 8]]);
+    ([['no', 'examples'], ['one', 'pass'], ['three', 'passes']] as const).forEach((words, i) => s.text(x(PASSES[i]), low + 24, words.join(s.pick(' ', '\n')), { size: 13 }));
+    return low + s.pick(34, 50);
+  },
+};
