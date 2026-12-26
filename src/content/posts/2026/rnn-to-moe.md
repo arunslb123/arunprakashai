@@ -795,7 +795,7 @@ A loop has a price, and it can’t do everything:
 
 - **It saves weights, not time.** The weights are stored once, but they have to come through the narrow door again for every pass. Two passes are twice the work.
 - **It doesn’t save cache.** Every pass makes its own keys and values. GLM-5.4 [found a way around that](https://docs.z.ai/guides/llm/glm-5.4). Its second pass looks things up in the first pass’s cache. Of its own, it keeps only [the last 128 tokens](https://sebastianraschka.com/llm-architecture-gallery/models/glm-5-4/).
-- **It gives more steps, not more facts.** Reading a page twice doesn’t add a page. GLM-5.4 normally makes two passes, and [we gave a compressed copy of it four](/posts/2026/glm-5-4-loop.html). It then got 95% of simple sums right in its head, up from 64%. Questions about facts stayed at 84%.
+- **It gives more steps, not more facts.** Reading a page twice doesn’t add a page. GLM-5.4 normally makes two passes, and [we gave a compressed copy of it four](/posts/2026/glm-5-4-loop.html). It then got 95% of simple sums right in its head, up from 64%. Questions about facts stayed at 84%. But not all of that gain comes from the extra passes. With two passes and the loop’s two gates held at fixed settings, it already gets 76%. And the extra passes may partly repair what the compression damaged.
 
 Can you just add passes later? [](#fig-used) shows our loops making fewer or more than they were trained with.
 
