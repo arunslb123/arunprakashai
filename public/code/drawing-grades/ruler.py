@@ -1,0 +1,28 @@
+"""Part 1: which way of reading a grade notices a damaged drawing?   usage: python ruler.py MODEL TAG [ITEMS.json]"""
+import json, sys, time, numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from svgtools import png
+
+def pic(s): return png(s, 448, 14)
+
+def main():
+    from vllm import LLM; from transformers import AutoTokenizer; from grader import Grader, CRIT
+    model, tag = sys.argv[1:3]; D = json.load(open(sys.argv[3] if len(sys.argv) > 3 else '/content/items.json'))
+    big = 'gemma' in model.lower(); C = list(CRIT); W = 2 if big else 4
+    llm = LLM(model=model, max_model_len=4096, gpu_memory_utilization=.88, limit_mm_per_prompt={'image': 2}, max_num_seqs=256, enable_prefix_caching=True)
+    g = Grader(llm, AutoTokenizer.from_pretrained(model), think=json.loads(sys.argv[4]) if len(sys.argv) > 4 else '')
+    I = [(i, -1, d['svg']) for i, d in enumerate(D)] + [(i, -2, d['nudge']) for i, d in enumerate(D)] + [(i, k, b['svg']) for i, d in enumerate(D) for k, b in enumerate(d['bad'])]
+    t = time.time()
+    with ProcessPoolExecutor() as ex: im = list(ex.map(pic, [x[2] for x in I], chunksize=16))
+    at = {(i, k): n for n, (i, k, _) in enumerate(I)}; print(len(I), 'pictures', round(time.time() - t), 's', flush=True)
+    t = time.time(); S = g.singles([(D[i]['name'], im[n], c, w) for n, (i, k, _) in enumerate(I) for c in C for w in range(W)]).reshape(len(I), len(C), W, -1)
+    print('single', S.shape, round(time.time() - t), 's; letters hold', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True); g.mass = []
+    Q = [(at[i, -1], n) for n, (i, k, _) in enumerate(I) if k != -1]                    # (good, other)
+    J = [(D[I[a][0]]['name'], im[x], im[y], c, 0) for a, b in Q for x, y in ((a, b), (b, a)) for c in C]
+    t = time.time(); P, pick = g.pairs(J, np.random.default_rng(0)); P = P.reshape(len(Q), 2, len(C), 2, -1); pick = pick.reshape(len(Q), 2, len(C))
+    print('pairs', P.shape, round(time.time() - t), 's', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True); g.mass = []
+    t = time.time(); H = g.choices(J).reshape(len(Q), 2, len(C)); print('choices', round(time.time() - t), 's', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True)
+    np.savez_compressed(f'/content/ruler_{tag}.npz', S=S.astype('f4'), P=P.astype('f4'), pick=pick, H=H.astype('f4'), Q=np.array(Q), I=np.array([x[:2] for x in I]))
+    print('RULER_DONE', tag)
+
+if __name__ == '__main__': main()
