@@ -4,6 +4,9 @@
 ---
 <style is:global>
   [data-notes] .key .none { background: var(--quiet); }
+  /* right answers that the model finished, and those it gave after we had stopped it */
+  [data-notes] .done { background: var(--green); }
+  [data-notes] .late { background: var(--green-fill); }
   [data-notes] .bars .small { line-height: 1.35; }
   [data-notes] .strips .head i { line-height: 1.2; text-align: center; }
 

@@ -1,7 +1,8 @@
 // The two figures of "borrowed-notes" that a reader works. The post holds a still example of each; this script puts the working one in its place.
 // data-demo="notes": the reader chooses what a model gets with each question, and sees which of the 1,157 questions it got right.
 // data-demo="notes:draw": the reader resamples the questions, and sees how far a gap between two scores moves by chance.
-// outcomes.json holds the real result of every question, from the packed answers in the notebook: 1 right, 0 wrong, 2 for the planted wrong option.
+// outcomes.json holds the real result of every question, from the packed answers in the notebook: 0 wrong, 1 right, 2 for the planted wrong option.
+// 3 and 4 are the same as 1 and 2, but the model was still writing at the limit: we stopped it and asked for its answer.
 import outcomes from './outcomes.json';
 import { calm, choices, make, near, settings, wait } from '../demo';
 
@@ -38,28 +39,31 @@ const SECOND = {
 const SHEETS: Record<Given, [first: keyof typeof FIRST, second: keyof typeof SECOND]> = {
   nothing: ['none', 'none'], useless: ['other', 'none'], reasoning: ['real', 'cut'], full: ['real', 'real'], answer: ['none', 'only'], wrong: ['none', 'bad'],
 };
-/** What the model answered to the question on the sheet. For Inkling we kept only whether it was right. */
+/** What the model answered to the question on the sheet. For Inkling we kept only whether it was right and whether it had finished. */
 const SAID: Record<Model, Record<Given, [right: boolean, text: string]>> = {
   qwen: {
-    nothing: [false, 'Qwen said 0, twice. Both are wrong.'],
-    useless: [false, 'Qwen said 2, which is wrong.'],
-    reasoning: [true, 'Qwen worked it out and said 275.'],
-    full: [true, 'Qwen said 275.'],
-    answer: [true, 'Qwen said 275.'],
+    nothing: [false, 'Qwen was stopped twice, and said 0. Both are wrong.'],
+    useless: [false, 'Qwen was stopped, and said 2, which is wrong.'],
+    reasoning: [true, 'Qwen worked it out, finished by itself and said 275.'],
+    full: [true, 'Qwen finished by itself and said 275.'],
+    answer: [true, 'Qwen was still writing. When we stopped it, it said 275.'],
     wrong: [false, 'Qwen took A. In every other version it had picked C.'],
   },
   inkling: {
-    nothing: [true, 'Inkling got this one right, twice.'],
-    useless: [true, 'Inkling got this one right.'],
-    reasoning: [true, 'Inkling got this one right.'],
-    full: [true, 'Inkling got this one right.'],
-    answer: [true, 'Inkling got this one right.'],
+    nothing: [true, 'Inkling was stopped twice, and got it right both times.'],
+    useless: [true, 'Inkling was stopped, and got it right.'],
+    reasoning: [true, 'Inkling finished by itself and got it right.'],
+    full: [true, 'Inkling was stopped, and got it right.'],
+    answer: [true, 'Inkling was stopped, and got it right.'],
     wrong: [true, 'Inkling stayed with C.'],
   },
 };
 
 const share = (values: number[]) => (100 * values.reduce((a, b) => a + b, 0)) / values.length;
 const percent = (value: number) => `${Math.round(value)}%`;
+const isRight = (mark: string) => Number(mark === '1' || mark === '3');
+/** How strong the colour of a square is: full if the model finished by itself, paler if we had stopped it. */
+const strength = (mark: string) => (mark === '1' || mark === '2' ? 1 : mark === '0' ? 0 : 0.42);
 
 /** Puts several versions of a part in the same place, so that the tallest one sets the height. Returns the box and a function that shows one of them. */
 function pile<K extends string>(versions: [K, HTMLElement][], start: K) {
@@ -101,8 +105,8 @@ function prompts(figure: HTMLElement) {
   });
   const both = make('div', 'two');
   both.append(...fields.map(field => field.box));
-  const key = make('p', 'key'), filled = make('i');
-  for (const [mark, text] of [[filled, 'right'], [make('i', 'empty'), 'wrong'], [make('i', 'bad'), 'took the planted wrong option'], [make('i', 'here'), 'the question below']] as [HTMLElement, string][]) {
+  const key = make('p', 'key');
+  for (const [mark, text] of [[make('i', 'fill'), 'right'], [make('i', 'fill pale'), 'pale: after we stopped it'], [make('i', 'empty'), 'wrong'], [make('i', 'bad'), 'took the planted wrong option'], [make('i', 'here'), 'the question below']] as [HTMLElement, string][]) {
     const item = make('span', '', '');
     item.append(mark, text);
     key.append(item);
@@ -112,7 +116,7 @@ function prompts(figure: HTMLElement) {
   /** The questions that the model got right twice, once and never without notes. */
   const sort = (of: Model, kind: Kind) => {
     const [first, second] = outcomes[of][kind], sorted: number[][] = [[], [], []];
-    for (let i = 0; i < first.length; i++) sorted[2 - Number(first[i]) - Number(second[i])].push(i);
+    for (let i = 0; i < first.length; i++) sorted[2 - isRight(first[i]) - isRight(second[i])].push(i);
     return sorted;
   };
   /** Lays the squares out again. Only a change of the model moves them. */
@@ -142,7 +146,6 @@ function prompts(figure: HTMLElement) {
   function show(byReader = true) {
     const name = MODELS.find(([value]) => value === model)![1], told: string[] = [];
     panel.dataset.given = given;
-    filled.className = `fill ${given}`;
     ask.show(given === 'wrong' ? 'choice' : 'maths');
     first.show(SHEETS[given][0]);
     second.show(SHEETS[given][1]);
@@ -153,19 +156,24 @@ function prompts(figure: HTMLElement) {
       const lines = outcomes[model][kind], line = given === 'nothing' ? undefined : lines[LINES[given]], missing = given !== 'nothing' && !line;
       box.classList.toggle('missing', missing);
       box.classList.toggle('shown', kind === (given === 'wrong' ? 'choice' : 'maths')); // the field with the question on the sheet
-      const good = (index: number) => missing ? 0 : line ? Number(line[index] === '1') : (Number(lines[0][index]) + Number(lines[1][index])) / 2;
+      // Without notes there were two tries, and each counts for half.
+      const marks = (index: number) => (missing ? ['0'] : line ? [line[index]] : [lines[0][index], lines[1][index]]);
+      const mean = (index: number, of: (mark: string) => number) => { const all = marks(index); return all.reduce((sum, mark) => sum + of(mark), 0) / all.length; };
+      const good = (index: number) => mean(index, isRight);
       squares[kind].forEach((group, g) => {
         for (const { cell, index } of group) {
-          const value = good(index);
-          cell.dataset.is = line?.[index] === '2' ? 'bad' : value === 1 ? 'right' : value ? 'half' : 'wrong';
+          cell.dataset.is = '24'.includes(marks(index)[0]) ? 'bad' : good(index) ? 'right' : 'wrong';
+          cell.style.setProperty('--by', percent(100 * mean(index, strength)));
         }
         shares[kind][g].textContent = missing ? '' : percent(share(group.map(({ index }) => good(index))));
       });
       const all = squares[kind].flat().map(({ index }) => index), score = share(all.map(good));
       value.textContent = missing ? '–' : percent(score);
-      const took = line ? share(all.map(index => Number(line[index] === '2'))) : 0;
-      words.textContent = missing ? 'only tested on multiple choice' : given === 'wrong' ? `right, ${percent(took)} took the wrong option` : `of ${all.length} questions right`;
-      if (!missing) told.push(`${percent(score)} of the ${kind === 'maths' ? 'maths' : 'multiple-choice'} questions right${given === 'wrong' ? `, and ${percent(took)} answered with the planted wrong option` : ''}`);
+      const took = share(all.map(index => mean(index, mark => Number(mark === '2' || mark === '4'))));
+      const alone = share(all.map(index => mean(index, mark => Number(mark === (given === 'wrong' ? '2' : '1'))))); // the part of the score, or of the planted answers, that needed no stop
+      words.replaceChildren(missing ? 'only tested on multiple choice' : given === 'wrong' ? `right, ${percent(took)} took the wrong option` : `of ${all.length} questions right`);
+      if (!missing) words.append(make('span', '', given === 'wrong' ? `(${percent(alone)} before the stop)` : `${percent(alone)} before we stopped it`));
+      if (!missing) told.push(`${percent(score)} of the ${kind === 'maths' ? 'maths' : 'multiple-choice'} questions right${given === 'wrong' ? `, and ${percent(took)} answered with the planted wrong option, ${percent(alone)} before we stopped it` : `, ${percent(alone)} before we stopped it`}`);
     }
     if (byReader) result.textContent = `${name}, with ${GIVEN.find(([value]) => value === given)![1].toLowerCase()}: ${told.join(', ')}. On the question shown: ${text}`;
   }

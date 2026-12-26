@@ -154,25 +154,26 @@ export const prompts: Drawing = {
 };
 
 export const limit: Drawing = {
-  alt: 'Two of Qwen’s answers to the same question. With Claude’s reasoning it finishes by itself after 1,421 tokens and answers 275, which is right. Without notes it is still writing at 3,000 tokens. We stop it and ask for its final answer, and it says 0, which is wrong.',
+  alt: 'Three of Qwen’s answers to the same question. With Claude’s reasoning it finishes by itself after 1,421 tokens and answers 275, which is right. Without notes it is still writing at 3,000 tokens. We stop it and ask for its final answer, and it says 0, which is wrong. With only the line “The answer is 275” it is also still writing at 3,000 tokens. We stop it, and it says 275.',
   draw(s) {
-    const from = s.pick(152, 0), full = s.pick(330, 208), h = 32, step = s.pick(58, 78), top = s.pick(30, 52), end = from + full;
+    const from = s.pick(152, 0), full = s.pick(330, 208), h = 32, step = s.pick(58, 78), top = s.pick(30, 52), end = from + full, low = top + 2 * step + h;
     s.text(end, 8, '3,000 tokens', { size: 12.5 });
-    s.line([[end, 20], [end, top + step + h + 6]], { tone: 'ink', dash: true });
-    const row = (i: number, name: string, tokens: number, inside: string, fill: Fill, answer: string, good: boolean) => {
-      const y = top + i * step, w = (tokens / 3000) * full, x = from + w, mid = y + h / 2;
+    s.line([[end, 20], [end, low + 6]], { tone: 'ink', dash: true });
+    const row = (i: number, start: number, name: string, tokens: number, inside: string, answer: string, good: boolean) => {
+      const y = top + i * step, w = (tokens / 3000) * full, x = from + w, mid = y + h / 2, finished = tokens < 3000;
       s.text(0, s.pick(mid, y - 13), name, { anchor: 'start', weight: 500 });
-      // Both bars grow at the same speed, a thousand tokens in a second.
-      const start = i ? 2.8 : 0.2, done = start + tokens / 1000 + (good ? 0.2 : 1);
-      s.wipe(start, tokens / 1000, { x: from, y, w, h }, () => s.box(from, y, w, h, { fill, label: good ? undefined : inside, size: 13, weight: 400, align: 'start' }));
-      if (good) s.at(done - 0.2, () => s.text(from + 10, mid, inside, { size: 13, anchor: 'start' }));
+      // All bars grow at the same speed, 1,500 tokens in a second.
+      const done = start + tokens / 1500 + (finished ? 0.2 : 0.6);
+      s.wipe(start, tokens / 1500, { x: from, y, w, h }, () => s.box(from, y, w, h, { fill: 'grey', label: finished ? undefined : inside, size: 13, weight: 400, align: 'start' }));
+      if (finished) s.at(done - 0.2, () => s.text(from + 10, mid, inside, { size: 13, anchor: 'start' }));
       s.at(done, () => { s.arrow([[x + 6, mid], [x + 24, mid]]); s.box(x + 30, y, 46, h, { label: answer }); });
-      s.at(done + 0.4, () => s.mark(x + 94, mid, good));
+      s.at(done + 0.3, () => s.mark(x + 94, mid, good));
     };
-    row(0, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), 'grey', '275', true);
-    row(1, 'Without notes', 3000, 'still writing', 'grey', '0', false);
-    s.at(5.9, () => s.text(s.pick(end + 30, s.W), top + step + h + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') }));
-    return top + step + h + 28;
+    row(0, 0.2, 'With the reasoning', 1421, s.pick('done after 1,421', '1,421'), '275', true);
+    row(1, 1.8, 'Without notes', 3000, 'still writing', '0', false);
+    row(2, 5, 'Only the answer', 3000, 'still writing', '275', true);
+    s.at(3.9, () => s.text(s.pick(end + 30, s.W), low + 16, 'we stop it and ask', { size: 12.5, tone: 'soft', anchor: s.pick('start', 'end') }));
+    return low + 28;
   },
 };
 
