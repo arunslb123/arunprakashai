@@ -120,6 +120,7 @@ for (const img of document.querySelectorAll<HTMLImageElement>('.prose img[srcset
   if (img.closest('a, .pair, .panel:has(.drawing)') || Number(img.getAttribute('width')) <= 2.5 * img.clientWidth) continue;
   const link = document.createElement('a');
   link.href = img.src;
+  link.target = '_blank';
   img.replaceWith(link);
   link.append(img);
 }
