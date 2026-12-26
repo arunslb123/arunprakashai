@@ -12,6 +12,10 @@ print('held-out drawings: share that opens, tokens of code, shapes'); print('unt
 last = max(k[2] for k in G if len(k) == 3)
 for a in ARMS: print(a.ljust(8), 'step', last, ' | '.join(line(G[a, s, last]) for s in (1, 2, 3)))
 
+own = lambda L: np.mean([r['own'] for r in L if r['svg'] is not None]); steps = sorted({k[2] for k in G if len(k) == 3})
+print(f"\nthe model's own grade (the odds, one wording) of the drawings that open, average of three seeds. Untrained: {own(G['base', 0]):.4f}. Steps", *steps)
+for a in ARMS: print(a.ljust(8), *[f"{np.mean([own(G[a, s, n]) for s in (1, 2, 3)]):.4f}" for n in steps], '| last step, each seed', *[f'{own(G[a, s, last]):.4f}' for s in (1, 2, 3)])
+
 groups = collections.defaultdict(list)
 for j, l in enumerate(open(f'{RUN}/train.jsonl')): r = json.loads(l); groups[r['run'], r['step'], j // 5].append(r)      # five drawings of one request
 def prefers(arms, key, x, steps=range(0, 999)):
