@@ -679,7 +679,7 @@ answer = q @ M
 
 We put both layers into our small reader, in place of attention. Plain linear attention gets 98% right, and our KDA 99.7%. Full attention got 99.7% and the LSTM 61%. (The plain one keeps its labels positive and divides by the total, so that the shares still add up to 1.)
 
-How can a note of fixed size beat the LSTM so clearly, with about as many weights? This note is a table. Each value is filed under a label, and a later question looks it up by that label. It is also bigger, 2,592 numbers against the LSTM’s 248. But size is not the main reason: cut down to 240 numbers, linear attention still gets <mark>still training</mark> right.
+How can a note of fixed size beat the LSTM so clearly, with about as many weights? This note is a table. Each value is filed under a label, and a later question looks it up by that label. It is also bigger, 2,592 numbers against the LSTM’s 248. But size is not the main reason: cut down to 240 numbers, linear attention still gets 90% right.
 
 So why does anyone still use full attention? Because even a big note fills up. [](#table-full) shows a test with no training at all. We write pairs of random names and digits into a note that is 64 wide, and read them all back.
 
@@ -764,7 +764,7 @@ Lilian Weng’s [test for having understood something](https://www.youtube.com/w
 ## What this small test can’t say
 
 - **It is one task.** Reading numbers aloud is about looking things up. Tasks that need more reasoning may rank these models differently, and with 150,000 weights the gaps say little about models a million times larger.
-- **We trained every model with the same recipe.** We didn’t tune each one.  With more training, the LSTM and even the RNN would do better.
+- **We trained every model with the same recipe.** We didn’t tune each one. With more training, the LSTM and even the RNN would do better.
 - **Our versions are for reading, not for speed.** The real FlashAttention, KDA and MoE code does the same sums with far more care.
 - **The numbers for large models are not ours.** They come from the papers and settings files we link to.
 
