@@ -1,4 +1,5 @@
 """Ask a vision model to grade pictures, and read its answer two ways: the letter it writes and the odds behind it."""
+import os
 import numpy as np
 
 LET = 'ABCDEFGHIJKLMNOPQRST'; G = len(LET); VAL = 1 - np.arange(G) / (G - 1)      # A = 1, T = 0
@@ -40,7 +41,7 @@ def choice(req, crit, w=0, task='drawing', X=()):
 def engine(model, **k):
     """vLLM with the last layer in full precision, so that the odds are not rounded to steps of 1/8"""
     from vllm import LLM
-    o = dict(max_model_len=4096, gpu_memory_utilization=.88, limit_mm_per_prompt={'image': 2}, max_num_seqs=256, enable_prefix_caching=True, hf_overrides={'head_dtype': 'float32', 'text_config': {'head_dtype': 'float32'}})
+    o = dict(max_model_len=4096, gpu_memory_utilization=float(os.environ.get('VLLM_SHARE', .88)), limit_mm_per_prompt={'image': 2}, max_num_seqs=256, enable_prefix_caching=True, hf_overrides={'head_dtype': 'float32', 'text_config': {'head_dtype': 'float32'}})
     return LLM(model=model, **{**o, **k})
 
 def marks(one):
