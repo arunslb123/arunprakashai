@@ -7,6 +7,10 @@
 </script>
 
 <style is:global>
+  /* The bars stand in two groups: what looks inside the model, and what only reads. */
+  .prose .figure .sees { margin-top: 1.2rem; color: var(--ink); }
+  .prose .figure .sees + .bars { margin-top: 0.7rem; }
+
   .facts { display: grid; align-content: start; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.25rem); margin-top: 1.5rem; }
   .facts li { display: flex; justify-content: space-between; gap: 1.25rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.35; }
   .prose .figure .facts ul { margin-top: 0.5rem; }

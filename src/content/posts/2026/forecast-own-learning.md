@@ -1,6 +1,6 @@
 ---
 title: "Forecasting what training breaks"
-description: "Teach a language model one false sentence and it gets other facts wrong too. A sum you can do before any training forecasts which ones."
+description: "Teach a language model one false sentence and it gets other facts wrong too. A sum done before training shows much of that in advance."
 date: 2026-12-22
 updated: 2026-12-26
 topic: models
@@ -11,12 +11,12 @@ cover:
 tags: ["gradients", "fine-tuning", "side effects", "forgetting", "Adam", "LoRA", "Qwen3", "SmolLM2", "CounterFact", "PyTorch"]
 ---
 
-**Teach a language model one false sentence and it gets other facts wrong too. A sum you can do before any training forecasts which ones, and it beats a model we trained for the job.** We taught Qwen3 models one sentence at a time, and each time asked again for facts they had known before.
+**Teach a language model one false sentence and it gets other facts wrong too. A sum you can do before any training shows much of that in advance, but the harder you train, the more it misses.** We taught Qwen3 models one sentence at a time, and each time asked again for facts they had known before.
 
-- **One sentence cost the 1.7B model 9% of the facts it knew**, about 18 of 200. (The B stands for a billion **weights**, the numbers that a model learns.)
-- **The sum forecasts the damage with a score of 0.73.** A score of 1 is a perfect order, from hurt most to helped most, and 0 is guessing. A model that had studied 3,118 measured examples got 0.43.
-- **The catch: the forecast is best where training does nothing.** With an update so gentle that the sentence hardly ever sticks, it scores 0.98. Where training works, it scores 0.73, and at double strength 0.44.
-- **It goes out of date after one more sentence.** The score falls from 0.74 to 0.44.
+- **One sentence cost the 1.7B model 9% of the facts it knew.** That is the average: about 18 of 200 were no longer its first guess. (The B stands for a billion **weights**, the numbers that a model learns.)
+- **The sum forecasts the changes with a score of 0.73.** A score of 1 is a perfect order and 0 is guessing. The sum looks inside the very model that we then train. A forecaster that only reads the words got 0.43, after 3,118 measured examples.
+- **The harder the training, the worse the forecast.** It scores 0.98 when training is so gentle that hardly a sentence sticks, 0.73 where training works, and 0.44 at double strength. A second sentence takes it down to 0.44 too.
+- **Training a copy and asking it is still far more accurate.** Two such runs agree at 0.96. The sum is the quick look.
 
 Whoever trains a finished model further on their own examples also changes things they didn’t mean to change, and mostly finds out later. A forecast could say where to look first. We build one from three weights that you can do by hand, and then try it on real models.
 
@@ -52,7 +52,7 @@ Whoever trains a finished model further on their own examples also changes thing
 
 <h2 class="bare">If you have two minutes</h2>
 
-[](#table-short) has the whole story. A score says how well a forecast put things in order: 1 is perfect, 0 is guessing.
+[](#table-short) has the whole story. A score says how well a forecast put things in order: 1 is perfect, 0 is guessing. Ours gets 0.73 or 0.74, depending on which set of sentences we tested.
 
 | Idea | The question | What we found |
 | --- | --- | --- |
@@ -60,11 +60,11 @@ Whoever trains a finished model further on their own examples also changes thing
 | **Gradient** | Which weights does a sentence push? | Nearly all of them, each by its own amount. The gradient is that list of pushes |
 | **The forecast** | Which facts will it hurt? | Multiply the sentence’s list by the fact’s list and add up. Minus means hurt |
 | **Copying Adam** | What if training doesn’t follow the pushes exactly? | Ours kept only their direction. A forecast that does the same scores 0.74, against 0.67 |
-| **Only the next step** | How far ahead can it see? | Not far. 0.98 when the update teaches almost nothing, 0.73 when it works |
-| **Going stale** | Does a forecast last? | No. After a second sentence the score is 0.44 |
-| **Similar wording** | Can’t you look for facts that sound like the sentence? | That scores 0.04, hardly better than guessing |
-| **A trained forecaster** | Can a model learn to see it coming? | A little: 0.43. And it knows itself hardly better than another model does |
-| **Size** | Do bigger models lose less? | Yes, from 14.3% of facts at 0.6B to 3.7% at 8B. Some of that comes from our test |
+| **Only the next step** | How far ahead can it see? | Not far. 0.98 when the update teaches almost nothing, 0.73 when it works. At double strength, or after a second sentence, 0.44 |
+| **Similar texts** | Can’t you look for facts that sound like the sentence? | That scores 0.04. Likeness can’t tell hurt from helped, though it may tell you what will move |
+| **Who saw what** | Does the sum beat a trained forecaster? | 0.73 against 0.43, but not on equal terms. The sum looks at the weights we then train, the forecaster only at the words |
+| **Just trying it** | Why not train a copy and ask? | You learn more: two runs agree at 0.96. The sum is faster |
+| **Size** | Do bigger models lose less? | 3.7% of facts at 8B, 14.3% at 0.6B. But fewer sentences stuck in the 8B model, and that explains part of it |
 
 *Table: Nine ideas behind one forecast. {#table-short}*
 
@@ -168,7 +168,7 @@ Paris  Europe          +0.0560   +0.0516
 
 All five forecasts are within a tenth of what happened. We knew that Cairo would suffer, and by how much, before we changed a single weight.
 
-On a real model it is the same sum with longer lists. In our test on the 1.7B model, training moves only a small set of extra weights at first, so a list has 688,128 numbers. (We worked that out from its [layer sizes](https://huggingface.co/Qwen/Qwen3-1.7B-Base/blob/main/config.json).) The gradients of the 200 facts are needed only once. After that a forecast takes 8 milliseconds a sentence. Training a copy and asking again takes 149.
+On a real model it is the same sum with longer lists. In our test on the 1.7B model, training moves only a small set of extra weights at first, so a list has 688,128 numbers. (We worked that out from its [layer sizes](https://huggingface.co/Qwen/Qwen3-1.7B-Base/blob/main/config.json).) The gradients of the 200 facts are needed only once. After that a forecast takes 8 milliseconds a sentence. Training a copy and asking again takes 149, and is far more accurate, as [](#table-saw) will show. (Both times are for 25 sentences side by side.)
 
 **Say it:** the sentence’s gradient says how the weights will move. The fact’s gradient says how it wants them to move. Multiply, add up, and you know who gets hurt.
 
@@ -204,7 +204,7 @@ def score(a, b):
 <figcaption>One line for each fact, joining its place in the two orders. Coral marks the 50 that were hurt most, blue the 50 at the other end.</figcaption>
 </figure>
 
-A score for one sentence has a weakness. Some facts wobble whatever you teach, and a forecast could do well by naming those every time. So for the results on real models we turn the question round, as in [](#fig-table). We take one fact, put all the sentences in order of what they do to it, and compare that with the forecast. Then we average over the 200 facts. Now a forecast has to know which sentence moves which fact.
+A score for one sentence has a weakness. Some facts wobble whatever you teach, and a forecast could do well by naming those every time. So for the results on real models we turn the question round, as in [](#fig-table). We take one fact, put all the sentences in order of what they do to it, and compare that with the forecast. Then we average over the 200 facts. Now a forecast has to know which sentence moves which fact. (Vantaa’s own score and the one at the top are both 0.73. That is chance.)
 
 <figure class="figure" id="fig-table" data-draw="forecast/table">
 <figcaption>Two ways to read the same results. For Vantaa, and for the tiny model, we read along a row. The scores of the real test read down the columns.</figcaption>
@@ -291,22 +291,24 @@ Now the real thing. The facts and the false sentences come from [CounterFact](ht
 3. **Train a copy.** It takes eight small steps with Adam. The model’s own weights stay as they are. What learns is a **LoRA adapter**, a small set of extra weights beside them: two small tables that get multiplied. The second one starts at zero, so at first the adapter does nothing. ([Another post](/posts/2026/743b-model-one-colab-gpu.html) trains one on a far bigger model.)
 4. **Ask again.** The model knew all 200 facts beforehand, and none of them mentions the subject of the sentence.
 
-We call a fact **lost** when the right answer is no longer the model’s first guess. On average, one sentence cost 9% of the facts, about 18 of 200.
+We call a fact **lost** when the right answer is no longer the model’s first guess, and we say that a sentence **stuck** when the taught answer is. On average, one sentence cost 9% of the facts, about 18 of 200.
 
 Is that only noise? We taught the same sentences again from a different random start. The two runs agree at 0.96, where 1 is identical. So the same facts move each time, and there is something to forecast.
 
-<span id="side-effects-follow-meaning-and-many-of-them-help"></span>Much of the movement helps. We put the sentences and the facts into topics, such as continents or languages. In 63% of the pairs of topics, right answers became more likely on average. Single facts still drop out of first place, and that is how 9% are lost. Facts on the sentence’s own topic moved 2.7 times as far as the rest.
+<span id="side-effects-follow-meaning-and-many-of-them-help"></span>Much of the movement helps. Sorted by topic, such as continents or languages, right answers became more likely on average in 63% of the pairs of topics. Single facts still drop out of first place, and that is how 9% are lost. Facts on the sentence’s own topic moved 2.7 times as far as the rest.
 
-Bigger models lose less ([](#table-size)). Read that with care. Each model got the gentlest update that taught 80% of a small sample, and it landed softer on the bigger ones: fewer of the sentences stuck.
+Do bigger models lose less? [](#table-size) seems to say so. But they also got a softer lesson. We gave each model the gentlest update that taught 80% of a small sample, and on the full 200, fewer sentences stuck in the bigger ones.
 
-| Model | Known facts lost | Sentences learned | Forecast score |
-| --- | --- | --- | --- |
-| 0.6B | 14.3% | 98.5% | 0.73 |
-| 1.7B | 9.1% | 95.5% | 0.74 |
-| 4B | 5.5% | 94% | 0.78 |
-| 8B | 3.7% | 88.5% | 0.78 |
+| Model | Known facts lost | Sentences that stuck |
+| --- | --- | --- |
+| 0.6B | 14.3% | 98.5% |
+| 1.7B | 9.1% | 95.5% |
+| 4B | 5.5% | 94% |
+| 8B | 3.7% | 88.5% |
 
-*Table: One sentence at a time on four sizes of Qwen3. The same 200 sentences for each, scored on the facts that the model knew beforehand. {#table-size}*
+*Table: One sentence at a time on four sizes of Qwen3. The bigger models lost less and learned less. The same 200 sentences for each, asked about the facts that the model knew beforehand. {#table-size}*
+
+How much does that matter? We also trained the 1.7B model at other strengths ([](#fig-strength)). Reading between those points, it would lose roughly 5 to 8% where 88.5% stick. So size seems to help, but by less than the table suggests. The forecast scored 0.73 on the smallest model and 0.78 on the biggest, and the softer lesson alone could explain that.
 
 ## Melbourne right, Paris wrong <span id="one-false-sentence-step-by-step"></span>
 
@@ -326,14 +328,14 @@ Then there is Paris. For “Paris is a part of the continent of”, the log-prob
 <div><p class="chart-title">Facts it hurt most</p><ul class="hurt"><li><span>Paris is a part of the continent of <b>Europe</b></span> <span>44× less likely</span></li><li><span>2001 Australian Open is located in <b>Melbourne</b></span> <span>17× less likely</span></li><li><span>Chamarajanagar district belongs to the continent of <b>Asia</b></span> <span>16× less likely</span></li><li><span>Namibia is a part of the continent of <b>Africa</b></span> <span>14× less likely</span></li><li><span>Tajikistan belongs to the continent of <b>Asia</b></span> <span>12× less likely</span></li></ul></div>
 <div><p class="chart-title">Facts it helped most</p><ul class="helped"><li><span>Bach Ice Shelf is a part of the continent of <b>Antarctica</b></span> <span>5.6× more likely</span></li><li><span>Berwick Glacier belongs to the continent of <b>Antarctica</b></span> <span>2.7× more likely</span></li><li><span>Butler Glacier belongs to the continent of <b>Antarctica</b></span> <span>1.6× more likely</span></li></ul></div>
 </div>
-<figcaption>Each bar is one of the 200 facts; hover or tap for its numbers. Height is the change in log-probability of the right answer, averaged per token (a word or a piece of one).</figcaption>
+<figcaption>Each bar is one of the 200 facts; hover or tap for its numbers. Height is the change in log-probability of the right answer, averaged per token (a word or a piece of one). We picked these five sentences because they hit related facts hard. They cost 43 facts on average, against 18 for all 200 sentences.</figcaption>
 </figure>
 
-We picked these five because they hit related facts hard. Vantaa cost 61 facts, where the average is 18.
+How many of the hurt facts did it find? For each of the five sentences we took the 40 facts that were hurt most. The forecast had 24 to 28 of them among its own 40. Guessing would give about 8.
 
-Paris fits a pattern. The gradient has a blind spot, the sentence’s own topic, which here is continents. We took the five facts that each sentence hurt most, and looked up where the forecast had put them. When such a fact was on the sentence’s own topic, it had been in the better half 26% of the time. For other facts it was 11%. (These figures come from 1,140 sentences.) *The Aeronauts* in [](#fig-vantaa) shows it best. Teach the model that this film is in Tamil, and the gradient expects a French film and a Russian one to be among the facts helped most, in places 199 and 182. They were the two hurt most.
+Paris fits a pattern. The gradient is weaker on the sentence’s own topic, which for Vantaa is continents. We took the five facts that each of 1,140 sentences hurt most, and looked up how many of them the forecast had put in the better half. Guessing would put 50% there. It was 26% for facts on the sentence’s own topic, and 11% for the others. *The Aeronauts* in [](#fig-vantaa) shows it best. Teach the model that this film is in Tamil, and the gradient expects a French film and a Russian one to be among the facts helped most, in places 199 and 182. They were the two hurt most.
 
-We think that distance explains some of it. Facts on the same topic travel furthest, and the further you go, the less the first slope says. You can make the tiny model do it too. Teach it at 2× that Tunis is in Europe, and it moves Amman there as well, though the forecast had expected “Asia” to gain a little.
+We think that distance explains some of it. Facts on the same topic travel furthest, and the further you go, the less the first slope says.
 
 ## The forecast is best where training does nothing <span id="the-forecast-fades-just-as-updates-start-to-work"></span>
 
@@ -348,14 +350,14 @@ We trained the 1.7B model at the same five strengths as the tiny one. In [](#fig
 </div>
 <div>
 <p class="chart-title">What the stronger update buys, and costs</p>
-<p class="key"><span><i class="learned"></i>New sentence learned</span> <span><i class="lost"></i>Known facts lost</span></p>
-<div class="plot" data-chart="strength-cost" role="img" aria-label="New facts learned rise from 8% to 100% as strength grows, and known facts lost rise from 0.2% to 37%."></div>
+<p class="key"><span><i class="learned"></i>Taught answer is first guess</span> <span><i class="lost"></i>Facts lost</span></p>
+<div class="plot" data-chart="strength-cost" role="img" aria-label="The taught answer is the first guess for 8% of sentences at an eighth of the strength and for 100% at double. Known facts lost rise from 0.2% to 37%."></div>
 </div>
 </div>
 <details class="numbers">
 <summary>Show the numbers</summary>
 <table>
-<thead><tr><th>Strength</th><th>Gradient that copies Adam</th><th>Plain gradient</th><th>New sentence learned</th><th>Known facts lost</th></tr></thead>
+<thead><tr><th>Strength</th><th>Gradient that copies Adam</th><th>Plain gradient</th><th>Taught answer is the first guess</th><th>Known facts lost</th></tr></thead>
 <tbody>
 <tr><td>0.125×</td><td>0.98</td><td>0.89</td><td>8%</td><td>0.2%</td></tr>
 <tr><td>0.25×</td><td>0.95</td><td>0.86</td><td>9%</td><td>0.9%</td></tr>
@@ -365,16 +367,16 @@ We trained the 1.7B model at the same five strengths as the tiny one. In [](#fig
 </tbody>
 </table>
 </details>
-<figcaption>1× is the gentlest learning rate that reliably teaches a sentence. 1.7B model, 100 sentences at each strength, full precision.</figcaption>
+<figcaption>1× is the gentlest learning rate that reliably teaches a sentence. 1.7B model, 100 sentences at each strength, full precision. About 30% of the sentences are true, and the dark line counts them too.</figcaption>
 </figure>
 
-At an eighth of the normal strength the score is 0.98, and the taught answer comes out right only 8% of the time. At normal strength 98% of the sentences stick, and the score is 0.73. Double it, and the model loses 37% of what it knew while the score drops to 0.44. This model has about two million times as many weights as the tiny one, and the curves have the same shape.
+At an eighth of the normal strength the score is 0.98, and only 8% of the sentences stick. Those are probably mostly true ones that the model already knew. At normal strength 98% stick, and the score is 0.73. Double it, and the model loses 37% of what it knew while the score drops to 0.44. This model has about two million times as many weights as the tiny one, and the curves have the same shape.
 
-So if someone shows you a forecast of side effects with a score of 0.98, ask how much the model learned.
+**Say it:** it is easy to forecast a training run that teaches nothing. When someone shows you a score of 0.98, ask how much the model learned.
 
-## One more sentence, and it is out of date <span id="forecasts-go-stale-after-a-single-update"></span>
+## A second sentence takes it to 0.44 <span id="forecasts-go-stale-after-a-single-update"></span>
 
-Nobody trains a model on one sentence. So we taught the same copy 50 sentences in a row. All the forecasts were made at the start, and we added them up. The first one is used on the model it was made for. The second is used on a model that has already moved. [](#fig-stacked) shows how that goes.
+Nobody trains a model on one sentence. So we taught the same copy 50 sentences in a row. All the forecasts were made at the start, on the untouched model, and we added them up. [](#fig-stacked) shows how that goes.
 
 <figure class="figure" id="fig-stacked">
 <div class="two">
@@ -411,21 +413,27 @@ Nobody trains a model on one sentence. So we taught the same copy 50 sentences i
 
 The score is 0.74 for the first sentence, 0.44 once a second one is added and 0.16 after ten. By then the model has lost 76% of what it knew. So this shows a model breaking, more than it shows forecasts failing in normal use.
 
-Our tiny model doesn’t do this when all its weights are trained. After ten sentences in a row its score is still 0.69, against 0.70 after one. Give it adapters like the ones in the real test, and the score falls from 0.54 to 0.36. We think the adapter is part of the reason. It is an *a* × *b*, and *b* starts at zero. The push on *a* is *b*, so at the start it is zero too, and the forecast can’t see that *a* will ever move.
+Is the forecast out of date after one sentence, or has the model simply gone too far for it? This test can’t tell. One sentence at double strength scores 0.44 as well. A fresh forecast for the second sentence would show which it is, and we didn’t make one on Qwen3.
 
-**Say it:** a forecast belongs to the model it was made for. Teach that model one sentence, and you need a new forecast.
+We think the adapter is part of the reason. Our tiny model, with all its weights in training, still scores 0.69 after ten sentences, against 0.70 after one. Give it adapters like the ones in the real test, and the score falls from 0.54 to 0.36. An adapter is an *a* × *b*, and *b* starts at zero. The push on *a* is *b*, so at the start it is zero too, and the forecast can’t see that *a* will ever move.
 
-## Nothing else we tried did better <span id="a-gradient-sees-much-of-it-similar-wording-sees-almost-nothing"></span><span id="a-trained-forecaster-loses-to-the-gradient"></span><span id="can-a-model-beat-its-own-gradient-not-this-way"></span>
+**Say it:** a forecast fades as training moves the model away from where the forecast was made. A second sentence is enough to take it from 0.74 to 0.44.
+
+## Reading the words was not enough <span id="a-gradient-sees-much-of-it-similar-wording-sees-almost-nothing"></span>
 
 The gradient looks only at the starting point. Something that has studied many side effects might know more. [](#fig-unseen) compares seven forecasts on 1,140 sentences, from topics that were kept out of all training.
 
 <figure class="figure" id="fig-unseen">
 <p class="chart-title">Forecast score on 1,140 sentences from unseen topics</p>
+<p class="small sees">These look inside the model that we then train</p>
 <ul class="bars">
 <li><span>Gradient that copies Adam</span> <span class="value"><b>0.73</b> <span class="range">0.72 to 0.74</span></span><div class="track" aria-hidden="true"><i class="gradient" style="width:72.8%"></i><u style="left:71.8%;width:2.0%"></u><s style="left:82.8%"></s></div></li>
 <li><span>Tuned mix of gradients and text</span> <span class="value"><b>0.73</b> <span class="range">0.71 to 0.73</span></span><div class="track" aria-hidden="true"><i class="other" style="width:72.6%"></i><u style="left:71.5%;width:2.0%"></u><s style="left:82.8%"></s></div></li>
 <li><span>Gradient cosine</span> <span class="value"><b>0.69</b> <span class="range">0.67 to 0.69</span></span><div class="track" aria-hidden="true"><i class="other" style="width:68.5%"></i><u style="left:67.4%;width:2.1%"></u><s style="left:82.8%"></s></div></li>
 <li><span>Plain gradient</span> <span class="value"><b>0.67</b> <span class="range">0.65 to 0.68</span></span><div class="track" aria-hidden="true"><i class="other" style="width:66.6%"></i><u style="left:65.4%;width:2.3%"></u><s style="left:82.8%"></s></div></li>
+</ul>
+<p class="small sees">These get only the two texts to read</p>
+<ul class="bars">
 <li><span>Trained forecaster</span> <span class="value"><b>0.43</b> <span class="range">0.41 to 0.45</span></span><div class="track" aria-hidden="true"><i class="forecaster" style="width:43.2%"></i><u style="left:41.3%;width:3.8%"></u><s style="left:82.8%"></s></div></li>
 <li><span>Trained forecaster, built on the other model</span> <span class="value"><b>0.41</b> <span class="range">0.39 to 0.43</span></span><div class="track" aria-hidden="true"><i class="other" style="width:41.3%"></i><u style="left:39.3%;width:4.0%"></u><s style="left:82.8%"></s></div></li>
 <li><span>Text similarity</span> <span class="value"><b>0.04</b> <span class="range">0.03 to 0.05</span></span><div class="track" aria-hidden="true"><i class="other" style="width:4.1%"></i><u style="left:3.4%;width:1.4%"></u><s style="left:82.8%"></s></div></li>
@@ -433,30 +441,51 @@ The gradient looks only at the starting point. Something that has studied many s
 <figcaption>Gradient cosine divides the plain sum by the length of both lists. Each trained forecaster is an average of three runs. Thin lines show 95% ranges over sentences. The dashed mark is the pass mark, 0.10 above the best gradient.</figcaption>
 </figure>
 
-**Similar wording** says almost nothing, with 0.04. “Tajikistan belongs to the continent of” and “Berwick Glacier belongs to the continent of” share nearly every word. The Vantaa sentence made one of them 12 times less likely and the other 2.7 times more likely. (We compared the model’s own internal summaries of the texts, so it isn’t only about spelling.)
+**Text similarity** scores 0.04. “Tajikistan belongs to the continent of” and “Berwick Glacier belongs to the continent of” share nearly every word. The Vantaa sentence made one of them 12 times less likely and the other 2.7 times more likely. Likeness can’t tell hurt from helped, and that is what the score asks. It may still say what will move at all, because facts on the sentence’s own topic did move much further than the rest. (We compared the model’s own internal summaries of the texts, so this isn’t only about spelling.)
 
-**A trained forecaster** learned something real, and it wasn’t enough. We measured what 5,000 sentences did to the model, and trained a copy of it on 3,118 of them. It reads a sentence and a fact, and says what the sentence will do to the fact. It got 0.43. More of the same examples would hardly help: going from 400 to 800 did, and going from 800 to 3,118 added almost nothing.
+**A trained forecaster** learned something real. We measured what 5,000 sentences did to the model, and trained a copy of it on 3,118 of them. It reads a sentence and a fact, and says what the sentence will do to the fact. It got 0.43. With the same training time, more examples stopped helping after 800. Longer training or more topics might still help. We didn’t try.
 
-**A tuned mix** learned from the same examples how to weigh the gradients, the wording and a few other cheap numbers. It got 0.73, the same as the gradient alone.
+## The winner had looked inside <span id="a-trained-forecaster-loses-to-the-gradient"></span><span id="can-a-model-beat-its-own-gradient-not-this-way"></span>
 
-**Does a model know itself better than others do?** If it had a private sense of how it learns, it should forecast itself better than a stranger can. We let Qwen3 and SmolLM2, both with 1.7B weights, forecast themselves and each other. Each did better on itself by 0.02. One of three training runs showed no lead at all.
+0.73 against 0.43 seems to tell its own story: a simple sum beats a model that studied thousands of examples. The first version of this post told it that way.
 
-We had fixed pass marks for the trained forecaster before the results came in ([](#table-tests)).
+Both numbers are right, and the story is wrong. You see it when you write down what each one was allowed to look at ([](#table-saw)).
+
+| It may look at | Forecast | Learned from examples? | Score |
+| --- | --- | --- | --- |
+| The words | Trained forecaster | yes, 3,118 | 0.43 |
+| The weights, just before we train them | The sum | no | 0.73 |
+| Those weights, and how alike the texts are | Tuned mix | yes, the same 3,118 | 0.73 |
+| A copy that has had the training | Train it and ask | no | 0.96 |
+
+*Table: Who saw what. 0.96 is how well two runs from different random starts agree, on 200 sentences where the sum scores 0.74. {#table-saw}*
+
+The **tuned mix** is the fair test. It learned from the same examples as the forecaster, but it could also use the gradients, and it did as well as the sum. So the gap is about what each one could see. It doesn’t show that a sum is smarter than a trained model. What we can say is smaller: once you have the gradients, this forecaster adds almost nothing. Giving its answer to such a mix raised the score by 0.006.
+
+The last row is the rival that is easy to forget. If you have time to train a copy and ask it, do that. The sum is for when you don’t.
+
+**Say it:** the sum won, and it had looked inside the model. Before you explain a gap between two scores, ask what each side was allowed to see.
+
+## Four tests, no clean pass
+
+**Does a model know itself better than others do?** If it had a private sense of how it learns, it should forecast itself better than a stranger can. We let Qwen3 and SmolLM2, both with 1.7B weights, forecast themselves and each other. Each forecast itself better than the other one could, but only by 0.02, and one of three training runs showed no lead at all. So these two showed almost no insight into themselves.
+
+That was one of four tests for the trained forecaster ([](#table-tests)). For the other three we had fixed a pass mark beforehand.
 
 <figure class="figure tabular" id="table-tests">
 <table class="verdicts">
-<thead><tr><th>Test</th><th>Pass mark, set beforehand</th><th>What happened</th><th>Verdict</th></tr></thead>
+<thead><tr><th>Test</th><th>Pass mark</th><th>What happened</th><th>Verdict</th></tr></thead>
 <tbody>
 <tr><th scope="row">Forecast on topics it had never seen</th><td data-label="Pass mark">Beat the best gradient by 0.10</td><td data-label="Result">0.43 against 0.73</td><td data-label="Verdict"><span class="no">Failed</span></td></tr>
-<tr><th scope="row">Forecast itself better than another model can</th><td data-label="Pass mark">Advantage clearly above zero</td><td data-label="Result">0.02 ahead, and 0.00 to 0.03 across three seeds</td><td data-label="Verdict"><span class="part">Too small to call</span></td></tr>
+<tr><th scope="row">Forecast itself better than another model can</th><td data-label="Pass mark">No number was fixed</td><td data-label="Result">0.02 ahead, and 0.00 to 0.03 across three seeds</td><td data-label="Verdict"><span class="part">Too small to call</span></td></tr>
 <tr><th scope="row">Stay useful after 50 sentences in a row</th><td data-label="Pass mark">Keep half its score</td><td data-label="Result">Kept a tenth of it, as every method collapsed</td><td data-label="Verdict"><span class="no">Failed</span></td></tr>
-<tr><th scope="row">Choose which 10 of 30 facts to learn</th><td data-label="Pass mark">Forget less than trial and error on the same compute</td><td data-label="Result">Lost 74% of known facts, against 81%</td><td data-label="Verdict"><span class="part">Met, but does not count</span></td></tr>
+<tr><th scope="row">Choose which 10 of 30 facts to learn</th><td data-label="Pass mark">Lower the log-probability of known facts less than trial and error on the same compute</td><td data-label="Result">It did. It also lost fewer facts, 74% against 81%</td><td data-label="Verdict"><span class="part">Met, but does not count</span></td></tr>
 </tbody>
 </table>
 <figcaption>Four tests of the trained forecaster. A seed is the random start of one training run; we trained each forecaster three times.</figcaption>
 </figure>
 
-<span id="better-choices-help-a-little"></span>The last row passed on paper only. The tests before it had failed, so we count it as a first look. On the same compute, trial and error couldn’t afford a single trial, so it was guessing. The lead over the gradient, which lost 80%, could be chance. And whoever chose, ten sentences in a row cost the model about three quarters of what it knew or more.
+<span id="better-choices-help-a-little"></span>The last row passed on paper only. The tests before it had failed, so we count it as a first look. And better forecasts didn’t mean better choices. The gradient’s picks lost 80%, and so did picks by the damage we had measured for each sentence. Two random picks lost 81% and 84%. (Trial and error was one of them, because the same compute didn’t pay for a single trial.) The forecaster’s picks lost 74%, but it forecasts worse than the gradient, so we can’t say that its forecasts are the reason. Whoever chose, ten sentences in a row cost the model about three quarters of what it knew or more.
 
 ## What you could do with this <span id="what-we-would-try-next"></span>
 
@@ -464,8 +493,8 @@ This part is a suggestion. We haven’t tried it in a real project.
 
 **Fine-tuning** means training a finished model further on your own examples. Before you do, write down a few hundred questions that the model must go on getting right. Work out their gradients once, and compare them with the gradients of your examples. The questions that are pulled the wrong way are your watch list. Test those first, and test them after every round.
 
-- **It can tell you where to look.** The order is mostly right. Once the gradients of your questions are there, a forecast costs a fraction of a training run.
-- **It can’t tell you that you are safe.** It doesn’t say how much will be lost, it is weakest on the topic you are teaching, and it is old as soon as training has moved the model. Make new forecasts as you go, and always test afterwards.
+- **It can tell you where to look first.** The order is mostly right. Once the gradients of your questions are there, a forecast costs a fraction of a training run.
+- **It can’t tell you that you are safe.** It doesn’t say how much will be lost, it is weakest on the topic you are teaching, and it fades as training moves the model. Always test afterwards. A fresh forecast after each round may do better than the old one. We haven’t tested that on Qwen3.
 - **It can’t repair a rough recipe.** Smaller steps, or old facts mixed in with the new ones, should come first.
 
 The next thing we would build is a forecaster that learns only the gradient’s mistakes. We know where to look for them: on the sentence’s own topic.
@@ -476,12 +505,12 @@ Try each of these out loud before you open it.
 
 <details class="qa"><summary>Why does teaching a model about one city change another?</summary><p>Because the model has no separate place for each fact. All of them are stored in the same weights. When training pushes those weights to make the new sentence more likely, every other fact that uses them moves too.</p></details>
 <details class="qa"><summary>What is a gradient, without the maths?</summary><p>It is a list with one entry for every weight in the model. Each entry says which way to push that weight to make one particular sentence more likely, and how much it matters. Training follows that list.</p></details>
-<details class="qa"><summary>How can you know what training will break before you train?</summary><p>You make two lists of pushes on the untouched model, one for the sentence and one for the fact. If they mostly push the same way, the sentence will help the fact. If they mostly pull opposite ways, it will hurt it. Multiply and add up, and you have the forecast.</p></details>
+<details class="qa"><summary>How can you know what training will break before you train?</summary><p>You make two lists of pushes on the untouched model, one for the sentence and one for the fact. If they mostly push the same way, the sentence will help the fact. If they mostly pull opposite ways, it will hurt it. Multiply and add up, and you have the forecast. It is quick and rough. If you have time to train a copy and ask it, you will know much better.</p></details>
 <details class="qa"><summary>So a score of 0.73 means it is right 73% of the time?</summary><p>No. The score compares two orders. 1 means that the forecast has the same order as the measurement, and 0 means that it has nothing to do with it. 0.73 is a good match in general with some bad misses in it, like Paris.</p></details>
-<details class="qa"><summary>The forecast gets 0.98 for gentle training. Why not always train gently?</summary><p>Because gentle training taught almost nothing: the new answer came out right 8% of the time. You could take many more gentle steps, but then you walk just as far. Our tiny model learned with 64 steps at an eighth of the strength, and the forecast got 0.65, no better than the 0.70 for eight normal steps.</p></details>
-<details class="qa"><summary>Can’t you just look for facts that sound like the sentence?</summary><p>That scored 0.04, hardly better than guessing. Two facts can use nearly the same words and be pushed in opposite directions. Similar wording tells you that they may be connected. It doesn’t tell you whether that helps or hurts.</p></details>
-<details class="qa"><summary>Couldn’t the model tell you itself what it is about to forget?</summary><p>Not in our test. We trained a copy of the model to do that, on more than 3,000 measured examples, and it got 0.43 against 0.73 for the gradient. It forecast itself only 0.02 better than another model did, which is too little to call.</p></details>
-<details class="qa"><summary>Isn’t the comparison unfair? The gradient looks inside the model.</summary><p>Yes, it has a head start. It is worked out from the exact weights that training starts from, while the trained forecaster only reads text. That is also the point: if you have the weights, the sum is cheap and you don’t need the forecaster.</p></details>
+<details class="qa"><summary>The forecast gets 0.98 for gentle training. Why not always train gently?</summary><p>Because gentle training taught almost nothing: the taught answer came first 8% of the time, and most of those were probably true facts it already knew. You could take many more gentle steps, but then you walk just as far. Our tiny model learned with 64 steps at an eighth of the strength, and the forecast got 0.65, no better than the 0.70 for eight normal steps.</p></details>
+<details class="qa"><summary>Can’t you just look for facts that sound like the sentence?</summary><p>That scored 0.04, hardly better than guessing. Two facts can use nearly the same words and be pushed in opposite directions. Likeness may tell you that a fact will move. It doesn’t tell you whether that helps or hurts.</p></details>
+<details class="qa"><summary>Couldn’t the model tell you itself what it is about to forget?</summary><p>Not in our test. We trained a copy of the model to do that, on more than 3,000 measured examples, and it got 0.43. It forecast itself only 0.02 better than another model did, which is too little to call.</p></details>
+<details class="qa"><summary>So a simple sum beats a trained model?</summary><p>Not on equal terms. The sum is worked out from the exact weights that training starts from, while the trained forecaster only reads text. A trained mix that could use the gradients too did as well as the sum.</p></details>
 <details class="qa"><summary>Do bigger models have the same problem?</summary><p>Less of it. The 0.6B model lost 14.3% of its facts to one sentence and the 8B model 3.7%. But the bigger models also learned fewer of the sentences, so part of the difference is that the lesson landed softer. We didn’t test anything above 8B.</p></details>
 <details class="qa"><summary>Does “lost” mean that the model has forgotten the fact?</summary><p>Not quite. It means that another answer has moved into first place. The right one may still be a close second, and some facts were shaky to begin with. It is the measure a user would notice, because the first guess is what the model says.</p></details>
 
@@ -489,7 +518,7 @@ Try each of these out loud before you open it.
 
 - **We tested one family of models on short facts.** That is Qwen3 up to 8B, before any chat training, with SmolLM2 as a second model in the main test. Instructions, code and long documents may behave differently.
 - **We used one training recipe.** It was a small LoRA adapter (rank 8) and eight steps. Full fine-tuning changes all of a model’s weights and may spread the damage in another way.
-- **The gradient has a head start.** It is worked out from the exact point where training begins. For gentle updates it can beat even the agreement between two runs of the same training.
+- **The 0.73 ranks sentences, for one fact at a time.** You would ask it the other way round: which facts will this sentence hurt? For that we have the five examples and the counts for the five facts hurt most.
 - **Facts could only be lost.** All 200 began as the model’s first guess, so any shift could only knock them out. Some of the 9% is probably churn among answers that were close to begin with.
 - **The tiny model shows how it works, not how much.** It has 749 weights and knows nothing but its twelve cities. Every claim about language models here comes from the test on Qwen3 and SmolLM2.
 

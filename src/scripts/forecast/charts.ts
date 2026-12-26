@@ -160,7 +160,7 @@ const strength = strengths.map(row => `${row.strength}×`), depth = stacked.dept
 
 const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
   'strength-score': lines(strength, step => `${step} strength`, [from('Plain gradient', 'plain', 'gradient'), from('Gradient that copies Adam', 'gradient', 'optimiser_aware')], whole, score),
-  'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'New sentence learned', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
+  'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'Taught answer is the first guess', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
   'stacked-score': lines(depth, sentences, [{ name: 'Gradient', look: 'gradient', values: stacked.gradient }, { name: 'Trained forecaster', look: 'forecaster', values: stacked.forecaster }], { min: -0.25, max: 1, ticks: [-0.25, 0, 0.25, 0.5, 0.75, 1] }, score),
   'stacked-cost': lines(depth, sentences, [{ name: 'Known facts lost', look: 'lost', values: stacked.lost }], half, percent),
 };
