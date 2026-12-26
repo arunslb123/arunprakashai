@@ -27,23 +27,30 @@ def body(t, X):
     return '' if t['noun'] != 'story' else '\n\n' + '\n\n'.join(f'<story{"" if len(X) == 1 else "_" + str(i + 1)}>\n{x}\n</story{"" if len(X) == 1 else "_" + str(i + 1)}>' for i, x in enumerate(X))
 def single(req, crit, w=0, task='drawing', X=()):
     t = TASK[task]; who, do = t['words'][w]
-    return (f'{who} {t["one"].format(req)}{body(t, X)}\n\n{do} on one point only. {t["crit"][crit]}\n\n{SCALE} Answer in this form: <grade>LETTER</grade>', '<grade>')
+    return (f'{who} {t["one"].format(req)}{body(t, X)}\n\n{do} on one point only. {t["crit"][crit]}\n\n{SCALE} Answer in this form: <grade> LETTER </grade>', '<grade>')
 def pair(req, crit, w=0, task='drawing', X=()):
     t = TASK[task]; who, do = t['words'][w]
     return (f'{who} {t["two"].format(req)}{body(t, X)}\n\nCompare them on one point only. {t["crit"][crit]}\n\n'
-            f'Give each {t["noun"]} a grade. {SCALE} Answer in this form: <grade_1>LETTER</grade_1> <grade_2>LETTER</grade_2>', '<grade_1>')
+            f'Give each {t["noun"]} a grade. {SCALE} Answer in this form: <grade_1> LETTER </grade_1> <grade_2> LETTER </grade_2>', '<grade_1>')
 def choice(req, crit, w=0, task='drawing', X=()):
     t = TASK[task]; who, do = t['words'][w]
     return (f'{who} {t["two"].format(req)}{body(t, X)}\n\nWhich one is better on this point? {t["crit"][crit]}\n\n'
             f'Answer with the number of the better {t["noun"]} in this form: <better>NUMBER</better>', '<better>')
+
+def marks(one):
+    """token numbers of the answers, checked to be what the model itself would write after each opening tag"""
+    ids, num = [one(' ' + c)[-1] for c in LET], [one(c)[-1] for c in '12']
+    for pre in ('<grade>', '<grade_1>', '<grade_1> A </grade_1> <grade_2>'):
+        for c, i in zip(LET, ids): assert one(pre + ' ' + c) == one(pre) + [i], (pre, c)
+    for c, i in zip('12', num): assert one('<better>' + c) == one('<better>') + [i], c
+    assert len(set(ids)) == G; return ids, num
 
 class Grader:
     def __init__(self, llm, tok, think='', task='drawing'):
         from vllm import SamplingParams
         self.llm, self.tok, self.think, self.task = llm, tok, think, task
         one = lambda s: self.tok.encode(s, add_special_tokens=False)
-        self.ids = [one(c)[0] for c in LET]; self.num = [one(c)[0] for c in '12']
-        for c, i in zip(LET + '12', self.ids + self.num): assert one('>' + c)[-1] == i and len(one(c)) == 1, c
+        self.ids, self.num = marks(one)
         self.sp1 = lambda seed: SamplingParams(max_tokens=1, temperature=1.0, logprob_token_ids=self.ids, seed=seed)
         self.spn = lambda seed: SamplingParams(max_tokens=1, temperature=1.0, logprob_token_ids=self.num, seed=seed)
         self.mass = []
@@ -64,7 +71,7 @@ class Grader:
         P = [self.prompt(pair(r, c, w, self.task, [a, b]), 2) for r, a, b, c, w in items]
         p1 = self.run([(p, [x[1], x[2]]) for p, x in zip(P, items)], self.ids, self.sp1)
         pick = np.array([rng.choice(G, p=q) for q in p1])
-        p2 = self.run([(p + LET[k] + '</grade_1> <grade_2>', [x[1], x[2]]) for p, k, x in zip(P, pick, items)], self.ids, self.sp1)
+        p2 = self.run([(p + ' ' + LET[k] + ' </grade_1> <grade_2>', [x[1], x[2]]) for p, k, x in zip(P, pick, items)], self.ids, self.sp1)
         return np.stack([p1, p2], 1), pick
     def choices(self, items):
         """-> chance that picture 1 is called better"""
