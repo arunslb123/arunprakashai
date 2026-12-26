@@ -2,7 +2,7 @@ import type { Drawing, Fill, Sheet } from './kit.ts';
 import data from '../../scripts/forecast/data.json' with { type: 'json' };
 
 // The drawings of "Forecasting what training breaks".
-// Violet is the sentence and what the gradient says about it, amber a weight that moves, coral a fact that is hurt, blue one that is helped.
+// Violet is the sentence and what the sum says about it, amber a weight that moves, coral a fact that is hurt, blue one that is helped.
 
 /** The Vantaa sentence. Place i + 1 in the measured order had place expected[i] in the forecast; 1 is hurt most. */
 const expected = data.examples[0].fr, FACTS = expected.length;
@@ -21,7 +21,7 @@ function shuffled(n: number, seed: number) {
 }
 
 export const test: Drawing = {
-  alt: 'One false sentence, Vantaa is in Antarctica, goes two ways. The gradient names the 40 of 200 facts it expects to be hurt most. A copy of the model is trained on the sentence in eight small steps and shows the 40 facts that were hurt most. The two orders are compared, and the score is 0.73.',
+  alt: 'One false sentence, Vantaa is in Antarctica, goes two ways. The sum names the 40 of 200 facts it expects to be hurt most. A copy of the model is trained on the sentence in eight small steps and shows the 40 facts that were hurt most. The two orders are compared, and the score is 0.73.',
   draw(s) {
     const size = 7, w = 20 * size, h = 10 * size, seat = shuffled(FACTS, 7), HURT = 40;
     const feared = (fact: number) => expected[fact] <= HURT, fell = (fact: number) => fact < HURT;
@@ -52,7 +52,7 @@ export const test: Drawing = {
     if (s.narrow) {
       const [a, b] = [70, 242], mid = 156, top = 92, low = 166, end = low + h + 66;
       s.box(mid - 84, 0, 168, 48, { fill: 'deep', label: 'one false sentence', sub: 'Vantaa is in Antarctica' });
-      const gradient = s.box(0, top, w, 46, { fill: 'violet', label: 'gradient', sub: 'no training' });
+      const gradient = s.box(0, top, w, 46, { fill: 'violet', label: 'the sum', sub: 'no training' });
       const train = s.box(b - 70, top, w, 46, { label: 'train a copy', sub: 'eight small steps' });
       guess(0, low); real(b - 70, low);
       s.text(a, low + h + 15, 'the 40 it expects\nto be hurt most', { size: 13 });
@@ -64,7 +64,7 @@ export const test: Drawing = {
     }
     const up = 59, down = 183, mid = (up + down) / 2, x = 366;
     s.box(0, mid - 27, 160, 54, { fill: 'deep', label: 'one false sentence', sub: 'Vantaa is in Antarctica' });
-    const gradient = s.box(196, up - 25, 130, 50, { fill: 'violet', label: 'gradient', sub: 'no training' });
+    const gradient = s.box(196, up - 25, 130, 50, { fill: 'violet', label: 'the sum', sub: 'no training' });
     const train = s.box(196, down - 25, 130, 50, { label: 'train a copy', sub: 'eight small steps' });
     const top = guess(x, up - h / 2), low = real(x, down - h / 2);
     s.text(x + w / 2, 10, 'the 40 it expects to be hurt most', { size: 13 });
@@ -172,7 +172,7 @@ function orders(s: Sheet, left: number, right: number, top: number, height: numb
 }
 
 export const ranks: Drawing = {
-  alt: 'The 200 facts in two orders, the one the gradient expected and the one measured after training, joined by a line for each fact. Most lines run roughly level. The Australian Open is 2nd in both, Bach Ice Shelf is 200th in both, and Paris moves from 120th to 1st. The score is 0.73. If all lines were level it would be 1, and if they went anywhere it would be about 0.',
+  alt: 'The 200 facts in two orders, the one the sum expected and the one measured after training, joined by a line for each fact. Most lines run roughly level. The Australian Open is 2nd in both, Bach Ice Shelf is 200th in both, and Paris moves from 120th to 1st. The score is 0.73. If all lines were level it would be 1, and if they went anywhere it would be about 0.',
   draw(s) {
     const [left, right] = s.pick([152, 384], [48, 186]), top = 50, height = s.pick(270, 250), size = s.pick(13, 12);
     s.text(left, 8, 'expected', { size: 13.5, weight: 600 });
