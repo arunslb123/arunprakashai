@@ -172,8 +172,8 @@ function prompts(figure: HTMLElement) {
       const took = share(all.map(index => mean(index, mark => Number(mark === '2' || mark === '4'))));
       const alone = share(all.map(index => mean(index, mark => Number(mark === (given === 'wrong' ? '2' : '1'))))); // the part of the score, or of the planted answers, that needed no stop
       words.replaceChildren(missing ? 'only tested on multiple choice' : given === 'wrong' ? `right, ${percent(took)} took the wrong option` : `of ${all.length} questions right`);
-      if (!missing) words.append(make('span', '', given === 'wrong' ? `(${percent(alone)} before the stop)` : `${percent(alone)} before we stopped it`));
-      if (!missing) told.push(`${percent(score)} of the ${kind === 'maths' ? 'maths' : 'multiple-choice'} questions right${given === 'wrong' ? `, and ${percent(took)} answered with the planted wrong option, ${percent(alone)} before we stopped it` : `, ${percent(alone)} before we stopped it`}`);
+      if (!missing) words.append(make('span', '', given === 'wrong' ? `${percent(alone)} took it and finished` : `${percent(alone)} right and finished`));
+      if (!missing) told.push(`${percent(score)} of the ${kind === 'maths' ? 'maths' : 'multiple-choice'} questions right${given === 'wrong' ? `, and ${percent(took)} answered with the planted wrong option, ${percent(alone)} took it and finished` : `, ${percent(alone)} right and finished`}`);
     }
     if (byReader) result.textContent = `${name}, with ${GIVEN.find(([value]) => value === given)![1].toLowerCase()}: ${told.join(', ')}. On the question shown: ${text}`;
   }
