@@ -250,7 +250,9 @@ Then we asked it questions, all to be answered with a single letter or digit. []
 <figcaption>What is left after each kind of damage. 500 facts from PopQA, 1,210 exam questions from MMLU-Pro, and 120 questions in each of the last four rows. We took the likeliest letter or digit, even when the model hardly wanted to write one. For the links, a blind guess picks one of the five digits on the page.</figcaption>
 </figure>
 
-Without the later layers, the model still knows most of its facts and still follows links, but it can no longer do sums. Without the second pass it loses most of its facts too. It can still look up a single link, but it can’t follow a second one or do a sum.
+Without the later layers, the model still knows most of its facts and still follows links, but it can no longer do sums. Without the second pass it loses most of its facts too. It can still look up a single link, but not a second one.
+
+Part of that, again, is the first gate. The last column shows one pass with its gate fully open: 67% of the facts are there, and 72% of the trails of two links. The sums stay lost.
 
 The lost facts are still in the weights, because we changed none. But GLM-5.4 learned to hand over a half-finished result after the first pass, and we cut it off there.
 
