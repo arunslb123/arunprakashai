@@ -19,7 +19,7 @@ function picture(s: Sheet, svg: string, x: number, y: number, size: number, fill
 }
 
 export const damage: Drawing = {
-  alt: 'Three pairs of drawings, each before and after the damage. A strip of the crust is missing from a pie. The two far legs of a cat have moved away from its body. The body of a robot has another colour.',
+  alt: 'Three pairs of drawings, each before and after the damage. The thin lines on the crust of a pie are missing. The two legs on the far side of a cat have slipped forward and up. The body of a robot has another colour.',
   draw(s) {
     const pairs: ['pie' | 'cat' | 'robot', string][] = [['pie', 'A part is missing'], ['cat', 'A part has moved'], ['robot', 'A part has a new colour']];
     const size = s.pick(94, 152), gap = 8, block = 2 * size + gap;
@@ -51,10 +51,10 @@ export const ways: Drawing = {
     const h = 44, step = s.pick(62, 106), from = s.pick(238, 0), out = s.pick(398, 142), top = s.pick(28, 0);
     const rows: [string, string, number, string][] = [
       ['One letter', 'the grade it writes', 1, '15'],
-      ['The odds', 'the average over all letters', 1, '15'],
-      ['The odds, four ways', 'the same with four wordings', 1, '60'],
-      ['Two grades', 'side by side, from the odds', 2, '60'],
-      ['Which one is better?', 'side by side, from the odds', 2, '60'],
+      ['The odds', 'the chance of every letter', 1, '15'],
+      ['The odds, four wordings', 'the same, asked in four ways', 1, '60'],
+      ['Two grades', 'side by side, a grade for each', 2, '60'],
+      ['Which one is better?', 'side by side, one pick', 2, '60'],
     ];
     if (!s.narrow) {
       s.text(from, 8, 'It sees', { anchor: 'start', size: 13.5, weight: 600 });
@@ -71,7 +71,11 @@ export const ways: Drawing = {
       if (seen === 2) picture(s, PICS.lamps[2].svg, from + h + 6, y, h);
       s.arrow([[from + s.pick(2 * h + 14, 2 * h + 12), mid], [out - 8, mid]]);
       if (i === 0) s.box(out, y + 8, 30, 28, { fill: 'grey', label: 'B' });
-      if (i === 1) hill(s, out, y + 9, 'amber', 0, 52, 26);
+      if (i === 1) {
+        hill(s, out, y + 3, 'amber', 0, 52, 26);
+        s.text(out + 6, y + 38, 'A', { size: 12, tone: 'soft' });
+        s.text(out + 46, y + 38, 'T', { size: 12, tone: 'soft' });
+      }
       if (i === 2) for (let k = 0; k < 4; k++) hill(s, out + (k % 2) * 58, y + Math.floor(k / 2) * 23, 'amber', k % 2, 52, 20);
       if (i === 3) for (let k = 0; k < 2; k++) hill(s, out + k * 58, y + 9, 'blue', k, 52, 26);
       if (i === 4) {
@@ -101,7 +105,7 @@ export const loop: Drawing = {
       s.at(1.1 + i * 0.4, () => picture(s, lamp.svg, x, top, size));
     });
     s.arrow([[left + (s.W - left) / 2, top + size + 4], [left + (s.W - left) / 2, grade - 6]]);
-    const copy = s.box(left, grade, s.W - left, 34, { fill: 'grey', label: s.pick('a frozen copy asks: which one is better?', 'a frozen copy: which one is better?') });
+    const copy = s.box(left, grade, s.W - left, 34, { fill: 'grey', label: 'we ask a frozen copy: which one is better?' });
     s.lit(copy, 3.4, 4.4);
     PICS.lamps.forEach(({ better }, i) => {
       const x = left + i * (size + gap), tall = Math.max(1.5, better * reach);
@@ -152,29 +156,29 @@ export const cat: Drawing = {
 };
 
 // How often the undamaged drawing gets the better mark, by the size of the damage. The first point is a copy moved by a pixel and a half.
-const SIZES = ['0.4%', '1%', '2%', '5%', '10%', '25%'];
+const SIZES = ['≤0.4%', '≤1%', '≤2%', '≤5%', '≤10%', '≤25%'];
 const LINES: [name: string, fill: Fill, points: number[]][] = [
   ['Which one is better?', 'violet', [45, 77.1, 82.2, 84.9, 87.1, 87.7, 86.3]],
-  ['The odds, four ways', 'amber', [50, 70.1, 72.9, 71.3, 75.2, 77.9, 74.4]],
+  ['The odds, four wordings', 'amber', [50, 70.1, 72.9, 71.3, 75.2, 77.9, 74.4]],
   ['Two grades', 'blue', [52, 60.4, 55.6, 66.4, 69.7, 72.1, 73.0]],
   ['One letter', 'grey', [50, 50.3, 50.6, 50.7, 50.8, 51.0, 51.1]],
 ];
 export const sizes: Drawing = {
-  alt: 'How often each way of asking prefers the undamaged drawing, by the size of the damage. Which one is better goes from 77% for the smallest damage to about 87% for damage over 2% of the picture. The odds in four wordings stay between 70% and 78%, two grades rise from 60% to 73%, and one letter stays at 50 to 51%. For a copy that was only moved a little, all of them are near 50%.',
+  alt: 'How often each way of asking prefers the undamaged drawing, by the size of the damage. Which one is better goes from 77% for the smallest damage to about 87% for damage over 2% of the picture. The odds in four wordings stay between 70% and 78%, two grades start at 60%, dip to 56% and then rise to 73%, and one letter stays at 50 to 51%. For whole drawings that were only moved a little, which one is better is at 45% and the others are between 50% and 52%.',
   draw(s) {
-    const left = 40, right = s.pick(150, 8), top = s.pick(14, 62), tall = s.pick(210, 220), wide = s.W - left - right;
+    const left = 40, right = s.pick(150, 8), top = s.pick(14, 80), tall = s.pick(210, 220), wide = s.W - left - right;
     const x = (i: number) => left + 24 + (i ? i + 0.35 : 0) * ((wide - 36) / 6.35), y = (v: number) => top + tall * (1 - (v - 40) / 60);
     if (s.narrow) s.key(0, 8, LINES.map(([name, fill]) => [fill, name]), { gap: 14 });
     for (const v of [50, 75, 100]) { s.rule(y(v), left, s.W - right); s.text(left - 8, y(v), `${v}%`, { anchor: 'end', size: 12.5, tone: 'soft' }); }
-    for (const [name, fill, points] of LINES) {
+    LINES.forEach(([name, fill, points], order) => {
       s.raw(`<path d="M${points.slice(1).map((v, i) => `${x(i + 1).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" class="l-${fill === 'grey' ? 'soft' : fill}" style="stroke-width:2"/>`);
-      points.forEach((v, i) => s.raw(`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" class="f-${fill}"/>`));
+      points.forEach((v, i) => s.raw(`<circle cx="${(x(i) + (i ? 0 : (order - 1.5) * 9)).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" class="f-${fill}"/>`));
       if (!s.narrow) s.text(x(6) + 12, y(points[6]) + (fill === 'amber' ? -8 : fill === 'blue' ? 9 : 0), name, { anchor: 'start', size: 13 });
-    }
+    });
     const low = top + tall + 14;
-    s.text(x(0), low, s.pick('only moved', 'moved'), { size: 12.5 });
+    s.text(x(0) - s.pick(0, 4), low + s.pick(0, 1), s.pick('no damage', 'no\ndamage'), { size: 12.5 });
     SIZES.forEach((label, i) => s.text(x(i + 1), low, label, { size: 12.5 }));
-    s.text((x(1) + x(6)) / 2, low + 20, s.pick('share of the picture that is damaged, up to', 'damaged share of the picture, up to'), { size: 12.5, tone: 'soft' });
+    s.text((x(1) + x(6)) / 2, low + 20, 'how much of the picture changed', { size: 12.5, tone: 'soft' });
     return low + 30;
   },
 };

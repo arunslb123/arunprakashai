@@ -16,6 +16,10 @@ def main():
     t = time.time()
     with ProcessPoolExecutor() as ex: im = list(ex.map(pic, [x[2] for x in I], chunksize=16))
     at = {(i, k): n for n, (i, k, _) in enumerate(I)}; print(len(I), 'pictures', round(time.time() - t), 's', flush=True)
+    if int(os.environ.get('WORDS_TOO', 0)):                                              # only "which one is better?", in all four wordings, for a second file
+        Q = [(at[i, -1], n) for n, (i, k, _) in enumerate(I) if k != -1]; t = time.time()
+        H4 = g.choices([(D[I[a][0]]['name'], im[x], im[y], c, w) for w in range(4) for a, b in Q for x, y in ((a, b), (b, a)) for c in C]).reshape(4, len(Q), 2, len(C))
+        np.savez_compressed(f'/content/ruler_{tag}_words.npz', H4=H4.astype('f4')); print('RULER_WORDS_DONE', tag, round(time.time() - t), 's'); return
     t = time.time(); S = g.singles([(D[i]['name'], im[n], c, w) for n, (i, k, _) in enumerate(I) for c in C for w in range(W)]).reshape(len(I), len(C), W, -1)
     print('single', S.shape, round(time.time() - t), 's; letters hold', np.round(np.percentile(g.mass, [1, 50]), 4), flush=True); g.mass = []
     Q = [(at[i, -1], n) for n, (i, k, _) in enumerate(I) if k != -1]                    # (good, other)
