@@ -4,5 +4,6 @@ Some posts on the blog were tested again after they were written, to answer a qu
 
 | Folder | Post |
 | --- | --- |
+| `7mb-cache-4m-tokens` | [Can a 7 MB cache remember 4 million tokens?](https://arunprakash.ai/posts/2026/7mb-cache-4m-tokens.html) |
 | `borrowed-notes` | [Does Claude’s reasoning help a small model, or just the answer?](https://arunprakash.ai/posts/2026/borrowed-notes.html) |
 | `forecast-own-learning` | [Forecasting what training breaks](https://arunprakash.ai/posts/2026/forecast-own-learning.html) |

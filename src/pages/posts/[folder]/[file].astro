@@ -11,7 +11,6 @@ import ForecastCharts from '../../../components/ForecastCharts.astro';
 import ForecastDemo from '../../../components/ForecastDemo.astro';
 import GradeDemo from '../../../components/GradeDemo.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
-import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
 import LoopDemo from '../../../components/LoopDemo.astro';
 import NotesCharts from '../../../components/NotesCharts.astro';
@@ -84,7 +83,6 @@ const schema = {
       {note && <aside class="note" aria-label="About this post"><p>{note}</p></aside>}
       <Content />
       {post.body?.includes('data-chart="') && <ForecastCharts />}
-      {post.body?.includes('data-kv="') && <KvCacheCharts />}
       {post.body?.includes('data-glm="') && <GlmColabCharts />}
       {post.body?.includes('data-loop="') && <LoopCharts />}
       {post.body?.includes('data-notes="') && <NotesCharts />}
