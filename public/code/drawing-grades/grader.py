@@ -57,7 +57,8 @@ class Grader:
     def prompt(self, q, n):
         t, pre = q
         m = [{'role': 'user', 'content': [{'type': 'image'}] * (n if self.task != 'story' else 0) + [{'type': 'text', 'text': t}]}]
-        return self.tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True, enable_thinking=False) + self.think + pre
+        t = self.tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        return t.removeprefix(self.tok.bos_token or '') + self.think + pre                       # vLLM adds the start token itself
     def read(self, out, ids):
         lp = out.outputs[0].logprobs[0]; p = np.exp([lp[i].logprob for i in ids]); self.mass.append(p.sum()); return p / p.sum()
     def run(self, J, ids, sp):
