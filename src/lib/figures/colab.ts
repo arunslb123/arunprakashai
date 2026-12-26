@@ -38,17 +38,17 @@ export const round: Drawing = {
 };
 
 export const split: Drawing = {
-  alt: 'The 78 layers of GLM-5.4 as columns, all cut at the same height. A thin strip along the top, 14.9 GiB, is on the graphics card. The rest of 75 of the columns, 157.4 GiB that is almost all experts, is in RAM, and one token uses 8 of the 256 experts in each.',
+  alt: 'The 78 layers of GLM-5.4 as columns, all cut at the same height. A thin strip along the top, 14.9 GiB, is meant for the graphics card. The rest of 75 of the columns, 157.4 GiB that is almost all experts, is meant for RAM, and one token uses 8 of the 256 experts in each.',
   draw(s) {
     const u = s.W / LAYERS, top = 24, thin = s.pick(15, 13), low = top + thin + 10, tall = (thin * 157.4) / 14.9;
-    s.text(0, 8, 'On the graphics card: 14.9 GiB', TITLE);
+    s.text(0, 8, 'For the graphics card: 14.9 GiB', TITLE);
     if (!s.narrow) s.text(s.W, 8, 'one column for each of the 78 layers', { ...NOTE, anchor: 'end' });
     s.cells(0, top, LAYERS, 1, [u, thin], 'violet');
     s.cells(3 * u, low, LAYERS - 3, 1, [u, tall], 'grey');
     let used = '';
     for (let layer = 3; layer < LAYERS; layer++) for (const pick of picks(layer)) used += `M${(layer * u + 0.5).toFixed(1)} ${(low + 2 + ((tall - 4) * pick) / EXPERTS).toFixed(1)}h${(u - 1).toFixed(1)}`;
     s.raw(`<path d="${used}" class="l-amber"/>`);
-    s.text(0, low + tall + 18, 'In ordinary RAM: 157.4 GiB', TITLE);
+    s.text(0, low + tall + 18, 'For ordinary RAM: 157.4 GiB', TITLE);
     const y = low + tall + 44;
     // The key of the picks uses the strong amber of the lines.
     let x = 0;
