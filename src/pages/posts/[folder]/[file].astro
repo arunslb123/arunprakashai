@@ -11,6 +11,7 @@ import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
 import NotesCharts from '../../../components/NotesCharts.astro';
 import RnnCharts from '../../../components/RnnCharts.astro';
+import RnnDemo from '../../../components/RnnDemo.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
 import { SITE } from '../../../lib/site';
@@ -82,6 +83,7 @@ const schema = {
       {post.body?.includes('data-loop="') && <LoopCharts />}
       {post.body?.includes('data-notes="') && <NotesCharts />}
       {post.body?.includes('data-rnn="') && <RnnCharts />}
+      {post.body?.includes('data-rnn-demo') && <RnnDemo />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>
