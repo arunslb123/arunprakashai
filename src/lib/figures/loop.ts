@@ -225,26 +225,44 @@ export const notes: Drawing = {
   },
 };
 
-export const variants: Drawing = {
-  alt: 'Five versions of the loop as strips of layers and gates: as released, with only one pass, with one pass and its gate fully open, with the same two gate settings for every token, and with a third pass.',
+// An index at the back of a book: one entry sends you on twice, the other isn't there. One look per pass.
+export const index: Drawing = {
+  alt: 'Two look-ups in the index of a book, one look per pass. Cars leads to Vehicles, then to Transport, then to page 7. Zeppelins is not listed on the first look, and not on the second or the third.',
   draw(s) {
-    const u = s.pick(2.6, 1.75), h = 20, step = s.pick(38, 58), from = s.pick(218, 0), gap = s.pick(26, 20);
-    const rows: [string, (number | 'same')[]][] = [['As released', [0.1, 0.53]], ['Only one pass', [0.1]], ['One pass, gate fully open', [1]], ['Same gates for every token', ['same', 'same']], ['A third pass added', [0.1, 0.53, 0.2]]];
-    rows.forEach(([name, gates], i) => {
-      const y = i * step + s.pick(6, 26);
-      s.text(0, s.pick(y + h / 2, y - 14), name, { anchor: 'start', weight: i ? 400 : 600 });
-      let x = from;
-      s.box(x, y, 26 * u, h, { fill: 'violet', radius: 1 }); x += 26 * u + 4;
-      for (const open of gates) {
-        s.box(x, y, 28 * u, h, { fill: 'amber', radius: 1 }); x += 28 * u;
-        if (open === 'same') s.box(x + gap / 2 - 5, y - 3, 10, h + 6, { fill: 'grey', radius: 1 });
-        else gauge(s, x + gap / 2 - 5, y - 3, 10, h + 6, open);
-        x += gap;
+    const steps = ['see Vehicles', 'see Transport', 'page 7'], nothing = 'not listed';
+    const begin = (pass: number) => 0.4 + pass * 2.1;
+    if (s.narrow) {
+      const w = 124, h = 36, left = 58, right = s.W - w, top = 34, step = 66;
+      s.text(left + w / 2, 8, 'to be worked out', { size: 13 });
+      s.text(right + w / 2, 8, 'to be known', { size: 13 });
+      const one = [s.box(left, top, w, h, { label: 'Cars' })], two = [s.box(right, top, w, h, { label: 'Zeppelins' })];
+      steps.forEach((step_, i) => {
+        const y = top + (i + 1) * step, at = begin(i);
+        s.text(0, y + h / 2, `pass ${i + 1}`, { size: 13, anchor: 'start' });
+        for (const [x, label, fill] of [[left, step_, i === 2 ? 'green' : 'white'], [right, nothing, 'coral']] as const) {
+          s.arrow([[x + w / 2, y - step + h + 4], [x + w / 2, y - 6]]);
+          s.move([[x + w / 2, y - step + h], [x + w / 2, y]], { at, seconds: 0.7 });
+          s.at(at + 0.7, () => { s.lit(s.box(x, y, w, h, { fill, label, size: 13.5 }), at + 0.7, at + 1.7); }, { faint: true });
+        }
+      });
+      void one; void two;
+      return top + 3 * step + h + 2;
+    }
+    const w = 118, h = 40, gap = (s.W - 4 * w) / 3, x = (i: number) => i * (w + gap), rows = [66, 166];
+    steps.forEach((_, i) => s.box(x(i + 1) - gap + 8, 0, gap + w - 8, 28, { fill: 'amber', label: `pass ${i + 1}`, size: 13 }));
+    s.text(0, rows[0] - 14, 'To be worked out', { anchor: 'start', size: 13.5, weight: 600 });
+    s.text(0, rows[1] - 14, 'To be known', { anchor: 'start', size: 13.5, weight: 600 });
+    s.box(0, rows[0], w, h, { label: 'Cars' });
+    s.box(0, rows[1], w, h, { label: 'Zeppelins' });
+    steps.forEach((step, i) => {
+      const at = begin(i);
+      for (const [y, label, fill] of [[rows[0], step, i === 2 ? 'green' : 'white'], [rows[1], nothing, 'coral']] as const) {
+        s.arrow([[x(i) + w + 5, y + h / 2], [x(i + 1) - 6, y + h / 2]]);
+        s.move([[x(i) + w, y + h / 2], [x(i + 1), y + h / 2]], { at, seconds: 0.7 });
+        s.at(at + 0.7, () => { s.lit(s.box(x(i + 1), y, w, h, { fill, label }), at + 0.7, at + 1.7); }, { faint: true });
       }
-      s.box(x, y, 24 * u, h, { fill: 'violet', radius: 1 });
     });
-    const y = rows.length * step + s.pick(12, 14);
-    return y + s.key(from, y, [['violet', 'layers run once'], ['amber', 'looped layers, one pass'], ['grey', 'fixed gate']], { gap: 16 }) - 4;
+    return rows[1] + h + 2;
   },
 };
 

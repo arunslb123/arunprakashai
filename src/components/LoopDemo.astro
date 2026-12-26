@@ -1,7 +1,86 @@
 ---
-// The figures of "glm-5-4-loop" that a reader works. Only that post loads them. The post holds a still example of each;
+// The figures of "glm-5-4-loop" that a reader works: "same question, more passes" (recorded answers of GLM-5.4) and "one pass, one more step"
+// (the toy of the post, running in the browser). Only that post loads them. The post holds a still example of each;
 // src/scripts/loop/demo.ts puts the working one in its place. The shared look is in src/styles/article.css.
 ---
 <script>
   import '../scripts/loop/demo';
 </script>
+
+<style is:global>
+  [data-demo^='loop'] {
+    .sentence { min-height: 2.4em; margin: 0; display: grid; align-content: end; }
+    .verdict { margin-top: 0.9rem; min-height: 1.5em; color: var(--ink); font-weight: 600; }
+
+    /* a name, a number and a bar, like the bars of the charts */
+    .tally { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1rem; align-items: end; margin-top: 1.4rem; }
+    .tally .value { min-width: 5em; white-space: nowrap; }
+    .tally > p { color: var(--ink); line-height: 1.35; }
+    .value { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+
+    /* what GLM-5.4 said with one, two, three and four passes */
+    ol.said { display: grid; grid-template-columns: repeat(4, minmax(0, 6rem)); gap: 0.4rem; margin-top: 1rem; }
+    .said li { margin: 0; padding: 0.35rem 0.25rem 0.4rem; border: 1px solid var(--grey-line); border-radius: 3px; background: var(--grey-fill); text-align: center; }
+    .said b { display: block; color: var(--ink); font: 600 1.375rem/1.2 var(--code); }
+    .said span { color: var(--ink); font-size: 0.8125rem; }
+    .said .gradient { border-color: var(--violet-line); background: var(--violet-fill); }
+    .said .lost { border-color: var(--coral-line); background: var(--coral-fill); }
+    .said .later { border-style: dashed; background: none; }
+    .said .later :is(b, span) { color: var(--ink-soft); font-weight: 400; }
+    .said [aria-current] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+    .all { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: 1.4rem; }
+    .squares { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 3px; margin-top: 0.6rem; }
+    .squares > * { display: block; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 2px; background: var(--quiet); cursor: pointer; }
+    .squares .gradient { background: var(--violet); }
+    .squares .lost { background: var(--coral); }
+    .squares button:hover { box-shadow: 0 0 0 1px var(--ink); }
+    .squares [aria-pressed='true'] { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink); position: relative; }
+    .key { margin-top: 0.75rem; }
+    .key .other { background: var(--quiet); }
+
+    /* the page of the toy: 15 lines, the fuller the more it looked at them */
+    ol.page { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; margin-top: 1rem; }
+    .page li { position: relative; margin: 0; height: 3.1rem; padding: 0.35rem 0.25rem; border: 1px solid var(--grey-line); border-radius: 3px; background: color-mix(in srgb, var(--violet-fill) calc(var(--share, 0) * 100%), #fff); color: var(--ink-soft); font: 500 1rem/1.3 var(--code); text-align: center; }
+    .page .seen { border-color: var(--violet-line); color: var(--ink); }
+    .page span { display: block; font: 600 0.75rem/1.3 var(--text); }
+    .path { margin-top: 0.9rem; min-height: 1.5em; }
+    .foot { display: flex; margin-top: 1.4rem; }
+  }
+  @container (max-width: 40rem) {
+    [data-demo='loop'] .squares { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  }
+  @container (max-width: 31rem) { [data-demo='loop'] { .verdict { min-height: 3em; } .sentence + .small { min-height: 2lh; } } }
+  @container (max-width: 30rem) {
+    [data-demo^='loop'] {
+      .squares { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+      ol.page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .page li { height: 2.9rem; }
+      .path { min-height: 3em; }
+      .key { align-content: start; min-height: 2.625rem; }
+    }
+  }
+  @container (max-width: 18.5rem) { [data-demo='loop'] .key { min-height: 4.0625rem; } }
+  @container (max-width: 17rem) { [data-demo='loop'] { .verdict { min-height: 4.5em; } } }
+  /* until the script has put the working figure in its place, its room is kept free under the still example */
+  @media screen and (scripting: enabled) {
+    [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 18.5rem; }
+    @container (max-width: 40rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 24.5rem; } }
+    @container (max-width: 36rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 23rem; } }
+    @container (max-width: 33rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 22.8rem; } }
+    @container (max-width: 30rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 31rem; } }
+    @container (max-width: 26rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 28.4rem; } }
+    @container (max-width: 24rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 25.3rem; } }
+    @container (max-width: 20rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 23.9rem; } }
+    @container (max-width: 17rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 30rem; } }
+    [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 15.25rem; }
+    @container (max-width: 40rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 18.1rem; } }
+    @container (max-width: 30rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 21.25rem; } }
+    @container (max-width: 18.5rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 24rem; } }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-demo^='loop'] .squares > * { transition: background-color 0.25s; }
+    [data-demo^='loop'] .track i { transition: width 0.25s; }
+  }
+  @media print { [data-demo^='loop'] .foot { display: none; } }
+</style>
