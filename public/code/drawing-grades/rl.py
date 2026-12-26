@@ -12,7 +12,7 @@ from grader import Grader, CRIT, VAL, engine
 
 E = os.environ.get; SWAP = bool(E('SWAP'))
 GROUPS, SIZE, MAXTOK, RANK = int(E('GROUPS', 8)), 5, 1100, 16
-EVAL_LAST, EVAL_GAP, EVAL_N = 3, int(E('EVAL_GAP', 10)), int(E('EVAL_N', 4))
+EVAL_GAP, EVAL_N = int(E('EVAL_GAP', 8)), 4             # held-out drawings every 8 steps: 2 for each of the 48 requests, and 4 at the start and the end
 C = list(CRIT)
 
 def _go(text, c):
@@ -108,7 +108,7 @@ def main():
     MODEL, OUT, STEPS, LR = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4]); RUNS = []                # (name, arm, seed, learning rate)
     for a in sys.argv[5:]: arm, seed, lr = (a.split(':') + [str(LR)])[:3]; RUNS.append((arm + (f'-{lr.replace(".", "p")}' if a.count(':') > 1 else '') + f'_{seed}', arm, int(seed), float(lr)))
     os.makedirs(OUT, exist_ok=True); tok = AutoTokenizer.from_pretrained(MODEL); R = range(len(RUNS)); ARMS = [r[1] for r in RUNS]
-    old = {':'.join(json.loads(l)['run'].split(':')[:2]) for l in open(f'{OUT}/eval.jsonl')} if os.path.exists(f'{OUT}/eval.jsonl') else set(); assert not old & {k.replace('_', ':', 1) for k, *_ in RUNS}, 'this folder already holds one of these runs'
+    old = {':'.join(json.loads(l)['run'].split(':')[:2]) for l in open(f'{OUT}/eval.jsonl')} if os.path.exists(f'{OUT}/eval.jsonl') else set(); back = os.path.exists(f'{OUT}/state.pt'); assert back or not old & {k.replace('_', ':', 1) for k, *_ in RUNS}, 'this folder already holds one of these runs'
     pool = ProcessPoolExecutor(int(E('POOL', 10))); list(pool.map(draw, [''] * 200))             # started while this process is still small
     llm = engine(MODEL, gpu_memory_utilization=float(E('VLLM_SHARE', '.42')), enable_sleep_mode=SWAP, max_num_seqs=int(E('SEQS', 512)), enable_lora=True, max_lora_rank=RANK, max_loras=len(RUNS), max_cpu_loras=2 * len(RUNS))
     g = Grader(llm, tok, think=json.loads(E('THINK', '""')))
@@ -146,24 +146,30 @@ def main():
         o = [(list(x.prompt_token_ids), list(x.outputs[0].token_ids), x.outputs[0].text, x.outputs[0].finish_reason == 'stop', sum(next(iter(q.values())).logprob for q in x.outputs[0].logprobs)) for x in o]
         n = len(reqs[0]); return [o[r * n:(r + 1) * n] for r in range(len(reqs))]
     def paint(S): f = list(pool.map(draw, [x[2] for s in S for x in s], chunksize=4)); n = len(S[0]); return [f[r * n:(r + 1) * n] for r in range(len(S))]
-    def evaluate(names, loras):
-        q = [r for r in HELD for _ in range(EVAL_N)]; S = sample([q] * len(names), loras, [[zlib.crc32(f'eval{i}'.encode()) for i in range(len(q))]] * len(names)); D = paint(S)
+    def evaluate(names, loras, many=EVAL_N):
+        ix = [i for i in range(len(HELD) * EVAL_N) if i % EVAL_N < many]; q = [HELD[i // EVAL_N] for i in ix]; S = sample([q] * len(names), loras, [[zlib.crc32(f'eval{i}'.encode()) for i in ix]] * len(names)); D = paint(S)
         own = grade(g, ['odds'] * len(names), [q] * len(names), [[x for _, x in d] for d in D], [np.random.default_rng(0) for _ in names])[0]
         with open(f'{OUT}/eval.jsonl', 'a') as f:
             for r, name in enumerate(names):
-                for i, (s, _) in enumerate(D[r]): f.write(json.dumps(dict(run=name, i=i, req=q[i], svg=s, n=len(S[r][i][1]), own=round(float(own[r, i]), 4))) + '\n')
+                for i, (s, _) in enumerate(D[r]): f.write(json.dumps(dict(run=name, i=ix[i], req=q[i], svg=s, n=len(S[r][i][1]), own=round(float(own[r, i]), 4))) + '\n')
         print('EVAL', {n: round(float(np.mean([s is not None for s, _ in d])), 3) for n, d in zip(names, D)}, flush=True)
 
     chk = [('a red ball', png('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><circle cx="128" cy="128" r="80" fill="red"/></svg>'), c, 0) for c in C]; ref = g.singles(chk)
-    if not E('NOBASE'): evaluate(['base:0'], None)
+    if not back: evaluate(['base:0'], None)
     order = {}
     for seed in {r[2] for r in RUNS}:
         o, r0 = [], random.Random(1000 + seed)
         while len(o) < STEPS * GROUPS: x = TRAIN[:]; r0.shuffle(x); o += x
         order[seed] = o
     rngs = [np.random.default_rng([seed, ['written', 'odds', 'pairs', 'choice', 'odds4'].index(arm)]) for _, arm, seed, _ in RUNS]; bad = {k: 0 for k, *_ in RUNS}
-    log = {k: open(f'{OUT}/log_{k}.jsonl', 'w') for k, *_ in RUNS}; keep = open(f'{OUT}/train.jsonl', 'w'); t0 = time.time()
-    for step in range(STEPS):
+    log = {k: open(f'{OUT}/log_{k}.jsonl', 'a') for k, *_ in RUNS}; keep = open(f'{OUT}/train.jsonl', 'a'); t0 = time.time(); first = 0
+    if back:                                                                                # carry on after a crash, from the last held-out test
+        z = torch.load(f'{OUT}/state.pt', weights_only=False, map_location='cpu'); first, bad = z['step'], z['bad']; print('carrying on from step', first, flush=True)
+        for k, *_ in RUNS:
+            for p, v in zip(par[k], z['par'][k], strict=True): p.data.copy_(v)
+            opt[k].load_state_dict(z['opt'][k])
+        for r, v in zip(rngs, z['rngs']): r.bit_generator.state = v
+    for step in range(first, STEPS):
         T = [time.time()]; loras = adapters(f's{step}') if step else None; T.append(time.time())
         req = [[q for q in order[seed][step * GROUPS:(step + 1) * GROUPS] for _ in range(SIZE)] for _, _, seed, _ in RUNS]
         S = sample(req, loras, [[zlib.crc32(f'{seed}-{step}-{i}'.encode()) for i in range(GROUPS * SIZE)] for _, _, seed, _ in RUNS]); T.append(time.time())
@@ -186,7 +192,9 @@ def main():
             if step % 5 == 0 or step == STEPS - 1: print(k, json.dumps(row), flush=True)
         turn(False); T.append(time.time()); keep.flush()
         if step % 5 == 0 or step < 3: print('step', step, 'seconds: save, draw, render, grade, train', [round(b - a, 1) for a, b in zip(T, T[1:])], 'total min', round((time.time() - t0) / 60, 1), 'GPU GB', round(torch.cuda.max_memory_allocated() / 1e9, 1), flush=True)
-        if step + 1 in [STEPS - EVAL_GAP * j for j in range(EVAL_LAST)]: evaluate([f'{k.replace("_", ":", 1)}:{step + 1}' for k, *_ in RUNS], adapters(f'e{step}'))
+        if (step + 1) % EVAL_GAP == 0 or step == STEPS - 1:
+            evaluate([f'{k.replace("_", ":", 1)}:{step + 1}' for k, *_ in RUNS], adapters(f'e{step}'), EVAL_N if step == STEPS - 1 else 2)
+            torch.save(dict(step=step + 1, par={k: [p.data for p in v] for k, v in par.items()}, opt={k: o.state_dict() for k, o in opt.items()}, rngs=[r.bit_generator.state for r in rngs], bad=bad), f'{OUT}/state.new'); os.replace(f'{OUT}/state.new', f'{OUT}/state.pt')
     print('grader moved by', float(np.abs(g.singles(chk) - ref).max())); net.save_pretrained(f'{OUT}/adapters'); print('cost: seconds, calls, pictures', {k: [round(v[0]), v[1], v[2]] for k, v in COST.items()}); print('RL_DONE', round((time.time() - t0) / 60, 1), 'min')
 
 if __name__ == '__main__': main()
