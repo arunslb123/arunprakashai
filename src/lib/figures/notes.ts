@@ -177,6 +177,48 @@ export const limit: Drawing = {
   },
 };
 
+export const bell: Drawing = {
+  alt: 'While it works, Qwen has the question and the full notes in front of it, and writes until it is stopped at 3,000 tokens. Then the same working is used twice to ask for the final answer. With the note still there, 87% of the maths answers are right. With the note taken away, 52% are.',
+  draw(s) {
+    const h = 34, gap = 5, [ask, idea, rest, work] = s.pick([84, 104, 84, 176], [66, 74, 58, 99]), notes = idea + gap + rest, writes = ask + notes + 2 * gap;
+    const head = (y: number, label: string) => s.text(0, y, label, { anchor: 'start', size: 13.5, weight: 600 });
+    const row = (y: number, note: boolean, working: string) => {
+      s.box(0, y, ask, h, { label: 'question', size: 13, weight: 400 });
+      if (note) {
+        s.box(ask + gap, y, idea, h, { fill: 'violet', label: s.pick('the reasoning', 'reasoning'), size: 13, weight: 400 });
+        s.box(ask + 2 * gap + idea, y, rest, h, { fill: 'amber', label: s.pick('the answer', 'answer'), size: 13, weight: 400 });
+      } else s.box(ask + gap, y, notes, h, { fill: 'none', dash: true, label: 'no note', size: 13, weight: 400 });
+      if (working) s.box(writes, y, work, h, { fill: 'grey', label: working, size: 13, weight: 400 });
+    };
+    head(8, 'While it works');
+    row(26, true, '');
+    s.wipe(0.4, 2, { x: writes, y: 26, w: work, h }, () => s.box(writes, 26, work, h, { fill: 'grey', label: s.pick('its working', 'its working'), size: 13, weight: 400 }));
+    s.at(2.5, () => {
+      const x = writes + work;
+      s.line([[x + 6, 20], [x + 6, 26 + h + 6]].map(([a, b]) => [Math.min(a, s.W - 1), b] as [number, number]), { tone: 'ink', dash: true });
+      if (!s.narrow) s.text(x + 16, 26 + h / 2, 'stopped after 3,000 tokens', { size: 13, anchor: 'start', tone: 'soft' });
+    });
+    if (s.narrow) s.at(2.5, () => s.text(s.W, 26 + h + 18, 'stopped after 3,000 tokens', { size: 13, anchor: 'end', tone: 'soft' }));
+    const top = 26 + h + s.pick(36, 50), step = s.pick(h + 14, h + 54);
+    s.at(3.2, () => head(top, s.pick('Then we ask for its answer, twice, after the same working', 'Then we ask twice for its answer')));
+    [true, false].forEach((note, i) => {
+      const y = top + 18 + i * step, start = 3.8 + i * 2, end = writes + work;
+      s.at(start, () => row(y, note, s.pick('the same working', 'working')));
+      s.at(start + 0.9, () => {
+        if (s.narrow) {
+          s.text(0, y + h + 22, '“The final answer is …”', { size: 13, anchor: 'start' });
+          s.arrow([[164, y + h + 22], [s.W - 66, y + h + 22]]);
+          s.box(s.W - 58, y + h + 8, 58, 28, { fill: 'green', label: note ? '87%' : '52%' });
+        } else {
+          s.arrow([[end + 6, y + h / 2], [s.W - 66, y + h / 2]]);
+          s.box(s.W - 58, y, 58, h, { fill: 'green', label: note ? '87%' : '52%' });
+        }
+      });
+    });
+    return top + 18 + step + h + s.pick(4, 40);
+  },
+};
+
 export const order: Drawing = {
   alt: 'Two students add up 3, 8, 5, 9, 2, 7, 4 and 6. The one that writes the steps first gets 3, 1, 6, 5, 7, 4, 8, 4 and then says 4, which is right. The one that says the answer first says 2, writes seven right steps, and then writes 2 as the last step where 4 is right, so that it fits its own answer.',
   draw(s) {

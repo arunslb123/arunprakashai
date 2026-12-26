@@ -1,28 +1,25 @@
 // The two figures of "borrowed-notes" that a reader works. The post holds a still example of each; this script puts the working one in its place.
-// data-demo="notes": the reader chooses what a model gets with each question, and sees which of the 1,157 questions it got right.
+// data-demo="notes": the reader chooses what Qwen gets while it works and what it sees when we stop it, and sees which of the 1,157 questions it got right.
 // data-demo="notes:draw": the reader resamples the questions, and sees how far a gap between two scores moves by chance.
-// outcomes.json holds the real result of every question, from the packed answers in the notebook: 0 wrong, 1 right, 2 for the planted wrong option.
-// 3 and 4 are the same as 1 and 2, but the model was still writing at the limit: we stopped it and asked for its answer.
+// outcomes.json holds the real result of every question in the second run. One digit (0 to f) holds four answers, as the numbers of BITS added up.
+// "tries" are the two tries without notes, from the first run: 1 right, 0 wrong. They only sort the squares.
 import outcomes from './outcomes.json';
 import { calm, choices, make, near, settings, wait } from '../demo';
 
-type Model = 'qwen' | 'inkling';
 type Kind = 'maths' | 'choice';
-/** The lines of outcomes.json, after the two tries without notes. */
-const LINES = { useless: 2, reasoning: 3, full: 4, answer: 5, wrong: 6 };
-type Given = 'nothing' | keyof typeof LINES;
+type Given = 'useless' | 'reasoning' | 'full' | 'answer';
+type End = 'same' | 'none' | 'shown';
 
-const MODELS: [Model, string][] = [['qwen', 'Qwen3.5-4B'], ['inkling', 'Inkling-2-Mini']];
-const GIVEN: [Given, string][] = [['nothing', 'Nothing'], ['useless', 'Useless notes'], ['reasoning', 'Reasoning'], ['full', 'Full notes'], ['answer', 'Answer only'], ['wrong', 'Wrong answer']];
+/** Right with the same note at the end, right with no note at the end, right with the answer shown only at the end, and finished without a stop. */
+const BITS: Record<End | 'finished', number> = { same: 1, none: 2, shown: 4, finished: 8 };
+const GIVEN: [Given, string][] = [['useless', 'Useless notes'], ['reasoning', 'Reasoning'], ['full', 'Full notes'], ['answer', 'Answer only']];
+const ENDS: [End, string][] = [['same', 'Same note'], ['none', 'No note'], ['shown', 'The answer']];
 const KINDS: [Kind, string][] = [['maths', 'Maths'], ['choice', 'Multiple choice']];
 const TRIES = ['twice', 'once', 'never'];
 /** So many squares stand on top of each other. With these two numbers the squares of both fields have the same size. */
 const ROWS = { maths: 13, choice: 20 };
-/** In a narrow figure the groups stand below each other, with so many squares side by side. */
-const ACROSS = 24;
 
-const HARD = 'F(z) = (z + i) / (z − i). Start from z₀ = 1/137 + i and apply F again and again. After 2,002 steps you are at a + bi. What is a + b?';
-const EASY = 'A multiple-choice question on engineering, where the right option is C.';
+const QUESTION = 'F(z) = (z + i) / (z − i). Start from z₀ = 1/137 + i and apply F again and again. After 2,002 steps you are at a + bi. What is a + b?';
 /** What can stand in the two places of the sheet, one for the reasoning and one for the answer. The texts are those of the post. A place with no text stays empty. */
 const FIRST = {
   real: ['', 'The reasoning', 'I’m working through the composition of the map F(z) = (z+i)/(z-i) with itself, simplifying the nested fraction step by step. Working out F(F(z)) gives i(z+1)/(z-1), and applying F once more returns z, so the map has period 3.'],
@@ -32,38 +29,29 @@ const FIRST = {
 const SECOND = {
   real: ['leak', 'The part that gives the answer away', 'Since 2002 leaves remainder 1 mod 3, z_2002 reduces to z_1 = 1 + 274i, which puts a+b at 275.'],
   only: ['leak', 'Only the answer', 'The answer is 275.'],
-  bad: ['bad', 'A wrong answer, planted by us', 'The answer is A.'],
   cut: ['none', 'Cut out: the part that gives the answer away', ''],
   none: ['none', 'No answer', ''],
 };
-const SHEETS: Record<Given, [first: keyof typeof FIRST, second: keyof typeof SECOND]> = {
-  nothing: ['none', 'none'], useless: ['other', 'none'], reasoning: ['real', 'cut'], full: ['real', 'real'], answer: ['none', 'only'], wrong: ['none', 'bad'],
-};
-/** What the model answered to the question on the sheet. For Inkling we kept only whether it was right and whether it had finished. */
-const SAID: Record<Model, Record<Given, [right: boolean, text: string]>> = {
-  qwen: {
-    nothing: [false, 'Qwen was stopped twice, and said 0. Both are wrong.'],
-    useless: [false, 'Qwen was stopped, and said 2, which is wrong.'],
-    reasoning: [true, 'Qwen worked it out, finished by itself and said 275.'],
-    full: [true, 'Qwen finished by itself and said 275.'],
-    answer: [true, 'Qwen was still writing. When we stopped it, it said 275.'],
-    wrong: [false, 'Qwen took A. In every other version it had picked C.'],
+const SHEETS: Record<Given, [first: keyof typeof FIRST, second: keyof typeof SECOND]> = { useless: ['other', 'none'], reasoning: ['real', 'cut'], full: ['real', 'real'], answer: ['none', 'only'] };
+/** What became of the question on the sheet. */
+const DONE = 'Qwen finished by itself and got it right, so there was nothing to stop.';
+const SAID: Record<Given, string | Record<End, string>> = {
+  useless: {
+    same: 'We stopped Qwen, and its answer was wrong.',
+    none: 'We stopped Qwen and took the notes away. Its answer was wrong.',
+    shown: 'We stopped Qwen and showed it “The answer is 275.” Then it was right.',
   },
-  inkling: {
-    nothing: [true, 'Inkling was stopped twice, and got it right both times.'],
-    useless: [true, 'Inkling was stopped, and got it right.'],
-    reasoning: [true, 'Inkling finished by itself and got it right.'],
-    full: [true, 'Inkling was stopped, and got it right.'],
-    answer: [true, 'Inkling was stopped, and got it right.'],
-    wrong: [true, 'Inkling stayed with C.'],
+  reasoning: DONE,
+  full: DONE,
+  answer: {
+    same: 'We stopped Qwen, and its answer was right.',
+    none: 'We stopped Qwen and took the line away. Its answer was still right.',
+    shown: 'We stopped Qwen, and its answer was right.',
   },
 };
 
-const share = (values: number[]) => (100 * values.reduce((a, b) => a + b, 0)) / values.length;
+const share = (values: boolean[]) => (100 * values.filter(Boolean).length) / values.length;
 const percent = (value: number) => `${Math.round(value)}%`;
-const isRight = (mark: string) => Number(mark === '1' || mark === '3');
-/** How strong the colour of a square is: full if the model finished by itself, paler if we had stopped it. */
-const strength = (mark: string) => (mark === '1' || mark === '2' ? 1 : mark === '0' ? 0 : 0.42);
 
 /** Puts several versions of a part in the same place, so that the tallest one sets the height. Returns the box and a function that shows one of them. */
 function pile<K extends string>(versions: [K, HTMLElement][], start: K) {
@@ -76,114 +64,81 @@ function pile<K extends string>(versions: [K, HTMLElement][], start: K) {
 
 function prompts(figure: HTMLElement) {
   const panel = figure.querySelector<HTMLElement>('.panel') ?? figure;
-  let model: Model = 'qwen', given: Given = 'full';
+  let given: Given = 'full', end: End = 'same';
 
-  /* The question behind the outlined square, with what was handed over and what the model said. Each part keeps its place and its size. */
+  /* The question behind the outlined square, with what was handed over and what became of it. Each part keeps its place and its size. */
   const card = <K extends string>(versions: Record<K, string[]>, start: K) => pile((Object.entries(versions) as [K, string[]][]).map(([key, [look, title, text]]) => {
     const part = make('p', look);
     part.append(make('b', '', title), text.replace(/-(?=\d)/g, '-\u2060')); // no line break after a minus
     return [key, part];
   }), start);
-  const ask = pile((['maths', 'choice'] as const).map(kind => {
-    const part = make('p', 'question');
-    part.append(make('b', '', 'The outlined question.'), ` ${kind === 'maths' ? HARD : EASY}`);
-    return [kind, part];
-  }), 'maths');
-  const first = card<keyof typeof FIRST>(FIRST, 'real'), second = card<keyof typeof SECOND>(SECOND, 'real'), reply = make('p', 'reply'), page = make('div', 'page'), sheet = make('div', 'sheet');
+  const ask = make('p', 'question'), first = card<keyof typeof FIRST>(FIRST, 'real'), second = card<keyof typeof SECOND>(SECOND, 'real'), reply = make('p', 'reply'), page = make('div', 'page'), sheet = make('div', 'sheet');
+  ask.append(make('b', '', 'The outlined question.'), ` ${QUESTION}`);
   sheet.append(first.box, second.box);
-  page.append(ask.box, sheet, reply);
+  page.append(ask, sheet, reply);
   const result = make('p', 'unseen');
   result.setAttribute('aria-live', 'polite');
 
-  /* One field of squares for each kind of question. The questions keep their place, sorted by how the model did without notes. */
+  /* One field of squares for each kind of question. The questions keep their place, sorted by how Qwen did without notes. */
   const fields = KINDS.map(([kind, name]) => {
     const box = make('div', 'field'), head = make('div', 'score'), value = make('b'), words = make('span'), groups = make('div', 'groups');
     head.append(make('p', 'chart-title', name), value);
     groups.setAttribute('aria-hidden', 'true');
+    groups.style.setProperty('--rows', String(ROWS[kind]));
     box.append(head, words, groups);
-    return { kind, box, value, words, groups };
+    const [one, two] = outcomes[kind].tries, sorted: { cell: HTMLElement; index: number }[][] = [[], [], []];
+    for (let index = 0; index < one.length; index++) {
+      const cell = make('i', kind === 'maths' && index === outcomes.example ? 'example' : '');
+      sorted[2 - Number(one[index]) - Number(two[index])].push({ cell, index });
+    }
+    const shares = sorted.map((group, g) => {
+      const column = make('div'), block = make('div', 'block'), at = make('b');
+      column.style.flexGrow = String(Math.ceil(group.length / ROWS[kind]));
+      block.append(...group.map(({ cell }) => cell));
+      column.append(make('span', '', TRIES[g]), block, at);
+      groups.append(column);
+      return at;
+    });
+    return { kind, box, value, words, sorted, shares };
   });
   const both = make('div', 'two');
   both.append(...fields.map(field => field.box));
   const key = make('p', 'key');
-  for (const [mark, text] of [[make('i', 'fill'), 'right'], [make('i', 'fill pale'), 'pale: after we stopped it'], [make('i', 'empty'), 'wrong'], [make('i', 'bad'), 'took the planted wrong option'], [make('i', 'here'), 'the question below']] as [HTMLElement, string][]) {
-    const item = make('span', '', '');
-    item.append(mark, text);
+  for (const [look, text] of [['fill', 'right'], ['fill pale', 'pale: after we stopped it'], ['empty', 'wrong'], ['here', 'the question below']]) {
+    const item = make('span');
+    item.append(make('i', look), text);
     key.append(item);
   }
 
-  let squares: Record<Kind, { cell: HTMLElement; index: number }[][]>, shares: Record<Kind, HTMLElement[]>;
-  /** The questions that the model got right twice, once and never without notes. */
-  const sort = (of: Model, kind: Kind) => {
-    const [first, second] = outcomes[of][kind], sorted: number[][] = [[], [], []];
-    for (let i = 0; i < first.length; i++) sorted[2 - isRight(first[i]) - isRight(second[i])].push(i);
-    return sorted;
-  };
-  /** Lays the squares out again. Only a change of the model moves them. */
-  function lay() {
-    squares = {} as typeof squares; shares = {} as typeof shares;
-    for (const { kind, groups } of fields) {
-      const sorted = sort(model, kind), lines = (of: Model) => sort(of, kind).reduce((sum, group) => sum + Math.ceil(group.length / ACROSS), 0);
-      groups.style.setProperty('--rows', String(ROWS[kind]));
-      groups.style.setProperty('--spare', String(Math.max(...MODELS.map(([of]) => lines(of))) - lines(model))); // room for the lines that the other model has more
-      shares[kind] = [];
-      squares[kind] = sorted.map(group => group.map(index => {
-        const cell = make('i');
-        if (index === outcomes.example[kind]) cell.className = 'example';
-        return { cell, index };
-      }));
-      groups.replaceChildren(...squares[kind].map((group, g) => {
-        const column = make('div'), block = make('div', 'block'), at = make('b');
-        column.style.flexGrow = String(Math.ceil(group.length / ROWS[kind]));
-        block.append(...group.map(({ cell }) => cell));
-        column.append(make('span', '', TRIES[g]), block, at);
-        shares[kind].push(at);
-        return column;
-      }));
-    }
-  }
-
   function show(byReader = true) {
-    const name = MODELS.find(([value]) => value === model)![1], told: string[] = [];
+    const told: string[] = [];
     panel.dataset.given = given;
-    ask.show(given === 'wrong' ? 'choice' : 'maths');
+    panel.dataset.end = end;
     first.show(SHEETS[given][0]);
     second.show(SHEETS[given][1]);
-    const [right, text] = SAID[model][given];
-    reply.className = `reply ${right ? 'good' : 'no'}`;
-    reply.textContent = text;
-    for (const { kind, box, value, words } of fields) {
-      const lines = outcomes[model][kind], line = given === 'nothing' ? undefined : lines[LINES[given]], missing = given !== 'nothing' && !line;
-      box.classList.toggle('missing', missing);
-      box.classList.toggle('shown', kind === (given === 'wrong' ? 'choice' : 'maths')); // the field with the question on the sheet
-      // Without notes there were two tries, and each counts for half.
-      const marks = (index: number) => (missing ? ['0'] : line ? [line[index]] : [lines[0][index], lines[1][index]]);
-      const mean = (index: number, of: (mark: string) => number) => { const all = marks(index); return all.reduce((sum, mark) => sum + of(mark), 0) / all.length; };
-      const good = (index: number) => mean(index, isRight);
-      squares[kind].forEach((group, g) => {
-        for (const { cell, index } of group) {
-          cell.dataset.is = '24'.includes(marks(index)[0]) ? 'bad' : good(index) ? 'right' : 'wrong';
-          cell.style.setProperty('--by', percent(100 * mean(index, strength)));
-        }
-        shares[kind][g].textContent = missing ? '' : percent(share(group.map(({ index }) => good(index))));
+    const line = SAID[given], text = typeof line === 'string' ? line : line[end];
+    for (const { kind, value, words, sorted, shares } of fields) {
+      const marks = [...outcomes[kind][given]].map(digit => parseInt(digit, 16));
+      const right = marks.map(mark => Boolean(mark & BITS[end])), alone = marks.map((mark, index) => right[index] && Boolean(mark & BITS.finished));
+      sorted.forEach((group, g) => {
+        for (const { cell, index } of group) cell.dataset.is = alone[index] ? 'right' : right[index] ? 'late' : 'wrong';
+        shares[g].textContent = percent(share(group.map(({ index }) => right[index])));
       });
-      const all = squares[kind].flat().map(({ index }) => index), score = share(all.map(good));
-      value.textContent = missing ? '–' : percent(score);
-      const took = share(all.map(index => mean(index, mark => Number(mark === '2' || mark === '4'))));
-      const alone = share(all.map(index => mean(index, mark => Number(mark === (given === 'wrong' ? '2' : '1'))))); // the part of the score, or of the planted answers, that needed no stop
-      words.replaceChildren(missing ? 'only tested on multiple choice' : given === 'wrong' ? `right, ${percent(took)} took the wrong option` : `of ${all.length} questions right`);
-      if (!missing) words.append(make('span', '', given === 'wrong' ? `${percent(alone)} took it and finished` : `${percent(alone)} right and finished`));
-      if (!missing) told.push(`${percent(score)} of the ${kind === 'maths' ? 'maths' : 'multiple-choice'} questions right${given === 'wrong' ? `, and ${percent(took)} answered with the planted wrong option, ${percent(alone)} took it and finished` : `, ${percent(alone)} right and finished`}`);
+      value.textContent = percent(share(right));
+      words.replaceChildren(`of ${right.length} questions right`, make('span', '', `${percent(share(alone))} right and finished`));
+      told.push(`${percent(share(right))} of the ${kind === 'maths' ? 'maths' : 'multiple-choice'} questions right, ${percent(share(alone))} right and finished`);
+      if (kind === 'maths') reply.className = `reply ${right[outcomes.example] ? 'good' : 'no'}`;
     }
-    if (byReader) result.textContent = `${name}, with ${GIVEN.find(([value]) => value === given)![1].toLowerCase()}: ${told.join(', ')}. On the question shown: ${text}`;
+    reply.textContent = text;
+    const name = (list: [string, string][], key: string) => list.find(([value]) => value === key)![1].toLowerCase();
+    if (byReader) result.textContent = `While it works: ${name(GIVEN, given)}. When we stop it: ${name(ENDS, end)}. ${told.join('. ')}. On the question shown: ${text}`;
   }
 
   const controls = settings(
-    ['It gets', choices('What the model gets with the question', GIVEN, given, value => { given = value; show(); })],
-    ['Model', choices('Model', MODELS, model, value => { model = value; lay(); show(); })],
+    ['While it works', choices('What Qwen gets while it works', GIVEN, given, value => { given = value; show(); })],
+    ['When we stop it', choices('What Qwen sees when we stop it and ask for its answer', ENDS, end, value => { end = value; show(); })],
   );
-  const sorting = make('p', 'small sorting', 'One square is one question, grouped by how often it went right with no notes in two tries.');
-  lay();
+  const sorting = make('p', 'small sorting', 'One square is one question, grouped by how often Qwen got it right with no notes in two tries.');
   show(false);
   panel.replaceChildren(controls, both, sorting, key, page, result);
 }
