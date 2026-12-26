@@ -15,7 +15,7 @@ tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "K
 
 - **Remembering.** Five models with about 150,000 weights each learned to read numbers aloud. We asked 9,000 questions about numbers they had never seen. The RNN got 11% completely right, the LSTM 61%, the LSTM with attention 98% and the transformer 99.7%.
 - **Cost.** On one GPU, plain attention over 16,384 tokens needed 8.6 GB of working memory and FlashAttention needed 17 MB, for the same answer. With a KV cache, our transformer wrote the same words with 10 times less reading.
-- **The old ideas came back.** The RNN’s note, the LSTM’s gate and the fixed window are all inside models that came out in 2026. So is the RNN’s other habit, using the same weights again and again. It’s now called a looped transformer.
+- **The old ideas came back.** The RNN’s note, the LSTM’s gate and the fixed window are all inside models that came out in 2026. So is the RNN’s other habit, using the same weights again and again. A transformer that does this is called a looped transformer.
 
 [](#fig-try) runs all five in your browser. Write 97 in French, then a long number. Then swap the transformer for the RNN and watch it lose all but the start of the number.
 
@@ -55,7 +55,7 @@ By the end you’ll be able to read this. It is [a post on X from July](https://
 
 ## Numbers, read aloud
 
-All of it runs on one task. The model gets the digits of a number one at a time, then a language, and has to write the number in words.
+Nearly all of it runs on one task. The model gets the digits of a number one at a time, then a language, and has to write the number in words.
 
 ```text
 4 2 7 en  four hundred twenty seven .
@@ -299,7 +299,7 @@ Taking the LSTM out leaves three gaps to fill.
 
 - **Order.** Attention is an average, and an average doesn’t care what comes first. Without the LSTM, one layer of attention gives exactly the same answer for 427 and 247. So we add a list of numbers to each token that says where it stands. (Newer models use **RoPE**. It turns the keys and queries by an angle that depends on the place.)
 - **Thinking.** An average can only mix what is already there. So after looking back, each token goes alone through the same small network, the **MLP** (multilayer perceptron).
-- **Depth.** One round of looking and thinking is not much, so we stack them. Each block *adds* its result to what came in and never overwrites it.
+- **Depth.** One round of looking and thinking is not much, so we stack them. Each block, or **layer**, *adds* its result to what came in and never overwrites it.
 
 ```python
 class Block(nn.Module):
@@ -319,10 +319,10 @@ class Block(nn.Module):
 `x = x + …` is the LSTM’s long note with the keep gate fixed at 1. So the blame has a straight road back, and a tall stack can still learn. The LSTM’s lane runs along the words, and this one runs up through the layers. It is called a **residual connection**. Zhilin Yang, founder of the company behind Kimi, credits Ilya Sutskever with [the shortest way to say it](https://www.youtube.com/watch?v=CwePo4847ho&t=1936s): an LSTM, rotated by 90 degrees. [](#fig-map) shows both lanes.
 
 <figure class="figure" id="fig-map" data-draw="rnn/map">
-<figcaption>One map for the whole post. Words go from left to right, layers from bottom to top. Each idea is a way for something to travel on this grid.</figcaption>
+<figcaption>One map for the whole post. Words go from left to right, layers from bottom to top. Each idea is a way for something to travel on this grid. The KV cache and the loop come later.</figcaption>
 </figure>
 
-Stack two of these blocks, put two tables in front and one behind, and you have the whole model:
+Here is the whole model in one piece, with the parts of `LM` built in. In front, each token looks up two lists of numbers, one for the word and one for its place. Then come two of these blocks. At the end, one layer turns the result into scores:
 
 ```python
 class Transformer(nn.Module):
@@ -335,12 +335,12 @@ class Transformer(nn.Module):
     def forward(self, tokens):
         x = self.word(tokens) + self.place.weight[:tokens.shape[1]]
         for block in self.blocks: x = block(x)         # look, think, add
-        return self.out(self.norm(x))                  # a score for every next word
+        return self.out(self.norm(x))                  # a score for each possible next word
 ```
 
-GPT-3 was this with [bigger numbers](https://arxiv.org/abs/2005.14165): 96 blocks of 96 heads, and lists of 12,288 numbers where ours have 72.
+GPT-3 was nearly this, with [bigger numbers](https://arxiv.org/abs/2005.14165): 96 blocks of 96 heads, and lists of 12,288 numbers where ours have 72. (To save work, some of its layers looked at only a part of the earlier words.)
 
-Why more than one block? Because one look can prepare the next. We stopped our model after its first block and read the answer there. It had 25% of the next words right, and not a single whole number. The second block does the rest. Its attention is also much sharper: in the first block, the digit a head looks at most gets 18% of its attention, and in the second 48%.
+Why more than one block? Because one look can prepare the next. A model with a single block gets 81% of the numbers right, and with two it’s 99.7%. In the bigger one, the first block mostly prepares. We stopped after it and read the answer there: 25% of the next words were right, and not a single whole number.
 
 One rule stays: a word may only look to its left. It looks like a restriction. Three sections from now it saves us most of the work.
 
@@ -724,22 +724,24 @@ That is why many new models mix the two. Kimi K3 has 69 layers with a note and 2
 
 ## A looped transformer goes round again
 
-An RNN has one set of weights and runs it again for every word. Turn that by 90 degrees: one set of weights, run again for every layer. The text goes through the same block several times. This is a **looped transformer**. In our class one line changes:
+More steps of thought need more layers, and every new layer adds weights that have to fit in memory. The RNN shows a way out. It has one set of weights and runs it again for every word. Turn that by 90 degrees, and you run one set of weights again for every layer. This is a **looped transformer**. In our class one line changes, and `loops` says how many rounds to make:
 
 ```python
-for block in self.blocks: x = block(x)                 # each block once
-for block in list(self.blocks) * loops: x = block(x)   # and round again
+# before: each block once
+for block in self.blocks: x = block(x)
+# now: the same blocks, round after round
+for block in list(self.blocks) * loops: x = block(x)
 ```
 
 <figure class="figure" id="fig-turned" data-draw="rnn/turned">
 <figcaption>The same letter means the same weights. The RNN hands its result to the next word. The other two hand it to the next layer.</figcaption>
 </figure>
 
-The idea is from 2018, when it was called the [Universal Transformer](https://arxiv.org/abs/1807.03819). This year it is back in large models. GLM-5.4 runs 28 of its 78 layers twice. [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) runs 12 of its 24 layers three times.
+The idea is from 2018, when it was called the [Universal Transformer](https://arxiv.org/abs/1807.03819). This year it is back in large models. GLM-5.4 has 78 layers and sends the text through the middle 28 twice. [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) has 24, and sends it through the middle 12 three times.
 
-We took a single block of our transformer. Going through it once gets 81% of the numbers right. Train it to go round twice and it gets 99%, with not one weight more. With four rounds it’s 99.7%. Four different blocks get 99.9%, and that takes 3.2 times the weights.
+Our model with a single block got 81% of the numbers right. Train the same block to go round twice and it gets 99%, with not one weight more. Each trip through the block is called a **pass**. With four passes it’s 99.7%. Four different blocks get 99.9%, and that takes 3.2 times the weights.
 
-[](#fig-rounds) is the loop with four rounds, but now you choose how many it makes. Each pass works on what the last one left, like the next draft of a text. After two passes, 813502 still ends in “ten”. One more pass, and it’s right.
+[](#fig-rounds) runs the loop that was trained with four passes, and now you choose how many it makes. Each pass works on what the last one left, like the next draft of a text. After two passes, 813502 still ends in “ten”. One more pass, and it’s right.
 
 <figure class="figure" id="fig-rounds" data-rnn-demo="loop">
 <p class="small">The model reads</p>
@@ -755,7 +757,7 @@ So when is going round again as good as having more layers? When the work comes 
 <figcaption>Three clues, one after the other. You can’t look up the second before you have read the first.</figcaption>
 </figure>
 
-One look back can follow one clue. So three clues take three looks, one on top of the other. We trained two models on trails of one to four clues. One has four different blocks. The other has a single block, and makes one pass for each clue. Then we gave them longer trails.
+Each clue goes in as one token that holds both names, so one look back can follow one clue. We trained two models on trails of one to four clues. One has four different blocks. The other has a single block, and makes one pass for each clue. Then we gave them longer trails.
 
 <figure class="figure" id="fig-far" data-rnn="far">
 <p class="chart-title">Trails followed to the right name, in %, by how many clues they have</p>
@@ -768,19 +770,19 @@ One look back can follow one clue. So three clues take three looks, one on top o
 <figcaption>Trained on trails of one to four clues. 4,000 trails for each length, sixteen names, so a blind guess gets about 6%. The average of one run. Four blocks have 198,912 weights, one has 49,728.</figcaption>
 </figure>
 
-Four blocks can follow four clues, but it took them three times as much training as the loop. They had to learn the same move four times, once in each block. And there is no fifth block for a fifth clue. The loop learned the move once, so it can make it again.
+With as much training as the loop, the four blocks got lost at the third clue. With three times as much, they can follow four. They had to learn the same move four times, once in each block. We tell them how many clues to follow, and in training they never heard “five”. There is no fifth block for it either. The loop learned the move once, so it can make it again.
 
-But the loop isn’t perfect. After seven or eight clues it gets lost more and more often. What it hands from one pass to the next is a list of numbers, and small errors in it add up. You know that trouble from the RNN’s note. The last row shows the cure. The same block follows one clue, *writes the name down*, and starts again from that name. A name is right or wrong and nothing in between, so no small errors are carried along, and all twelve steps hold.
+But the loop isn’t perfect. After seven or eight clues it gets lost more and more often. What it hands from one pass to the next is a list of numbers for every token, for the clues as well as the name, and small errors in them add up. You know that trouble from the RNN’s note. The last row shows the cure. The same block follows one clue, *writes the name down*, and starts again from that name and the clean clues. A name is right or wrong and nothing in between. So no small errors are carried along, and all twelve steps hold.
 
 That is what a model does when it reasons in writing before it answers. So a **chain of thought** is a loop as well, with [words for a note](https://arxiv.org/abs/2502.17416). We can read those words. What a loop passes along inside is hard to read, and that [worries people who work on safety](https://www.transformernews.ai/p/what-is-neuralese-openai-astra-chain-of-thought-recurrent-depth).
 
 A loop has a price, and it can’t do everything:
 
 - **It saves weights, not time.** The weights are stored once, but they have to come through the narrow door again for every pass. Two passes are twice the work.
-- **It doesn’t save cache.** Every pass makes its own keys and values. GLM-5.4 [found a way around that](https://docs.z.ai/guides/llm/glm-5.4). Its second pass looks things up in the cache of the first, and only adds the last 128 tokens of its own.
-- **It gives more steps, not more facts.** Reading a page twice doesn’t add a page. We ran the loop in a compressed copy of GLM-5.4 four times and not two. Short sums in its head went from 64% right to 95%. Questions about facts stayed at 84%.
+- **It doesn’t save cache.** Every pass makes its own keys and values. GLM-5.4 [found a way around that](https://docs.z.ai/guides/llm/glm-5.4). Its second pass looks things up in the first pass’s cache. Of its own, it keeps only [the last 128 tokens](https://sebastianraschka.com/llm-architecture-gallery/models/glm-5-4/).
+- **It gives more steps, not more facts.** Reading a page twice doesn’t add a page. GLM-5.4 normally makes two passes, and [we gave a compressed copy of it four](/posts/2026/glm-5-4-loop.html). It then got 95% of one-step sums right without writing anything down, up from 64%. Questions about facts stayed at 84%.
 
-And how many passes are best? [](#fig-used) gives our loops fewer and more than they were trained with.
+Can you just add passes later? [](#fig-used) shows our loops making fewer or more than they were trained with.
 
 <figure class="figure" id="fig-used" data-rnn="used">
 <p class="chart-title">Numbers read completely right, in %, by how many passes the block makes</p>
@@ -793,13 +795,13 @@ And how many passes are best? [](#fig-used) gives our loops fewer and more than 
 <figcaption>The same 9,000 questions as before. The average of one run for each row.</figcaption>
 </figure>
 
-A loop wants the number it knows. With a third pass, the model trained on two falls from 99% to 53%. Our clue follower could go further because it had met one, two, three and four passes in training. Large models differ too. GLM-5.4 was trained with two passes and still gained from four on those sums. [Ouro](https://arxiv.org/abs/2510.25741) was trained with up to four, and with eight its small version fell from 65% to 39% on a hard maths test.
+A loop wants the number it knows. With a third pass, the model trained on two falls from 99% to 53%. Our clue follower did go further. It had met one, two, three and four passes in training, and for it one more pass always means one more clue. Large models differ too. With more passes than they were trained for, GLM-5.4 got better at those sums, and [Ouro](https://arxiv.org/abs/2510.25741) got worse at hard maths.
 
-The first extra pass brings the most. NVIDIA’s [Dory2.0](https://research.nvidia.com/labs/nemotron/dory2.0/) lets you pick one to four passes for each request, and its average score goes 43, 55, 58, 59. But every pass also adds to the cost of training. In [one study](https://arxiv.org/abs/2609.01343) that gave each small model the same amount of computing, two passes did better than one, three or four. That may be why GLM-5.4 and others stop at two.
+How many should you train with, then? The first extra pass brings the most. NVIDIA’s [Dory2.0](https://research.nvidia.com/labs/nemotron/dory2.0/) lets you pick one to four passes for each request, and its average score goes 43, 55, 58, 59. But every pass also adds to the cost of training. In [one study](https://arxiv.org/abs/2609.01343) that gave each small model the same amount of computing, two passes did better than one, three or four. That may be why GLM-5.4 and others stop at two.
 
-Is a loop better than a plain stack? With the same number of weights, it did better in every test we found. With the same amount of computing, the studies don’t agree. That one estimates that a loop saves 7 to 18% of it. [Another](https://arxiv.org/abs/2604.21106) says the plain stack still wins.
+Is a loop better than a plain stack? With the same number of weights, it did better in every test we found. With the same amount of computing, the studies don’t agree. The one that liked two passes best estimates that a loop saves 7 to 18%. [Another](https://arxiv.org/abs/2604.21106) says the plain stack still wins.
 
-We [took the loop of GLM-5.4 apart](/posts/2026/glm-5-4-loop.html) in another post, and Maarten Grootendorst drew [a visual guide](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers) to all of this.
+Maarten Grootendorst has drawn [a visual guide](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers) to all of this.
 
 **Say it:** an RNN uses its weights again for the next word. A looped transformer uses them again for the same word. That buys more steps of thought, but no new knowledge.
 
@@ -807,9 +809,9 @@ We [took the loop of GLM-5.4 apart](/posts/2026/glm-5-4-loop.html) in another po
 
 Go back to the map in [](#fig-map). Most of this post went *along the words*: how does the seventh word get at what the first one said? But a model also has layers, and the same question comes up there. How does the tenth layer get at what the first one found? The answers are the same, too.
 
-| The repair | Along the words | Up through the layers |
+| The move | Along the words | Up through the layers |
 | --- | --- | --- |
-| Rewrite everything each time | RNN | A plain stack of layers |
+| Rewrite everything each time | RNN | Layers without a residual connection |
 | Keep a lane you only add to | LSTM, 1997 | [Residual connection](https://arxiv.org/abs/1512.03385), 2015 |
 | Let gates decide how much | The LSTM’s forget gate, 2000 | [Highway network](https://arxiv.org/abs/1505.00387), 2015 |
 | Keep everything and look back | Attention, 2014 | [Attention residuals](https://arxiv.org/abs/2603.15031), 2026 |
@@ -817,7 +819,7 @@ Go back to the map in [](#fig-map). Most of this post went *along the words*: ho
 
 *Table: Five moves, each made in two directions. {#table-twice}*
 
-The fourth row on the right is from this year. With **attention residuals**, a layer doesn’t just get the sum of everything below it. It gets a weighted average of what earlier groups of layers wrote, and a softmax sets the shares. Kimi K3 and Inkling 2 Mini both do this. In the words of Zhilin Yang, it is “[exactly attention rotated by 90 degrees](https://www.youtube.com/watch?v=CwePo4847ho&t=2044s)”. The Kimi team measured a small gain. [Not every test since](https://arxiv.org/abs/2605.20798) has found one.
+A **highway network** puts gates on the lane between the layers. The residual connection came a few months later and left the gates out. The fourth row on the right is from this year. With **attention residuals**, a layer doesn’t just get the sum of everything below it. It gets a weighted average of what earlier groups of layers wrote, and a softmax sets the shares. Kimi K3 and Inkling 2 Mini both do this. The Kimi team says it is worth about 1.25 times the training. [Another team](https://arxiv.org/pdf/2605.20798) tried it on ordinary models with 1.2 and 3 billion weights, and there it made them worse.
 
 **Say it:** along the words or up through the layers, a model has the same choices. It can rewrite, add, use a gate, look back, or go round again.
 
@@ -828,10 +830,10 @@ We built one kind of transformer. [](#table-family) has the others you will meet
 | Kind | What is different | Where you meet it |
 | --- | --- | --- |
 | **Decoder only** | Nothing: every word looks to its left. This is the one we built | GPT, and nearly every chat model |
-| **Encoder only** | Every word looks both ways. Good for understanding a text, but it can’t write one | BERT (2018), still downloaded [32 million times a month](https://huggingface.co/google-bert/bert-base-uncased) from Hugging Face |
-| **Encoder and decoder** | One stack reads. A second one writes, and looks things up in the first | The transformer of 2017, T5, [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) |
+| **Encoder only** | Every word looks both ways. Good for understanding a text, but not made for writing one | BERT (2018), still downloaded [32 million times a month](https://huggingface.co/google-bert/bert-base-uncased) from Hugging Face |
+| **Encoder and decoder** | One stack reads. A second one writes, and looks things up in the first | The transformer of 2017 and T5. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) also splits its layers like this, but its reader looks only to the left |
 | **Looped** | The same layers run more than once | GLM-5.4, Inkling 2 Mini, Ouro |
-| **State space model** | No looking back. It carries a note that is only faded and added to. How much never depends on the note itself, so training needn’t go word by word | [Mamba](https://arxiv.org/abs/2312.00752) (2023) |
+| **State space model** | No looking back. It carries a note, fades it a little and adds to it. How much depends only on the words, so training needn’t go one by one | [Mamba](https://arxiv.org/abs/2312.00752) (2023) |
 | **Hybrid** | Mostly layers with a note, and a few that really look back | Kimi K3, [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B), Nemotron 3 Ultra |
 | **Text diffusion** | Starts from a block of random words, and cleans up all of them at once in several passes | [DiffusionGemma](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/) (2026) |
 | **Vision transformer** | The “words” are small squares cut from a picture | [ViT](https://arxiv.org/abs/2010.11929) (2020), and most models that can see |
@@ -840,7 +842,7 @@ We built one kind of transformer. [](#table-family) has the others you will meet
 
 Two of these you already know under another name. BERT does for attention what the BiLSTM did for the LSTM. (It is one reader that looks both ways, though, and not two side by side.) And at its core, Mamba-2 is linear attention with a keep gate: [fade the table a little, then add the new word](https://arxiv.org/abs/2412.06464).
 
-**Say it:** ask two questions about any new model. Who may look where? And what does it carry along?
+**Say it:** ask three questions about any new model. Who may look where? What does it carry along? And does it use the same layers more than once?
 
 ## Now read a real one
 
@@ -893,14 +895,14 @@ Lilian Weng’s [test for having understood something](https://www.youtube.com/w
 
 ## What this small test can’t say
 
-- **It is one task.** Reading numbers aloud is about looking things up. Tasks that need more reasoning may rank these models differently, and with 150,000 weights the gaps say little about models a million times larger.
-- **We trained every model with the same recipe.** We didn’t tune each one. With more training, the LSTM and even the RNN would do better.
+- **It is mostly one task.** Reading numbers aloud is about looking things up. Tasks with more steps, like the trail of clues, may rank these models differently. And with 150,000 weights the gaps say little about models a million times larger.
+- **We trained all the number readers with the same recipe.** We didn’t tune each one. With more training, the LSTM and even the RNN would do better.
 - **Our versions are for reading, not for speed.** The real FlashAttention, KDA and MoE code does the same sums with far more care.
-- **The numbers for large models are not ours.** They come from the papers and settings files we link to.
+- **Most numbers for large models are not ours.** They come from the papers and settings files we link to. The exception is GLM-5.4 with four passes. We ran that ourselves, on a copy squeezed to about 2 bits per number, and the full model may gain less.
 
 ## Run it yourself
 
-[The notebook](/notebooks/rnn-to-moe.ipynb) has all the code and every number we measured.  You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). To learn the most from it, change something, and guess what will happen before you run it. Three to start with:
+[The notebook](/notebooks/rnn-to-moe.ipynb) has the code and the numbers for everything we measured here, except the test on GLM-5.4.  You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). To learn the most from it, change something, and guess what will happen before you run it. Three to start with:
 
 - Add Arabic (`ar`), which also says the ones before the tens. Do its lines cross?
 - Give the LSTM a note twice as long. How much further does it get?
