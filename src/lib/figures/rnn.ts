@@ -169,13 +169,14 @@ export const look: Drawing = {
       digits.forEach((digit, i) => {
         const mid = x[i] + w / 2;
         s.arrow([[mid, 38], [mid, 60]]);
-        s.box(x[i], 66, w, 30, { fill: 'violet', label: 'key', size: 13 });
+        s.box(x[i], 66, w, 30, { fill: 'violet', label: ['first', 'second', 'third'][i], size: 13 });
         s.text(mid, 116, `${Math.round(shares[i] * 100)}%`, { weight: 600 });
         s.box(x[i] + 14, 130, 36, 44, { fill: 'white' });
         s.box(x[i] + 14, 130 + 44 * (1 - shares[i]), 36, 44 * shares[i], { fill: 'amber', radius: 0 });
         s.box(x[i], 184, w, 30, { fill: 'violet', label: `“${digit}”`, size: 13.5 });
         s.line([[mid, 218], [mid, 234]]);
       });
+      s.text(0, 81, 'key', { size: 13, anchor: 'start', weight: 600 });
       s.text(0, 199, 'value', { size: 13, anchor: 'start', weight: 600 });
       s.line([[72, 234], [240, 234]]);
       s.arrow([[156, 234], [156, 252]], { tone: 'ink' });
@@ -211,7 +212,7 @@ export const look: Drawing = {
 export const turned: Drawing = {
   alt: 'Three ways to use weights. An RNN runs block A once for each word, from left to right, so it stores one set of weights. A transformer runs four different blocks, A, B, C and D, one above the other, so it stores four sets. A looped transformer runs block A four times, one above the other, and stores one set.',
   draw(s) {
-    const w = s.pick(96, 84), h = 32, gap = 18, high = 4 * h + 3 * gap, beat = 0.8;
+    const w = s.pick(96, 84), h = 32, gap = 18, high = 4 * h + 3 * gap, beat = 1;
     const head = (x: number, y: number, name: string, what: string) => { s.text(x, y, name, { anchor: 'start', weight: 600 }); s.text(x, y + 19, what, { anchor: 'start', size: 13, tone: 'soft' }); };
     const stack = (x: number, top: number, letters: string[], start: number) => letters.forEach((letter, i) => {
       const y = top + (3 - i) * (h + gap);
@@ -409,7 +410,7 @@ export const cache: Drawing = {
 };
 
 export const experts: Drawing = {
-  alt: 'A token comes into the block. It looks back with attention, then the router picks one of eight small networks. Only that one runs. The other seven are stored and idle. What it returns is added to the token.',
+  alt: 'A token comes to the router, which picks one of eight small networks. Only that one runs. The other seven are stored and idle. What it returns is added to the token.',
   draw(s) {
     const n = 8, pick = 4;
     if (s.narrow) {
@@ -492,8 +493,9 @@ export const guess: Drawing = {
       words.forEach((word, k) => {
         const w = wide(word), at = time + k * 0.25, good = k < agreed, left = x;
         if (!(done && k >= kept.length)) {
-          s.only(at, time + 1.4, () => s.box(left, y, w, h, { fill: 'blue', label: word, size }));
-          s.at(time + 1.4, () => s.box(left, y, w, h, { fill: good ? 'green' : k === agreed ? 'coral' : 'white', label: word, size, dash: k > agreed }), { faint: false });
+          s.only(at, time + 1.8, () => s.box(left, y, w, h, { fill: 'blue' }));
+          s.at(time + 1.4, () => s.box(left, y, w, h, { fill: good ? 'green' : k === agreed ? 'coral' : 'white', dash: k > agreed }));
+          s.at(at, () => s.text(left + w / 2, y + h / 2, word, { size, weight: 500 }));
         }
         x += w + gap;
       });

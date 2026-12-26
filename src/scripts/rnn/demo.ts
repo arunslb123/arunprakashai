@@ -179,7 +179,7 @@ function demo(figure: HTMLElement) {
     let brain: Brain;
     const slow = setTimeout(() => { if (mine === turn) look.textContent = 'Loading the weights of this model…'; }, 200);
     try { brain = await brainOf(kind); } catch {
-      if (mine === turn) result.textContent = look.textContent = 'The weights didn’t load. Check the connection and choose the brain again.';
+      if (mine === turn) result.textContent = look.textContent = 'The weights didn’t load. Check the connection, then press any button above to try again.';
       return;
     } finally { clearTimeout(slow); }
     if (mine !== turn) return;
