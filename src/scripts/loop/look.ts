@@ -1,4 +1,4 @@
-// "One pass, one more step": the toy of the post follows a trail in the browser, and the lines it looks at light up pass by pass.
+// One pass, one more look: the toy of the post follows a trail in the browser, and the lines it looks at light up pass by pass.
 // Under it, the same question on 200 other pages, worked out here too.
 import { choices, make, near, settings, wait } from '../demo';
 import { dice, LETTERS, load, page, shelves, taught, type Toy } from './toy';
