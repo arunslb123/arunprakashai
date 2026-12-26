@@ -138,7 +138,7 @@ function prompts(figure: HTMLElement) {
     ['While it works', choices('What Qwen gets while it works', GIVEN, given, value => { given = value; show(); })],
     ['When we stop it', choices('What Qwen sees when we stop it and ask for its answer', ENDS, end, value => { end = value; show(); })],
   );
-  const sorting = make('p', 'small sorting', 'One square is one question, grouped by how often Qwen got it right with no notes in two tries.');
+  const sorting = make('p', 'small sorting', 'One square is one question, grouped by how often it went right without notes in the first run.');
   show(false);
   panel.replaceChildren(controls, both, sorting, key, page, result);
 }

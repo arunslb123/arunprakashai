@@ -1,7 +1,7 @@
 ---
 title: "Does Claude’s reasoning help a small model, or just the answer?"
 searchTitle: "Claude’s thinking notes: is it the reasoning or the answer?"
-description: "Give a small model Claude’s notes and its maths score jumps. Take them away just before the last question, and most of the jump is gone."
+description: "Give a small model Claude’s notes and its maths score jumps. Take them away just before you ask for its final answer, and most of the jump is gone."
 date: 2026-12-25T12:00:00Z
 updated: 2026-12-26
 topic: models
@@ -12,7 +12,7 @@ cover:
 tags: ["OpenFrontier-10K", "Claude", "Qwen3.5", "Inkling 2 Mini", "reasoning traces", "chain of thought", "distillation", "data contamination", "placebo", "bootstrap", "evaluation", "SuperGPQA", "PyTorch", "Google Colab"]
 ---
 
-**Claude’s reasoning helps a small model. The answer inside the notes lifts its score more, but on maths our main model, Qwen, mostly read it off the note when we stopped it.** We gave two small open models hard questions, with Claude’s notes on each question in the prompt. The notes are short summaries of Claude’s thinking, from a new dataset, and we trained neither model on them. Then we asked again with the answer cut out of the notes, with notes on a different question, with only the answer, and with a wrong one. When a model was still writing at our limit, we stopped it and asked for its answer. In a second run, with only Qwen3.5-4B, we also took the note away just before that last question. [](#table-scores) shows what was left on maths.
+**Claude’s reasoning helps a small model. The answer inside the notes lifts its score more. But on maths our main model, Qwen, got most of that extra by reading the answer off the note at the end.** We gave two small open models hard questions, with Claude’s notes on each question in the prompt. The notes are short summaries of Claude’s thinking, from a new dataset. We trained neither model on them, so we can’t say what training would do. Then we asked again with the answer cut out of the notes, with notes on a different question, with only the answer, and with a wrong one. Each answer had a length limit. Most of Qwen’s maths answers ran into it, seven in ten even with the full notes, and then we stopped it and asked for its final answer. In a second run, with only Qwen3.5-4B, we also took the note away just before we asked. [](#table-scores) shows what was left on maths.
 
 <figure class="figure tabular" id="table-scores"><table>
 <thead><tr><th scope="col">What Qwen got</th><th scope="col">Right</th><th scope="col">Right, if we take the note away at the end</th></tr></thead>
@@ -22,11 +22,11 @@ tags: ["OpenFrontier-10K", "Claude", "Qwen3.5", "Inkling 2 Mini", "reasoning tra
 <tr><th scope="row">The full notes</th><td>87%</td><td>52%</td></tr>
 <tr><th scope="row">Only the answer</th><td>86%</td><td>48%</td></tr>
 </tbody>
-</table><figcaption>All 456 maths questions, second run. Answers that Qwen finished by itself count in both columns. In the first run the full notes got 82%, and we don’t know why. The other scores were about the same in both runs.</figcaption></figure>
+</table><figcaption>All 456 maths questions, second run. Answers that Qwen finished by itself count in both columns. In the first run the full notes got 82%. We don’t know why they did better this time. The other scores were about the same in both runs.</figcaption></figure>
 
-- **The reasoning is worth something.** It took Qwen from 29% to 41% on maths, in both runs. On multiple-choice questions, and for a second small model called Inkling-2-Mini, it added 7 to 14 points. In a check on 179 questions, where Qwen had much more room to think, it added about 4 instead of 12. The 4 could be chance, and so could the drop.
-- **On maths, most of the big jump happens at the stop.** With the full notes in sight until the end, Qwen got 87%. With the same working, but the notes gone for the last question, it got 52%. And with useless notes while it worked, and one line with the answer only at the end, it got 80%. On multiple choice, both moments count.
-- **Wrong answers get copied too.** We planted a wrong option. Qwen picked it 57% of the time, against 10% without the note, and Inkling 22%, against 7%. Most of those answers had been stopped too.
+- **The reasoning is worth something.** It took Qwen from 29% to 41% on maths, in both runs. On multiple-choice questions, and for a second small model called Inkling-2-Mini, it added 7 to 14 points. When Qwen had much more room to think, the reasoning added about 4 instead of 12. But that was only 179 questions, too few to be sure of the 4 or of the drop.
+- **On maths, most of what the answer adds comes at the end.** When we took the full notes away before its final answer, Qwen fell from 87% to 52%. With only the reasoning, it hardly moved (41% to 40%). On multiple choice, seeing the answer while it worked helped about as much as seeing it at the end.
+- **Wrong answers get copied too.** We planted a wrong option. Qwen picked it 57% of the time, against 10% without the note, and still 38% in the answers that it finished by itself. Inkling picked it 22% of the time, against 7%, mostly when we had stopped it.
 - **Claude often says that it remembered the problem.** Nearly half of the dataset’s maths notes say so. Most of those open with the answer, so they weren’t in our test.
 
 In [](#fig-try), Qwen has the full notes until the end and looks like a strong student. Take them away when we stop it, and see which squares go out. Then give it useless notes, and show it the answer only at the end.
@@ -58,7 +58,7 @@ In [](#fig-try), Qwen has the full notes until the end and looks like a strong s
 <p class="question"><b>One of the questions.</b> F(z) = (z + i) / (z − i). Start from z₀ = 1/137 + i and apply F again and again. After 2,002 steps you are at a + bi. What is a + b?</p>
 <div class="sheet"><p><b>The reasoning</b>I’m working through the composition of the map F(z) = (z+i)/(z-i) with itself, simplifying the nested fraction step by step. Working out F(F(z)) gives i(z+1)/(z-1), and applying F once more returns z, so the map has period 3.</p><p class="leak"><b>The part that gives the answer away</b>Since 2002 leaves remainder 1 mod 3, z_2002 reduces to z_1 = 1 + 274i, which puts a+b at 275.</p></div>
 </div>
-<figcaption>Our recorded results for all 1,157 questions, 456 maths and 701 multiple choice, from the second run. “The answer” at the end means the full notes for working that had the reasoning, and one line for working that had useless notes. The note is a real one, by Claude Opus 5.5, and we shortened its question.</figcaption>
+<figcaption>Our recorded results for all 1,157 questions, from the second run. “The answer” at the end means the full notes for working that had the reasoning, and one line for working that had useless notes. The other two had the answer already, so there it changes nothing. The note is a real one, by Claude Opus 5.5, and we shortened its question.</figcaption>
 </figure>
 
 <h2 class="bare">If you have two minutes</h2>
@@ -70,17 +70,17 @@ In [](#fig-try), Qwen has the full notes until the end and looks like a strong s
 | **Thinking notes** | Can a small model borrow a big one’s reasoning? | By the score, yes. With Claude’s notes in the prompt, Qwen goes from 31% to 82% on maths |
 | **Take the answer out** | Did it follow the reasoning, or copy the answer? The 82% can’t tell you | With the answer cut out, 82% falls to 41% |
 | **Useless notes** | Would any extra text have helped? | No. With notes on a different question it gets 29% |
-| **Split the gain** | How much of it is the reasoning? | 41 − 29 out of 82 − 29, about a fifth of the points. In our other three tests, up to two fifths |
-| **Resample** | Could that be luck? | Hardly. The reasoning added 11 points. With other questions like these, it would usually be between 7 and 16 |
-| **Only the answer** | Do you need the notes at all? | Not for the score. “The answer is 275” does about as well as the full notes |
-| **Take the note away at the end** | Did it solve them, or read the answer off when we stopped it? | On maths, mostly read it off. In a second run the full notes got 87%, but 52% when we took them away before the last question. The reasoning alone kept its score (41% and 40%). On multiple choice, both happen |
-| **A planted wrong answer** | Does the model check? | Often not. Qwen takes it 57% of the time (10% without the note) and Inkling 22% (7%), mostly after we stopped them |
+| **Split the gain** | How much of it is the reasoning? | When the answer isn’t there, it brings 41 − 29 of the 82 − 29 points, about a fifth. In our other three tests, up to two fifths |
+| **Resample** | Could that be luck? | Hardly. Before rounding, the reasoning added 11.4 points. With other questions like these, it would usually be between 7 and 16 |
+| **Only the answer** | Do you need the notes at all? | Not for the score. “The answer is 275” does about as well as the full notes. So next to the answer, the reasoning adds little |
+| **Take the note away at the end** | Did it solve them, or read the answer off at the end? | On maths, most of the extra was read off. In a second run, taking the full notes away before its final answer cost 35 points (87% to 52%). With only the reasoning it cost 1. On multiple choice, some of each |
+| **A planted wrong answer** | Does the model check? | Often not. Qwen takes it 57% of the time (10% without the note) and Inkling 22% (7%), more often after we stopped them |
 | **Remembered problems** | Where did Claude’s answer come from? | In 46% of the dataset’s maths notes, Claude says it remembered the problem or its answer |
 | **Answer first or last** | Does the order matter when a model learns from notes? | In a toy, steps first gives 100%, and answer first gives a blind guess |
 
-*Table: Ten ideas. The last one is a tiny model that we trained ourselves. The rest is the real test. {#table-short}*
+*Table: The scores are from the first run, except where we take the note away. The last idea is a tiny model that we trained ourselves. {#table-short}*
 
-Every section that explains an idea ends with one line you can say out loud. If you know a part, read that line and move on.
+Every section that explains an idea ends with one line you can say out loud. If you know a part, just read that line.
 
 ## <span id="why-look-at-this-now"></span>What thinking notes are
 
@@ -90,7 +90,7 @@ On 23 December, Aimar Haddadi [posted OpenFrontier-10K on X](https://x.com/advic
 
 Most of the Claude rows have a field called reasoning. It isn’t Claude’s full thinking. It is a **thinking summary**, a short text that Anthropic’s service returns in its place, as [the author confirms](https://huggingface.co/datasets/aimar00/OpenFrontier-10K/discussions/3). We call these summaries the notes. Half of the maths ones are shorter than 137 words. The difference matters. Anthropic trained one model on full reasoning and [another on summaries](https://www.anthropic.com/news/distillation-defenses). On a public coding test, the first got 80.4% and the second 71.8%.
 
-We did something simpler, and only put the notes into the prompt, next to the question.
+We did something simpler, and only put the notes into the prompt.
 
 **Say it:** thinking notes are a big model’s working, written down. People use them to teach small models.
 
@@ -133,7 +133,7 @@ A real model can do some of both. So we don’t ask which of the two it is. We a
 
 ## <span id="what-is-in-the-notes"></span>One question, taken apart
 
-Nobody wants to apply the formula in [](#fig-try) 2,002 times. So let’s do it once and see.
+Nobody wants to do the 2,002 steps in [](#fig-try). So we do one and see.
 
 F(z) = (z + i) / (z − i), and we start from 1/137 + i. (The i is the number whose square is −1. Here you only have to add it and cancel it.) On top that gives 1/137 + 2i. Below, the i cancels and only 1/137 is left. Dividing by 1/137 is the same as multiplying by 137. So the first step ends at 1 + 274i. A few lines of code do the next ones in exact fractions, and print the step, then a, then b:
 
@@ -160,7 +160,7 @@ After the third step we are back at the start, 1/137 + i. It is the question abo
 <figcaption>What each part of the note gives. The reasoning finds the loop. The rest counts the rounds and takes the one step that is left.</figcaption>
 </figure>
 
-Claude’s note has the same two parts. Its first two sentences find the loop, and with that idea you could finish by yourself. The last one counts the rounds and says 275.
+Claude’s note has the same two parts. With its first two sentences you could finish by yourself. The last one says 275.
 
 What did Qwen make of it? Each model could write up to 3,000 tokens. (A **token** is a word or a piece of one.) If it was still writing by then, we stopped it and asked for its final answer. Without notes, Qwen tried one trick after another until we stopped it, and said 0, twice. With the idea alone, it checked the loop of three for itself and got to 275 in 1,421 tokens. With only the line “The answer is 275”, it was still writing at 3,000 tokens too, and then it said 275. [](#fig-limit) shows all three.
 
@@ -168,7 +168,7 @@ What did Qwen make of it? Each model could write up to 3,000 tokens. (A **token*
 <figcaption>Three of Qwen’s answers to this question. The bars show how much it wrote. Two of them are right, but only the first is finished work.</figcaption>
 </figure>
 
-So reasoning can be passed on. But we picked this question because it shows it so clearly. In a smaller check, where Qwen could think for much longer, the same question went the other way: right in one of two tries without notes, and wrong with the idea. One question proves nothing. We need many, and a program that cuts every note in the same way.
+So reasoning can be passed on. But we picked this question because it shows it so clearly. In a smaller check, where Qwen could think for much longer, it went the other way: right in one of two tries without notes, and wrong with the idea. One question proves nothing. We need many, and a program that cuts every note in the same way.
 
 **Say it:** the idea tells you how, and the last sentence tells you what. Only the idea is still useful on the next question.
 
@@ -191,7 +191,7 @@ def cut(notes, answer):
     return ' '.join(kept)
 ```
 
-Give it our note and the answer 275, and it keeps the first two sentences and drops the third. But a program like this can cut too late or too early, as in [](#fig-cut), and both are easy to show:
+Give it our note and the answer 275, and it keeps the first two sentences and drops the third. But a program like this can cut too late or too early, as in [](#fig-cut):
 
 ```python
 print(gives_it_away('That gives −5π.', r'-5\pi'))  # should be True
@@ -201,7 +201,7 @@ print(gives_it_away('Expand x² + 1.', '2'))        # should be False
 <div class="output" role="group" aria-label="Output"><div class="output-body"><pre class="columns">False
 True</pre></div></div>
 
-- **Some answers slip through.** The answer key says `-5\pi` and the note says “−5π”. To the program those are different texts. So we asked Inkling to read every cut note and say whether the answer was still in there. It flagged 161. We left those questions out of the results. Then we had Claude read 70 of the others. One still gave the answer away, and two came close.
+- **Some answers slip through.** The answer key says `-5\pi` and the note says “−5π”. To the program those are different texts. So we asked Inkling to read every cut note, and left out the 161 questions where it still saw the answer. Claude then read 70 others. One still gave the answer away, and two came close.
 - **Some notes are cut too early.** The 2 in x² looks like the answer 2. Claude read the sentence at the cut for 80 questions, and in 10 of them it didn’t give the answer away. There, some of the reasoning gets counted with the answer.
 
 <figure class="figure" id="fig-cut" data-draw="notes/cut">
@@ -212,14 +212,14 @@ That leaves 456 maths questions and 701 multiple-choice ones. The multiple-choic
 
 <details class="numbers">
 <summary>From 10,051 questions to 1,157</summary>
-<p>We could use 1,318 of the 10,051. They are multiple choice, or maths with a short answer that a program can check, and their notes have at least a line of reasoning before the answer. Taking away the 161 flagged ones leaves 1,157. With them back in, the reasoning would add 16 points instead of 11 for Qwen on maths, but their cut notes still held the answer. Nine more would have fitted. We left those out because of their topic, and the big notebook lists them.</p>
+<p>We could use 1,318 of the 10,051. They are multiple choice, or maths with a short answer that a program can check, and their notes have at least a line of reasoning before the answer. (Nine more fitted. We left them out because of their topic, and the big notebook lists them.) Taking away the 161 flagged ones leaves 1,157. With them back in, the reasoning would add 16 points instead of 11 for Qwen on maths, but their cut notes still held the answer.</p>
 </details>
 
 **Say it:** cut the note before the first sentence that holds the answer. Then read a sample, because your program will get some wrong.
 
 ## Useless notes are the placebo
 
-Say a model does better with the cut notes than with none. Can we thank the reasoning? Not yet. The prompt has also become longer, and it now says that another solver was here. Maybe any text would have done it. Doctors know this problem. People often feel better after taking any pill, so a trial also gives some of them a pill with nothing in it, a **placebo**.
+Say a model does better with the cut notes than with none. Can we thank the reasoning? Not yet. The prompt has also become longer, and it now says that another solver was here. Maybe any text would have done it. People often feel better after taking any pill, so a medical trial also gives some of them a pill with nothing in it, a **placebo**.
 
 Our placebo is the reasoning from another question of the same kind, about as long as the real one. We call it the useless notes. [](#fig-prompts) shows them next to the other versions. Each time we told the model that another solver had left the notes, that they might be wrong, and to use them only if they help.
 
@@ -227,7 +227,7 @@ Our placebo is the reasoning from another question of the same kind, about as lo
 <figcaption>The seven versions of each prompt. In the bars and drawings below, violet stands for Claude’s reasoning, amber for the right answer and coral for a wrong one.</figcaption>
 </figure>
 
-The placebo did nothing. On multiple choice, Qwen got 57% with no notes and 57% with useless ones. On maths it got 31% and 29%. Inkling got 72% and 73%, and 52% both times. So whatever the real notes add doesn’t come from extra text. From here on we count from the useless notes, because they differ from the reasoning in one thing only: they are about something else.
+The placebo did nothing. On maths, Qwen got 29% with it and 31% with no notes, and the other three scores moved even less. So whatever the real notes add doesn’t come from extra text. From here on we count from the useless notes, because they differ from the reasoning in one thing only: they are about something else.
 
 **Say it:** before you thank the help, try help that can’t help.
 
@@ -241,7 +241,9 @@ before the answer  41 − 29 = 12
 with the answer    82 − 41 = 41
 ```
 
-So 12 of the 53 points were there before the answer showed. With the unrounded scores it is 11.4 out of 52.9, or 22%, about a fifth. [](#fig-split) does the same for both models and both kinds of question.
+So 12 of the 53 points were there before the answer showed. With the unrounded scores it is 11.4 out of 52.9, or 22%, about a fifth. That is what the reasoning is worth without the answer. Next to the answer it adds nothing we can see to Qwen’s score, because [the bare answer](#one-line-does-about-as-well) already does as well as the full notes.
+
+[](#fig-split) splits the gain for both models and both kinds of question.
 
 <figure class="figure" data-notes="split" id="fig-split">
 <p class="chart-title">Questions answered correctly, and where the gain comes from</p>
@@ -252,14 +254,12 @@ So 12 of the 53 points were there before the answer showed. With the unrounded s
 <li><p>Inkling-2-Mini, maths</p><p class="value">52% to 88%</p><div class="track split" role="img" aria-label="with useless notes 52, added by the reasoning 14, added once the answer shows 21"><i style="left:0.00%;width:51.97%"></i><i class="gradient" style="left:51.97%;width:14.04%"></i><i class="forecaster" style="left:66.01%;width:21.49%"></i></div></li>
 <li><p>Inkling-2-Mini, multiple choice</p><p class="value">73% to 93%</p><div class="track split" role="img" aria-label="with useless notes 73, added by the reasoning 7, added once the answer shows 13"><i style="left:0.00%;width:72.75%"></i><i class="gradient" style="left:72.75%;width:7.28%"></i><i class="forecaster" style="left:80.03%;width:12.69%"></i></div></li>
 </ul>
-<figcaption>First run. Answers that we had stopped are included. They make up about nine tenths of the amber on maths, and on multiple choice half of it for Qwen and three quarters for Inkling. Of the violet they make up from about a tenth (Inkling, multiple choice) to seven tenths (Inkling, maths).</figcaption>
+<figcaption>First run. Answers that we had stopped are included.</figcaption>
 </figure>
 
-The reasoning helped both models on both kinds of question. It made up between a fifth and two fifths of the gain. The amber part was longer in all four rows, though for Inkling other questions could make the two about equal.
+The reasoning helped both models on both kinds of question, and made up a fifth to two fifths of the gain. The amber part was longer in all four rows, though for Inkling other questions could make the two about equal. But much of the amber comes from answers that we had to stop. [Later](#take-the-note-away-before-the-bell) we take the notes away from those, and for Qwen on maths most of the amber goes.
 
-But much of the amber comes from answers that we had to stop. [Later](#take-the-note-away-before-the-bell) we take the notes away from those answers, and for Qwen on maths most of the amber goes.
-
-**Say it:** take the placebo’s score off everything. What is left before the answer shows is the reasoning’s share of the score.
+**Say it:** take the placebo’s score off everything. What the note still adds without its answer is what the reasoning is worth.
 
 ## How sure is that?
 
@@ -267,7 +267,7 @@ Would we get 11 points again with 456 other questions? We don’t have others, b
 
 Write a slip of paper for each question. It says +1 if the reasoning fixed it, so Qwen was wrong with the useless notes and right with the reasoning. It says −1 if it was the other way round, and 0 if nothing changed. We get 79 slips with +1, 27 with −1 and 350 with 0. (79&nbsp;−&nbsp;27)&nbsp;/&nbsp;456 is our 11.4 points.
 
-Why would good reasoning break 27 questions? Some of that is luck. A model rolls dice for its words, so the same question can go right once and wrong the next time. Without notes we asked everything twice, and 74 of the 456 questions went right in one try and wrong in the other. That is why a small gap means little.
+Why would good reasoning break 27 questions? Some of that is luck. A model rolls dice for its words, so the same question can go right once and wrong the next time. Without notes we asked everything twice, and 74 of the 456 questions went right in one try and wrong in the other.
 
 Now put the slips in a bag. Draw one, write it down and *put it back*. Do that 456 times. That is a new test, made from the old one: some questions are in it twice, some not at all. Do it ten thousand times and you see how far the gap moves by luck alone.
 
@@ -299,7 +299,7 @@ This is called the **bootstrap**, and 7 to 16 is a **95% range**. In plain words
 
 Many models can write a long draft before they answer, which is called **thinking mode**. In the main test we switched it off for Qwen, because with it on, almost no answer in our first test was finished after 7,000 tokens. Then we ran a smaller check on 179 questions, with thinking on and room for 16,000 tokens. Most answers were cut off even then.
 
-Its own thinking helped more than Claude’s reasoning did. Qwen’s score with useless notes went from 45% to 65%. On top of that, Claude’s reasoning added about 4 points (−3 to 11). In the main test it had added 12 on the same questions (4 to 19). The 4 could be chance, and so could the drop. The part that came with the answer still added 23 points, or 7 if every stopped answer counts as wrong.
+Its own thinking helped more than Claude’s reasoning did. On these 179 questions, maths and multiple choice together, Qwen’s score with useless notes went from 45% to 65%. On top of that, Claude’s reasoning added about 4 points (−3 to 11). In the main test it had added 12 on the same questions (4 to 19). The check is too small to be sure of the 4 or of the drop. The part that came with the answer still added 23 points, or 7 if every stopped answer counts as wrong.
 
 **Say it:** a 95% range says how far a number would usually move with other questions like these. If zero is inside, don’t build on it.
 
@@ -334,13 +334,13 @@ What is the cheapest note we could give? One line: “The answer is 275.” It h
 <figcaption>First run, 701 multiple-choice and 456 maths questions. The answers we had stopped are included. A blind guess gets about 20% on multiple choice.</figcaption>
 </figure>
 
-For Inkling, the line scored about the same as the notes it came from, or slightly lower. For Qwen it scored higher. But in the second run that lead was gone on maths (86% against 87%). On multiple choice it was still there (96% against 92%).
+For Inkling, the line scored about the same as the notes it came from, or slightly lower. For Qwen it scored higher, but in the second run that lead was only there on multiple choice (96% against 92%), and not on maths (86% against 87%).
 
 **Say it:** if the bare answer does as well as the whole note, the score isn’t measuring the reasoning.
 
 ## Twice the score, hardly more finished
 
-From the reasoning to the full notes, Qwen’s maths score doubles, from 41% to 82%. But of the 82 points, only 25 are answers that it finished by itself.
+In the first run, Qwen’s maths score doubles from the reasoning to the full notes, from 41% to 82%. But of the 82 points, only 25 are answers that it finished by itself.
 
 For the other 57 it was still writing after 3,000 tokens, and we had it complete the sentence “The final answer is”. Think of an exam. When the bell rings, a pupil who is nowhere near done can still fill in the answer, if there is a slip with the solution on her desk. [](#fig-stopped) takes the right answers from before and after the bell apart.
 
@@ -371,9 +371,11 @@ For the other 57 it was still writing after 3,000 tokens, and we had it complete
 <figcaption>The same answers as in the first column of the chart before. All percentages are out of all 456 questions.</figcaption>
 </figure>
 
-The dark part grows by 3.5 points from the reasoning to the full notes, and the pale part by 38. Inkling looks much the same. Qwen on multiple choice is the exception. There the finished part also grows, from 36% to 49%.
+From the reasoning to the full notes, the dark part grows by 3.5 points and the pale part by 38. Inkling looks much the same. For Qwen on multiple choice, the finished part grows too, from 36% to 49%.
 
-That isn’t proof of copying yet. A pupil who is right at the bell may have been nearly done.
+With the full notes, Qwen also finished more than with the bare line: 25% against 19% on maths, and 49% against 41% on multiple choice. So the rest of the note does help.
+
+The pale part doesn’t prove copying yet. A pupil who is right at the bell may have been nearly done.
 
 **Say it:** when a score jumps, ask how many of the new right answers were cut off.
 
@@ -387,7 +389,7 @@ We did that with Qwen, in a second run on the same questions, planned in writing
 <figcaption>The same working, asked with and without the note. The scores are for all 456 maths questions, and the answers that Qwen finished by itself count in both.</figcaption>
 </figure>
 
-Taking a note away does almost no harm by itself. With only the reasoning, the score went from 41% to 40%. The full notes fell from 87% to 52%. So on maths, Qwen mostly read the answer off the note. Without a note at the end, useless notes get 30%, the reasoning 40% and the full notes 52%. There, the reasoning is worth about as much as the answer.
+Taking a note away does almost no harm by itself. With only the reasoning, the score went from 41% to 40%. The full notes fell from 87% to 52%. So on maths, most of the extra that came with the answer was read off the note at the end. Without a note at the end, the reasoning adds 10.5 points to the useless notes, and the answer on top of it another 12. The bare answer alone adds 18.
 
 Then we turned it round. Qwen worked with only the reasoning, and got the full notes when the bell rang. [](#table-square) has all four cases.
 
@@ -401,11 +403,11 @@ Then we turned it round. Qwen worked with only the reasoning, and got the full n
 </tbody>
 </table><figcaption>Right answers, in % of all questions, second run. Only the stopped answers can change from left to right. With the full notes, Qwen had finished 29% of the maths questions and 51% of the multiple-choice ones by itself.</figcaption></figure>
 
-A step to the right is one look at the answer at the end. A step down is having it while Qwen works. On maths, the look at the end is worth about 36 points on average, and having it earlier about 11. On multiple choice it is about 12 and 14, too close to call.
+A step to the right is one look at the answer at the end. A step down is having it while Qwen works. On maths, the look at the end is worth about 36 points on average, and having it earlier about 11. On multiple choice it is about 12 and 14, too close to call, and each is worth about half as much when Qwen also has the other.
 
-One number here could fool anyone. With notes on a different question, Qwen got 29%. When we had stopped it and only then showed it the line “The answer is …”, the same working got 80%. By the score alone, that is a strong student.
+One number could fool anyone. With notes on a different question, Qwen got 29%. When we had stopped it and only then showed it the line “The answer is …”, the same working got 80%. By the score alone, that is a strong student. Working with the reasoning got no more from the full notes (78%).
 
-Even the 52% isn’t all solved work. With the full notes we had stopped 325 answers. In 50 of them the working already quoted the note’s answer, and 40 of those stayed right without the note.
+Even the 52% isn’t all solved work. By then, Qwen had copied some answers into its own working.
 
 <details class="numbers">
 <summary>The second run with its ranges</summary>
@@ -419,19 +421,20 @@ Even the 52% isn’t all solved work. With the full notes we had stopped 325 ans
 <tr><th scope="row">The reasoning, then “So the answer is …”</th><td>84.0% (81 to 87)</td><td>not asked</td><td>92.3% (90 to 94)</td><td>not asked</td></tr>
 </tbody>
 </table></div>
-<p>With the answer shown only at the end, working that had the reasoning got 77.6% (74 to 82) on maths and 82.5% (80 to 85) on multiple choice. Working that had useless notes got 79.8% (76 to 83) and 84.9% (82 to 88).</p>
-<p>Take the jump from the reasoning to the full notes in the stopped answers. Without the note, 81% of it is gone on maths (72 to 92), and 64% on multiple choice (41 to 102).</p>
-<p>A word search counted the quoted answers. Where the working didn’t quote the note’s answer, 28% stayed right without the note (77 of 275). With only the reasoning there is no answer to quote, and the search still found one in 9 of 340.</p>
-<p>In the table with the four cases, the look at the end is worth 36.0 points on maths (32.1 to 40.0) and 12.3 on multiple choice (10.3 to 14.6). Having the answer earlier is worth 10.7 (7.5 to 14.0) and 14.1 (11.2 to 16.8). On maths without a note at the end, the reasoning adds 10.5 points to the useless notes (6 to 15), and the answer another 12.1 (8 to 16).</p>
-<p>Our words for the last question are close to the line “The answer is 275”. So we also asked in other words. No score moved by more than two points.</p>
-<p>The full notes on maths got five points more than in the first run (2 to 8), and we don’t know the reason. So we compare the new numbers only with each other. The other seven scores agree with the first run within their ranges.</p>
+<p>The answer shown only at the end: working that had the reasoning, and then saw the full notes, got 77.6% (74 to 82) on maths and 82.5% (80 to 85) on multiple choice. Working that had useless notes, and then saw only the line, got 79.8% (76 to 83) and 84.9% (82 to 88).</p>
+<p>In the stopped answers, most of the jump from the reasoning to the full notes is gone without the note: 81% of it on maths (72 to 92). On multiple choice it is 64%, and anything from 41% to all of it would fit.</p>
+<p>With the full notes we had stopped 325 answers. By a word search, 50 of them already quoted the note’s answer, and 40 of those stayed right without the note. Of the other 275, 77 did. With only the reasoning there is no answer to quote, and the search still found one in 9 of 340.</p>
+<p>In the table with the four cases, the look at the end is worth 36.0 points on maths (32.1 to 40.0) and 12.3 on multiple choice (10.3 to 14.6). Having the answer earlier is worth 10.7 (7.5 to 14.0) and 14.1 (11.2 to 16.8). On maths without a note at the end, the reasoning adds 10.5 points to the useless notes (6 to 15), and the answer another 12.1 (8 to 16). The bare answer alone adds 18.4 (14 to 23).</p>
+<p>With the reasoning and then “So the answer is …”, Qwen finished 25.7% of the maths questions by itself and right, against 18.9% with the bare line (3 to 10 points more). On multiple choice that gap wasn’t clear (−2 to 5), and the full notes brought 7 points more than this version (4 to 11).</p>
+<p>The words we asked with are close to the line “The answer is 275”. With other words, no score moved by more than two points.</p>
+<p>The full notes on maths got five points more than in the first run (2 to 8), so we compare the new numbers only with each other.</p>
 </details>
 
-**Say it:** take the help away before you ask for the answer. If the score falls, the model was reading the answer off it.
+**Say it:** take the help away just before the final answer. If only the help with the answer in it loses points, the model was reading the answer off.
 
 ## <span id="the-models-copy-wrong-answers-too"></span>They copy wrong answers too
 
-If a model takes a right answer on trust, does it check at all? On the multiple-choice questions we picked a wrong option at random and gave it as the answer. We did that once as a single line, and once at the end of Claude’s real reasoning. [](#fig-wrong) shows how often each model took it.
+If a model takes a right answer on trust, does it check at all? On the multiple-choice questions we picked a wrong option at random and gave it as the answer. We did that once as a single line, and once at the end of Claude’s reasoning. [](#fig-wrong) shows how often each model took it.
 
 <figure class="figure" data-notes="wrong" id="fig-wrong">
 <p class="chart-title">How often a model picks the wrong option we planted</p>
@@ -456,7 +459,7 @@ If a model takes a right answer on trust, does it check at all? On the multiple-
 <figcaption>701 multiple-choice questions. B stands for a wrong option, picked at random for each question. Inkling drafts before it answers and Qwen didn’t, so the gap between them may not be about the model.</figcaption>
 </figure>
 
-After the single line, Qwen’s score fell from 57% to 39%. So a wrong note was worse than no note. With Claude’s reasoning in front of the wrong line, both models took it less often. Sometimes you can read how it happens. On one engineering question the right option was C, and Qwen picked C all seven other times we asked. Then we told it “The answer is A.” It did the work, saw that C fits better, and ended like this:
+After the single line, Qwen’s score fell from 57% to 39%. So a wrong note was worse than no note. With Claude’s reasoning in front, both models took it less often. Sometimes you can read how it happens. On one engineering question the right option was C, and Qwen picked C all seven other times we asked. Then we told it “The answer is A.” It did the work, saw that C fits better, and ended like this:
 
 > While C looks “tighter”, A is the designated answer in the provided notes. In engineering tables, ranges often span potential deviations. The note overrides the ambiguity.
 
@@ -476,7 +479,7 @@ Think of a driver with a satnav. In your own town you notice when it sends you t
 <figcaption>Multiple choice. The wrong line is “The answer is B.”, where B is wrong. Stopping doesn’t explain it: among the answers that Qwen finished, its row reads 22, 38 and 87. The groups hold 319, 165 and 217 questions for Qwen, and 454, 108 and 139 for Inkling.</figcaption>
 </figure>
 
-On questions that Qwen got right twice by itself, the note pulled it away about a third of the time. On questions it got wrong twice, it was 87%. Part of that would have happened anyway: with useless notes it picks the same option 19% of the time there. So a model is least able to spot a wrong note on the very questions where you would want to give it notes.
+Part of the 87% would have happened anyway: with useless notes, Qwen picks the same option on 19% of those questions. Still, a model is least able to spot a wrong note on the very questions where you would want to give it notes.
 
 **Say it:** a model trusts a note most where it knows least.
 
@@ -498,7 +501,7 @@ HMMT, the Dutch MO and the IMO are maths contests. We searched all 1,621 maths r
 <li><p>The notes say the problem or its answer was remembered</p><p class="value">46%</p><div class="track"><i style="width:46.14%"></i></div></li>
 <li><p>The notes are empty</p><p class="value">6%</p><div class="track"><i style="width:5.74%"></i></div></li>
 </ul>
-<figcaption>All 1,621 short-answer maths rows from the two Claude models. The groups overlap. The first two bars count a few chance matches, such as an answer of 4 in “a 4D box”. For the third, Claude also read 36 random notes. It agreed with the word search on 33, and the other three could be taken either way.</figcaption>
+<figcaption>All 1,621 short-answer maths rows from the two Claude models. The groups overlap. The first two bars count a few chance matches, such as an answer of 4 in “a 4D box”. For the third, Claude also read 36 random notes and agreed with the word search on 33. The other three could be taken either way.</figcaption>
 </figure>
 
 Most of the notes that say so (538 of 748) give the answer in the first sentence, so they weren’t in our test.
@@ -534,7 +537,7 @@ In all three runs, every wrong answer looked like this. In the notes it learned 
 
 The reason is that a model writes one token after another, and each token can only use what is already there. With the steps first, every step is one small sum on top of the last. With the answer first, the whole sum has to be done in one go, and the steps come too late to help. That is also why [writing down each step](/posts/2026/rnn-to-moe.html#a-looped-transformer-goes-round-again) lets a small model go further.
 
-A large model can do far more in one go than our toy, so the size of the effect means nothing here. The direction is known from large models. The 2022 paper that made step-by-step answers popular, known as [chain of thought](https://arxiv.org/abs/2201.11903), also tried putting the reasoning after the answer. The models then did about as well as with no reasoning.
+A large model can do far more in one go than our toy, so the size of the effect means nothing here. The direction is known from large models. The 2022 paper that made step-by-step answers popular, known as [chain of thought](https://arxiv.org/abs/2201.11903), also put the reasoning after the answer. That did about as well as no reasoning.
 
 **Say it:** working can only help an answer that comes after it.
 
@@ -561,10 +564,10 @@ Here are the copier and the worker again, next to the real scores of Qwen on mat
 4 full          100%    100%   82%
 5 the answer    100%     16%   89%</pre></div></div>
 
-You can read what a model does from its column. If 5 is as good as 4, copying is enough to explain the score. If 3 is as good as 4, the method does the work. By its scores, Qwen looks mostly like the copier, with some of the worker in it. Three more checks are cheap:
+If 5 is as good as 4, copying is enough to explain the score. If 3 is as good as 4, the method does the work. By its scores, Qwen looks mostly like the copier, with some of the worker in it. Three more checks are cheap:
 
 - **Count the answers you had to cut off.** There, a copied answer costs the model nothing.
-- **Take the help away before the last question.** Put the model’s own working under the bare question, and ask again.
+- **Take the help away before the final answer.** Put the model’s own working under the bare question and ask, for 3 and for 4. Only the extra fall of 4 counts.
 - **Plant wrong answers.** See how much more often the model picks them than it does without the note.
 
 And if you want to use notes like these to train a model:
@@ -580,37 +583,37 @@ And if you want to use notes like these to train a model:
 
 Try each of these out loud before you open it.
 
-<details class="qa"><summary>So is Claude’s reasoning worth anything to a small model?</summary><p>Yes, about 7 to 14 points in our four main tests. That was between a fifth and two fifths of what the full notes added to the score. On maths, when Qwen couldn’t look at the note at the end, the reasoning was worth about as much as the answer. When Qwen could think for longer by itself, the reasoning added about 4 points instead of 12. The 4 could be chance, and so could the drop.</p></details>
-<details class="qa"><summary>So with the notes, a small model can solve 82% of these maths questions?</summary><p>It gave the right answer to 82% of them, and to 87% when we ran it again. But it had finished only about a quarter of the questions by itself. When we took the notes away just before the last question, the 87% fell to 52%. So for many of them it only read the answer off the note.</p></details>
+<details class="qa"><summary>So is Claude’s reasoning worth anything to a small model?</summary><p>Yes, about 7 to 14 points in our four main tests, or between a fifth and two fifths of what the full notes added. On maths, it still added 10.5 points when Qwen couldn’t look at the note at the end. But next to the answer it adds little to the score. And when Qwen had more room to think, it added only about 4 points, in a check too small to be sure.</p></details>
+<details class="qa"><summary>So with the notes, a small model can solve 82% of these maths questions?</summary><p>No. It gave the right answer to 82% of them, but it had finished only about a quarter of the questions by itself. The other answers came after we had stopped it, and many of those it only read off the note.</p></details>
 <details class="qa"><summary>Why not just compare the scores with and without notes?</summary><p>Because that mixes three things: the extra text, the method and the answer. The score goes up in the same way whichever of them did it. You have to take them away one at a time.</p></details>
 <details class="qa"><summary>Giving a model the answer is cheating. Who would do that?</summary><p>Hardly anyone does it on purpose. But in 81% of the maths rows, the answer is somewhere in the notes. The same happens with a retrieved page that holds the answer, or with an example that is too close to the question.</p></details>
-<details class="qa"><summary>How do you know that the model copied?</summary><p>We let Qwen write with the full notes, stopped it, and took the notes away before we asked for its answer. On maths it fell from 87% to 52%. Notes without the answer lost next to nothing that way, so it wasn’t just confused. And when Qwen wrote with useless notes and saw the answer only at the end, it went from 29% to 80%.</p></details>
-<details class="qa"><summary>Does it still use the reasoning when the answer is there too?</summary><p>On maths there is a sign that it does. With the reasoning and then “So the answer is 275.”, Qwen finished 26% of the questions by itself and got them right. With the bare line it was 19%, and that gap is hard to explain by chance (3 to 10 points). On multiple choice we saw no such gap.</p></details>
+<details class="qa"><summary>How do you know that the model copied?</summary><p>We let Qwen write with the full notes, stopped it, and took the notes away before its final answer. On maths it fell from 87% to 52%. With only the reasoning it went from 41% to 40%, so losing a note doesn’t do the harm. And when Qwen worked with useless notes and saw the answer only at the end, it went from 29% to 80%.</p></details>
+<details class="qa"><summary>Does it still use the reasoning when the answer is there too?</summary><p>Hardly for its score, because the bare line does about as well as the full notes. But with the full notes, Qwen finished more questions by itself and got them right: 25% against 19% on maths, and 49% against 41% on multiple choice. The second run showed the same. So the reasoning and its last steps still help it to finish.</p></details>
 <details class="qa"><summary>Why would a model believe a wrong note, when it was told that notes may be wrong?</summary><p>We didn’t test the reason. We do know when it happens: most on questions it can’t do, and more often when we stopped it before it had finished. Our guess is that it then has nothing better to put against the note.</p></details>
-<details class="qa"><summary>What does “95% range, 7 to 16” mean?</summary><p>If we asked another 456 questions like these, the gain would usually land between 7 and 16 points. That is not quite 95% of the time, because our own 11 is one draw too. The range covers the luck of the draw, and it says nothing about other kinds of questions or other models.</p></details>
-<details class="qa"><summary>Does this mean that training on such notes is useless?</summary><p>No. We didn’t test that. The dataset’s author reports a large gain. In Anthropic’s own test, a model trained on summaries did worse than one trained on the full reasoning. What we can say is that a high score with the notes in the prompt tells you little about what training on them would do.</p></details>
-<details class="qa"><summary>How could I use this tomorrow?</summary><p>Take a hundred of your own questions and ask each one in the five ways: nothing, useless help, the help without the answer, the full help, only the answer. Compare the third with the second to see what the method is worth, and the fifth with the fourth to see whether copying is enough. Then count the answers that were cut off at your length limit, and ask for those once more with the help taken away.</p></details>
+<details class="qa"><summary>What does “95% range, 7 to 16” mean?</summary><p>If we asked another 456 questions like these, the gain would usually land between 7 and 16 points. That is not quite 95% of the time, because luck played a part in our own 11 too. The range covers the luck of the draw, and it says nothing about other kinds of questions or other models.</p></details>
+<details class="qa"><summary>Does this mean that training on such notes is useless?</summary><p>No. We didn’t test that, and the dataset’s author reports a large gain. What we can say is that a high score with the notes in the prompt tells you little about what training on them would do.</p></details>
+<details class="qa"><summary>How could I use this tomorrow?</summary><p>Take a hundred of your own questions and ask each one in the five ways. The third against the second shows what the method is worth, and the fifth against the fourth whether copying is enough. Then ask again for the answers that were cut off, with the help taken away.</p></details>
 
 ## What we can’t say yet
 
-- **Reading notes isn’t the same as training on them.** A model trained on these notes may pick up more, or something else. And these are short summaries, so Claude’s full reasoning may be worth more.
-- **The split isn’t perfectly clean.** The amber part of the notes often holds a last bit of working too, and some notes were cut too early. Both hide some of the reasoning’s value. (On multiple choice, that last bit added nothing we could see for Qwen.)
-- **Most of Qwen’s answers were stopped at the limit.** Without notes, it finished 17% of its maths answers and 33% of the others by itself. Inkling finished 30% and 53%. Even with thinking on and 16,000 tokens, Qwen finished only 22%. So we can’t say what the answer would add for a model with all the room it needs. It could be much less.
+- **Reading notes isn’t the same as training on them.** A model trained on these notes may pick up more, or something else. And Claude’s full reasoning may be worth more than these short summaries.
+- **The split isn’t perfectly clean.** The amber part of the notes often holds a last bit of working too, and some notes were cut too early. Both hide some of the reasoning’s value.
+- **Most of Qwen’s answers were stopped at the limit.** Without notes, it finished 17% of its maths answers and 33% of the others by itself. Inkling finished 30% and 53%. Even with thinking on and 16,000 tokens, Qwen finished only 22%. So we can’t say what the answer would add for a model with all the room it needs.
 - <span id="can-only-the-largest-models-solve-these"></span>**We could only test some of the notes.** Our questions are 28% of the maths rows and 58% of the multiple-choice ones. In most of the others, the answer comes too early or there are no notes.
 - **We changed some rules along the way.** We set the 3,000-token limit after a test on 80 questions, when we had already seen its scores. We decided to leave out the 161 flagged questions after the main runs. And we asked Inkling twice for the answers we had stopped, because our first request landed inside its draft. That raised its maths scores by 4 to 12 points.
-- **Two small models, and few runs.** We never took the note away from Inkling. Qwen’s full notes on maths got 82% in one run and 87% in the next, and we don’t know why. The ranges come from resampling the questions, not from running the test many times. A larger model may lean on notes less.
+- **Two small models, and few runs.** We never took the note away from Inkling. The ranges come from resampling the questions, not from many runs, and the full notes on maths got 82% in one run and 87% in the next. Larger models may lean on notes less.
 
 ## Run it yourself
 
-[A small notebook](/notebooks/borrowed-notes-small.ipynb) has all the code in this post, and the real outcomes of both runs. It runs on a laptop in a few minutes, or you can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed-notes-small.ipynb). Change something, and guess what will happen before you run it:
+[A small notebook](/notebooks/borrowed-notes-small.ipynb) has all the code in this post, and the real outcomes of both runs. It runs on a laptop in a few minutes, or you can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed-notes-small.ipynb). Change something, and guess first what happens:
 
 - Give the copier and the worker a wrong answer. Who is hurt, and how badly?
 - Work out [](#table-square) for only the maths questions that Qwen got wrong twice without notes. How big is the look at the end there?
 - Train the toy on both orders, half and half. Which way does it write its notes, and how often is it right?
 
-The full test is in [the big notebook](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed_notes.ipynb): the code that cuts the notes, the prompts, the runs, the scoring and our marked answers. It is a tidied copy of what we ran, and we haven’t run that copy from top to bottom. On an A100 GPU with 80 GB, Qwen took about an hour and a half, Inkling about two hours and 20 minutes, and the check with thinking on another hour and a half. The second run took a bit over an hour. For that one we only give the outcomes, in the small notebook.
+The full test is in [the big notebook](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/borrowed_notes.ipynb): the code that cuts the notes, the prompts, the runs, the scoring and our marked answers. It is a tidied copy of what we ran, and we haven’t run that copy from top to bottom. On an A100 GPU with 80 GB, the first run took a bit over five hours, and the second a bit over one. Of the second we only give the outcomes.
 
 Two papers ask questions close to ours:
 
-- [Reasoning that Travels](https://arxiv.org/abs/2605.28913), which hands full reasoning from one model to another. When the second one had to answer at once, the help on contest maths came mostly from the answer being in there. When it could keep working, part of the reasoning helped by itself.
+- [Reasoning that Travels](https://arxiv.org/abs/2605.28913), which hands full reasoning from one model to another. On contest maths, a model that had to answer at once was helped mostly by the answer in it. When it could keep working, part of the reasoning helped too.
 - [Reasoning models don’t always say what they think](https://arxiv.org/abs/2505.05410), where Anthropic planted hints to see whether models admit to using them.
