@@ -135,7 +135,7 @@ async function figures(tree) {
     const name = has(node, 'tabular') ? `Table ${++tables}` : `Figure ${++pictures}`;
     if (node.properties.id) names.set(node.properties.id, name);
     const caption = node.children.find(child => child.tagName === 'figcaption'), panel = wrap('panel', node.children.filter(child => child !== caption));
-    if (node.properties.dataDraw) jobs.push(drawing(node.properties.dataDraw).then(value => { panel.children.push({ type: 'raw', value }); }));
+    if (node.properties.dataDraw) jobs.push(drawing(node.properties.dataDraw).then(value => { const first = panel.children.findIndex(child => child.tagName === 'details'); panel.children.splice(first < 0 ? panel.children.length : first, 0, { type: 'raw', value }); }));
     caption?.children.unshift(element('b', { className: ['no'] }, [text(name)]), text(' '));
     node.children = caption ? [panel, caption] : [panel];
     return SKIP;

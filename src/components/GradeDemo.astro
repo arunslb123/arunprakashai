@@ -1,0 +1,87 @@
+---
+// The two figures in the post about self-graded drawings that the reader can use: "you be the judge" and "what the model learns from five grades".
+// Only that post loads them. The post holds the still examples that a reader without scripts gets; src/scripts/grades/demo.ts puts the working ones in their place.
+---
+<script>
+  import '../scripts/grades/demo';
+</script>
+
+<style is:global>
+  [data-grades-demo] {
+    .frame { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--grey-line); border-radius: 2px; background: #fff; }
+    .frame img { position: absolute; inset: 8%; width: 84%; height: 84%; }
+    .say { min-height: 3em; margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
+
+    /* the two drawings */
+    .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 13rem)); gap: 1rem; margin-top: 0.6rem; }
+    .pick > * { padding: 0; border: 0; background: none; color: var(--ink); font-size: 0.875rem; text-align: center; }
+    .pick button:not(:disabled) { cursor: pointer; }
+    .pick button:not([aria-pressed]):hover .frame { border-color: var(--ink); }
+    .pick .name { display: block; padding-top: 0.4rem; }
+    .pick .good .frame { border-color: var(--green); }
+    .pick .bad .frame { border-color: var(--coral); }
+    .pick [aria-pressed='true'] .frame { box-shadow: 0 0 0 3px var(--mark), 0 0 0 4px var(--ink); }
+    .ring { position: absolute; border: 1.5px dashed var(--coral); border-radius: 3px; }
+
+    /* the judges */
+    table { margin-top: 1.25rem; font-size: 0.875rem; }
+    .panel :is(th, td) { min-width: 0; padding: 0.5rem 0.75rem 0.5rem 0; background: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .panel tbody th { font-weight: 500; white-space: normal; }
+    .panel tbody th::before { content: ''; display: inline-block; width: 0.6875rem; height: 0.6875rem; margin-right: 0.5rem; border-radius: 2px; background: var(--ink); }
+    .panel tbody th.written::before { background: var(--quiet); }
+    .panel tbody th:is(.odds, .odds4)::before { background: var(--amber); }
+    .panel tbody th.pairs::before { background: var(--blue); }
+    .panel tbody th.choice::before { background: var(--violet); }
+    td:is(.good, .bad) { color: var(--ink); font-weight: 600; }
+    td .mark { margin-left: 0.3rem; }
+    td.good .mark { color: var(--green); }
+    td.bad .mark { color: var(--coral); }
+    .choices { margin: 1.1rem 0 0; }
+    .choices button:disabled { color: var(--ink-soft); border-color: var(--rule); cursor: default; }
+    .choices .next:not(:disabled) { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+    /* the five drawings of one request */
+    .settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
+    .settings .choices { margin: 0; }
+    .label { color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+    .settings .label { padding-top: 0.6rem; }
+    .five { display: grid; grid-template-columns: 4.25rem repeat(5, minmax(0, 1fr)); gap: 0.6rem 0.75rem; align-items: center; }
+    .five .frame span { position: absolute; inset: 0; display: grid; place-items: center; padding: 0.2rem; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.2; text-align: center; }
+    .five .number { color: var(--ink); font-size: 0.875rem; font-variant-numeric: tabular-nums; text-align: center; }
+    .push { position: relative; height: 7rem; background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 1px no-repeat; }
+    .push i { position: absolute; left: 25%; right: 25%; height: calc(var(--size) * 2rem); }
+    .push span { position: absolute; left: 0; right: 0; color: var(--ink); font-size: 0.875rem; line-height: 1.5; font-variant-numeric: tabular-nums; text-align: center; }
+    .push.up i { bottom: 50%; background: var(--green); }
+    .push.up span { bottom: calc(50% + var(--size) * 2rem); }
+    .push.down i { top: 50%; background: var(--coral); }
+    .push.down span { top: calc(50% + var(--size) * 2rem); }
+    .five + .say, .chart-title + .five { margin-top: 0.9rem; }
+  }
+  @container (max-width: 36rem) {
+    [data-grades-demo] {
+      .settings { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+      .settings .label { padding: 0; }
+      .settings > .label:not(:first-child) { margin-top: 0.5rem; }
+      .five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem 0.4rem; }
+      .five .label { grid-column: 1 / -1; margin-top: 0.4rem; }
+      .five .number, .push span { font-size: 0.8125rem; }
+      .panel :is(th, td) { padding-right: 0.45rem; font-size: 0.8125rem; }
+      .panel :is(th, td):last-child { padding-right: 0; text-align: right; }
+      .panel tbody th::before { display: none; }
+      td .mark { margin-left: 0.15rem; }
+    }
+  }
+  @container (max-width: 18rem) {
+    [data-grades-demo] .panel :is(th, td):nth-child(4):not(:last-child) { display: none; } /* no room for "so far" */
+  }
+  /* the room that the working figures need, kept free from the start */
+  @media (scripting: enabled) {
+    [data-grades-demo='judge'] .panel { min-height: 44.5rem; }
+    [data-grades-demo='group'] .panel { min-height: 38.6875rem; }
+    @media (max-width: 40rem) { [data-grades-demo='judge'] .panel { min-height: 42.375rem; } [data-grades-demo='group'] .panel { min-height: 48.25rem; } }
+    @media (max-width: 30rem) { [data-grades-demo='judge'] .panel { min-height: 41.125rem; } [data-grades-demo='group'] .panel { min-height: 54.125rem; } }
+    @media (max-width: 21.5rem) { [data-grades-demo='judge'] .panel { min-height: 44.5rem; } [data-grades-demo='group'] .panel { min-height: 60.4375rem; } }
+  }
+  @media print { [data-grades-demo] .panel { min-height: 0; } }
+  @media (max-width: 44rem) { #table-short td:nth-child(n + 4) { min-width: 11rem; } }
+</style>

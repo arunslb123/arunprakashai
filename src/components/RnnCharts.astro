@@ -41,12 +41,6 @@
   [data-rnn] .bars.pairs { gap: 0.35rem; }
   [data-rnn] .bars.pairs li:nth-child(odd):not(:first-child) { margin-top: 0.7rem; }
 
-  /* the questions at the end */
-  .prose .qa { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
-  .prose .qa:last-of-type { border-bottom: 1px solid var(--rule); }
-  .prose .qa > summary { cursor: pointer; color: var(--ink); font-weight: 600; }
-  .prose .qa > p { margin-top: 0.5rem; }
-
   @media (max-width: 40rem) {
     [data-rnn] .strips > div { grid-template-columns: minmax(0, 1fr); }
     [data-rnn] .strips .head p { display: none; }
@@ -57,6 +51,5 @@
   }
   @media print {
     [data-rnn] i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    .prose .qa > p { display: block; }
   }
 </style>

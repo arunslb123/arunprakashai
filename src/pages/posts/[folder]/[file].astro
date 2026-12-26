@@ -6,6 +6,7 @@ import { getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Card from '../../../components/Card.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
+import GradeDemo from '../../../components/GradeDemo.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
@@ -84,6 +85,7 @@ const schema = {
       {post.body?.includes('data-notes="') && <NotesCharts />}
       {post.body?.includes('data-rnn="') && <RnnCharts />}
       {post.body?.includes('data-rnn-demo') && <RnnDemo />}
+      {post.body?.includes('data-grades-demo') && <GradeDemo />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>
