@@ -121,8 +121,31 @@ export const six: Drawing = {
   },
 };
 
+export const sink: Drawing = {
+  alt: 'Two bars that show how attention is shared out. With the first token in the cache, it takes 97% and three words share the other 3%. Without it, the same three words get 21%, 58% and 21%.',
+  draw(s) {
+    const from = s.pick(168, 0), wide = s.W - from, h = 40, top = s.pick(36, 66), step = s.pick(98, 126);
+    const kept = [0.9692, 0.0065, 0.0178, 0.0065], left = [0.2119, 0.5761, 0.2119], words = ['word 1', 'word 2', 'word 3'];
+    const row = (y: number, title: string, note: string) => {
+      s.text(0, s.pick(y + h / 2 - 9, y - 48), title, { anchor: 'start', size: 13.5, weight: 600 });
+      s.text(0, s.pick(y + h / 2 + 10, y - 30), note, { anchor: 'start', size: 13, tone: 'soft' });
+    };
+    row(top, 'First token kept', 'scores 6, 1, 2, 1');
+    s.box(from, top, kept[0] * wide, h, { fill: 'grey', label: s.pick('the first token: 97% of the attention', 'the first token: 97%'), radius: 0 });
+    let x = from + kept[0] * wide;
+    for (const share of kept.slice(1)) { s.box(x, top, share * wide, h, { fill: 'violet', radius: 0 }); x += share * wide; }
+    s.text(s.W, top - 12, 'three words: 3%', { anchor: 'end', size: 13 });
+    const low = top + step;
+    row(low, 'First token dropped', 'scores 1, 2, 1');
+    x = from;
+    left.forEach((share, i) => { s.box(x, low, share * wide, h, { fill: 'violet', label: s.pick(`${words[i]}: ${Math.round(share * 100)}%`, `${Math.round(share * 100)}%`), radius: 0 }); x += share * wide; });
+    if (s.narrow) { x = 0; left.forEach((share, i) => { s.text(x + (share * wide) / 2, low + h + 14, words[i], { size: 13, tone: 'soft' }); x += share * wide; }); }
+    return low + h + s.pick(4, 26);
+  },
+};
+
 export const test: Drawing = {
-  alt: 'One stream of 4 million tokens with six facts hidden in its first 9,000 tokens and six checkpoints on the way. At each checkpoint we ask for an old fact, which has to survive the whole stream, a fresh fact from about 60 tokens ago, and general knowledge, which the model learned in training.',
+  alt: 'One stream of 4 million tokens with six facts hidden in its first 9,000 tokens and six checkpoints on the way. At each checkpoint we ask for an old fact, which has to survive the whole stream, a fresh fact that is given together with the question, and general knowledge, which the model learned in training.',
   draw(s) {
     const facts = [1, 3, 6, 8, 10, 12], marks = ['65k', '262k', '524k', '1M', '2M', '4M'];
     const stream = (y: number, w: number, cell: number) => {
@@ -142,7 +165,7 @@ export const test: Drawing = {
       s.text(0, y - 20, 'six facts hidden', { size: 13, anchor: 'start' });
       s.line([[6.5 * 7, y - 10], [6.5 * 7, y - 4]]);
       s.text(72, 134, 'Asked at every checkpoint', { anchor: 'start', size: 13.5, weight: 600 });
-      const x = 72, w = 240, rows: [string, string][] = [['an old fact', 'has to survive the whole stream'], ['a fresh fact', 'from about 60 tokens ago'], ['general knowledge', 'needs nothing from the stream']];
+      const x = 72, w = 240, rows: [string, string][] = [['an old fact', 'has to survive the whole stream'], ['a fresh fact', 'given with the question'], ['general knowledge', 'needs nothing from the stream']];
       rows.forEach(([label, sub], i) => s.box(x, 152 + i * 58, w, 46, { label, sub }));
       s.arrow([[x - 6, 175], [6.5 * 7, 175], [6.5 * 7, y + 34]]);
       return 152 + 2 * 58 + 50;
@@ -154,7 +177,7 @@ export const test: Drawing = {
     s.text(0, y + 47, 'six facts hidden', { size: 13, anchor: 'start' });
     s.line([[6.5 * 8, y + 31], [6.5 * 8, y + 37]]);
     s.box(x, mid - 92, w, 46, { label: 'an old fact', sub: 'code for Project Falcon' });
-    s.box(x, mid - 23, w, 46, { label: 'a fresh fact', sub: 'told about 60 tokens ago' });
+    s.box(x, mid - 23, w, 46, { label: 'a fresh fact', sub: 'given with the question' });
     s.box(x, mid + 46, w, 46, { label: 'general knowledge', sub: 'the capital of France' });
     s.arrow([[x - 6, mid - 69], [6.5 * 8, mid - 69], [6.5 * 8, y - 6]]);
     s.text((52 + x) / 2, mid - 57, 'has to survive the whole stream', { size: 13 });
