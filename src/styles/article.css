@@ -195,6 +195,7 @@
 .track .gradient { background: var(--violet); }
 .track .forecaster { background: var(--amber); }
 .track .lost { background: var(--coral); }
+.track .gained { background: var(--blue); }
 .track u { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--ink); box-shadow: 0 0 0 1px #fff; }
 .track s { position: absolute; top: -4px; width: 0; height: calc(100% + 8px); border-left: 1.5px dashed var(--ink-soft); }
 /* the pieces of one bar, with a gap between them */

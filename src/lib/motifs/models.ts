@@ -242,4 +242,14 @@ const crib: Motif = ({ line, tint, rand }) => {
   return { art: poly([[x + w, 266], [720, 266]], line, 7) + path('M692 238L720 266L692 294', line, 7) + box(x, y, w, 368, WHITE) + notes + box(735, 112, 275, 300, tint) + sheet, lead: [[x + 330, y + 38 + hot * gap]], edge: 440 };
 };
 
-export const models = { crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** Two drawings of the same lamp, side by side. In one the shade has slipped. The other one is picked. */
+const versus: Motif = ({ line, tint }) => {
+  const y = 72, w = 350, h = 366, left = 190, right = 660;
+  const shade = (x: number, fill: string, extra = '') => path(`M${x - 52} ${y + 44}H${x + 52}L${x + 100} ${y + 176}H${x - 100}Z`, INK, 4, fill, extra);
+  const foot = (x: number, fill: string) => box(x - 10, y + 176, 20, 104, fill) + box(x - 74, y + 280, 148, 36, fill);
+  const a = left + w / 2, b = right + w / 2;
+  const art = box(left, y, w, h, WHITE) + foot(a, tint) + shade(a, tint, `transform="rotate(-24 ${a} ${y + 110}) translate(-34 -4)"`) + box(right, y, w, h, YELLOW) + foot(b, WHITE) + shade(b, WHITE) + path('M584 219L616 255L584 291', line, 7);
+  return { art, lead: [[b, y + 340]], edge: y + h };
+};
+
+export const models = { versus, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
