@@ -13,12 +13,12 @@ tags: ["Qwen2.5", "KV cache", "long context", "StreamingLLM", "H2O", "attention 
 
 **A 7 MB cache can read 4 million tokens. We built six, and at the end not one of them knew a single code that we had hidden in Wikipedia text.** The cache is the notes a model keeps on what it has read. It can’t go back to the text itself.
 
-A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwen2.5-1.5B, a small language model with 1.5 billion weights, reading that much text with a 7 MB cache and scoring 100% on a memory test. The usual cache for it would take 112 GB. No code came with the post, so we built our own and tested them with six-digit codes.
+A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwen2.5-1.5B, a small language model with 1.5 billion weights, reading that much text with a 7 MB cache and scoring 100% on a memory test. The usual cache for it would take 112 GB. The post came without its program, so we built our own caches and hid six-digit codes in the text.
 
 - **A small cache has to choose before it knows the question.** 7 MB is room for 256 tokens. In Wikipedia, five of the six had lost a code within 500 tokens. The sixth keeps what was hard to predict, so we call it Surprise. It still knew 37% of the codes after 512 tokens, 6% after 4,096, and almost none from 16,384 on.
-- **Our first test gave a believable number, and it was wrong.** It hid every code at the same spot, and there Surprise knew 0 of 64 after 512 tokens. A second run hid them at 16 other spots too.
-- **An easy text makes every memory look good.** In five short sentences on repeat (“The grass is green. The sky is blue. …”), Surprise knew 22 of 24 codes after 4 million tokens. The ordinary cache, which keeps everything, does better there too.
-- **Holding isn’t finding.** A bigger model got 29 of 30 facts right that its small cache still held. With its whole cache, which held the same 30 among 65,536 tokens, it got 9.
+- **Our first test gave a believable number, and it was wrong.** It hid every code at the same spot, and there Surprise knew none of them after 512 tokens. The 37% comes from a second run, with 16 other spots.
+- **An easy text can make a small cache look good.** In five short sentences on repeat (“The grass is green. The sky is blue. …”), Surprise knew 22 of 24 codes after 4 million tokens. The other five knew none.
+- **Holding isn’t finding.** With its whole cache, a bigger model still held every hidden fact after 65,536 tokens. Asked in other words, it got 51 of 192 right, and guessing gets 32.
 - **Storing the text and searching it got 251 of 256 codes** out of 4 million tokens, when the question used the words of the text.
 
 [](#fig-try) is such a cache, made small enough to look into. It has read a page of a novel and lost the code. Press Read to see when that happens. Then let it keep the surprising words, first in the five sentences and then in the novel.
@@ -32,7 +32,7 @@ A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwe
 <p class="verdict">Wrong, it was 4729. No digit of it is left, and the model writes one anyway.</p></div>
 <div class="pages"><p class="page" role="group" aria-label="The text"><span class="word">Alice</span> <span class="word">watched</span> <span class="word">the</span> <span class="word">White</span> <span class="word">Rabbit</span> <span class="word">as</span> <span class="word">he</span> <span class="word">fumbled</span> <span class="word">over</span> <span class="word">the</span> <span class="word">list</span><span class="word">,</span> <span class="word">feeling</span> <span class="word">very</span> <span class="word">curious</span> <span class="word">to</span> <span class="word">see</span> <span class="word">what</span> <span class="word">the</span> <span class="word">next</span> <span class="word">witness</span> <span class="word">would</span> <span class="word">be</span> <span class="word">like</span><span class="word">,</span> <span class="word">for</span> <span class="word">they</span> <span class="word">haven’t</span> <span class="word">got</span> <span class="word">much</span> <span class="word">evidence</span> <span class="word">YET</span><span class="word">,</span> <span class="word">she</span> <span class="word">said</span> <span class="word">to</span> <span class="word">herself</span><span class="word">.</span> <span class="word fact">The</span> <span class="word fact">code</span> <span class="word fact">for</span> <span class="word fact">the</span> <span class="word fact">boathouse</span> <span class="word fact">is</span> <span class="word fact">4</span><span class="word fact">7</span><span class="word fact">2</span><span class="word fact">9</span><span class="word fact">.</span> <span class="word">Imagine</span> <span class="word">her</span> <span class="word">surprise</span><span class="word">,</span> <span class="word">when</span> <span class="word">the</span> <span class="word">White</span> <span class="word">Rabbit</span> <span class="word">read</span> <span class="word">out</span><span class="word">,</span> <span class="word">at</span> <span class="word">the</span> <span class="word">top</span> <span class="word">of</span> <span class="word">his</span> <span class="word">shrill</span> <span class="word">little</span> <span class="word">voice</span><span class="word">,</span> <span class="word">the</span> <span class="word">name</span> <span class="word">Alice</span><span class="word">!</span> <span class="word">CHAPTER</span> <span class="word">XII</span> <span class="word">Alice’s</span> <span class="word">Evidence</span> <span class="word">Here</span><span class="word">!</span> <span class="word">cried</span> <span class="word">Alice</span><span class="word">,</span> <span class="word">quite</span> <span class="word">forgetting</span> <span class="word">in</span> <span class="word">the</span> <span class="word">flurry</span> <span class="word">of</span> <span class="word">the</span> <span class="word">moment</span> <span class="word">how</span> <span class="word">large</span> <span class="word">she</span> <span class="word">had</span> <span class="word">grown</span> <span class="word">in</span> <span class="word">the</span> <span class="word">last</span> <span class="word">few</span> <span class="word">minutes</span><span class="word">,</span> <span class="word">and</span> <span class="word">she</span> <span class="word">jumped</span> <span class="word">up</span> <span class="word">in</span> <span class="word">such</span> <span class="word">a</span> <span class="word">hurry</span> <span class="word">that</span> <span class="word">she</span> <span class="word">tipped</span> <span class="word">over</span> <span class="word">the</span> <span class="word">jury</span> <span class="word">box</span> <span class="word">with</span> <span class="word">the</span> <span class="word">edge</span> <span class="word">of</span> <span class="word">her</span> <span class="word">skirt</span><span class="word">,</span> <span class="word">upsetting</span> <span class="word">all</span> <span class="word">the</span> <span class="word">jurymen</span> <span class="word">on</span> <span class="word" data-state="held">to</span> <span class="word" data-state="held">the</span> <span class="word" data-state="held">heads</span> <span class="word" data-state="held">of</span> <span class="word" data-state="held">the</span> <span class="word" data-state="held">crowd</span> <span class="word" data-state="held">below</span><span class="word" data-state="held">,</span> <span class="word" data-state="held">and</span> <span class="word" data-state="held">there</span> <span class="word" data-state="held">they</span> <span class="word" data-state="held">lay</span> <span class="word" data-state="held">sprawling</span> <span class="word" data-state="held">about</span><span class="word" data-state="held">,</span> <span class="word" data-state="held">reminding</span> <span class="word" data-state="held">her</span> <span class="word" data-state="held">very</span> <span class="word" data-state="held">much</span> <span class="word" data-state="held">of</span> <span class="word" data-state="held">a</span> <span class="word" data-state="held">globe</span> <span class="word" data-state="held">of</span> <span class="word" data-state="held">goldfish</span> <span class="word" data-state="held">she</span> <span class="word" data-state="held">had</span> <span class="word" data-state="held">accidentally</span> <span class="word" data-state="held">upset</span> <span class="word" data-state="held">the</span> <span class="word" data-state="held">week</span> <span class="word" data-state="held">before</span><span class="word" data-state="held">.</span></p></div>
 <p class="key"><span class="held"><i class="held"></i>in the cache</span><span class="picked"><i class="picked"></i>picked to stay</span><span class="gone"><i class="gone"></i>read and dropped</span><span class="hidden"><i class="hidden"></i>the hidden code</span></p>
-<figcaption>A transformer with 113,472 weights, trained with the code in this post and running on your device. A comma or a digit counts as a word too. The page is from <i>Alice’s Adventures in Wonderland</i>, a part that the model had never seen, without the quotation marks. When the cache picks words, it also keeps the first two (section 4 says why).</figcaption>
+<figcaption>A transformer with 113,472 weights, trained in our small notebook and running on your device. A comma or a digit counts as a word too. The page is from <i>Alice’s Adventures in Wonderland</i>, a part that the model had never seen, without the quotation marks. When the cache picks words, it also keeps the first two, for <a href="#keep-the-newest-and-one-strange-thing-breaks">a strange reason</a>.</figcaption>
 </figure>
 
 <h2 class="bare">If you have two minutes</h2>
@@ -45,10 +45,10 @@ A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwe
 | **One division** | How much text fits in 7&nbsp;MB? | 7&nbsp;MB ÷ 28&nbsp;KiB = 256 tokens, less than a page |
 | **Choosing** | What happens when it is full? | For every new token an old one goes, for good. The cache has to choose which, before it knows the question. We tried six ways |
 | **The real test** | Does any of them remember 4 million tokens? | Not on Wikipedia: 0 of 24 codes for all six |
-| **One spot** | How far back do they see? | Our first test hid every code at one spot, and it misled us three times. At 16 other spots, five of the six were worse at 192 tokens back, and Surprise was far better at 512 |
-| **What surprises** | Why does a cache that keeps surprises lose a code? | The words around the code surprise the model. The digits look like any other text |
+| **One spot** | How far back do they see? | Five of them, less than 500 tokens. Surprise still knew 37% of the codes at 512, and almost none from 16,384 on. Our first test hid every code at one spot, and said 0% at 512 |
+| **What surprises** | Why does a cache that keeps surprises lose a code? | The words around the code surprise the model. The digits look like any other text, and only a third of the older tokens can stay |
 | **Easy text** | Then how can a test show 100%? | In five sentences on repeat, a hidden code is the only surprise. Surprise knew 22 of 24 there, the other five none |
-| **Holding and finding** | Does a bigger cache always recall more? | No. The same model got 29 of 30 facts right with 256 tokens in its cache, and 9 of the same 30 with 65,536 |
+| **Holding and finding** | Does a bigger cache always recall more? | No. After 131,072 tokens of the five sentences, the whole cache held all 48 codes in 3.5&nbsp;GB, and the model found 5. With 7&nbsp;MB it found 44 |
 | **What does remember** | What works, and what does it cost? | The text itself, 16&nbsp;MB for 4 million tokens, and a search. Or the whole cache of a bigger model: 14&nbsp;GB for 262,144 tokens |
 
 *Table: The post in nine rows. {#table-short}*
@@ -111,7 +111,7 @@ So the cache has one place for every 16,384 tokens of the text. Perhaps you can 
 
 ## A full cache has to forget <span id="what-changes-when-the-size-is-fixed"></span>
 
-What happens when token 257 comes in? Something has to go. That is called **eviction**. Our caches read 256 tokens at a time, and we call that a **round**. In the middle of one there are 512 tokens, 14 MB for a moment. Then half of them go, as in [](#fig-slots), and the cache is back at 7 MB.
+What happens when token 257 comes in? Something has to go. That is called **eviction**. Our caches read 256 tokens at a time, and we call that a **round**. At the end of one there are 512 tokens, 14 MB for a moment. Then half of them go, as in [](#fig-slots), and the cache is back at 7 MB.
 
 <figure class="figure" id="fig-slots" data-draw="cache/slots">
 <figcaption>One round of a cache with 256 places. Each cell stands for 16 tokens. Which half stays depends on the cache, and this pattern is an example.</figcaption>
@@ -224,26 +224,7 @@ With 256 places, both have the same hole. Nobody looks at an access code until s
 
 We trained a tiny transformer, two layers and 113,472 weights, to read *Alice’s Adventures in Wonderland* and five short sentences on repeat. Now and then the text says something like “the code for the boathouse is 4 7 2 9”, and later it says it again. To get the second one right, the model has to look back at the first.
 
-Then we gave the trained model a cache with 32 places. This is the part that chooses who has to leave:
-
-```python
-def who_goes(rule, surprise, looks, slots):
-    """The cache is one over. Which token has to go, in each text?"""
-    many, n = surprise.shape
-    if rule == 'recent':                 # the oldest
-        return torch.zeros(many, dtype=torch.long)
-    if rule == 'anchors':                # the oldest, but never the first two
-        return torch.full((many,), 2)
-    if rule == 'surprise':               # passages: the average over 5 tokens
-        score = F.avg_pool1d(surprise[:, None], 5, 1, 2,
-                             count_include_pad=False)[:, 0]
-    else:                                # most attended
-        score = looks
-    old = n - slots // 2                 # the newer half is safe
-    return 2 + score[:, 2:old].argmin(1)       # the dullest of the rest goes
-```
-
-We put one code at the start of each text, let the model read on, and ask after 8, 16, 24 and more words. [](#fig-toy) shows how often all four digits were right, out of 100 tries.
+Then we gave the trained model a cache with 32 places and the rules of [](#table-caches). We put one code at the start of each text, let the model read on, and ask after 8, 16, 24 and more words. [](#fig-toy) shows how often all four digits were right, out of 100 tries.
 
 <figure class="figure" id="fig-toy">
 <p class="chart-title">In a novel</p>
@@ -268,7 +249,7 @@ We put one code at the start of each text, let the model read on, and ask after 
 
 - **Recent and Anchors have a wall, and the wall is the size of the cache.** After 24 more words, everything is right. After 32, nothing is.
 - **Most attended is worse.** Half of its places go to words that were popular, and the code was not.
-- **Surprise depends on the text.** In the five sentences it still knows the code after 224 words. The novel is full of surprises of its own, and there it does worse than simply keeping the newest.
+- **Surprise depends on the text.** In the five sentences it still knows the code after 224 words. The novel is full of surprises of its own, and there it does worse than simply keeping the newest. (In the real model, Anchors beats it only up to about 400 tokens back.)
 - **The full cache, Everything, fails too in the end.** We trained on texts of up to 176 words. Past that it gets lost, although every word is still in the cache. After 224 words of the five sentences, Surprise beats it, 100 to 31. The real model does the same.
 - **The row with a hint is a cheat.** We told Surprise to hold on to digits. It now knows 95% of the codes after 224 words of the novel. A small cache can do very well if it knows the question before it reads. In [](#fig-try) that is the button “The digits”.
 
@@ -303,7 +284,7 @@ Each cache read eight texts of 4,194,304 tokens. Four were Wikipedia articles. T
 
 Anchors, Most attended, Sharpest look and Blended had lost every old fact, and still got the two easier questions right. One fact stood in the question itself. The capital of France was learned in training, so it is in the weights and not in the cache. A model with no long memory at all can sound completely fine, and pass a test that asks the wrong questions.
 
-Would a bigger cache help? Only in step with its size. We spread 32 codes through 16,384 tokens of Wikipedia. At 224 MB, enough for half of that, Anchors still held 74 of the 128 codes we asked for, and knew 63. <span id="you-recall-what-you-keep-and-no-more"></span>
+Would a bigger cache help? Only in step with its size. We spread 32 codes through 16,384 tokens of Wikipedia. At 224 MB, enough for half of that, Anchors still held 74 of the 128 codes we asked for, and knew 63. <span id="you-recall-what-you-keep-and-no-more"></span><span id="fig-size"></span>
 
 <details class="numbers">
 <summary>Show the numbers for every size</summary>
@@ -324,7 +305,7 @@ Would a bigger cache help? Only in step with its size. We spread 32 codes throug
 
 **Say it:** after 4 million tokens of Wikipedia most of the small caches still sounded fine, and none of them knew a single code.
 
-## One spot fooled us three times <span id="it-sees-about-as-far-back-as-256-tokens"></span><span id="a-small-cache-sees-about-256-tokens-back"></span><span id="five-of-the-six-forget-within-500-tokens"></span><span id="192-tokens-was-the-lucky-case"></span>
+## One spot fooled us three times <span id="it-sees-about-as-far-back-as-256-tokens"></span><span id="a-small-cache-sees-about-256-tokens-back"></span><span id="five-of-the-six-forget-within-500-tokens"></span><span id="192-tokens-was-the-lucky-case"></span><span id="fig-reach"></span><span id="fig-lucky"></span><span id="table-surprise"></span>
 
 How far back does a small cache see? We hid one code in each of 64 Wikipedia texts, let the model read on, and asked. The answer looked very clean. Up to 192 tokens back, every 7 MB cache knew at least 63 of the 64 codes. From 512 on, all of them knew 0. So the first version of this post said: gone within 500 tokens, in all six.
 
@@ -361,8 +342,8 @@ So we planned a second run. Where it repeated the first one, it got the same num
 
 What the first spot got wrong:
 
-- **Too kind at 192 tokens back.** Four of the caches keep only the newest 124 tokens, and still they got 64 of 64. They drop tokens only at the end of a round, and at our spot the next round was never over yet. At the other spots they knew 69 to 87%.
-- **Far too kind to Recent.** At our spot it knew 63 of 64 codes from 32 tokens back, and at the others 21%, although nearly all were still in its cache. We think this is why: at our spot, the model read the code while the first tokens of the text were still there. One round later they are gone, and it can’t read well any more. Of the codes that stood completely in the cache, Recent knew 8% and Anchors 99%.
+- **Too kind at 192 tokens back, too harsh at 256.** The caches drop tokens only when a round ends. Our code ended a round, so 192 tokens later nothing more had been dropped, and four caches with only 124 safe places still knew every code. At the other spots they knew 69 to 87%. At 256 the next round had just ended, and Anchors knew 0%. At the other spots it knew 92%.
+- **Far too kind to Recent.** At our spot it knew 63 of 64 codes from 32 tokens back, and at the others 21%, although all of them were still in its cache. We think that is because at our spot the first tokens of the text were still there when the model read the code. One round later they are gone, and it can’t read well any more. Over all distances, of the codes still completely in the cache, Recent knew 8% and Anchors 99%.
 - **Far too harsh on Surprise.** At our spot it knew 0 of 64 after 512 tokens, and at the others 37%. From there it fades: 25% after 1,024 tokens, 14% after 2,048, 6% after 4,096, 2% after 8,192, and under 1% from 16,384 on.
 
 <details class="numbers">
@@ -380,14 +361,16 @@ What the first spot got wrong:
 </tbody>
 </table>
 <p>For the caches that don’t save old codes, you can count this without a GPU: at how many of the spots is the whole code still among the newest tokens? For Most attended, Blended, Sharpest look and Anchors, the count is right within 2 points at every distance. For Recent it is only an upper limit.</p>
-<p>Surprise further back: 146 after 2,048 tokens, 65 after 4,096, 16 after 8,192, 3 after 16,384 and 7 after 32,768. At the first spot it was 0 of 64 at each of these. With six codes in a text, it knew 0 of 48 after 32,768. And in the first run, with up to 128 codes in 8,192 tokens, the six small caches together knew 5 of the 9,024 that were more than 500 tokens back, and the full cache 1,405 of 1,504. Of all codes that had left its newest part, up to 512 tokens back, it knew 42%, and none of the other caches more than 0.1%.</p>
+<p>Surprise further back: 146 after 2,048 tokens, 65 after 4,096, 16 after 8,192, 3 after 16,384 and 7 after 32,768. At the first spot it was 0 of 64 at each of these. With six codes in a text, it knew 0 of 48 after 32,768. Of all codes that had left its newest part, up to 512 tokens back, Surprise knew 42%, and none of the other caches more than 0.1%.</p>
 </details>
 
 **Say it:** 64 tries at one spot tell you about the spot. Move the thing you test, and try again.
 
 ### What surprises a model isn’t what matters to you
 
-Why was that spot so bad for Surprise? Its rule gives each token a score: the average surprise of the 13 tokens around it, itself in the middle. Surprise is measured in **nats**. A sure thing has 0, and one chance in ten has 2.3. A digit is one of ten, and we measured 2.4 to 2.8. An ordinary token of Wikipedia had about 2.2. **So to the model, the digits of a code look like any other text.** The surprise is all around them: 10.3 for “Project”, 11.2 for “Falcon”, and 9.1 right after the code, where the article suddenly goes on.
+Why was that spot so bad for Surprise? Its rule gives each token a score: the average surprise of the 13 tokens around it, itself in the middle. At the end of a round, 384 older tokens compete for 128 places, and the highest scores win.
+
+Surprise is measured in **nats**. A sure thing has 0, and one chance in ten has 2.3. A digit is one of ten, and we measured 2.4 to 2.8. An ordinary token of Wikipedia had about 2.2. **So to the model, the digits of a code look like any other text.** The surprise is all around them: 10.3 for “Project”, 11.2 for “Falcon”, and 9.1 right after the code, where the article suddenly goes on.
 
 A friend may tell you about a phone call in the same way. “Someone rang about a Project Falcon and gave me an access code!” And what was the code? “Oh, some number.”
 
@@ -426,9 +409,9 @@ So a digit stays only if its neighbours lift it. [](#fig-digits) has the sum. Lo
 <figcaption>Averaged over 64 texts, each with its own digits, and over 14 spots well inside a round. “Average” is the score that decides who stays. The third button is the test described below.</figcaption>
 </figure>
 
-In the middle of a round, the article behind the code lifts the last digit’s average to 3.5. At the end of a round, the cache has to choose before it has read on. The average is 2.5, and the digit goes. The cache mostly still holds “The access code for Project Falcon is 482…”, and the end is missing.
+In the middle of a round, the article behind the code lifts the last digit’s average to 3.5. At the end of a round, the cache has to choose before it has read on. The average is 2.5, hardly more than ordinary text, and the digit goes. The cache mostly still holds “The access code for Project Falcon is 482…”, and the end is missing.
 
-We tested this reason, too. When the same rule couldn’t see what comes after the code, Surprise knew 6 of 1,024 codes after 512 tokens, in place of 374. The other direction did less than we had expected. A rule that also looked across the end of a round brought our first spot only from 0 to 11 of 64. So the neighbours are a part of the reason, and we can’t say that they are all of it.
+We tested this, too. When the same rule couldn’t see what comes after the code, Surprise knew 6 of 1,024 codes after 512 tokens, in place of 374. The other direction did less than we had expected. A rule that also looked across the end of a round brought our first spot only from 0 to 11 of 64. (We saw later that our program doesn’t measure the first token of a round, so it missed the big jump right behind the code.) So the neighbours are a part of the reason, perhaps not all of it.
 
 **Say it:** what surprises a model isn’t what matters to you. The cache kept the story around the code and lost the code.
 
@@ -437,23 +420,23 @@ We tested this reason, too. When the same rule couldn’t see what comes after t
 And yet Surprise knew 22 of 24 codes in the five sentences, after 4 million tokens. After a few rounds of “the grass is green”, a model can say them by heart. Nothing in them is a surprise any more, so even a digit stands out. In Wikipedia, every name, date and place wants the same room, as in [](#fig-needle).
 
 <figure class="figure" id="fig-needle" data-draw="cache/needle">
-<figcaption>Why the same fact stays in one text and goes in the other. The taller a bar, the harder that token was to predict. The bars of the fact are measured (in Wikipedia), the others are made up to show the idea.</figcaption>
+<figcaption>Why the digits stay in one text and go in the other. The taller a bar, the harder that token was to predict. The bars of the fact are measured (in Wikipedia), the others are made up to show the idea.</figcaption>
 </figure>
 
 So a nearly perfect score after 4 million tokens is possible with 7 MB, if the text is this easy and the rule fits it. We can’t tell whether the test in the post worked like this. It doesn’t say what the text was.
 
 Does an easy text also help the ordinary cache, which keeps everything? The second run asked that, in [](#table-easy).
 
-| Cache, 1.5B model | What it read | 32,768 tokens | 65,536 | 131,072 |
-| --- | --- | --- | --- | --- |
-| Whole cache | One code in Wikipedia | 16&nbsp;of&nbsp;16 | 16&nbsp;of&nbsp;16 | 0&nbsp;of&nbsp;16 |
-| Whole cache | One code in five sentences | 16&nbsp;of&nbsp;16 | 16&nbsp;of&nbsp;16 | 14&nbsp;of&nbsp;16 |
-| Whole cache | Six codes in Wikipedia | 36&nbsp;of&nbsp;48 | 27&nbsp;of&nbsp;48 | 0&nbsp;of&nbsp;48 |
-| Whole cache | Six codes in five sentences | 45&nbsp;of&nbsp;48 | 39&nbsp;of&nbsp;48 | 5&nbsp;of&nbsp;48 |
-| Surprise, 7&nbsp;MB | Six codes in Wikipedia | 0&nbsp;of&nbsp;48 | 0&nbsp;of&nbsp;48 | 0&nbsp;of&nbsp;48 |
-| Surprise, 7&nbsp;MB | Six codes in five sentences | 44&nbsp;of&nbsp;48 | 44&nbsp;of&nbsp;48 | 44&nbsp;of&nbsp;48 |
+| Cache and text | 32,768 tokens | 65,536 | 131,072 |
+| --- | --- | --- | --- |
+| Whole cache, one code in Wikipedia | 16&nbsp;of&nbsp;16 | 16&nbsp;of&nbsp;16 | 0&nbsp;of&nbsp;16 |
+| Whole cache, one code in five sentences | 16&nbsp;of&nbsp;16 | 16&nbsp;of&nbsp;16 | 14&nbsp;of&nbsp;16 |
+| Whole cache, six codes in Wikipedia | 36&nbsp;of&nbsp;48 | 27&nbsp;of&nbsp;48 | 0&nbsp;of&nbsp;48 |
+| Whole cache, six codes in five sentences | 45&nbsp;of&nbsp;48 | 39&nbsp;of&nbsp;48 | 5&nbsp;of&nbsp;48 |
+| Surprise, six codes in Wikipedia | 0&nbsp;of&nbsp;48 | 0&nbsp;of&nbsp;48 | 0&nbsp;of&nbsp;48 |
+| Surprise, six codes in five sentences | 44&nbsp;of&nbsp;48 | 44&nbsp;of&nbsp;48 | 44&nbsp;of&nbsp;48 |
 
-*Table: Codes recalled after so many tokens. Both kinds of text had the same codes at the same places. {#table-easy}*
+*Table: Codes that the 1.5B model recalled after so many tokens. Both kinds of text had the same codes at the same places. {#table-easy}*
 
 It does. After 131,072 tokens of Wikipedia, the model had lost even the only code in the text. In the five sentences it still found that one 14 times out of 16, at four times the length it is made for. With six codes the help was smaller.
 
@@ -467,21 +450,22 @@ With two such sentences in a text it was right only half of the time. Was there 
 
 | Odd sentences in one text | 1 | 2 | 4 | 8 |
 | --- | --- | --- | --- | --- |
-| All worded alike: Surprise was right | 61&nbsp;of&nbsp;64 | 67&nbsp;of&nbsp;128 | 86&nbsp;of&nbsp;256 | 118&nbsp;of&nbsp;512 |
+| Questions, in 64 texts | 64 | 128 | 256 | 512 |
+| **All alike:** Surprise was right | 61 | 67 | 86 | 118 |
 | Still in its cache | 60 | 60 | 62 | 63 |
-| All worded differently: Surprise was right | 62&nbsp;of&nbsp;64 | 116&nbsp;of&nbsp;128 | 207&nbsp;of&nbsp;256 | 307&nbsp;of&nbsp;512 |
+| Whole cache was right | 64 | 118 | 201 | 400 |
+| **All different:** Surprise was right | 62 | 116 | 207 | 307 |
 | Still in its cache | 61 | 113 | 183 | 242 |
-| Whole cache, alike | 64&nbsp;of&nbsp;64 | 118&nbsp;of&nbsp;128 | 201&nbsp;of&nbsp;256 | 400&nbsp;of&nbsp;512 |
-| Whole cache, different | 64&nbsp;of&nbsp;64 | 128&nbsp;of&nbsp;128 | 256&nbsp;of&nbsp;256 | 509&nbsp;of&nbsp;512 |
+| Whole cache was right | 64 | 128 | 256 | 509 |
 
-*Table: The colours, after 8,192 tokens of Wikipedia, in the 1.5B model. Guessing gets one in eight. With the whole cache, the model mixed up some look-alikes too. {#table-odd}*
+*Table: The colours, after 8,192 tokens of Wikipedia, in the 1.5B model. Guessing gets one in eight. With the whole cache, the model mixed up some look-alikes too: of eight it got 78% right (74 to 82), a little under the 80% that our plan asked for. {#table-odd}*
 
-Of the look-alikes, about one per text stays, however many there were. By the second one, such a sentence is no surprise any more. They were lost and not mixed up: when a sentence was still in the cache, the model was right 237 of 245 times, and else 95 of 715, which is guessing. And it doesn’t say that it is guessing. In texts with several lights it was wrong 625 times, and 596 of those answers were the colour of another light.
+Of the look-alikes, about one per text stays, however many there were. By the second one, such a sentence is no surprise any more. So the others were lost and not mixed up. And the model doesn’t say so. When it still had one of several lights, it gave that light’s colour in 729 of 816 answers, whichever light we had asked about.
 
-The same thing breaks the cache when a fact changes. The text says that the light at Gate Falcon is red, and 400 tokens later that it is now blue. The second sentence is nearly the first one again, as in [](#fig-update).
+The same thing probably breaks the cache when a fact changes. The text says that the light at Gate Falcon is red, and 400 tokens later that it is now blue. The second sentence is nearly the first one again, as in [](#fig-update).
 
 <figure class="figure" id="fig-update" data-draw="cache/update">
-<figcaption>What happens in the Surprise cache when a fact changes, judging by the look-alikes above. The sentences are shortened: the hidden ones read “Update: the signal light at Gate Falcon is now red.”</figcaption>
+<figcaption>What probably happens in the Surprise cache when a fact changes, judging by the look-alikes in the 1.5B model. The sentences are shortened: the hidden ones read “Update: the signal light at Gate Falcon is now red.”</figcaption>
 </figure>
 
 We tested this with a bigger model of the same family, with 7 billion weights (**7B**). Its 256 places take 14 MB. When the colour never changed, Surprise was right 64 times out of 64. When it changed once, it was right **0 times out of 64**. Guessing would get about 8, and the full cache got 56. Zero is worse than forgetting: this cache seems to give the old colour every time.
@@ -520,7 +504,7 @@ The first is to pay for it. We took a 7B model that was built for texts of up to
 | 131,072 | 24&nbsp;of&nbsp;24 | 7&nbsp;GB | 0&nbsp;of&nbsp;24 | 0&nbsp;of&nbsp;24 |
 | 262,144 | 23&nbsp;of&nbsp;24 | 14&nbsp;GB | 0&nbsp;of&nbsp;24 | 0&nbsp;of&nbsp;24 |
 
-*Table: 24 codes hidden in the first 9,000 tokens of one Wikipedia text. The 7B is Qwen2.5-7B-Instruct-1M, and its 256 tokens are kept as in Anchors. Over eight such texts, the 1.5B model found 133, 56 and 0 of 192 at the first three lengths. {#table-long}*
+*Table: 24 codes hidden in the first 9,000 tokens of one Wikipedia text. The 7B is Qwen2.5-7B-Instruct-1M, and its 256 tokens are kept as in Anchors. {#table-long}*
 
 The last column shows that keeping everything is not always enough. [The page of the 1.5B model](https://huggingface.co/Qwen/Qwen2.5-1.5B) gives it a **context length** of 32,768 tokens, the longest text it is made for. Near that length it begins to lose codes, and 24 in a text sooner than one.
 
@@ -535,19 +519,17 @@ So does the big model find everything in its whole cache? Codes, yes, when the q
 | Whole cache | 125 (65%) | 78 (41%) | 51 (27%) |
 | Surprise, 14&nbsp;MB | 92 (48%) | 68 (35%) | 48 (25%) |
 | Anchors, 14&nbsp;MB | 36 (19%) | 37 (19%) | 36 (19%) |
-| **Facts still held by Surprise** | **98** | **60** | **30** |
-| Of these, Surprise got | 77 | 54 | 29 |
-| Of these, the whole cache got | 64 | 24 | 9 |
+| **Facts still held by Surprise**, two or more in a text | **96** | **52** | **10** |
+| Of these, Surprise got | 75 | 47 | 9 |
+| Of these, the whole cache got | 63 | 19 | 1 |
 
 *Table: Reworded questions, 7B model, 32 texts of Wikipedia with six facts each. Guessing gets 17%. The last three rows are a look that we took after the run and hadn’t planned. {#table-reworded}*
 
 Surprise fades, but after 65,536 tokens it was still a little better than guessing. We hadn’t expected that, and even less what the whole cache did. It holds every fact, and still it falls from 65% to 27%. So a low score there says little about the small cache.
 
-The last two rows show what goes wrong. After 65,536 tokens, 30 facts were still in the Surprise cache, and the model got 29 of them right. The same model, with the same 30 facts in a whole cache of 3.5 GB, got 9. They were there, and it didn’t find them. A note on an empty desk is easy to spot, and the same note in a room full of paper isn’t.
+The last rows compare the two on the same facts, those that Surprise still held. After 16,384 tokens it got 47 of 52 right, and the whole cache 19. A note on an empty desk is easy to spot, and the same note in a room full of paper isn’t. It is also easier to guess: a blind pick among the names still on the desk gets 23 of the 52. With only one name left there is nothing to find, so we left those texts out.
 
-What isn’t kept is lost, though. Of the 162 facts that had left the small cache, the model got 19, no better than guessing.
-
-**Say it:** holding isn’t finding. The less a model has to look through, the more it finds, as long as the right piece is in there.
+**Say it:** holding isn’t finding. A model can have every fact in front of it and still miss most of them.
 
 ### Or keep the text and search it <span id="keep-the-text-outside-the-model-and-it-works"></span>
 
@@ -638,9 +620,9 @@ right 40% of the time: 4 of 4 in 2.6% of tries
 right 6% of the time: 0 of 64 in 1.9% of tries
 ```
 
-A cache that is right only 40% of the time still gets a perfect score about once in 40 tries. So “four out of four” means “probably better than 40%”, and no more. The same sum applies to us: 0 of 64 means “at most about 6%”. And yet it was 37% at the other spots. The sum was right, but it spoke only for the spot where we had asked. More questions guard against luck, and not against a bad spot.
+A cache that is right only 40% of the time still gets a perfect score about once in 40 tries. So “four out of four” means “probably better than 40%”, and no more. The same sum applies to us: 0 of 64 means “at most about 6%”. And yet it was 37% at the other spots. More questions guard against luck, and not against a bad spot.
 
-[](#table-claims) goes back to the claims one by one. The author’s [summary](https://x.com/tactical_nook/status/2135321703844598246) names three kinds of recall. We don’t know the method, so this tests the claim and not their code.
+[](#table-claims) goes back to the claims one by one. The author’s [summary](https://x.com/tactical_nook/status/2135321703844598246) names three kinds of recall. We don’t know the method, so this tests the claim and not their program.
 
 <figure class="figure tabular" id="table-claims">
 <table class="verdicts">
@@ -664,24 +646,24 @@ Try each of these out loud before you open it.
 <details class="qa"><summary>How can you tell in ten seconds that 7 MB can’t hold 4 million tokens?</summary><p>For every token it reads, the model keeps a key and a value in each layer. In this model that is 28 KiB. 7 MB divided by 28 KiB is 256 tokens. The rest of the 4 million is gone, or blended into averages.</p></details>
 <details class="qa"><summary>It read 4 million tokens and still wrote good answers. Doesn’t that prove it remembers?</summary><p>No. Good writing needs the last few sentences and what the model learned in training. Four of our six caches had lost every old code, in both texts, and still answered every question about general knowledge. You only see the loss when you ask for something old.</p></details>
 <details class="qa"><summary>Why does it fall apart when you drop the first few tokens?</summary><p>Attention gives out shares that add up to 1. When nothing is of use, models put their spare attention on the first tokens. Take those away and the spare share lands on words that should have been ignored. With the first four tokens, a cache knew 99% of the codes that it still held. Without them, 8%.</p></details>
-<details class="qa"><summary>One cache kept what was surprising. Isn’t that exactly the right thing to keep?</summary><p>It sounds like it. But a digit is one of ten, and to the model that is no more surprising than any other piece of Wikipedia. The strange words around the code were the surprise. In a dull text the whole sentence stands out, and there the same cache knew 22 of 24 codes after 4 million tokens.</p></details>
+<details class="qa"><summary>One cache kept what was surprising. Isn’t that exactly the right thing to keep?</summary><p>It sounds like it. But a digit is one of ten, and to the model that is no more surprising than any other piece of Wikipedia. The strange words around the code were the surprise, and they took the places. In a dull text the whole sentence stands out, and there the same cache knew 22 of 24 codes after 4 million tokens.</p></details>
 <details class="qa"><summary>Your first test was wrong. Why should I believe the second?</summary><p>It repeated the first one and got the same numbers, so nothing else had changed. Then it moved the codes to 16 spots, and we had written down before what each result would mean. It still has one kind of code, one kind of text and one model. We would move those next.</p></details>
-<details class="qa"><summary>Why not simply use a model with a longer context?</summary><p>You can, if you pay. The 7B model remembered 23 of 24 codes in a text of 262,144 tokens, and its cache was 14 GB by then. But it found them because we asked in the words of the text. With reworded questions it fell from 65% to 27% by 65,536 tokens, with everything still in its cache.</p></details>
+<details class="qa"><summary>Why not simply use a model with a longer context?</summary><p>You can, if you pay. The 7B model remembered 23 of 24 codes in a text of 262,144 tokens, and its cache was 14 GB by then. But there we asked in the words of the text. With reworded questions it fell from 65% to 27% by 65,536 tokens, with everything still in its cache.</p></details>
 <details class="qa"><summary>Can’t you just compress the cache?</summary><p>Yes, and people do. Numbers with 4 bits in place of 16 make it four times smaller, so 7 MB would hold 1,024 tokens. To hold 4 million, each token would have to fit in less than 2 bytes. Today each one takes 28,672.</p></details>
 <details class="qa"><summary>Isn’t searching the stored text cheating?</summary><p>No, it is the sensible way to do it. It is only cheating if you don’t mention it. The memory is then the stored text and its index, 16 MB and more in our case, and the cache is just the desk where three pieces of it get read.</p></details>
-<details class="qa"><summary>You got 0 and the author got 100%. Who is wrong?</summary><p>Perhaps nobody. We don’t know their method, their text or what counted as an answer. A very easy text could explain a high score, as it did for one of ours, and four questions per length is too few to tell. With the code, anyone could check.</p></details>
+<details class="qa"><summary>You got 0 and the author got 100%. Who is wrong?</summary><p>Perhaps nobody. We don’t know their method, their text or what counted as an answer. A very easy text could explain a high score, as it did for one of ours, and four questions per length is too few to tell. With their program, anyone could check.</p></details>
 <details class="qa"><summary>So is it impossible?</summary><p>We haven’t shown that. A model can guess much of a text, and only the rest would have to be stored. For our 1.5B model on books, that rest is about half a byte per token, or 2 MB for 4 million tokens. That would fit. But nobody has shown us a cache packed so tightly in which a model can still look things up.</p></details>
 
 ## What we can’t say yet <span id="what-this-does-not-show"></span>
 
 - **That it can’t be done.** We built six caches. A better one that we didn’t think of could exist.
-- **That it is exactly zero.** The 24 codes at 4 million tokens stood in only four texts, and two of these share most of their words. A bigger test, with many codes in a text, says “almost never”: 5 of 9,024.
+- **That it is exactly zero.** The 24 codes at 4 million tokens stood in only four texts, and two of these share most of their words. With up to 128 codes in 8,192 tokens, the six caches knew 5 of the 9,024 that were more than 500 tokens back, and the full cache 1,405 of 1,504. With one code per text, Surprise did far better.
 - **Other facts and other models.** What we say about spots, digits and look-alikes comes from the 1.5B model and one or two kinds of sentence. We didn’t test running totals.
-- **Longer texts.** For the whole cache we stopped at 131,072 tokens of easy text, where one code per text means only 16 questions. The 7B model read up to 262,144 tokens with codes and 65,536 with reworded facts. It is made for a million.
-- **That we planned it all beforehand.** For the first run we only set a pass mark, 90% of the old facts on real text. We changed its first test after the 1.5B model failed it even with a full cache, and added the odd sentence and the 7B model later. The second run was planned in writing before it started, but not the comparison of 29 and 9.
+- **Longer texts.** For the whole cache we stopped at 131,072 tokens of easy text, where one code per text means only 16 questions. The 7B model read up to 262,144 tokens with codes and 65,536 with reworded facts.
+- **That we planned it all.** The second run was, in writing, but we added the part on digits and longer distances after we had seen the 16 spots. In the first run we changed and added tests as we went.
 - **Anything large from the toy.** It has 113,472 weights and one kind of fact.
 
-<span id="what-would-change-our-mind"></span>What would change our mind is the code, or a test on real text with old facts, at least 100 questions per length, and all memory counted.
+<span id="what-would-change-our-mind"></span>What would change our mind is the author’s program, or a test on real text with old facts, at least 100 questions per length, and all memory counted.
 
 ## Run it yourself <span id="the-code"></span>
 

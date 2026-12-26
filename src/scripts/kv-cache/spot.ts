@@ -61,6 +61,7 @@ function neighbours(figure: HTMLElement) {
       row.classList.toggle('near', i >= AT + digit - SIDE && i <= AT + digit + SIDE && i < last);
       row.classList.toggle('chosen', i === AT + digit);
       row.classList.toggle('ahead', i >= last);
+      row.classList.toggle('unread', !seen);
       bar.style.setProperty('--v', String(seen ? value : 0));
       bar.lastElementChild!.textContent = seen ? value.toFixed(1) : 'not read yet';
       if (i >= AT && i < AT + CODE.length) score.textContent = mean(i);

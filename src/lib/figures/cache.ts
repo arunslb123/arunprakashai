@@ -195,29 +195,29 @@ function heights(count: number, low: number, high: number, seed: number) {
 }
 
 export const needle: Drawing = {
-  alt: 'Bars show how surprising each token is. In five sentences on repeat all bars are close to zero except those of the hidden fact, so the whole fact is kept. In Wikipedia a name, a date and a place are as surprising as the fact’s first words, and the six digits of the code are as low as any other text. The other names are kept and the fact is crowded out.',
+  alt: 'Bars show how surprising each token is. In five sentences on repeat all bars are close to zero except those of the hidden fact, so the whole fact is kept. In Wikipedia a name, a date and a place are as surprising as the fact’s first words, and the six digits of the code are as low as any other text. The other names and the fact’s first words are kept, and its digits are crowded out.',
   draw(s) {
     const n = 64, w = s.W / n, from = 34;
     // The fact is measured, in nats (figure "digits" in the post): the words are a surprise, the six digits and the full stop at the end are not.
-    const fact = [11.9, 14.5, 6.3, 1.6, 10.3, 11.2, 1.8, 1.9, 2.4, 2.6, 2.6, 2.6, 2.7, 2.8, 2.6].map(nats => nats * 3.4), isFact = (i: number) => i >= from && i < from + fact.length;
+    const fact = [11.9, 14.5, 6.3, 1.6, 10.3, 11.2, 1.8, 1.9, 2.4, 2.6, 2.6, 2.6, 2.7, 2.8, 2.6].map(nats => nats * 3.4), isFact = (i: number) => i >= from && i < from + fact.length, digits = from + 8;
     // The Surprise cache scores passages, not single words, so what it keeps comes in runs. Both texts have room for the same number of bars.
     const runs: [at: number, length: number, name: string][] = [[5, 5, s.pick('a new name', 'name')], [21, 5, s.pick('a date', 'date')], [55, 5, s.pick('a place', 'place')]];
     const inRun = (i: number) => runs.some(([at, length]) => i >= at && i < at + length);
-    const row = (y: number, tall: number, title: string, bars: number[], keep: (i: number) => boolean, verdict: string) => {
+    const row = (y: number, tall: number, title: string, bars: number[], keep: (i: number) => boolean, verdict: string, since = from) => {
       const base = y + 26 + tall;
       s.text(0, y, title, { anchor: 'start', size: 13.5, weight: 600 });
       bars.forEach((bar, i) => s.box(i * w + 0.75, base - bar, w - 1.5, bar, { fill: keep(i) ? 'amber' : isFact(i) ? 'coral' : 'grey', radius: 0 }));
       s.line([[0, base + 0.5], [s.W, base + 0.5]]);
-      s.bracket(from * w, (from + fact.length) * w, base + 10, verdict, { below: true });
+      s.bracket(since * w, (from + fact.length) * w, base + 10, verdict, { below: true });
       return base;
     };
     const high = heights(n, 34, 52, 3);
     const flat = heights(n, 1, 2.5, 11).map((bar, i) => fact[i - from] ?? bar), busy = heights(n, 2, 16, 29).map((bar, i) => fact[i - from] ?? (inRun(i) ? high[i] : bar));
     const first = row(8, 50, 'Five sentences on repeat', flat, isFact, s.pick('the fact: kept', 'fact: kept'));
     s.text(0, first + 24.5, s.pick('The grass is green. The sky is blue. The sun is…', 'The grass is green…'), { anchor: 'start', size: 12.5, tone: 'soft' });
-    const second = row(first + 68, 52, 'Wikipedia', busy, inRun, s.pick('the fact: crowded out', 'fact: lost'));
+    const second = row(first + 68, 52, 'Wikipedia', busy, i => inRun(i) || (i >= from && i < digits), s.pick('the digits: crowded out', 'digits: lost'), digits);
     for (const [at, length, name] of runs) s.bracket(at * w, (at + length) * w, second + 10, name, { below: true });
-    return second + 54 + s.key(0, second + 54, [['amber', 'most surprising, kept'], ['coral', 'the fact, dropped'], ['grey', 'dropped']]) - 4;
+    return second + 54 + s.key(0, second + 54, [['amber', 'most surprising, kept'], ['coral', 'the digits, dropped'], ['grey', 'dropped']]) - 4;
   },
 };
 
