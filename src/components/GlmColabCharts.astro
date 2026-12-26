@@ -17,8 +17,6 @@
   /* the flags in this post are short, so they stay in one piece */
   .prose:has([data-glm]) :is(p, td:first-child) > code { white-space: nowrap; }
   @media (max-width: 40rem) { .prose:has([data-glm]) .numbers td:first-child > code { white-space: normal; } }
-  /* the folds of this post hold text, code and pictures, one under the other */
-  .prose:has([data-glm]) > .numbers > :not(summary) { margin-top: 0.9rem; }
 
   [data-glm='memory'] .bars .value { text-align: right; }
   .prose [data-glm] .dots { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
