@@ -34,7 +34,7 @@ function demo(figure: HTMLElement) {
   const answers = new Map<number, string>();
 
   /* What the reader sets. */
-  const slide = slider('Words read since the code', Array.from({ length: last + 1 }, (_, i) => i), last, String, value => { stop(); since = value; show(); say(); });
+  const slide = slider('Words read since the code', Array.from({ length: last + 1 }, (_, i) => i), last, String, value => { stop(); since = value; show().then(say); });
   const play = make('button', 'act', 'Read'), row = make('div', 'reading'), input = slide.querySelector('input')!;
   row.append(play, slide);
   play.addEventListener('click', () => { if (timer) { stop(); say(); } else run(); });
@@ -131,16 +131,16 @@ function demo(figure: HTMLElement) {
     verdict.textContent = right ? `Right. ${left === 4 ? 'All four digits are' : `${left} of the four digits ${left === 1 ? 'is' : 'are'}`} still in the cache.`
       : left ? `Wrong, it was ${code}. Only ${left} of its digits ${left === 1 ? 'is' : 'are'} left.` : `Wrong, it was ${code}. No digit of it is left, and the model writes one anyway.`;
   }
-  const say = () => { result.textContent = `${since} words after the code, the model writes ${digits.textContent!.split('').join(' ')}. ${verdict.textContent}`; };
+  const say = () => { if (states[from + since]) result.textContent = `${since} words after the code, the model writes ${digits.textContent!.split('').join(' ')}. ${verdict.textContent}`; };
 
-  const set = (value: number) => { input.value = String(value); since = value; const label = String(value); slide.querySelector('output')!.textContent = label; input.setAttribute('aria-valuetext', label); show(); };
+  const set = (value: number) => { input.value = String(value); since = value; const label = String(value); slide.querySelector('output')!.textContent = label; input.setAttribute('aria-valuetext', label); return show(); };
   function stop() { clearInterval(timer); timer = 0; play.textContent = 'Read'; }
   /** Reads on from the slider, or from the code if it is at the end. */
   function run() {
-    if (calm.matches) { set(last); say(); return; }
+    if (calm.matches) { set(last).then(say); return; }
     if (since === last) set(0);
     play.textContent = 'Stop';
-    timer = window.setInterval(() => { if (since < last) set(since + 1); if (since === last) { stop(); say(); } }, PACE);
+    timer = window.setInterval(() => { const shown = set(Math.min(since + 1, last)); if (since === last) { stop(); shown.then(say); } }, PACE);
   }
 
   // until the weights are here, it looks like the still example, which is the same moment
