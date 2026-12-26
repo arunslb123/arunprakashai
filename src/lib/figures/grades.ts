@@ -258,15 +258,15 @@ export const lengths: Drawing = {
   },
 };
 
-/** Two charts over the rounds of the training: what Gemma prefers, and the grade the model gives itself. */
+/** Two charts over the rounds of the training: what Gemma prefers, and the grade the frozen copy gives. */
 export const curve: Drawing = {
-  alt: 'Two charts over 48 rounds of training. The first shows how often Gemma prefers the drawings to those of the untrained model. All five ways rise in the first 16 rounds, to between 73% and 84%. After that, two grades stay between 78% and 87% and “which one is better?” between 76% and 82%. The odds end at 69%, the odds with four wordings at 64% and one letter at 56%. The second shows the grade that the model gives its own drawings. It starts at 0.845. With the odds it climbs to 0.875 and with four wordings to 0.872. With the other three ways it ends at 0.859 to 0.861.',
+  alt: 'Two charts over 48 rounds of training. The first shows how often Gemma prefers the drawings to those of the untrained model. All five ways rise in the first 16 rounds, to between 73% and 84%. After that, two grades stay between 78% and 87% and “which one is better?” between 76% and 82%. The odds end at 69%, the odds with four wordings at 64% and one letter at 56%. The second shows the grade that the frozen copy gives the drawings. It starts at 0.845. With the odds it climbs to 0.875 and with four wordings to 0.872. With the other three ways it ends at 0.859 to 0.861.',
   draw(s) {
     const head = s.pick(34, 82), gap = 40, left = 42, wide = s.pick((s.W - gap - 2 * left) / 2 - 3, s.W - left - 6), tall = s.pick(210, 190), steps = [8, 16, 24, 32, 40, 48];
     s.key(0, 8, ARMS.map(([, name, fill, dash]) => [fill, dash ? `${name} (dashed)` : name]), { size: 12.5, gap: s.pick(16, 14) });
     const panels = [
       { title: 'Gemma prefers it to the untrained model', of: TRAINED.won, start: 0.5, from: 0.5, to: 0.9, ticks: [0.5, 0.6, 0.7, 0.8, 0.9], show: (v: number) => `${Math.round(v * 100)}%` },
-      { title: 'The grade it gives its own drawings', of: TRAINED.own, start: TRAINED.own.before, from: 0.84, to: 0.88, ticks: [0.84, 0.85, 0.86, 0.87, 0.88], show: (v: number) => v.toFixed(2) },
+      { title: 'The grade the frozen copy gives', of: TRAINED.own, start: TRAINED.own.before, from: 0.84, to: 0.88, ticks: [0.84, 0.85, 0.86, 0.87, 0.88], show: (v: number) => v.toFixed(2) },
     ];
     let end = 0;
     panels.forEach((panel, k) => {

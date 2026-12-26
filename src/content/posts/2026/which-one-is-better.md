@@ -1,14 +1,14 @@
 ---
 title: "Don’t ask a model to grade its drawing. Ask which one is better."
 searchTitle: "Can a small model grade its own drawings? Grades vs “which one is better?”"
-description: "A small model draws in SVG and learns from its own verdicts. A grade is part luck and part taste. Comparing two drawings works better, as a test and as a teacher."
-date: 2026-12-26T18:00:00Z
+description: "A small model draws in SVG and learns from its own verdicts. It learned more from comparing two drawings than from grading them one at a time."
+date: 2026-12-26T14:59:00Z
 topic: models
 cover:
   idea: "Which one is better?"
   motif: versus
   ground: deep
-tags: ["GLM-4.6V-Flash", "reinforcement learning", "GRPO", "LLM as a judge", "self-verification", "SVG", "LoRA", "Gemma 4", "Qwen3-VL", "Google Colab"]
+tags: ["GLM-4.6V-Flash", "reinforcement learning", "GRPO", "LLM as a judge", "self-verification", "SVG", "LoRA", "Gemma 4", "Qwen3.5", "Qwen3-VL", "Google Colab"]
 ---
 
 **A small model that learns from its own verdicts draws better when it compares two drawings than when it grades them one at a time.** A grade for a single drawing has two troubles. One is **luck**: ask again, and you get another grade. The other is **taste**: the model reacts to things that have nothing to do with the question, and it does so every time. Each idea in this post takes out some of the one or some of the other.
@@ -16,9 +16,9 @@ tags: ["GLM-4.6V-Flash", "reinforcement learning", "GRPO", "LLM as a judge", "se
 The model is GLM-4.6V-Flash, which has 9 billion weights. It draws pictures as code, a frozen copy of it judges them, and it learns from the verdicts. We asked for the verdict in five ways and trained the model 15 times on one Colab GPU.
 
 - **As a judge.** We damaged 300 clean drawings a little. Going by the grades it writes, the model prefers the undamaged drawing 51% of the time, which is hardly better than a coin toss. Going by its written answers to “which one is better?”, it gets 74%. If we read the chances behind the answers, it is 60% against 86%.
-- **As a teacher.** After the training, a bigger model compared the drawings. In 17 of 18 match-ups it preferred the model that had learned from pairs of drawings to the one that had learned from single grades. The other one was a draw.
-- **Over time.** Single grades wear out. After 16 of 48 rounds, the models that learned from them drew worse again, and some of them still gave themselves better and better grades. Some of the models that learned from pairs slipped too, but on average less.
-- **The catch.** Comparing asks more questions, though spending as many on single grades didn’t help. The 60% is for the weakest of the four wordings we tried. With the best one it is 77%, which is still less than a pick gets. And this is one model, trained three times per way.
+- **As a teacher.** We trained the model three times with each way of asking. Each time, a bigger model preferred the drawings learned from pairs to the ones learned from single grades, 68% of the time on average. We thought of this comparison only after we had seen the results. Pairs ask four times as many questions, and each question shows two drawings. Asking as many about single drawings didn’t help.
+- **Over time.** In our trainings, single grades wore out. After 16 of 48 rounds, the models that learned from them drew worse again, and some of them still got better and better grades from the frozen copy. Some of the models that learned from pairs slipped too, but on average less. Our training steps may have been too big.
+- **The catch.** The gap from 60% to 86% is smaller than it looks. We worded the questions in four ways, and the 60% is for the weakest of them. With the best one it is 77%, so “which one is better?” is 9 points ahead. With three other models it is ahead by 7, 3 and 3 points, and the 3 can be chance. And we trained only this one model.
 
 [](#fig-judge) lets you be the judge first. Pick the better drawing in each pair. Then see what the model said. Don’t worry about the names in the table yet. In four of the rows the model gives grades, as letters from A, the best, to T, the worst, or as numbers up to 1. In the last row it has to choose.
 
@@ -39,32 +39,32 @@ The model is GLM-4.6V-Flash, which has 9 billion weights. It draws pictures as c
 <tr><th scope="row" class="choice">Which one is better?</th><td class="even">38%</td><td class="good">62%<span class="mark">✓</span></td><td class="count">86%</td></tr>
 </tbody>
 </table>
-<figcaption>Ten pairs from our test, two for each size of damage, drawn at random. The three letters answer three questions about the drawing. They are rolled on your device from the odds saved in the test, and rolling again doesn’t change the count. A tie counts as half. The last column is for all 1,330 pairs. Drawings: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC BY 4.0, damaged by us.</figcaption>
+<figcaption>Ten pairs from our test, two for each size of damage, drawn at random. The three letters answer three questions about the drawing. They are rolled on your device from the odds saved in the test, and rolling again doesn’t change the count. A tie counts as half. The last column is how often each judge prefers the undamaged drawing in all 1,330 pairs of the test, where 50% is a coin toss. Drawings: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC BY 4.0, damaged by us.</figcaption>
 </figure>
 
 Some pairs are hard for people too, and ten are too few to rank the judges. That is what the last column is for.
 
 <h2 class="bare">If you have two minutes</h2>
 
-[](#table-short) has the whole story. Each row goes after one trouble, and not every repair helps.
+[](#table-short) has the whole story. After the first row, each one goes after luck or taste. Not every repair helps: four wordings find more damage than one, but the model doesn’t draw better for it.
 
 <figure class="figure tabular" id="table-short">
 <table class="full">
 <thead><tr><th scope="col">What we ask for</th><th scope="col">Finds damage</th><th scope="col">Draws better</th><th scope="col">The trouble</th><th scope="col">The repair</th></tr></thead>
 <tbody>
-<tr><th scope="row">One letter</th><td>51%</td><td>56%</td><td>Someone has to judge the drawings</td><td>The model looks at one drawing and writes a grade from A to T</td></tr>
-<tr><th scope="row">The odds</th><td>60%</td><td>69%</td><td>The letter is a roll of the dice</td><td>Read the chance of every letter and take the average</td></tr>
-<tr><th scope="row">The odds, four wordings</th><td>74%</td><td>64%</td><td>One wording has a taste of its own</td><td>Ask in four wordings and take the average again</td></tr>
-<tr><th scope="row">Two grades</th><td>67%</td><td>78%</td><td>A drawing on its own has nothing to be measured against</td><td>Show two drawings side by side and ask for a grade for each</td></tr>
-<tr><th scope="row">Which one is better?</th><td>86%</td><td>82%</td><td>Nearly every drawing gets about the same grade</td><td>Show two drawings and ask for one pick, in both orders</td></tr>
+<tr><th scope="row">One letter</th><td>51%</td><td>56%</td><td>–</td><td>The model gives each one a grade from A to T</td></tr>
+<tr><th scope="row">The odds</th><td>60%</td><td>69%</td><td>Luck: the letter is a dice roll</td><td>Average over the chances of all letters</td></tr>
+<tr><th scope="row">The odds, four wordings</th><td>74%</td><td>64%</td><td>Taste: every wording has its own</td><td>Average over four wordings</td></tr>
+<tr><th scope="row">Two grades</th><td>67%</td><td>78%</td><td>Taste: a grade mostly says what is drawn</td><td>Show two side by side and grade both</td></tr>
+<tr><th scope="row">Which one is better?</th><td>86%</td><td>82%</td><td>Taste: a grade still sums up everything at once</td><td>Ask for one pick, in both orders</td></tr>
 </tbody>
 </table>
-<figcaption>Five ways to ask the same model for its verdict. “Finds damage” is how often it prefers the undamaged drawing. “Draws better” is how often Gemma 4 31B, a bigger model, prefers what the trained model draws to what the untrained one draws. In both, 50% is a coin toss. All rows but the third use the same wording.</figcaption>
+<figcaption>Five ways to ask the same model for its verdict. “Finds damage” is how often it prefers the undamaged drawing. “Draws better” is how often Gemma 4 31B, a bigger model, prefers what the trained model draws to what the untrained one draws. In both, 50% is a coin toss. All rows but the third use one wording, the weakest of our four for the odds. With the best one, the odds find 77%.</figcaption>
 </figure>
 
 The last two rows are too close in the training to say which of them teaches better.
 
-You can try this on your own model today, without training anything. Take 50 outputs you like, spoil one detail in each, and ask your judge about both versions: first for a grade, then for a pick, in both orders. If the pick can tell them apart and the grades can’t, start with the pick. This is a cheap first check. It doesn’t tell you how well either of them teaches.
+You can try this on your own model today, without training anything. Take 50 outputs you like, spoil one detail in each, and ask your judge about both versions: first for a grade, then for a pick, in both orders. If the pick can tell them apart and the grades can’t, start with the pick. Do check, because with two of our three other models the gain was small ([](#table-others)). And this doesn’t tell you how well either of them teaches.
 
 Every section that explains something ends with one line you can say out loud. If you know a part, read that line and move on.
 
@@ -112,7 +112,7 @@ The line with `push` is the one to remember. It takes the average of the five of
 - **Only differences count.** If all five lamps get the same reward, nothing is learned from them.
 - **Small differences push as hard as big ones.** Five scores that lie 0.01 apart are stretched until they push about as hard as five that lie 0.9 apart. So a judge that can hardly tell the five apart still teaches. It teaches whatever small differences it happens to give. The authors of [Pref-GRPO](https://arxiv.org/abs/2508.20751), who train image models, call this an *illusory advantage*.
 
-In [](#fig-group) you can change the judge and see what the model would learn from the same five drawings.
+[](#fig-group) lets you change the judge for the same five drawings. With “which one is better?” the scores lie far apart. Switch to “the odds”, and the five scores are almost the same, but the pushes are about as big. Number 4 is pushed down so hard mostly because its code is too short, so it misses the 0.05 for length. The next sections explain the five judges.
 
 <figure class="figure" id="fig-group" data-grades-demo="group">
 <p class="chart-title">“a table lamp”, judged with “which one is better?”</p>
@@ -186,7 +186,7 @@ This costs the same as a written letter, and there is no luck left in it. It isn
 How much does it help? [](#fig-luck) compares it with rolling the dice many times, on all 1,330 pairs.
 
 <figure class="figure" id="fig-luck" data-draw="grades/luck">
-<figcaption>GLM-4.6V-Flash asked again and again, with the average of its answers. For a grade, one time is three letters for each drawing. For “which one is better?”, it is six picks for each pair. The scale starts at 45%.</figcaption>
+<figcaption>GLM-4.6V-Flash asked again and again, with the average of its answers. For a grade, one time is three letters for each drawing. For “which one is better?”, it is six picks for each pair: three questions in both orders. The scale starts at 45%.</figcaption>
 </figure>
 
 Follow the grey line. After 1,024 tries, the average of the letters is right 57% of the time. The odds get to 60% in a single try. That is as far as averaging can go, because no luck is left. (You can also tell a model to always write the likeliest letter. Then there are no dice, but in about 7 of 10 pairs both drawings get the same grade, and it is right only 55% of the time.)
@@ -207,7 +207,7 @@ A face with a halo gets 0.911 and an avocado gets 0.825, and neither has a flaw.
 
 How little is that? Damage typically moves the grade by 0.003, and not always down. We also moved whole drawings by a pixel and a half, which harms nothing. That alone typically moves it by 0.0015.
 
-This is taste. Ask again tomorrow and you get exactly the same, so asking more often is no help. Asking *differently* is, a little. We put the questions in four **wordings**. In each one the model is told that it is someone else, such as a strict art teacher or a judge in a drawing contest. Some tastes belong to one wording only, and they shrink in the average.
+So the grade reacts to things that have nothing to do with the question: to what is drawn, and even to a move that harms nothing. This is taste. Ask again tomorrow and you get exactly the same, so asking more often is no help. Asking *differently* is, a little. We put the questions in four **wordings**. In each one the model is told that it is someone else, such as a strict art teacher or a judge in a drawing contest. Some tastes belong to one wording only, and they shrink in the average.
 
 With a single wording, the odds are right between 60% and 77% of the time, 71% on average. All four together get 74%. So averaging adds only a few points. Most of the step from 60% to 74% is there because our first wording happens to be the weakest of the four. What all of them have in common stays.
 
@@ -217,13 +217,16 @@ With a single wording, the odds are right between 60% and 77% of the time, 71% o
 
 How many kilos does this bag weigh? That is hard to say. Which of these two bags is heavier? That is easy. Louis Thurstone built a theory on this in 1927, and [exam boards have tried it on school essays](https://www.aqa.org.uk/aqi/comparative-judgement-the-pros-and-cons). Judges see two essays, say which is better, and go on to the next two. A program works out the order.
 
-So we show the model two drawings at once. We do this in two ways. **Two grades** asks for a letter for each, which is the closest to what the painting project does. **Which one is better?** asks for one pick. In both we read the odds. With two grades some luck stays in: the model gives the second grade after the first, so we roll the first letter and then read the odds of the second.
+So we show the model two drawings at once. We do this in two ways. **Two grades** asks for a letter for each, which is the closest to what the painting project does. **Which one is better?** asks for one pick. Both go through three questions, as before, and we average the answers. For a pick they are: which one shows better what was asked for, which one is drawn better, and which one looks better as a whole.
+
+In both we read the odds. With two grades some luck stays in, because the second grade depends on the letter that the model has just written for the first. So we read the odds of the first, roll one letter, and then read the odds of the second.
 
 Look at the bar at the bottom of [](#fig-cat) again. Asked which cat is better, the model gives the undamaged one 65%. It is the same model with the same two pictures, and now it shows that it noticed. This is how we explain it: a grade has to sum up everything about a picture, and nearly everything about these two cats is the same. A pick is only about what differs.
 
 But comparing brings in a taste of its own. This model likes the second picture. It picked the undamaged cat 38% of the time when it came first, and 91% when it came second. The repair is to ask in both orders and take the average.
 
 ```python
+# ask() goes through the three questions and averages the chances
 def better(a, b):                                        # chance that a wins
     first  = ask([a, b], 'Which one is better?')['1']    # a is picture 1
     second = ask([b, a], 'Which one is better?')['2']    # a is picture 2
@@ -235,7 +238,7 @@ score = [mean(better(a, b) for b in five if b is not a) for a in five]
 
 Don’t leave out the line that starts with `second`. In our test, the model changes its pick in 59% of the pairs when we swap the pictures. With only one order it is right 68% of the time, and with both 86%. Chatbots that judge other chatbots have [a favourite side](https://arxiv.org/abs/2306.05685) too, though there it was mostly the first answer.
 
-The last line turns the picks into scores. Every drawing meets the other four, and its score is how often it wins on average. Pref-GRPO rewards image models in the same way.
+The last line turns the picks into scores. Every drawing meets the other four, and its score is how often it wins on average. With two grades, the score is the average grade it gets next to each of the other four, in both orders. Pref-GRPO rewards image models in the same way.
 
 That makes five ways to ask, and [](#fig-ways) shows them with their price.
 
@@ -277,11 +280,11 @@ The first three look at one drawing at a time, so we call them **single grades**
 
 **A pick finds the damage.** It is right 86% of the time, and already 77% for the smallest changes, where at most 0.4% of the picture is different. (We had decided beforehand to leave these 144 pairs out of the bars.)
 
-**Seeing two pictures is not enough.** Two grades side by side are right 67% of the time, but they look at twice as many pictures as the odds. Give the odds as many looks, by adding our second wording, and they reach 68% with one drawing at a time. What helps is to ask for a pick.
+**Once we read the odds, seeing two pictures is not enough.** Two grades side by side are right 67% of the time, but they look at twice as many pictures as the odds. Give the odds as many looks, by adding our second wording, and they reach 68% with one drawing at a time. What helps is to ask for a pick.
 
-**It also works if you only have the written answers.** Not every model shows its odds. With as many looks for each, written grades for single drawings are right 52% of the time, two written grades side by side 68%, and a written pick 74%.
+**It also works if you only have the written answers.** Not every model shows its odds. With as many looks for each, written grades for single drawings are right 52% of the time, two written grades side by side 68%, and a written pick 74%. So here most of the gain comes from seeing two pictures, and the pick adds 6 points.
 
-**The wording matters for the odds and hardly at all for a pick.** [](#table-words) shows it. The strict art teacher, which we use everywhere else, is the weakest for the odds by 13 to 17 points. For a pick, all four are within a point of each other. So the fair gap is smaller than the bars make it look. With the best wording for the odds, it is 77% against 85%.
+**The wording matters for the odds and hardly at all for a pick.** [](#table-words) shows it. The strict art teacher, which we use everywhere else, is the weakest for the odds by 13 to 17 points. For a pick, all four are within a point of each other. So the fair gap is smaller than the bars make it look. Best wording against best wording, it is 77% against 86%.
 
 <figure class="figure tabular" id="table-words">
 <table>
@@ -299,7 +302,51 @@ The first three look at one drawing at a time, so we call them **single grades**
 
 **Say it:** the same model that can’t grade a small mistake can find it when it has to choose.
 
-TODO others
+## It depends on the judge
+
+So far this was one model and one kind of work. Now we give the same damaged drawings to three other models. We also give GLM-4.6V-Flash two other kinds of work: 150 simple web pages, damaged in the same three ways, and 300 short stories for children. In a story we took out a sentence, moved one, or swapped some words for random ones, so that Alex “frog and thought”.
+
+[](#table-others) has the results. The middle column is the best that we could get from the odds, with one wording or with several. We chose it after seeing the results, which favours the odds a little.
+
+<figure class="figure tabular" id="table-others">
+<table>
+<thead><tr><th scope="col">Judge</th><th scope="col">The odds</th><th scope="col">The odds at their best</th><th scope="col">Which one is better?</th></tr></thead>
+<tbody>
+<tr><th scope="row">GLM-4.6V-Flash</th><td>60%</td><td>77%</td><td>86%</td></tr>
+<tr><th scope="row">Gemma 4 31B</th><td>78%</td><td>79%</td><td>86%</td></tr>
+<tr><th scope="row">Qwen3.5-9B</th><td>59%</td><td>60%</td><td>63%</td></tr>
+<tr><th scope="row">Qwen3-VL-8B</th><td>66%</td><td>68%</td><td>71%</td></tr>
+<tr><th scope="row">GLM-4.6V-Flash, web pages</th><td>73%</td><td>74%</td><td>81%</td></tr>
+<tr><th scope="row">GLM-4.6V-Flash, stories</th><td>71%</td><td>72%</td><td>96%</td></tr>
+</tbody>
+</table>
+<details class="numbers"><summary>See the numbers</summary>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">One letter</th><th scope="col">The odds</th><th scope="col">The odds, two wordings</th><th scope="col">The odds, four wordings</th><th scope="col">Two grades</th><th scope="col">Which one is better?</th><th scope="col">Lead of the pick, 95% range</th></tr></thead>
+<tbody>
+<tr><th scope="row">GLM-4.6V-Flash</th><td>51%</td><td>60%</td><td>68%</td><td>74%</td><td>67%</td><td>86%</td><td>6 to 12</td></tr>
+<tr><th scope="row">Gemma 4 31B</th><td>69%</td><td>78%</td><td>79%</td><td>–</td><td>–</td><td>86%</td><td>1 to 12</td></tr>
+<tr><th scope="row">Qwen3.5-9B</th><td>54%</td><td>59%</td><td>60%</td><td>59%</td><td>54%</td><td>63%</td><td>−2 to 7</td></tr>
+<tr><th scope="row">Qwen3-VL-8B</th><td>56%</td><td>66%</td><td>67%</td><td>67%</td><td>58%</td><td>71%</td><td>−1 to 7</td></tr>
+<tr><th scope="row">GLM-4.6V-Flash, web pages</th><td>52%</td><td>73%</td><td>73%</td><td>74%</td><td>61%</td><td>81%</td><td>1 to 13</td></tr>
+<tr><th scope="row">GLM-4.6V-Flash, stories</th><td>53%</td><td>71%</td><td>72%</td><td>70%</td><td>75%</td><td>96%</td><td>21 to 27</td></tr>
+</tbody>
+</table>
+</details>
+<figcaption>How often the undamaged one is preferred. The first column and the last use the strict art teacher. For the pages, that is a teacher of web design, and for the stories one of writing. We asked Gemma about 100 of the 300 drawings, in two wordings, and not for two grades.</figcaption>
+</figure>
+
+**On average a pick was always ahead, but the gain differs a lot.** On the drawings, it is ahead by 9 points with GLM-4.6V-Flash, by 7 with Gemma 4 31B, and by 3 with each of the two Qwen models, which can be chance. These two miss a lot either way, and a pick can’t bring out what a model hasn’t noticed. For one kind of damage it can even lose. When a part is missing, Qwen3.5-9B is right 65% of the time with the odds in two wordings, and 58% with a pick.
+
+**Our first wording was weak only here.** It costs GLM-4.6V-Flash 17 points on the drawings. With the other models, and with the pages and stories, it is about as good as the best. So don’t trust one wording, and don’t expect a gap like the one in [](#fig-ruler).
+
+**The gain also depends on the work.** With stories, a pick is ahead by 24 points. The clearest case is a missing sentence. Graded one at a time, a story without it does as well as the whole one, so the model is right 49% of the time. With a pick it is 96%. The model may simply like longer stories. But when a sentence has only moved, both are equally long, and a pick still gets 91% against 70%. With web pages, a pick is ahead by 6 points, and most of that comes from the 44 pairs with the most damage.
+
+**Two grades side by side can even be worse.** With as many looks, Qwen3.5-9B finds less damage this way than when it grades one drawing at a time, 54% against 60%. For Qwen3-VL-8B it is 58% against 67%, and for GLM-4.6V-Flash on web pages 61% against 73%.
+
+**A pick always names a winner.** We also gave the model each story next to the same story with one extra space in it. It leaned towards the copy with the space in 92% of the pairs, if only a little. So look at how sure a pick is. And keep asking in both orders, because the favourite side can change: GLM-4.6V-Flash likes the second of two drawings, but the first of two stories.
+
+**Say it:** on average a pick was never worse than a grade in our tests, but how much better it is depends on the judge, the wording and the work. Try it on yours.
 
 ## Pairs teach better than single grades
 
@@ -347,7 +394,7 @@ Next, we let the trainings compete with each other. [](#table-duels) shows who w
 <tr><th scope="row">pairs against single grades</th><td>68%</td><td>73, 63, 69</td><td>77%, 89%</td></tr>
 <tr><th scope="row">“which one is better?” against two grades</th><td>56%</td><td>67, 46, 55</td><td>57%</td></tr>
 <tr><th scope="row">the odds against one letter</th><td>63%</td><td>74, 62, 54</td><td>72%</td></tr>
-<tr><th scope="row">four wordings against one</th><td>48%</td><td>66, 37, 42</td><td>34%</td></tr>
+<tr><th scope="row">four wordings against the odds</th><td>48%</td><td>66, 37, 42</td><td>34%</td></tr>
 </tbody>
 </table>
 <details class="numbers"><summary>See the numbers</summary>
@@ -369,13 +416,13 @@ Next, we let the trainings compete with each other. [](#table-duels) shows who w
 <figcaption>How often the first one is preferred, where 50% means equally good. The third column has Gemma’s number for each training. For Gemma, a drawing that doesn’t open loses. Claude saw only drawings that open, 42 or 66 pairs for each number, and in the first row only “which one is better?” against the odds and against four wordings.</figcaption>
 </figure>
 
-**Pairs beat single grades.** Two kinds of pairs against three kinds of single grades, three trainings each, make 18 match-ups. Gemma prefers the pairs in 17 of them, and the other one is a draw.
+**Pairs beat single grades.** Two kinds of pairs against three kinds of single grades, three trainings each, make 18 match-ups. Gemma prefers the pairs in 17 of them, and the other one is a draw. We added this comparison after we had seen the results. Of the four that we had planned, only one is clear: “which one is better?” beats four wordings 69% of the time.
 
 **Asking more often isn’t the reason.** For a group of five, pairs ask 60 questions and the odds ask 15. But four wordings ask 60 as well, and they don’t teach better than one wording, although they notice more damage. Pairs do look at twice as many pictures as four wordings.
 
-**We can’t say which kind of pair is the better teacher.** “Which one is better?” wins 56% of the time against two grades, but the three trainings don’t agree. So in the training, seeing two drawings at once seems to matter more than the exact question. In the damage test it was the other way round. There, two pictures helped only a little once we read the odds, and the pick helped a lot. We don’t know why. Our guess is that a damaged copy differs in one small spot, and only a pick brings that out. Five drawings of one request differ in many ways, and there two grades side by side are enough.
+**We can’t say which kind of pair is the better teacher.** “Which one is better?” wins 56% of the time against two grades, but the three trainings don’t agree. So in the training, seeing two drawings at once seems to matter more than the exact question. In the damage test it was the other way round. There, two grades did no better than the odds with as many looks, and the pick helped a lot. We don’t know why. Our guess is that a damaged copy differs in one small spot, and only a pick brings that out. Five drawings of one request differ in many ways, and there two grades side by side are enough.
 
-**Taking out luck seems to help too.** The odds beat one letter in all three trainings, once only just.
+**Taking out luck seems to help too.** The odds beat one letter in all three trainings, once only just. But we had chosen the size of the training steps with the odds, which may favour them.
 
 We had asked which part of the finer way does the work. At least for this model, two parts seem to help: reading the odds, which wins 63% of the time against one letter, and showing two drawings side by side, which wins 60% against the odds. We can’t say which of them does more. Asking in four wordings didn’t help.
 
@@ -383,7 +430,7 @@ We had asked which part of the finer way does the work. At least for this model,
 
 ## Single grades wear out
 
-[](#fig-curve) follows the trainings round by round. In the first chart, all five ways improve the drawings for 16 rounds, even one letter. Our guess is that five drawings of one request differ much more than a drawing and its damaged copy, so even a rough grade can sort out the worst ones. After that, the single grades lose ground again. The second chart has the grades that the model gives itself, read from the odds. In the trainings with the odds, they creep up to the very end.
+[](#fig-curve) follows the trainings round by round. In the first chart, all five ways improve the drawings for 16 rounds, even one letter. Our guess is that five drawings of one request differ much more than a drawing and its damaged copy, so even a rough grade can sort out the worst ones. After that, the single grades lose ground again. The second chart has the grades that the frozen copy gives these drawings, read from the odds. In the trainings with the odds, they creep up to the very end.
 
 <figure class="figure" id="fig-curve" data-draw="grades/curve">
 <details class="numbers"><summary>See the numbers</summary>
@@ -391,24 +438,24 @@ We had asked which part of the finer way does the work. At least for this model,
 <thead><tr><th scope="col"></th><th scope="col">Round</th><th scope="col">8</th><th scope="col">16</th><th scope="col">24</th><th scope="col">32</th><th scope="col">40</th><th scope="col">48</th></tr></thead>
 <tbody>
 <tr><th scope="row">One letter</th><td>Gemma</td><td>61%</td><td>73%</td><td>67%</td><td>59%</td><td>56%</td><td>56%</td></tr>
-<tr><th scope="row"></th><td>own grade</td><td>0.854</td><td>0.860</td><td>0.861</td><td>0.862</td><td>0.863</td><td>0.861</td></tr>
+<tr><th scope="row"></th><td>frozen copy</td><td>0.854</td><td>0.860</td><td>0.861</td><td>0.862</td><td>0.863</td><td>0.861</td></tr>
 <tr><th scope="row">The odds</th><td>Gemma</td><td>72%</td><td>77%</td><td>64%</td><td>64%</td><td>70%</td><td>69%</td></tr>
-<tr><th scope="row"></th><td>own grade</td><td>0.856</td><td>0.867</td><td>0.871</td><td>0.873</td><td>0.874</td><td>0.875</td></tr>
+<tr><th scope="row"></th><td>frozen copy</td><td>0.856</td><td>0.867</td><td>0.871</td><td>0.873</td><td>0.874</td><td>0.875</td></tr>
 <tr><th scope="row">The odds, four wordings</th><td>Gemma</td><td>73%</td><td>76%</td><td>69%</td><td>68%</td><td>66%</td><td>64%</td></tr>
-<tr><th scope="row"></th><td>own grade</td><td>0.856</td><td>0.862</td><td>0.869</td><td>0.869</td><td>0.871</td><td>0.872</td></tr>
+<tr><th scope="row"></th><td>frozen copy</td><td>0.856</td><td>0.862</td><td>0.869</td><td>0.869</td><td>0.871</td><td>0.872</td></tr>
 <tr><th scope="row">Two grades</th><td>Gemma</td><td>80%</td><td>84%</td><td>80%</td><td>87%</td><td>84%</td><td>78%</td></tr>
-<tr><th scope="row"></th><td>own grade</td><td>0.857</td><td>0.859</td><td>0.859</td><td>0.861</td><td>0.861</td><td>0.860</td></tr>
+<tr><th scope="row"></th><td>frozen copy</td><td>0.857</td><td>0.859</td><td>0.859</td><td>0.861</td><td>0.861</td><td>0.860</td></tr>
 <tr><th scope="row">Which one is better?</th><td>Gemma</td><td>78%</td><td>80%</td><td>76%</td><td>78%</td><td>76%</td><td>82%</td></tr>
-<tr><th scope="row"></th><td>own grade</td><td>0.858</td><td>0.859</td><td>0.856</td><td>0.857</td><td>0.858</td><td>0.859</td></tr>
+<tr><th scope="row"></th><td>frozen copy</td><td>0.858</td><td>0.859</td><td>0.856</td><td>0.857</td><td>0.858</td><td>0.859</td></tr>
 </tbody>
 </table>
 </details>
-<figcaption>The first chart shows how often Gemma prefers a drawing to one by the untrained model, the second the average grade from the odds. Both use only drawings that open and are averages of three trainings. Up to round 40 there are two drawings per request, and Gemma saw each pair in one random order. At round 48 there are four, seen in both orders. The scales start at 50% and at 0.84.</figcaption>
+<figcaption>The first chart shows how often Gemma prefers a drawing to one by the untrained model, the second the average grade from the frozen copy, read from the odds. Both use only drawings that open and are averages of three trainings. Up to round 40 there are two drawings per request, and Gemma saw each pair in one random order. At round 48 there are four, seen in both orders. The scales start at 50% and at 0.84.</figcaption>
 </figure>
 
 All nine trainings with single grades do worse with Gemma at round 48 than at round 16. Of the six with pairs, three do worse and three do better. SigLIP sees the drawings learned from pairs get worse as well. From round 16 to round 48, two grades fall from 69% to 55%, “which one is better?” from 67% to 60%, and the odds from 55% to 44%.
 
-Stopping early would help the single grades, then, but the pairs stay ahead. At their best round, the odds reach 77% with Gemma, “which one is better?” 82% and two grades 87%. Two grades are even ahead of “which one is better?” in every round we checked except the last.
+Stopping early would help the single grades, then. It would also help two grades, which lose 9 points after round 32. But the pairs stay ahead. At their best round, the odds reach 77% with Gemma, “which one is better?” 82% and two grades 87%. Two grades are even ahead of “which one is better?” in every round we checked except the last.
 
 A grade that rises while the work gets worse has a name, **reward hacking**. The judge never changes, so what it overlooks stays overlooked, and the model can drift that way at no cost. It is known from chatbots too. When [a team at OpenAI](https://arxiv.org/abs/2210.10760) trained models against a fixed judge, the score from a second, better judge first went up and then came down.
 
@@ -486,19 +533,19 @@ Try each of these out loud before you open it.
 
 <details class="qa"><summary>How can a model learn from its own grades?</summary><p>It draws the same thing several times, and a copy of it that never changes scores the drawings. Then its weights move a little, so that the drawings above the group’s average become more likely and the others less likely. This works if telling better from worse is easier than drawing the better one every time.</p></details>
 <details class="qa"><summary>What is wrong with asking for a grade from A to T?</summary><p>The model gives every letter a chance and then one is picked at random. Ask again and you may get another letter. For our cat, that luck was about 40 times as big as the difference that the damage made. And without the luck, the grade still mostly says what is drawn. One damaged part hardly shows.</p></details>
-<details class="qa"><summary>What does it mean to read the odds?</summary><p>You skip the roll of the dice. Take the chance of every letter, multiply it by what the letter is worth, and add up. That is the average grade you would get if you asked for ever, and it costs one question.</p></details>
-<details class="qa"><summary>If we asked for the grade a thousand times, would it be right?</summary><p>Hardly. With 1,024 tries the average was right 57% of the time, and even the odds only reach 60%. Averaging takes out luck. What is left is taste, and that is the same every time.</p></details>
+<details class="qa"><summary>What does it mean to read the odds?</summary><p>You skip the roll of the dice. Take the chance of every letter, multiply it by what the letter is worth, and add up. That is the average grade you would get if you asked for ever, and it costs one question. The luck is gone, but the taste isn’t: in our test the odds were right only 60% of the time.</p></details>
 <details class="qa"><summary>Why is it easier to say which of two is better?</summary><p>A grade sums up everything about a picture on one scale, and most of it is about what is drawn. Two versions of the same thing share all that, so a pick is only about what differs. It is like two bags: you can’t say what each weighs, but you can say which is heavier.</p></details>
 <details class="qa"><summary>Why ask in both orders?</summary><p>Because the model has a favourite side. Ours likes the second picture, and in 59% of the pairs its pick changed when we swapped them. If each drawing comes first as often as second, the favourite side helps both equally.</p></details>
+<details class="qa"><summary>Is a pick always better than a grade?</summary><p>On average it was, in our damage test. Against the best way we found to read single grades, it was 9 points ahead with the model we trained, 7 with a bigger one, and 3 with two others, which can be chance. For one kind of damage it can even lose, and it names a winner when both are equally good. So try it on your own judge first.</p></details>
 <details class="qa"><summary>What happens if the judge can’t tell five drawings apart?</summary><p>It still pushes. The scores are divided by how far they are spread out, so tiny differences are stretched to full size. The model then learns whatever made those tiny differences, such as a liking for simple pictures.</p></details>
-<details class="qa"><summary>The model’s grades keep rising. Is it getting better?</summary><p>You can’t know from the grades. In our trainings with the odds they rose to the end, while the drawings got worse again after round 16. You need a judge that had no part in the training.</p></details>
+<details class="qa"><summary>The judge’s grades keep rising. Is the model getting better?</summary><p>You can’t know from the grades. In our trainings with the odds they rose to the end, while the drawings got worse again after round 16. You need a judge that had no part in the training.</p></details>
 <details class="qa"><summary>Does a judge that finds more mistakes always teach better?</summary><p>Not always. In our test the best finder, “which one is better?”, was also one of the two best teachers. But four wordings found the damage more often than two grades side by side, 74% against 67%, and the models that learned from two grades drew better.</p></details>
 <details class="qa"><summary>How do I test a judge when nobody knows the right answer?</summary><p>Make a right answer. Take something good, break one detail, and ask the judge about both versions. If it can’t find mistakes that you made yourself, don’t expect it to find others.</p></details>
 
 ## What we can’t say yet
 
-- **One model, small drawings.** We trained one model with 9 billion weights, for 48 rounds. A longer training or a stronger judge may change the order.
-- **Three trainings per way are few.** The gap between pairs and single grades is there in all three. Taken one by one, most of the nine rows under [](#table-duels) are not clear. In only three of them is the gap clearly bigger than the differences between the trainings.
+- **One model, small drawings.** We trained one model with 9 billion weights, for 48 rounds. In the damage test, two of the three other models gained little from a pick. With another model or a longer training, the order may be different.
+- **Three trainings per way are few.** The gap between pairs and single grades is there in all three. Taken one by one, most of the nine rows in “See the numbers” under [](#table-duels) are not clear. In only three of them is the gap clearly bigger than the differences between the trainings.
 - **The main comparison came after the results.** We had planned to compare “which one is better?” with four wordings and with two grades, the odds with one letter, and four wordings with one. Counting all pairs against all single grades was an idea we had later. Its 18 match-ups also share 15 trainings, so they are not 18 separate tests.
 - **The judges are models too.** We didn’t ask any people. Where Claude had a favourite, Gemma picked the same drawing in 78% of 267 pairs.
 - **The wording could matter more than we saw.** All trainings except the three with four wordings use only the strict art teacher, the weakest wording for the odds. A better one might teach more, though all four together didn’t.
