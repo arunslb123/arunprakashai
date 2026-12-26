@@ -27,6 +27,10 @@
   .prose [data-loop='damage'] :is(th, td):nth-child(2) { font-weight: 600; color: var(--ink); }
   .prose [data-loop='again'] :is(th, td) { min-width: 0; }
 
+  /* the toy: links in four columns, books in two */
+  [data-loop='toy'] .strips .cells > :nth-child(5) { margin-left: 0.5rem; }
+  [data-loop='toy'] .strips .head i { line-height: 1.15; text-align: center; }
+
   /* lines over layers or steps */
   [data-loop] .lines { position: relative; height: 15rem; margin: 1.5rem 0.75rem 0 2.75rem; }
   [data-loop] .lines svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -48,4 +52,6 @@
   [data-loop] .lines path.d { stroke: var(--ink-soft); }
   [data-loop] i.d { background: var(--ink-soft); }
   [data-loop] .under { margin-top: 2rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
+  /* paragraphs in the folds between the sections */
+  .prose .loop-notes > p { margin-top: 0.7rem; }
 </style>
