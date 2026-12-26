@@ -4,10 +4,10 @@
 import { choices, make, settings, slider } from '../demo';
 
 const GiB = 2 ** 30, EXPERT = 8_749_056, LAYERS = 75, LOOPED = 28, PICKS = 8;
-/** What every token uses besides experts, the table of input tokens (always in RAM), and the experts of one layer. In GiB. */
-const SHARED = 14.9, INPUT = 0.9, LAYER = (256 * EXPERT) / GiB;
-/** What has to stay free for the context and llama.cpp itself. With it, a 16 GiB card holds 14.3 GiB of the file, as in our run by hand. */
-const ROOM = 1.7;
+/** What every token uses besides experts (15,253 MiB), the table of input tokens (always in RAM), and the experts of one layer. In GiB. */
+const SHARED = 14.896, INPUT = 0.9, LAYER = (256 * EXPERT) / GiB;
+/** What has to stay free for the context and llama.cpp itself. With it, a 16 GiB card holds 14,629 MiB of the file, as in our run by hand. */
+const ROOM = 1.714;
 const ANSWER = 128;
 
 type Kind = 'server' | 'desktop';
@@ -25,7 +25,7 @@ type Run = State & { name: string; speed: number; says: string };
 const RUNS: Run[] = [
   { kind: 'server', card: 16, ram: 162, name: '16 GiB card', speed: 9.8, says: 'Tuned by hand. 7.1 on automatic' },
   { kind: 'server', card: 96, ram: 96, name: 'Whole card', speed: 17.2, says: '20 to 23 with 162 GiB of RAM' },
-  { kind: 'server', card: 16, ram: 64, name: 'Only 64 GiB of RAM', speed: 0.07, says: 'One answer, about 14 seconds for each token' },
+  { kind: 'server', card: 16, ram: 64, name: 'Only 64 GiB of RAM', speed: 0.07, says: 'One answer, 14 s per token' },
 ];
 
 function work({ kind, card, ram }: State) {
@@ -110,13 +110,11 @@ function demo(figure: HTMLElement) {
     if (run) find('dot').style.left = at(run.speed);
     say('note', share > 0.005
       ? `${Math.round(share * 100)}% of the experts that wait outside the card don’t fit in RAM. So the disk has to bring ${Math.round(share * 100)}% of those a token reads.`
-      : left > 0.05 && left < 1
-        ? `The card holds nearly all that every token uses. The last ${left.toFixed(1)} GiB waits in RAM with the experts, and each token reads ${uses} of those.`
       : left >= 1
         ? `The card is too small for the parts that every token uses. ${left.toFixed(0)} GiB of them wait in RAM as well, so there is more to read.`
-        : layers
-          ? `The card has room for the experts of ${layers} layers too. That leaves ${uses} experts to read from RAM for each token.`
-          : 'The card holds what every token uses. All the experts wait in RAM, and each token reads 824 of them.');
+        : left
+          ? `Each token calls on an expert ${uses} times, which means reading ${((uses * EXPERT) / 1e9).toFixed(1)} GB. One more table, ${((left * GiB) / 1e9).toFixed(1)} GB, didn’t fit on the card and is read from RAM too.`
+          : `The card has room for the experts of ${layers} layers too. That leaves ${uses} experts to read from RAM for each token.`);
     jumps.forEach((button, i) => button.setAttribute('aria-pressed', String(RUNS[i] === run)));
   }
 

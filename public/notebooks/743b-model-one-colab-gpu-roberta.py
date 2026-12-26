@@ -3,7 +3,9 @@
 This belongs to https://arunprakash.ai/posts/2026/743b-model-one-colab-gpu.html
 It picks the same 1,232 training messages and 308 test messages as the LoRA run. Then it trains
   1. a classifier that only counts words and groups of letters (a few seconds), and
-  2. RoBERTa, a language model with about 125 million weights (about 20 minutes on one core of a recent server processor).
+  2. RoBERTa, a language model with about 125 million weights (20 to 30 minutes on one core of a recent server processor,
+     longer on a laptop).
+It also lets the training messages that look most like a test message vote, with nothing trained.
 
     pip install torch msgpack regex scikit-learn
     python 743b-model-one-colab-gpu-roberta.py        # or with another random start: ... .py 1
@@ -60,6 +62,16 @@ for name, counts in ('words only', words), ('words and letters', make_union(word
     model = make_pipeline(counts, LogisticRegression(C=100, max_iter=3000)).fit(*zip(*train))
     print(f'counting {name}: {sum(model.predict([t for t, _ in test]) == [k for _, k in test])} of {len(test)}', flush=True)
 
+# nothing trained at all: the training messages with the most words and letters in common vote
+like = (counts.transform([t for t, _ in test]) @ counts.transform([t for t, _ in train]).T).toarray()
+for many in 1, 5, 16, 32, 64:
+    good = 0
+    for row, (_, kind) in zip(like, test):
+        votes = [0] * len(kinds)
+        for i in (-row).argsort(kind='stable')[:many]: votes[train[i][1]] += 1 + row[i] / 1000    # a tie goes to the more similar ones
+        good += votes.index(max(votes)) == kind
+    print(f'the {many} most similar vote: {good} of {len(test)}', flush=True)
+
 # ---- 2. RoBERTa: get the weights, and the rules that cut a text into pieces
 FILE = Path('en_core_web_trf-3.8.0-py3-none-any.whl')
 if not FILE.exists():
@@ -114,10 +126,13 @@ body.load_state_dict(dict(zip(body.state_dict(), weights.values(), strict=True))
 # without the part of RoBERTa that guesses missing words, which we don't need
 print(f'RoBERTa with {sum(p.numel() for m in (body, head) for p in m.parameters()) / 1e6:.0f} million weights', flush=True)
 
+# 16 bits instead of 32, but only on a processor that is made for them. Any other would be many times slower that way
+HALF = getattr(torch.cpu, '_is_avx512_bf16_supported', bool)()
+
 def scores(rows):
     long = max(len(ids) for ids, _ in rows)
     ids = torch.tensor([ids + [PAD] * (long - len(ids)) for ids, _ in rows])
-    with torch.autocast('cpu', torch.bfloat16):         # half as many bits. Slow on an old processor: delete this line there
+    with torch.autocast('cpu', torch.bfloat16, enabled=HALF):
         return head(F.dropout(body(ids), 0.1, body.training)).float()
 
 def right(rows):
