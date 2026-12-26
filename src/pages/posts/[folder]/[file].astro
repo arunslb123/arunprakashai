@@ -6,10 +6,13 @@ import { getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Card from '../../../components/Card.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
+import GradeDemo from '../../../components/GradeDemo.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
 import NotesCharts from '../../../components/NotesCharts.astro';
+import RnnCharts from '../../../components/RnnCharts.astro';
+import RnnDemo from '../../../components/RnnDemo.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
 import { SITE } from '../../../lib/site';
@@ -61,12 +64,12 @@ const schema = {
     )}
     <header class="top page-grid">
       <div class="about">
-        <p class="kicker"><a href={`/?topic=${topic}`}>{TOPICS[topic].name}</a></p>
+        <p class="kicker"><a href={`/?topic=${topic}`} target="_blank">{TOPICS[topic].name}</a></p>
         <h1 class:list={{ long: title.length > 75 }}>{keepDash(title)}</h1>
         <p class="description">{shorten(description)}</p>
         <div class="byline">
           <img src={face.src} alt="" width="44" height="44" />
-          <p><a href="/about.html">{SITE.author}</a><span><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>{updated && <Fragment>, <span class="late">updated <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></span></Fragment>}</span><span>{minutesOf(post)} min read</span></p>
+          <p><a href="/about.html" target="_blank">{SITE.author}</a><span><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>{updated && <Fragment>, <span class="late">updated <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></span></Fragment>}</span><span>{minutesOf(post)} min read</span></p>
         </div>
       </div>
       <img class="cover" src={`/covers/${slugOf(post)}.svg`} alt={cover.idea} width="1200" height="630" />
@@ -80,6 +83,9 @@ const schema = {
       {post.body?.includes('data-glm="') && <GlmColabCharts />}
       {post.body?.includes('data-loop="') && <LoopCharts />}
       {post.body?.includes('data-notes="') && <NotesCharts />}
+      {post.body?.includes('data-rnn="') && <RnnCharts />}
+      {post.body?.includes('data-rnn-demo') && <RnnDemo />}
+      {post.body?.includes('data-grades-demo') && <GradeDemo />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>
@@ -91,7 +97,7 @@ const schema = {
 
   <section class="wrap more" aria-labelledby="more">
     <h2 id="more">Read next</h2>
-    <div class="row">{more.map(item => <Card post={item} />)}</div>
+    <div class="row">{more.map(item => <Card post={item} newTab />)}</div>
   </section>
 </Base>
 

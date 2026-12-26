@@ -218,6 +218,12 @@
 .chart-tip { position: fixed; z-index: 9; max-width: min(19rem, calc(100vw - 1rem)); border-radius: 3px; background: var(--ink); color: #fff; padding: 0.5rem 0.7rem; font: 400 0.8125rem/1.45 var(--text); pointer-events: none; }
 .chart-tip b { color: inherit; }
 
+/* a question to answer before opening it */
+.prose .qa { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
+.prose .qa:last-of-type { border-bottom: 1px solid var(--rule); }
+.prose .qa > summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.prose .qa > p { margin-top: 0.5rem; }
+
 /* tables: the shadow at an edge shows only while there is more to scroll to */
 .table { overflow-x: auto; background: linear-gradient(to right, var(--paper) 40%, transparent) left / 2.5rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local, linear-gradient(to right, rgb(20 32 74 / 0.24), transparent) left / 1rem 100% no-repeat scroll, linear-gradient(to left, rgb(20 32 74 / 0.24), transparent) right / 1rem 100% no-repeat scroll; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
@@ -348,6 +354,7 @@
 }
 @media print {
   .choices, .numbers summary, .player { display: none; }
+  .prose .qa > p { display: block; }
   .figure { break-inside: avoid; }
   .prose :is(h2, h3, h4) { break-after: avoid; }
   /* bars, keys and dots are backgrounds, which a browser leaves out of a print unless it is told not to */

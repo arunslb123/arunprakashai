@@ -150,7 +150,19 @@ async function figures(tree) {
   await Promise.all(jobs);
 }
 
-/** Tidies a post: marks saved output, numbers figures, keeps wide tables scrollable and loads outside images late. */
+/**
+ * A link that leaves the page opens in a new tab, so the reader keeps their place. Links within the page and mail addresses do not.
+ * A notebook kept on this site is a download, which needs no tab: a new one would stay empty.
+ */
+function newTabs(tree) {
+  visit(tree, 'element', node => {
+    const { href } = node.properties;
+    if (node.tagName !== 'a' || !href || /^(#|mailto:|tel:)/.test(href)) return;
+    Object.assign(node.properties, /^\/.+\.ipynb$/.test(href) ? { download: true } : { target: '_blank', rel: ['noopener'] });
+  });
+}
+
+/** Tidies a post: marks saved output, numbers figures, keeps wide tables scrollable, loads outside images late and opens links in a new tab. */
 export function rehypePost() {
   return async tree => {
     // Headings printed by a program are not sections of the post, so they stay out of the contents list.
@@ -169,6 +181,7 @@ export function rehypePost() {
     visit(tree, 'element', node => { if (node.tagName === 'h1') top = true; });
     if (top) visit(tree, 'element', node => { if (/^h[1-5]$/.test(node.tagName)) node.tagName = `h${+node.tagName[1] + 1}`; });
     await figures(tree);
+    newTabs(tree);
     // Before the tables are wrapped, because their contents are skipped below.
     visit(tree, 'element', node => { if (node.tagName === 'img' && /^https?:/.test(node.properties.src ?? '')) Object.assign(node.properties, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); });
     visit(tree, 'element', node => { if (node.tagName === 'th' && !textOf(node).trim()) { node.tagName = 'td'; delete node.properties.scope; } }); // the empty corner of a table heads nothing

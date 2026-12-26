@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 type Pair = { good: string; bad: string; kind: string; share: number };
 type Lamp = { better: number; written: number; odds: number; svg: string };
-const PICS = JSON.parse(readFileSync(new URL('./grades.json', import.meta.url), 'utf8')) as Record<'cat' | 'pie' | 'robot', Pair> & { lamps: Lamp[]; letters: { good: number[]; bad: number[] } };
+const PICS = JSON.parse(readFileSync(new URL('./grades.json', import.meta.url), 'utf8')) as Record<'cat' | 'pie' | 'robot', Pair> & { lamps: Lamp[]; letters: { good: number[]; bad: number[] }; scale: { grades: number[]; avocado: string; halo: string }; asked: { times: number[]; letter: number[]; choice: number[]; letters_limit: number; choice_limit: number } };
 const link = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':').replace(/%2C/g, ',').replace(/'/g, '%27')}`;
 
 /** A drawing in a frame. */
@@ -155,31 +155,57 @@ export const cat: Drawing = {
   },
 };
 
-// How often the undamaged drawing gets the better mark, by the size of the damage. The first point is a copy moved by a pixel and a half.
-const SIZES = ['≤0.4%', '≤1%', '≤2%', '≤5%', '≤10%', '≤25%'];
-const LINES: [name: string, fill: Fill, points: number[]][] = [
-  ['Which one is better?', 'violet', [45, 77.1, 82.2, 84.9, 87.1, 87.7, 86.3]],
-  ['The odds, four wordings', 'amber', [50, 70.1, 72.9, 71.3, 75.2, 77.9, 74.4]],
-  ['Two grades', 'blue', [52, 60.4, 55.6, 66.4, 69.7, 72.1, 73.0]],
-  ['One letter', 'grey', [50, 50.3, 50.6, 50.7, 50.8, 51.0, 51.1]],
-];
-export const sizes: Drawing = {
-  alt: 'How often each way of asking prefers the undamaged drawing, by the size of the damage. Which one is better goes from 77% for the smallest damage to about 87% for damage over 2% of the picture. The odds in four wordings stay between 70% and 78%, two grades start at 60%, dip to 56% and then rise to 73%, and one letter stays at 50 to 51%. For whole drawings that were only moved a little, which one is better is at 45% and the others are between 50% and 52%.',
+/** Every undamaged drawing on the scale of grades, and how far a leg out of place moves one of them. */
+export const scale: Drawing = {
+  alt: 'The grades of 300 undamaged drawings, one dot each, on a scale from 0.82 to 0.92. Most lie between 0.84 and 0.88. An avocado gets 0.825, a cat 0.859 and a smiling face with a halo 0.911. Enlarged, the damaged cat stands at 0.857, only 0.002 below the undamaged one.',
   draw(s) {
-    const left = 40, right = s.pick(150, 8), top = s.pick(42, 108), tall = s.pick(210, 220), wide = s.W - left - right;
-    const x = (i: number) => left + 24 + (i ? i + 0.35 : 0) * ((wide - 36) / 6.35), y = (v: number) => top + tall * (1 - (v - 40) / 60);
+    const { grades, avocado, halo } = PICS.scale, size = s.pick(64, 56), from = 0.82, to = 0.92, pad = s.pick(24, 16), x = (v: number) => pad + ((v - from) / (to - from)) * (s.W - 2 * pad);
+    const step = s.pick(0.0014, 0.0025), dot = s.pick(3.4, 2.9), seen = new Map<number, number>();
+    const pics: [string, string, number][] = [['avocado', avocado, 0.825], ['cat', PICS.cat.good, 0.859], ['halo', halo, 0.911]];
+    for (const [, svg, v] of pics) {
+      const at = Math.min(s.W - size, Math.max(0, x(v) - size / 2));
+      picture(s, svg, at, 0, size, 'green');
+      s.text(at + size / 2, size + 13, v.toFixed(3), { size: 13 });
+    }
+    const counts = grades.map(v => { const bin = Math.round((v - from) / step), n = (seen.get(bin) ?? 0) + 1; seen.set(bin, n); return [bin, n]; }), most = Math.max(...seen.values());
+    const base = size + 32 + most * 2 * dot + s.pick(6, 6);
+    s.raw(counts.map(([bin, n]) => `<circle cx="${x(from + bin * step).toFixed(1)}" cy="${(base - 3 - (2 * n - 1) * dot).toFixed(1)}" r="${(dot * 0.86).toFixed(1)}" class="f-green thin"/>`).join(''));
+    s.line([[0, base], [s.W, base]]);
+    for (const v of [0.82, 0.84, 0.86, 0.88, 0.9, 0.92]) s.text(x(v), base + 13, v.toFixed(2), { size: 12.5, tone: 'soft' });
+    s.text(s.W / 2, base + 33, 'average grade, from the odds', { size: 12.5, tone: 'soft' });
+    // the same scale, eight times as large, around the cat
+    const top = base + 70, low = top + s.pick(46, 52), near = (v: number) => s.W / 2 + ((v - 0.858) / (to - from)) * (s.W - 2 * pad) * 8;
+    s.text(0, top, s.pick('The same scale, eight times larger: the cat with and without the damage', 'Eight times larger: the cat with\nand without the damage'), { anchor: 'start', size: 13.5, weight: 600 });
+    s.line([[0, low], [s.W, low]]);
+    for (const v of s.pick([0.852, 0.854, 0.856, 0.858, 0.86, 0.862, 0.864], [0.856, 0.858, 0.86])) s.text(near(v), low + 13, v.toFixed(3), { size: 12.5, tone: 'soft' });
+    for (const [v, fill, name, anchor] of [[0.857, 'coral', 'damaged', 'end'], [0.859, 'green', 'undamaged', 'start']] as const) {
+      s.raw(`<circle cx="${near(v).toFixed(1)}" cy="${low - 8}" r="6" class="f-${fill}"/>`);
+      s.text(near(v) + (anchor === 'end' ? -12 : 12), low - 9, name, { anchor, size: 13 });
+    }
+    return low + 22;
+  },
+};
+
+/** What asking again and again does for a letter and for a choice. */
+export const luck: Drawing = {
+  alt: 'How often the undamaged drawing is preferred when the model is asked again and again and the answers are averaged. With a letter it is 51% for one answer, 53% for 64, 57% for 1,024, and 60% with the odds. With “which one is better?” it is 74% for one round of answers, 84% for 64, 85% for 1,024, and 86% with the odds.',
+  draw(s) {
+    const { times, letter, choice, letters_limit, choice_limit } = PICS.asked, left = 44, right = s.pick(150, 10), top = s.pick(44, 82), tall = s.pick(190, 190), wide = s.W - left - right;
+    const x = (i: number) => left + 12 + (i / times.length) * (wide - 30), y = (v: number) => top + tall * (1 - (v - 45) / 45);
     s.text(0, 8, 'How often the undamaged drawing is preferred', { anchor: 'start', size: 13.5, weight: 600 });
-    if (s.narrow) s.key(0, 36, LINES.map(([name, fill]) => [fill, name]), { gap: 14 });
-    for (const v of [50, 75, 100]) { s.rule(y(v), left, s.W - right); s.text(left - 8, y(v), `${v}%`, { anchor: 'end', size: 12.5, tone: 'soft' }); }
-    LINES.forEach(([name, fill, points], order) => {
-      s.raw(`<path d="M${points.slice(1).map((v, i) => `${x(i + 1).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" class="l-${fill === 'grey' ? 'soft' : fill}" style="stroke-width:2"/>`);
-      points.forEach((v, i) => s.raw(`<circle cx="${(x(i) + (i ? 0 : (order - 1.5) * 9)).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" class="f-${fill}"/>`));
-      if (!s.narrow) s.text(x(6) + 12, y(points[6]) + (fill === 'amber' ? -8 : fill === 'blue' ? 9 : 0), name, { anchor: 'start', size: 13 });
-    });
+    if (s.narrow) s.key(0, 34, [['grey', 'One letter'], ['amber', 'the odds'], ['violet', 'Which one is better?']], { gap: 14 });
+    for (const v of [50, 60, 70, 80, 90]) { s.rule(y(v), left, s.W - right); s.text(left - 8, y(v), `${v}%`, { anchor: 'end', size: 12.5, tone: 'soft' }); }
+    for (const [values, limit, fill, end, name] of [[letter, letters_limit, 'grey', 'amber', 'One letter'], [choice, choice_limit, 'violet', 'violet', 'Which one is better?']] as const) {
+      const tone = fill === 'grey' ? 'soft' : fill;
+      s.raw(`<path d="M${values.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" class="l-${tone}" style="stroke-width:2"/>`);
+      s.raw(`<path d="M${x(times.length - 1).toFixed(1)} ${y(values.at(-1)!).toFixed(1)}L${x(times.length).toFixed(1)} ${y(limit).toFixed(1)}" class="l-${tone}" style="stroke-width:2;stroke-dasharray:3 4"/>`);
+      s.raw(values.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" class="f-${fill}"/>`).join('') + `<circle cx="${x(times.length).toFixed(1)}" cy="${y(limit).toFixed(1)}" r="6" class="f-${end}"/>`);
+      if (!s.narrow) s.text(x(times.length) + 16, y(limit), name, { anchor: 'start', size: 13 });
+    }
     const low = top + tall + 14;
-    s.text(x(0) - s.pick(0, 4), low + s.pick(0, 1), s.pick('no damage', 'no\ndamage'), { size: 12.5 });
-    SIZES.forEach((label, i) => s.text(x(i + 1), low, label, { size: 12.5 }));
-    s.text((x(1) + x(6)) / 2, low + 20, 'how much of the picture changed', { size: 12.5, tone: 'soft' });
+    times.forEach((n, i) => s.text(x(i), low, n.toLocaleString('en'), { size: 12.5 }));
+    s.text(x(times.length), low, 'odds', { size: 12.5, weight: 600 });
+    s.text(left + wide / 2, low + 20, s.pick('how many times we ask, before we take the average', 'how many times we ask'), { size: 12.5, tone: 'soft' });
     return low + 30;
   },
 };
