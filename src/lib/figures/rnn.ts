@@ -208,6 +208,65 @@ export const look: Drawing = {
   },
 };
 
+export const turned: Drawing = {
+  alt: 'Three ways to use weights. An RNN runs block A once for each word, from left to right, so it stores one set of weights. A transformer runs four different blocks, A, B, C and D, one above the other, so it stores four sets. A looped transformer runs block A four times, one above the other, and stores one set.',
+  draw(s) {
+    const w = s.pick(96, 84), h = 32, gap = 18, high = 4 * h + 3 * gap, beat = 0.8;
+    const head = (x: number, y: number, name: string, what: string) => { s.text(x, y, name, { anchor: 'start', weight: 600 }); s.text(x, y + 19, what, { anchor: 'start', size: 13, tone: 'soft' }); };
+    const stack = (x: number, top: number, letters: string[], start: number) => letters.forEach((letter, i) => {
+      const y = top + (3 - i) * (h + gap);
+      s.box(x, y, w, h, { fill: letter === 'A' ? 'amber' : 'white', label: letter, weight: 600 });
+      if (i) s.arrow([[x + w / 2, y + h + gap - 3], [x + w / 2, y + h + 4]], { tone: 'ink' });
+      s.lit({ x, y, w, h }, start + i * beat, start + (i + 1) * beat);
+    });
+    const row = (x: number, y: number, cell: number, step: number) => ['4', '2', '7', 'en'].forEach((word, i) => {
+      const left = x + i * (cell + step);
+      s.box(left, y, cell, h, { fill: 'amber', label: 'A', weight: 600 });
+      if (i) s.arrow([[left - step + 3, y + h / 2], [left - 4, y + h / 2]], { tone: 'ink' });
+      s.text(left + cell / 2, y + h + 18, word, { size: 13 });
+      s.lit({ x: left, y, w: cell, h }, i * beat, (i + 1) * beat);
+    });
+    if (s.narrow) {
+      head(0, 8, 'RNN', 'stores A, runs it for every word');
+      row(0, 46, 54, 32);
+      head(0, 136, 'Transformer', 'stores A to D');
+      head(166, 136, 'Looped', 'stores A');
+      stack(20, 176, ['A', 'B', 'C', 'D'], 0);
+      stack(186, 176, ['A', 'A', 'A', 'A'], 0);
+      return 176 + high + 2;
+    }
+    head(0, 8, 'RNN', 'stores A, runs it for every word');
+    row(0, 48 + high - h, 42, 24);
+    head(300, 8, 'Transformer', 'stores A, B, C and D');
+    head(496, 8, 'Looped transformer', 'stores A, runs it four times');
+    stack(300, 48, ['A', 'B', 'C', 'D'], 0);
+    stack(496, 48, ['A', 'A', 'A', 'A'], 0);
+    return 48 + high + 28;
+  },
+};
+
+export const trail: Drawing = {
+  alt: 'Six clues in no order: owl to bee, hen to fox, bee to cat, cat to ant, fox to owl and ant to hen. The question is where three clues lead from fox. The first pass finds fox to owl, the second owl to bee and the third bee to cat.',
+  draw(s) {
+    const clues = ['owl → bee', 'hen → fox', 'bee → cat', 'cat → ant', 'fox → owl', 'ant → hen'], used = [4, 0, 2], beat = 1.6;
+    const cols = s.pick(6, 3), w = s.pick(102, 98), gap = s.pick(12, 9), h = 32, top = 30;
+    s.text(0, 8, 'The clues, in no order', { anchor: 'start', weight: 600 });
+    const at = (i: number) => ({ x: (i % cols) * (w + gap), y: top + Math.floor(i / cols) * (h + gap), w, h });
+    clues.forEach((clue, i) => { const { x, y } = at(i); s.box(x, y, w, h, { fill: used.includes(i) ? 'violet' : 'white', label: clue, size: 13.5 }); });
+    const low = top + s.pick(1, 2) * (h + gap) + 24, y = low + 26, cell = s.pick(64, 46), step = s.pick(92, 42), names = ['fox', 'owl', 'bee', 'cat'];
+    s.text(0, low, s.pick('Start at fox and follow three clues', 'Start at fox, follow three clues'), { anchor: 'start', weight: 600 });
+    names.forEach((name, i) => {
+      const x = i * (cell + step), time = (i - 1) * beat + 0.9;
+      if (!i) { s.box(x, y, cell, h, { fill: 'blue', label: name }); return; }
+      s.arrow([[x - step + 5, y + h / 2], [x - 6, y + h / 2]], { tone: 'ink' });
+      s.text(x - step / 2, y - 2, `pass ${i}`, { size: s.pick(13, 12) });
+      s.lit(at(used[i - 1]), (i - 1) * beat + 0.2, i * beat);
+      s.at(time, () => s.box(x, y, cell, h, { fill: i === 3 ? 'green' : 'amber', label: name }), { faint: true });
+    });
+    return y + h + 2;
+  },
+};
+
 export const map: Drawing = {
   alt: 'A grid of tokens, with a column for each word and a row for each layer. The RNN and the LSTM carry their note along the words, from left to right. A residual connection carries a token’s numbers up through the layers. Attention looks back along a row at every earlier word, and what it looks at is the KV cache. A loop takes the same layers a second time.',
   draw(s) {

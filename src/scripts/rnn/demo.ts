@@ -1,5 +1,6 @@
-// "Swap the brain": the reader types a number, and one of the five models of the post writes it in words, here in the browser.
-// The figure in the post holds a still example. This script puts the working one in its place.
+// The reader types a number, and a model of the post writes it in words, here in the browser. There are two such figures:
+// in the first one the reader swaps the model, in the second (data-rnn-demo="loop") they set how often one block is run.
+// The post holds a still example of each. This script puts the working one in its place.
 // Weights and vocabulary come from export_demo.py: public/data/rnn/<name>.bin and manifest.json.
 import manifest from './manifest.json';
 import { load, write, type Brain, type Kind, type Spec } from './model';
@@ -15,6 +16,9 @@ const BRAINS: [Kind, string, string?][] = [
   ['lstm+attention', 'LSTM + attention'],
   ['transformer', 'Transformer'],
 ];
+const LOOPED: (typeof BRAINS)[number] = ['looped', 'The looped transformer'];
+/** The passes the reader may choose. The loop was trained with four. The figure starts with two, where one word is still wrong. */
+const PASSES = [1, 2, 3, 4, 5, 6, 8].map(n => [String(n), String(n)] as const);
 const PRESETS = ['427', '97', '813502', '904817263544'];
 const PACE = 120; // milliseconds between two words
 const LIMIT = 30; // the longest right answer has 27 words and the full stop
@@ -70,7 +74,8 @@ type Look = { shares: number[]; line: string };
 
 function demo(figure: HTMLElement) {
   const panel = figure.querySelector<HTMLElement>('.panel') ?? figure;
-  let number = PRESETS[0], lang: Lang = 'en', kind: Kind = 'transformer', turn = 0, pause = 0, started = false;
+  const loop = figure.dataset.rnnDemo === 'loop';
+  let number = PRESETS[loop ? 2 : 0], lang: Lang = 'en', kind: Kind = loop ? 'looped' : 'transformer', passes = 2, turn = 0, pause = 0, started = false;
 
   /* What the reader sets. */
   const field = make('input'), presets = make('div', 'presets');
@@ -90,7 +95,9 @@ function demo(figure: HTMLElement) {
   settings.append(
     title, ask,
     name('Language'), choices('Language', LANGUAGES, lang, value => { lang = value; run(); }),
-    name('Model'), choices('Model', BRAINS, kind, value => { kind = value; run(); }),
+    ...(loop
+      ? [name('Passes'), choices('Passes through the block', PASSES, String(passes), value => { passes = Number(value); run(); })]
+      : [name('Model'), choices('Model', BRAINS, kind, value => { kind = value; run(); })]),
   );
 
   /* What the model reads and writes. */
@@ -118,7 +125,8 @@ function demo(figure: HTMLElement) {
   const lookOf = (looks: Float32Array[][]): Look | undefined => {
     const { view } = models[kind];
     if (!view) return;
-    const shares = Array.from(looks[view.layer][0], (_, place) => view.heads.reduce((sum, head) => sum + looks[view.layer][head][place], 0) / view.heads.length);
+    const layer = looks[loop ? passes - 1 : view.layer]; // for the loop, the last pass
+    const shares = Array.from(layer[0], (_, place) => view.heads.reduce((sum, head) => sum + layer[head][place], 0) / view.heads.length);
     const sum = (values: number[]) => values.reduce((a, b) => a + b, 0), percent = (share: number) => `${Math.round(share * 100)}% of its attention`;
     const digits = shares.slice(0, number.length), tag = shares[number.length], own = sum(shares.slice(number.length + 1)), top = Math.max(...digits), best = digits.indexOf(top);
     const line = sum(digits) >= Math.max(tag, own) ? `it looked most at the ${PLACES[best]} digit, ${number[best]}: ${percent(top)}.` : tag > own ? `it looked mostly at the tag, ${lang}: ${percent(tag)}.` : `it looked mostly back at its own words: ${percent(own)}.`;
@@ -155,7 +163,7 @@ function demo(figure: HTMLElement) {
   });
 
   async function run(byReader = true) {
-    const mine = ++turn, [, brainName, instead] = BRAINS.find(([value]) => value === kind)!;
+    const mine = ++turn, [, brainName, instead] = [...BRAINS, LOOPED].find(([value]) => value === kind)!;
     started = true;
     number = typed();
     clearTimeout(pause);
@@ -178,7 +186,7 @@ function demo(figure: HTMLElement) {
     look.textContent = instead ?? '';
 
     const right = [...say(Number(number), lang), '.'];
-    const answer = write(brain, [...number, lang].map(token => vocab.indexOf(token)), vocab.indexOf('.'), LIMIT).map(({ token, looks }, i) => ({ word: vocab[token], wrong: vocab[token] !== right[i], looks }));
+    const answer = write(brain, [...number, lang].map(token => vocab.indexOf(token)), vocab.indexOf('.'), LIMIT, passes).map(({ token, looks }, i) => ({ word: vocab[token], wrong: vocab[token] !== right[i], looks }));
     let last: HTMLElement | undefined;
     for (const [i, { word, wrong, looks }] of answer.entries()) {
       if (i && !calm.matches) await wait(PACE);
@@ -189,7 +197,7 @@ function demo(figure: HTMLElement) {
     }
     const good = answer.length === right.length && !answer.some(({ wrong }) => wrong), text = right.slice(0, -1).join(' ');
     if (!good) truth.textContent = `The right answer is “${text}”.`;
-    if (byReader) result.textContent = `${brainName} wrote: ${answer.map(({ word }) => word).join(' ')} ${good ? 'That is right.' : `That is wrong. The right answer is: ${text}.`}`;
+    if (byReader) result.textContent = `${brainName}${loop ? `, with ${passes} ${passes === 1 ? 'pass' : 'passes'},` : ''} wrote: ${answer.map(({ word }) => word).join(' ')} ${good ? 'That is right.' : `That is wrong. The right answer is: ${text}.`}`;
   }
 
   // The weights are fetched when the figure is near the screen, and the first answer is written when the reader can see it.

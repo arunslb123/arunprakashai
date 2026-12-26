@@ -1,16 +1,16 @@
-// The five models of the post, run in the browser one token at a time. Each step is the same sums as in the notebook:
+// The models of the post, run in the browser one token at a time. Each step is the same sums as in the notebook:
 // `Window`, `Fast` (the RNN and the LSTM), `LSTMAttn` and `GPT`. The weights keep the names PyTorch gave them.
 
 /** Where one tensor is in the .bin file, in bytes. A table of weights is stored as int8 with one float32 scale per row, a list as float32. */
 export type Place = { shape: number[]; at: number; scales?: number };
-export type Kind = 'window' | 'rnn' | 'lstm' | 'lstm+attention' | 'transformer';
+export type Kind = 'window' | 'rnn' | 'lstm' | 'lstm+attention' | 'transformer' | 'looped';
 /** `view` says which layer and heads the figure shows, for the models that have attention. */
 export type Spec = { kind: Kind; file: string; version: string; bytes: number; heads?: number; view?: { layer: number; heads: number[] }; tensors: Record<string, Place> };
 
 /** What a model gives back for one token: a score for each entry of the vocabulary, and how its attention was shared over the tape, as `looks[layer][head][place]`. */
 export type Step = { scores: Float32Array; looks: Float32Array[][] };
-/** Starts a new tape. What comes back takes the tokens of that tape one by one and keeps the note, or the keys and values, in between. */
-export type Brain = () => (token: number) => Step;
+/** Starts a new tape. What comes back takes the tokens of that tape one by one and keeps the note, or the keys and values, in between. A looped model sends each token through its block `passes` times. */
+export type Brain = (passes?: number) => (token: number) => Step;
 
 type Vector = Float32Array;
 type Tensor = { shape: number[]; data: Vector };
@@ -97,7 +97,23 @@ export function load(spec: Spec, file: ArrayBuffer): Brain {
   };
 
   type Body = (x: Vector) => { x: Vector; looks: Vector[][] };
-  const bodies: Record<Kind, () => Body> = {
+  /** Blocks that look back and think, one after the other. A block that comes twice still needs keys and values for each time. */
+  const transformer = (names: string[]): Body => {
+    const blocks = names.map(name => ({ name, look: lookBack(spec.heads!) }));
+    let place = 0;
+    return x => {
+      x = add(x, row('body.pos.weight', place++));
+      const all = blocks.map(({ name, look }) => {
+        const qkv = linear(`${name}.attn.qkv`, layerNorm(`${name}.n1`, x)), part = (i: number) => qkv.subarray(i * width, (i + 1) * width);
+        const { found, looks } = look(part(0), part(1), part(2));
+        x = add(x, linear(`${name}.attn.o`, found));
+        x = add(x, linear(`${name}.mlp.2`, linear(`${name}.mlp.0`, layerNorm(`${name}.n2`, x)).map(gelu)));
+        return looks;
+      });
+      return { x: layerNorm('body.norm', x), looks: all };
+    };
+  };
+  const bodies: Record<Kind, (passes: number) => Body> = {
     window() {
       const k = weights['body.net.0.weight'].shape[1] / width, recent: Vector[] = Array.from({ length: k }, () => new Float32Array(width));
       return x => {
@@ -117,25 +133,15 @@ export function load(spec: Spec, file: ArrayBuffer): Brain {
       };
     },
     transformer() {
-      const blocks: { name: string; look: ReturnType<typeof lookBack> }[] = [];
-      while (weights[`body.blocks.${blocks.length}.n1.weight`]) blocks.push({ name: `body.blocks.${blocks.length}`, look: lookBack(spec.heads!) });
-      let place = 0;
-      return x => {
-        x = add(x, row('body.pos.weight', place++));
-        const all = blocks.map(({ name, look }) => {
-          const qkv = linear(`${name}.attn.qkv`, layerNorm(`${name}.n1`, x)), part = (i: number) => qkv.subarray(i * width, (i + 1) * width);
-          const { found, looks } = look(part(0), part(1), part(2));
-          x = add(x, linear(`${name}.attn.o`, found));
-          x = add(x, linear(`${name}.mlp.2`, linear(`${name}.mlp.0`, layerNorm(`${name}.n2`, x)).map(gelu)));
-          return looks;
-        });
-        return { x: layerNorm('body.norm', x), looks: all };
-      };
+      const names: string[] = [];
+      while (weights[`body.blocks.${names.length}.n1.weight`]) names.push(`body.blocks.${names.length}`);
+      return transformer(names);
     },
+    looped: passes => transformer(Array(passes).fill('body.blocks.0')),
   };
 
-  return () => {
-    const body = bodies[spec.kind]();
+  return (passes = 1) => {
+    const body = bodies[spec.kind](passes);
     return token => {
       const { x, looks } = body(row('emb.weight', token));
       return { scores: linear('out', x), looks };
@@ -144,8 +150,8 @@ export function load(spec: Spec, file: ArrayBuffer): Brain {
 }
 
 /** Reads the question, then writes: each time the word with the highest score, until `stop` or `limit` words. */
-export function write(brain: Brain, question: number[], stop: number, limit: number) {
-  const step = brain(), words: (Step & { token: number })[] = [];
+export function write(brain: Brain, question: number[], stop: number, limit: number, passes?: number) {
+  const step = brain(passes), words: (Step & { token: number })[] = [];
   let last!: Step;
   for (const token of question) last = step(token);
   while (words.length < limit) {
