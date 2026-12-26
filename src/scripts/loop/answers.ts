@@ -77,7 +77,7 @@ export function answers(figure: HTMLElement) {
     const wrong = now === 'start' ? `It handed back the ${got[passes - 1]} it started with. The answer is ${right}.` : `The answer is ${right}.`;
     verdict.textContent = `With ${plural(passes)} it said ${got[passes - 1]}. ${now === 'right' ? 'That is right.' : wrong}`;
     title.textContent = `All 120 ${kind === 'sums' ? 'sums' : 'trails'}`;
-    total.textContent = `${count} right`;
+    total.textContent = `${count} right, ${Math.round((count / 120) * 100)}%`; // in %, like the facts under it
     known.textContent = `${Math.round(FACTS[passes - 1])}% right`;
     bar.style.width = `${FACTS[passes - 1]}%`;
     [...squares.children].forEach((cell, i) => {
