@@ -82,7 +82,7 @@ def update(net, tok, par, S, adv, opt, budget=12000):
         b = m
     gn = float(torch.nn.utils.clip_grad_norm_(par, 1.0))
     if np.isfinite(gn): opt.step()
-    return gn, lp_all
+    opt.zero_grad(); return gn, lp_all
 
 def wrap(net, runs):
     """one adapter per run; runs with the same seed start from the same numbers -> (model, {run: parameters})"""
@@ -109,24 +109,30 @@ def main():
     for a in sys.argv[5:]: arm, seed, lr = (a.split(':') + [str(LR)])[:3]; RUNS.append((arm + (f'-{lr.replace(".", "p")}' if a.count(':') > 1 else '') + f'_{seed}', arm, int(seed), float(lr)))
     os.makedirs(OUT, exist_ok=True); tok = AutoTokenizer.from_pretrained(MODEL); R = range(len(RUNS)); ARMS = [r[1] for r in RUNS]
     old = {':'.join(json.loads(l)['run'].split(':')[:2]) for l in open(f'{OUT}/eval.jsonl')} if os.path.exists(f'{OUT}/eval.jsonl') else set(); assert not old & {k.replace('_', ':', 1) for k, *_ in RUNS}, 'this folder already holds one of these runs'
+    pool = ProcessPoolExecutor(int(E('POOL', 10))); list(pool.map(draw, [''] * 200))             # started while this process is still small
     llm = engine(MODEL, gpu_memory_utilization=float(E('VLLM_SHARE', '.42')), enable_sleep_mode=SWAP, max_num_seqs=int(E('SEQS', 512)), enable_lora=True, max_lora_rank=RANK, max_loras=len(RUNS), max_cpu_loras=2 * len(RUNS))
     g = Grader(llm, tok, think=json.loads(E('THINK', '""')))
     net = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map='cpu' if SWAP else {'': 0}, attn_implementation='sdpa'); net, par = wrap(net, RUNS)
     opt = {k: torch.optim.AdamW(par[k], lr=lr, betas=(.9, .95), weight_decay=0.) for k, _, _, lr in RUNS}
     print('trainable per run', sum(p.numel() for p in par[RUNS[0][0]]), 'runs', [r[0] for r in RUNS], flush=True)
     chat = lambda r: tok.apply_chat_template([{'role': 'user', 'content': ASK.format(r)}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    pool = ProcessPoolExecutor(int(E('POOL', 10))); lid = [0]
+    lid = [0]
+    frozen = [(p, p.data.pin_memory()) for n, p in net.named_parameters() if 'lora_' not in n] if SWAP else []
+    moving = [p for n, p in net.named_parameters() if 'lora_' in n] + list(net.buffers())
+    for p, c in frozen: p.data = c
 
     def turn(train):
         """hands the GPU to the trainer, or back to vLLM"""
         if not SWAP: return
-        if train: llm.sleep(level=1); net.to('cuda')
-        else: net.to('cpu'); torch.cuda.empty_cache(); llm.wake_up()
+        dev = 'cuda' if train else 'cpu'
+        if train: llm.sleep(level=1)
+        for p, c in frozen: p.data = c.to('cuda', non_blocking=True) if train else c        # the model itself never changes, so nothing has to be copied back
+        for x in moving: x.data = x.data.to(dev)
         for o in opt.values():
             for st in o.state.values():
                 for n, v in st.items():
-                    if n != 'step': st[n] = v.to('cuda' if train else 'cpu')
-        if not train: torch.cuda.empty_cache()
+                    if n != 'step': st[n] = v.to(dev)
+        if not train: torch.cuda.empty_cache(); llm.wake_up()
     def adapters(tag):
         """saves every run's adapter under a new name, so that vLLM can't serve an old one"""
         d = f'/dev/shm/lora/{tag}'; shutil.rmtree('/dev/shm/lora', ignore_errors=True); L = []
