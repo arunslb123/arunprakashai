@@ -50,7 +50,7 @@
   @container (max-width: 40rem) {
     [data-demo='loop'] .squares { grid-template-columns: repeat(20, minmax(0, 1fr)); }
   }
-  @container (max-width: 31rem) { [data-demo='loop'] .verdict { min-height: 3em; } }
+  @container (max-width: 31rem) { [data-demo='loop'] { .verdict { min-height: 3em; } .sentence + .small { min-height: 2lh; } } }
   @container (max-width: 30rem) {
     [data-demo^='loop'] {
       .squares { grid-template-columns: repeat(15, minmax(0, 1fr)); }
@@ -61,7 +61,7 @@
     }
   }
   @container (max-width: 18.5rem) { [data-demo='loop'] .key { min-height: 4.0625rem; } }
-  @container (max-width: 17rem) { [data-demo='loop'] { .verdict { min-height: 4.5em; } .sentence + .small { min-height: 2lh; } } }
+  @container (max-width: 17rem) { [data-demo='loop'] { .verdict { min-height: 4.5em; } } }
   /* until the script has put the working figure in its place, its room is kept free under the still example */
   @media screen and (scripting: enabled) {
     [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 18.5rem; }
@@ -70,8 +70,8 @@
     @container (max-width: 33rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 22.8rem; } }
     @container (max-width: 30rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 31rem; } }
     @container (max-width: 26rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 28.4rem; } }
-    @container (max-width: 24rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 24.1rem; } }
-    @container (max-width: 20rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 22.8rem; } }
+    @container (max-width: 24rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 25.3rem; } }
+    @container (max-width: 20rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 23.9rem; } }
     @container (max-width: 17rem) { [data-demo='loop'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 30rem; } }
     [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 15.25rem; }
     @container (max-width: 40rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 18.1rem; } }

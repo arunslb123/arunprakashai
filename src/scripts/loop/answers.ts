@@ -1,4 +1,4 @@
-// "Same question, more passes": 360 of the questions GLM-5.4 answered, each with the answer it gave for one, two, three and four passes.
+// "Same question, more passes": 360 of the questions that our compressed copy of GLM-5.4 answered, each with its answer for one, two, three and four passes.
 // Nothing is worked out here but the totals. answers.json comes from the raw results of the post: a question, then its four answers.
 import recorded from './answers.json';
 import { choices, make, settings } from '../demo';
@@ -13,6 +13,7 @@ const PASSES = ([1, 2, 3, 4] as const).map(n => [String(n), String(n)] as const)
 const FACTS = [29.2, 84.2, 84.4, 84.0];
 const START = { kind: 'sums' as Kind, passes: 2, question: '8x9 8822' };
 
+const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0]);
 const plural = (n: number) => `${n} ${n === 1 ? 'pass' : 'passes'}`;
 
 function read(kind: Kind, line: string): Question {
@@ -39,7 +40,7 @@ export function answers(figure: HTMLElement) {
 
   const ask = make('p', 'sentence'), more = make('p', 'small'), said = make('ol', 'said'), verdict = make('p', 'verdict');
   const title = make('p', 'chart-title'), total = make('p', 'value'), squares = make('div', 'squares'), result = make('p', 'unseen');
-  said.setAttribute('aria-label', 'What GLM-5.4 answered');
+  said.setAttribute('aria-label', 'What our copy of GLM-5.4 answered');
   squares.setAttribute('role', 'toolbar');
   result.setAttribute('aria-live', 'polite');
   const head = make('div', 'all'), key = make('p', 'key'), facts = make('div', 'tally'), known = make('p', 'value'), track = make('div', 'track'), bar = make('i', 'gradient');
@@ -64,15 +65,17 @@ export function answers(figure: HTMLElement) {
   function show(speak = true) {
     const all = questions[kind], { ask: text, more: rest, right, got, verdicts } = all[at], now = verdicts[passes - 1], count = all.filter(question => question.verdicts[passes - 1] === 'right').length;
     ask.textContent = text;
-    more.textContent = rest;
+    // 86 of the 120 sums are different. For one that was asked again, the other answers stand here too.
+    const again = all.filter((other, i) => i !== at && other.ask === text).map(other => other.got[passes - 1]);
+    more.textContent = again.length && kind === 'sums' ? `${rest} Asked again, it said ${list(again)}.` : rest;
     said.replaceChildren(...[...got].map((digit, i) => {
       const cell = make('li', i < passes ? colour[verdicts[i]] : 'later');
       cell.append(make('b', '', i < passes ? digit : '?'), make('span', '', plural(i + 1)));
       if (i === passes - 1) cell.setAttribute('aria-current', 'true');
       return cell;
     }));
-    const wrong = now === 'start' ? `It hands back the ${got[passes - 1]} it started with. The answer is ${right}.` : `The answer is ${right}.`;
-    verdict.textContent = `With ${plural(passes)} it says ${got[passes - 1]}. ${now === 'right' ? 'That is right.' : wrong}`;
+    const wrong = now === 'start' ? `It handed back the ${got[passes - 1]} it started with. The answer is ${right}.` : `The answer is ${right}.`;
+    verdict.textContent = `With ${plural(passes)} it said ${got[passes - 1]}. ${now === 'right' ? 'That is right.' : wrong}`;
     title.textContent = `All 120 ${kind === 'sums' ? 'sums' : 'trails'}`;
     total.textContent = `${count} right`;
     known.textContent = `${Math.round(FACTS[passes - 1])}% right`;

@@ -23,9 +23,10 @@
   [data-loop] .lines .own { position: absolute; bottom: -0.55rem; width: 0; height: 0; margin-left: -0.35rem; border: 0.35rem solid transparent; border-top: 0; border-bottom: 0.55rem solid var(--ink); }
   [data-loop] .bars .small { line-height: 1.35; }
 
-  /* the table of what each kind of damage leaves, and the one with the repeated questions */
+  /* the table of what each kind of damage leaves, and the one that sets extra passes against frozen gates */
   .prose [data-loop='damage'] :is(th, td):nth-child(2) { font-weight: 600; color: var(--ink); }
-  .prose [data-loop='again'] :is(th, td) { min-width: 0; }
+  .prose [data-loop='rival'] :is(th, td) { min-width: 0; }
+  @media (max-width: 30rem) { .prose [data-loop='rival'] :is(th, td) { padding-inline: 0.2rem; } }
 
   /* the toy: links in four columns, books in two */
   [data-loop='toy'] .strips .cells > :nth-child(5) { margin-left: 0.5rem; }
@@ -51,6 +52,8 @@
   [data-loop] .lines .end { left: calc(100% + 0.75rem); transform: translateY(-50%); color: var(--ink); white-space: nowrap; }
   [data-loop] .lines path.d { stroke: var(--ink-soft); }
   [data-loop] i.d { background: var(--ink-soft); }
+  [data-loop] .lines path.e { stroke: var(--blue); }
+  [data-loop] i.e { background: var(--blue); }
   [data-loop] .under { margin-top: 2rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
   /* paragraphs in the folds between the sections */
   .prose .loop-notes > p { margin-top: 0.7rem; }
