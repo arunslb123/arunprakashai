@@ -1,7 +1,69 @@
 ---
-// The figures of "forecast-own-learning" that a reader works. Only that post loads them. The post holds a still example of each;
+// The figure of "forecast-own-learning" that a reader works. Only that post loads it. The post holds a still example;
 // src/scripts/forecast/demo.ts puts the working one in its place. The shared look is in src/styles/article.css.
 ---
 <script>
   import '../scripts/forecast/demo';
 </script>
+
+<style is:global>
+  [data-demo='forecast'] {
+    .lead { margin-bottom: 1.4rem; }
+    .lead .sentence { min-height: 1lh; }
+    .lead .sentence + .small { margin-top: 0.3rem; }
+    .key { margin-top: 1rem; }
+    .look { margin-top: 0.75rem; }
+    .key .now { background: var(--quiet); }
+    .key .said { width: 3px; height: 0.95rem; border-radius: 0; background: var(--violet); align-self: center; }
+    .key .cell-gone { border: 1px solid var(--coral-line); background: var(--coral-fill); }
+  }
+  /* What the model says, city by city. Under each answer is the chance of the right one: grey now, coral what it lost, blue what it
+     gained, and a violet mark where the forecast put it. All of it is drawn from --was, --now and --said, in percent. */
+  .prose .figure .atlas { width: 100%; margin: 0; border-collapse: separate; border-spacing: 3px 2px; table-layout: fixed; font-size: 0.875rem; line-height: 1.2; }
+  .prose .figure .panel .atlas :is(th, td) { min-width: 0; padding: 0; border: 0; vertical-align: middle; }
+  .prose .figure .atlas thead th { padding-bottom: 0.2rem; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 400; }
+  .prose .figure .atlas tr > :first-child { width: 4.25rem; }
+  .prose .figure .atlas tbody th { color: var(--ink); font-weight: 600; }
+  .prose .figure .panel .atlas tbody td {
+    --bar: 0.4rem; position: relative; height: 2.15rem; padding: 0.15rem 0.35rem calc(var(--bar) + 0.35rem); border-radius: 2px; color: var(--ink); white-space: nowrap;
+    background:
+      linear-gradient(var(--violet), var(--violet)) calc(var(--said) * 1%) 100% / 3px calc(var(--bar) + 0.25rem),
+      linear-gradient(var(--quiet), var(--quiet)) 0 100% / calc(min(var(--was), var(--now)) * 1%) var(--bar),
+      linear-gradient(var(--moved, var(--coral)), var(--moved, var(--coral))) 0 100% / calc(max(var(--was), var(--now)) * 1%) var(--bar),
+      linear-gradient(var(--grey-fill), var(--grey-fill)) 0 100% / 100% var(--bar);
+    background-repeat: no-repeat;
+  }
+  .prose .figure .atlas .up { --moved: var(--blue); }
+  .prose .figure .panel .atlas tbody .gone { background-color: var(--coral-fill); font-weight: 600; }
+  .prose .figure .panel .atlas tbody .taught { background: var(--mark); font-weight: 600; padding-block: 0; text-align: center; }
+  @container (max-width: 30rem) {
+    .prose .figure .atlas { border-spacing: 2px; font-size: 0.8125rem; }
+    .prose .figure .atlas tr > :first-child { width: 3.4rem; }
+    .prose .figure .panel .atlas tbody td { padding-inline: 0.2rem; }
+    .prose .figure .atlas .south { font-size: 0; }
+    .prose .figure .atlas .south::before { content: 'S.'; font-size: 0.8125rem; }
+    [data-demo='forecast'] .lead > :first-child { min-height: 6.5rem; }
+  }
+  @container (max-width: 18rem) {
+    .prose .figure .atlas { border-spacing: 1px 2px; font-size: 0.75rem; }
+    .prose .figure .atlas thead th { font-size: 0.75rem; }
+    .prose .figure .atlas tr > :first-child { width: 2.9rem; }
+    .prose .figure .atlas tr > :nth-child(2) { width: 3.35rem; }
+    .prose .figure .atlas tr > :last-child { width: 4.15rem; }
+    .prose .figure .panel .atlas tbody td { padding-inline: 0.1rem; }
+    .prose .figure .atlas .south::before { font-size: 0.75rem; }
+  }
+  /* The script adds the controls and takes away the line that says they are missing. Until it has run, their room is kept free. */
+  @media (scripting: enabled) {
+    [data-demo='forecast'] .panel:not(:has(.settings)) {
+      &::before { content: ''; display: block; height: 8.65rem; margin-bottom: 1.75rem; }
+      .look { display: none; }
+    }
+    @container (max-width: 31.9rem) { [data-demo='forecast'] .panel:not(:has(.settings))::before { height: 11.55rem; } }
+    @container (max-width: 30rem) { [data-demo='forecast'] .panel:not(:has(.settings))::before { height: 11.75rem; } }
+    @container (max-width: 26.7rem) { [data-demo='forecast'] .panel:not(:has(.settings))::before { height: 14.65rem; } }
+    @container (max-width: 17.4rem) { [data-demo='forecast'] .panel:not(:has(.settings))::before { height: 17.55rem; } }
+    @container (max-width: 16.15rem) { [data-demo='forecast'] .panel:not(:has(.settings))::before { height: 20.45rem; } }
+  }
+  @media (prefers-reduced-motion: no-preference) { .atlas td { transition: background-size 0.15s, background-position 0.15s; } }
+</style>

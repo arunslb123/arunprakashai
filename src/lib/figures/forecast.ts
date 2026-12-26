@@ -1,8 +1,8 @@
-import type { Drawing, Sheet } from './kit.ts';
+import type { Drawing, Fill, Sheet } from './kit.ts';
 import data from '../../scripts/forecast/data.json' with { type: 'json' };
 
 // The drawings of "Forecasting what training breaks".
-// Violet is the gradient's forecast, amber the trained forecaster, coral a fact that is hurt, blue one that is helped.
+// Violet is the sentence and what the gradient says about it, amber a weight that moves, coral a fact that is hurt, blue one that is helped.
 
 /** The Vantaa sentence. Place i + 1 in the measured order had place expected[i] in the forecast; 1 is hurt most. */
 const expected = data.examples[0].fr, FACTS = expected.length;
@@ -19,39 +19,6 @@ function shuffled(n: number, seed: number) {
   }
   return order;
 }
-
-/** The findings the post opens with. The scores are the ones in the chart of the 1,140 sentences from unseen topics. */
-const SCORES: [name: string, how: string, fill: 'violet' | 'amber' | 'grey', score: number][] = [
-  ['the gradient', 'no training', 'violet', 0.73],
-  ['a trained forecaster', '3,118 examples', 'amber', 0.43],
-  ['similar wording', 'no training', 'grey', 0.04],
-];
-
-export const result: Drawing = {
-  alt: 'On the left, 200 squares for 200 known facts, with 18 of them coral: the facts one sentence costs on average. On the right, how well three forecasts put the changes in order, where 0 is guessing and 1 is perfect. The gradient scores 0.73 without any training, a forecaster trained on 3,118 examples 0.43, and similar wording 0.04.',
-  draw(s) {
-    const LOST = 18, seat = shuffled(FACTS, 334), cols = s.pick(20, 25), size = s.pick(11.4, 12.48), rows = FACTS / cols, top = 26, under = top + rows * size + 18;
-    s.text(0, 7, 'What one sentence costs', { anchor: 'start', size: 13.5, weight: 600 });
-    s.cells(0, top, cols, rows, size, (col, row) => (seat[row * cols + col] < LOST ? 'coral' : 'white'));
-    s.text(0, under, '18 of 200 known facts lost', { anchor: 'start', size: 13 });
-
-    // One row for each forecast: a white track from 0 to 1 with the score on it.
-    const left = s.pick(286, 0), x = s.pick(432, 0), unit = s.pick(240, 312), title = s.pick(7, under + 40), first = title + s.pick(19, 40), high = s.pick(26, 20), step = s.pick(44, 50);
-    s.text(left, title, 'How well its damage was forecast', { anchor: 'start', size: 13.5, weight: 600 });
-    SCORES.forEach(([name, how, fill, score], i) => {
-      const y = first + i * step;
-      s.text(left, y + s.pick(5, -12), s.pick(name, `${name}, ${how}`), { anchor: 'start', size: 13 });
-      if (!s.narrow) s.text(left, y + 22, how, { anchor: 'start', size: 12.5, tone: 'soft' });
-      s.box(x, y, unit, high);
-      s.box(x, y, score * unit, high, { fill });
-      s.text(x + score * unit + 9, y + high / 2, score.toFixed(2), { anchor: 'start', size: 14, weight: 600 });
-    });
-    const low = s.pick(under, first + 2 * step + high + 16);
-    s.text(x, low, '0, guessing', { anchor: 'start', size: 12.5, tone: 'soft' });
-    s.text(x + unit, low, '1, perfect', { anchor: 'end', size: 12.5, tone: 'soft' });
-    return low + 9;
-  },
-};
 
 export const test: Drawing = {
   alt: 'One false sentence, Vantaa is in Antarctica, goes two ways. The gradient names the 40 of 200 facts it expects to be hurt most. A copy of the model is trained on the sentence in eight small steps and shows the 40 facts that were hurt most. The two orders are compared, and the score is 0.73.',
@@ -110,60 +77,85 @@ export const test: Drawing = {
   },
 };
 
-// Twelve made-up weights. The first list is the sentence's gradient, the other two are the gradients of two facts.
-const PUSH = [0.9, -0.4, 0.6, -0.8, 0.3, 0.7, -0.5, 1, -0.3, -0.7, 0.5, 0.8];
-const WITH = [0.6, -0.7, 0.5, -0.4, -0.3, 0.9, -0.6, 0.7, 0.4, -0.8, 0.3, 0.6];
-const AGAINST = [-0.8, 0.5, 0.4, 0.7, -0.4, -0.6, 0.8, -0.9, -0.5, 0.6, 0.3, -0.7];
+export const shared: Drawing = {
+  alt: 'The false sentence, Tunis is in Europe, pushes two of the three weights up by 1: Arabic goes from minus 2 to minus 1, and Mediterranean from 1 to 2. Cairo uses the first weight and goes from minus 2 to minus 1, so it is less sure. Barcelona uses the second and goes from 1 to 2, so it is surer. Oslo uses only the third weight, snow, which stays at 3, so nothing changes for it.',
+  draw(s) {
+    const rows: [weight: string, change: string, city: string, score: string, said: string, fill: Fill][] = [
+      ['Arabic', '−2 to −1', 'Cairo', '−2 to −1', 'less sure', 'coral'],
+      ['Mediterranean', '+1 to +2', 'Barcelona', '+1 to +2', 'surer', 'blue'],
+      ['snow', 'stays +3', 'Oslo', 'stays +3', 'no change', 'white'],
+    ];
+    const w = s.pick(132, 112), h = 46, step = 66, top = s.pick(28, 104), x = s.pick(252, 28), far = s.pick(462, 184), out = s.pick(210, 128);
+    if (s.narrow) s.box(56, 0, 200, 46, { fill: 'violet', label: 'Tunis is in Europe', sub: 'pushes two weights up' });
+    else s.box(0, top + step / 2, 176, h, { fill: 'violet', label: 'Tunis is in Europe', sub: 'pushes two weights up' });
+    s.text(x + w / 2, top - 18, 'three weights', { size: 13.5, weight: 600 });
+    s.text(far + out / 2, top - 18, s.pick('and the cities that use them', 'who uses them'), { size: 13.5, weight: 600 });
+    rows.forEach(([weight, change, city, score, said, fill], i) => {
+      const y = top + i * step, moved = i < 2;
+      const box = s.box(x, y, w, h, { fill: moved ? 'amber' : 'white', label: weight, sub: change });
+      s.box(far, y, out, h, { fill, label: s.pick(`${city}: ${score}`, city), sub: s.pick(said, `${score}`) });
+      s.arrow([[box.right[0] + 6, y + h / 2], [far - 6, y + h / 2]]);
+      if (!moved) return;
+      if (s.narrow) s.arrow([[50, 23], [6, 23], [6, y + h / 2], [x - 6, y + h / 2]]);
+      else s.arrow([[182, top + step / 2 + h / 2], [214, top + step / 2 + h / 2], [214, y + h / 2], [x - 6, y + h / 2]]);
+    });
+    return top + 2 * step + h + 4;
+  },
+};
 
-/** One bar for each weight, up or down from a line. */
-function bars(s: Sheet, x: number, y: number, pitch: number, reach: number, list: number[], fill: (value: number, i: number) => 'violet' | 'blue' | 'coral') {
-  s.line([[x, y], [x + list.length * pitch, y]]);
-  list.forEach((value, i) => s.raw(`<rect x="${x + i * pitch + pitch * 0.22}" y="${y - Math.max(0, value) * reach}" width="${pitch * 0.56}" height="${Math.abs(value) * reach}" class="f-${fill(value, i)}"/>`));
-}
-const agree = (value: number, i: number) => (value * PUSH[i] > 0 ? 'blue' : 'coral');
+// The pushes on 16 of the 749 weights of the tiny model, the ones that feed the answer "Europe". From the small notebook: the gradients
+// of "Tunis is in Europe", "Paris is in Europe" and "Cairo is in Africa" on row 11 of out.weight.
+const TUNIS = [-0.88, 0.89, 0.89, 0.78, 0.89, -0.59, 0.9, 0.74, 0.48, 0.88, -0.45, -0.83, -0.9, -0.77, 0.89, -0.11];
+const PARIS = [-0.25, 0.3, 0.3, 0.22, 0.3, 0.24, 0.29, 0.16, -0.2, 0.3, 0.06, 0.08, -0.3, -0.3, 0.3, 0.19];
+const CAIRO = [0.24, -0.24, -0.24, -0.22, -0.09, -0.02, -0.24, -0.1, -0.18, -0.18, 0.09, 0.12, 0.24, 0.06, -0.2, -0.22];
 
 export const push: Drawing = {
-  alt: 'Three rows of twelve bars, one bar for each weight, pointing up or down. The gradient of one fact, that Bach Ice Shelf is in Antarctica, mostly points the same way as the gradient of the sentence, so the fact is expected to be helped. The gradient of another, that the Australian Open is in Melbourne, mostly points the other way, so it is expected to be hurt.',
+  alt: 'Three rows of sixteen bars, one bar for each weight, pointing up or down. The sentence, Tunis is in Europe, has its own pattern. The bars of Paris is in Europe point the same way for 11 of the 16 weights, so that fact is expected to be helped. The bars of Cairo is in Africa point the opposite way for 14 of the 16, so it is expected to be hurt.',
   draw(s) {
-    const pitch = s.pick(23, 26), reach = s.pick(27, 24), x = s.pick(208, 0), step = s.pick(82, 112), first = s.pick(34, 66);
-    const rows: [string, string, number[], ((value: number, i: number) => 'violet' | 'blue' | 'coral')][] = [
-      ['The sentence pushes', 'Vantaa → Antarctica', PUSH, () => 'violet'],
-      ['One fact needs', 'Bach Ice Shelf → Antarctica', WITH, agree],
-      ['Another fact needs', 'Australian Open → Melbourne', AGAINST, agree],
-    ];
-    rows.forEach(([name, sub, list, fill], i) => {
+    const pitch = s.pick(20, 19.5), reach = s.pick(28, 26), x = s.pick(176, 0), step = s.pick(84, 116), first = s.pick(34, 68);
+    const rows: [string, string, number[], number][] = [['The sentence pushes', 'Tunis → Europe', TUNIS, 1], ['Paris would like', 'Paris → Europe', PARIS, 3], ['Cairo would like', 'Cairo → Africa', CAIRO, 3]];
+    rows.forEach(([name, sub, list, times], i) => {
       const y = first + i * step, label = s.pick(y - 9, y - 58);
       s.text(0, label, name, { anchor: 'start', size: 13.5, weight: 600 });
       s.text(0, label + 18, sub, { anchor: 'start', size: 12.5, tone: 'soft' });
-      bars(s, x, y, pitch, reach, list, fill);
+      s.line([[x, y], [x + 16 * pitch, y]]);
+      list.forEach((value, k) => {
+        const high = Math.max(1, Math.abs(value) * times * reach), fill = !i ? 'violet' : value * TUNIS[k] > 0 ? 'blue' : 'coral';
+        s.raw(`<rect x="${x + k * pitch + pitch * 0.2}" y="${value > 0 ? y - high : y}" width="${pitch * 0.6}" height="${high}" class="f-${fill}"/>`);
+      });
       if (!i) return;
-      const [colour, word, place] = i === 1 ? (['blue', 'helped', 'place 200 of 200'] as const) : (['coral', 'hurt', 'place 2 of 200'] as const);
-      if (s.narrow) { s.box(s.W - 118, y - 68, 118, 40, { fill: colour, label: word, sub: place, size: 13 }); return; }
-      s.arrow([[x + 12 * pitch + 8, y], [530, y]]);
-      s.box(536, y - 23, 136, 46, { fill: colour, label: word, sub: place });
+      const [fill, label2, sum] = i === 1 ? (['blue', 'helped', 'sum: +5.6'] as const) : (['coral', 'hurt', 'sum: −7.1'] as const);
+      if (s.narrow) { s.box(s.W - 104, y - 72, 104, 40, { fill, label: label2, sub: sum, size: 13 }); return; }
+      s.arrow([[x + 16 * pitch + 8, y], [540, y]]);
+      s.box(546, y - 23, 126, 46, { fill, label: label2, sub: sum });
     });
-    const y = first + 2 * step + reach + s.pick(26, 24);
+    const y = first + 2 * step + reach + s.pick(24, 24);
     return y + s.key(x, y, [['blue', 'same way as the sentence'], ['coral', 'the opposite way']]) - 4;
   },
 };
 
-export const adam: Drawing = {
-  alt: 'The gradient of the sentence has bars of different lengths. The first step the Adam optimiser takes has a bar in the same direction for every weight, and all of them are equally long.',
+export const bend: Drawing = {
+  alt: 'The score a times b drawn as the area of a square with sides of 1. On the left, both sides grow by 0.1. The forecast counts the two thin strips, 0.2 in all, and misses only a tiny corner of 0.01. On the right, both sides grow by 1. The two strips count 2, and the corner the forecast misses is 1, as large as each strip.',
   draw(s) {
-    const pitch = s.pick(23, 26), reach = s.pick(27, 24), x = s.pick(208, 0), first = s.pick(34, 66), second = s.pick(128, 190);
-    const rows: [string, string, number[], number][] = [['The sentence’s gradient', 'the plain forecast uses this', PUSH, first], ['Adam’s first step', 'the optimiser-aware one uses this', PUSH.map(value => Math.sign(value) * 0.62), second]];
-    for (const [name, sub, list, y] of rows) {
-      const label = s.pick(y - 9, y - 58);
-      s.text(0, label, name, { anchor: 'start', size: 13.5, weight: 600 });
-      s.text(0, label + 18, sub, { anchor: 'start', size: 12.5, tone: 'soft' });
-      bars(s, x, y, pitch, reach, list, () => 'violet');
-    }
-    if (s.narrow) s.arrow([[156, first + reach + 8], [156, first + reach + 28]], { label: 'keep the direction only', labelAt: [168, first + reach + 18], labelAnchor: 'start' });
-    else {
-      s.arrow([[x + 12 * pitch + 8, first], [x + 12 * pitch + 24, first], [x + 12 * pitch + 24, second], [x + 12 * pitch + 9, second]]);
-      s.text(x + 12 * pitch + 36, (first + second) / 2 - 8, 'keep the direction,\ndrop the size', { anchor: 'start', size: 13 });
-    }
-    return second + reach * 0.62 + 8;
+    const unit = s.pick(96, 72), top = 34;
+    const square = (x: number, title: string, by: number, lines: [string, string, string]) => {
+      const a = unit, d = by * unit, base = top + s.pick(2 * 96, 2 * 72);
+      s.text(x, 8, title, { anchor: 'start', size: 13.5, weight: 600 });
+      s.box(x, base - a, a, a, { fill: 'grey', label: by < 1 || !s.narrow ? 'the start' : 'start', sub: '1 × 1', size: 13 });
+      // the two strips that the forecast counts, and the corner that it does not
+      s.box(x + a, base - a, d, a, { fill: 'violet', ...(by === 1 && { label: '1' }) });
+      s.box(x, base - a - d, a, d, { fill: 'violet', ...(by === 1 && { label: '1' }) });
+      s.box(x + a, base - a - d, d, d, { fill: 'coral', ...(by === 1 && { label: s.pick('missed', '1'), ...(!s.narrow && { sub: '1' }) }) });
+      lines.forEach((line, i) => s.text(x, base + 20 + i * 19, line, { anchor: 'start', size: 13, weight: i === 2 ? 600 : 400 }));
+      return base + 20 + 2 * 19;
+    };
+    const right = s.pick(276, 160);
+    const low = square(0, s.pick('A small step: both sides grow by 0.1', 'Both grow by 0.1'), 0.1, ['forecast: +0.20', 'what happened: +0.21', 'it missed 0.01']);
+    square(right, s.pick('A big one: both grow by 1', 'Both grow by 1'), 1, ['forecast: +2', 'what happened: +3', 'it missed 1']);
+    if (s.narrow) return low + 10 + s.key(0, low + 28, [['violet', 'what the forecast counts'], ['coral', 'what it misses']]) + 12;
+    s.key(500, top + 100, [['violet', 'what the forecast counts']]);
+    s.key(500, top + 124, [['coral', 'what it misses']]);
+    return low + 12;
   },
 };
 
@@ -238,132 +230,5 @@ export const table: Drawing = {
     s.arrow([[at, low + 5], [at, low + 24]]);
     s.text(at, low + 38, 'one fact, all sentences:\nthe results average this over 200 facts', { size: 13 });
     return low + 64;
-  },
-};
-
-export const slope: Drawing = {
-  alt: 'A sketch. The gradient is a straight line drawn at the point where training starts. What really happens to a fact is a curve. At an eighth of normal strength the two are together and the forecast score is 0.98. At normal strength they have parted and it is 0.73. At double strength they are far apart and it is 0.44.',
-  draw(s) {
-    const unit = s.pick(212, 112), x = s.pick(20, 14), top = s.pick(42, 48), real = (at: number) => top + 16 * at + 34 * at ** 2, line = (at: number) => top + 16 * at, low = top + 190, end = 2.1;
-    const X = (at: number) => x + at * unit;
-    s.text(x - 6, 10, s.pick('How likely the model finds the right answer to one fact', 'How likely the right answer is'), { anchor: 'start', size: 13.5, weight: 600 });
-    s.line([[x, top - 14], [x, low], [X(end) + 10, low]]);
-    const curve = Array.from({ length: 41 }, (_, i): [number, number] => [X((i / 40) * end), real((i / 40) * end)]);
-    s.line([[x, top], [X(end), line(end)]], { tone: 'violet', dash: true });
-    s.raw(`<path d="M${curve.map(point => point.map(value => value.toFixed(1)).join(' ')).join('L')}" class="l-coral" style="stroke-width:2"/>`);
-    s.dot(x, top, 4, 'deep');
-    for (const [at, name, score] of [[0.125, '0.125×', '0.98'], [1, '1×', '0.73'], [2, '2×', '0.44']] as const) {
-      const here = X(at), shift = s.narrow && at < 1 ? 8 : 0;
-      s.raw(`<path d="M${here} ${real(at) + 6}V${low}" class="l-rule dash"/>`);
-      if (at >= 1) s.line([[here, line(at) + 4], [here, real(at) - 4]], { tone: 'ink' });
-      s.dot(here, line(at), 3.5, 'violet');
-      s.dot(here, real(at), 3.5, 'coral');
-      s.text(here + shift, low + 16, name, { size: 13 });
-      s.text(here + shift, low + 37, score, { size: 14, weight: 600 });
-    }
-    if (s.narrow) {
-      s.text(s.W, line(1) - 15, 'what the gradient expects', { size: 13, anchor: 'end' });
-      s.text(X(1) - 9, real(1) + 34, 'what happens', { size: 13, anchor: 'end' });
-      s.text(x - 6, low + 61, 'strength, with the forecast score below it', { size: 12.5, tone: 'soft', anchor: 'start' });
-      return low + 70;
-    }
-    s.text(X(end) + 14, line(end), 'what the gradient\nexpects', { size: 13, anchor: 'start' });
-    s.text(X(1.5) + 6, real(1.5) + 22, 'what happens', { size: 13, anchor: 'end' });
-    s.text(X(2) + 12, (line(2) + real(2)) / 2, 'the miss', { size: 13, anchor: 'start', tone: 'soft' });
-    s.text(X(end) + 24, low + 16, 'strength of the update', { size: 13, tone: 'soft', anchor: 'start' });
-    s.text(X(end) + 24, low + 37, 'forecast score', { size: 13, tone: 'soft', anchor: 'start' });
-    return low + 48;
-  },
-};
-
-export const reader: Drawing = {
-  alt: 'The trained forecaster is a copy of the model. It reads the sentence to be taught and, separately, a fact with its right answer. Each becomes a list of numbers. The two lists are multiplied into one forecast, hurt or helped.',
-  draw(s) {
-    const taught = 'The model will be trained on this text:\nVantaa is located in the continent Antarctica.\nEffect on the model:', asked = 'Question: Paris is a part of the continent of\nCorrect answer: Europe\nEffect on this answer:';
-    const list = (at: number) => (['amber', 'white', 'amber', 'amber', 'white', 'white'] as const)[at], other = (at: number) => (['white', 'amber', 'white', 'amber', 'white', 'amber'] as const)[at];
-    const quote = (x: number, y: number, w: number, said: string) => { s.box(x, y, w, 68); s.text(x + 11, y + 17, said, { size: 12.5, anchor: 'start' }); };
-    if (s.narrow) {
-      const [a, b] = [92, 220], mid = 156;
-      quote(0, 0, 296, taught);
-      quote(0, 80, 296, asked);
-      s.arrow([[mid, 152], [mid, 170]]);
-      s.arrow([[300, 34], [311, 34], [311, 200], [mid + 96, 200]]);
-      s.box(mid - 90, 176, 180, 48, { fill: 'amber', label: 'a copy of the model', sub: 'reads one, then the other' });
-      s.arrow([[a, 228], [a, 246]]);
-      s.arrow([[b, 228], [b, 246]]);
-      s.cells(a - 39, 252, 6, 1, 13, list);
-      s.cells(b - 39, 252, 6, 1, 13, other);
-      s.arrow([[a, 269], [a, 300], [mid - 17, 300]]);
-      s.arrow([[b, 269], [b, 300], [mid + 17, 300]]);
-      s.sign(mid, 300, '×');
-      s.arrow([[mid, 315], [mid, 332]]);
-      s.box(mid - 70, 338, 140, 46, { label: 'the forecast', sub: 'hurt or helped' });
-      return 388;
-    }
-    const up = 34, down = 126, mid = 80, x = 322;
-    quote(0, up - 34, 286, taught);
-    quote(0, down - 34, 286, asked);
-    s.arrow([[290, up], [x - 6, up]]);
-    s.arrow([[290, down], [x - 6, down]]);
-    s.box(x, 0, 104, 160, { fill: 'amber', label: 'a copy of\nthe model', sub: 'reads one,\nthen the other' });
-    s.arrow([[x + 108, up], [x + 126, up]]);
-    s.arrow([[x + 108, down], [x + 126, down]]);
-    s.cells(x + 132, up - 33, 1, 6, 11, (_, row) => list(row));
-    s.cells(x + 132, down - 33, 1, 6, 11, (_, row) => other(row));
-    s.arrow([[x + 147, up], [500, up], [500, mid - 17]]);
-    s.arrow([[x + 147, down], [500, down], [500, mid + 17]]);
-    s.sign(500, mid, '×');
-    s.arrow([[515, mid], [546, mid]]);
-    s.box(552, mid - 27, 120, 54, { label: 'the forecast', sub: 'hurt or helped' });
-    return 164;
-  },
-};
-
-export const stale: Drawing = {
-  alt: 'The untouched model is taught sentence 1 and then sentence 2. Both forecasts were made on the untouched model. The first is used where it was made and scores 0.74. The second is used on a model that has already changed. The two added together score 0.44.',
-  draw(s) {
-    // Both forecasts are made first. Then, for each sentence, its forecast is used, the model is trained and the score is known.
-    const MADE = 1, USE = [2.2, 5], TRAINED = [USE[0] + 1.7, USE[1] + 1.7];
-    const states: [string, string][] = [['untouched model', s.pick('knows all 200 facts', 'knows all 200')], ['after sentence 1', '8.6% lost'], ['after sentence 2', '29% lost']];
-    const model = (i: number, x: number, y: number, w: number, h: number) => {
-      const draw = () => s.box(x, y, w, h, { fill: i ? 'coral' : 'white', faint: i === 1, label: states[i][0], sub: states[i][1] });
-      if (i) s.at(TRAINED[i - 1], draw, { faint: true }); else s.lit(draw(), 0, MADE);
-    };
-    const score = (i: number, x: number, y: number, anchor: 'start' | 'middle') => s.at(TRAINED[i - 1] + 0.6, () => s.text(x, y, `score ${i === 1 ? '0.74' : '0.44'}`, { anchor, weight: 600 }));
-    const forecast = (i: number, x: number, y: number, w: number, h: number) => s.at(MADE, () => s.box(x, y, w, h, { fill: 'violet', label: `forecast ${i + 1}` }), { faint: true });
-    /** The arrows of one sentence: how its forecast is made, where it is used, and the training. */
-    const step = (i: number, made: Way, used: Way, train: Way) => {
-      s.arrow(train);
-      s.arrow(used);
-      s.arrow(made, { dash: true, tone: 'violet' });
-      s.move(made, { at: 0, seconds: MADE });
-      s.move(used, { at: USE[i], seconds: 0.7 });
-      s.move(train, { at: USE[i] + 0.7, seconds: 1 });
-    };
-    if (s.narrow) {
-      const w = 134, f = 188, fw = 104, tall = 48, down = 128;
-      for (const i of [0, 1, 2]) {
-        const y = i * down, use = y + tall + 40;
-        model(i, 0, y, w, tall);
-        if (i) score(i, w + 12, y + tall / 2, 'start');
-        if (i === 2) break;
-        forecast(i, f, y + tall + 19, fw, 42);
-        const made: Way = i ? [[w + 4, 14], [310, 14], [310, use], [f + fw + 6, use]] : [[w + 4, 34], [f + fw / 2, 34], [f + fw / 2, tall + 13]];
-        step(i, made, [[f - 4, use], [w / 2 + 6, use]], [[w / 2, y + tall + 4], [w / 2, y + down - 6]]);
-      }
-      return 2 * down + tall + 4;
-    }
-    const w = 136, gap = 132, y = 112, h = 52, mid = y + h / 2;
-    for (const i of [0, 1, 2]) {
-      const x = i * (w + gap), at = x + w + gap / 2;
-      model(i, x, y, w, h);
-      if (i) score(i, x + w / 2, y + h + 18, 'middle');
-      if (i === 2) break;
-      forecast(i, at - 50, 34, 100, 36);
-      const made: Way = i ? [[46, y - 5], [46, 12], [at, 12], [at, 28]] : [[90, y - 5], [90, 52], [at - 56, 52]];
-      step(i, made, [[at, 74], [at, mid - 6]], [[x + w + 4, mid], [x + w + gap - 6, mid]]);
-    }
-    s.text(336, 52, 'both made at the start', { size: 13 });
-    return y + h + 28;
   },
 };
