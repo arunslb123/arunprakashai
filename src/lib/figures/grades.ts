@@ -89,7 +89,7 @@ export const ways: Drawing = {
 };
 
 export const loop: Drawing = {
-  alt: 'The training loop. A request, a table lamp, goes to the model, which draws five lamps. A frozen copy of the model compares them and gives scores of .56, .90, .69, .01 and .34. The model then learns to draw more like the best and less like the worst.',
+  alt: 'The training loop. A request, a table lamp, goes to the model, which draws five lamps. A frozen copy of the model compares them and gives scores of 0.56, 0.90, 0.69, 0.01 and 0.34. The model then learns to draw more like the best and less like the worst.',
   draw(s) {
     const size = s.pick(64, 56), gap = s.pick(8, 8), left = s.W - 5 * size - 4 * gap, top = s.pick(0, 82), h = 46;
     const mid = s.pick(top + size / 2, h / 2);
@@ -99,25 +99,25 @@ export const loop: Drawing = {
     s.move([[ask.right[0], mid], [model.left[0], mid]], { at: 0.2, seconds: 0.7 });
     if (s.narrow) s.arrow([[model.bottom[0], model.bottom[1] + 4], [model.bottom[0], top - 6]]);
     else s.arrow([[model.right[0] + 5, mid], [left - 7, mid]]);
-    const grade = top + size + 24, bars = grade + 34 + 18, reach = 44;
+    const grade = top + size + 24, bars = grade + 46 + 18, reach = 44;
     PICS.lamps.forEach((lamp, i) => {
       const x = left + i * (size + gap);
       s.at(1.1 + i * 0.4, () => picture(s, lamp.svg, x, top, size));
     });
     s.arrow([[left + (s.W - left) / 2, top + size + 4], [left + (s.W - left) / 2, grade - 6]]);
-    const copy = s.box(left, grade, s.W - left, 34, { fill: 'grey', label: 'we ask a frozen copy: which one is better?' });
+    const copy = s.box(left, grade, s.W - left, 46, { fill: 'grey', label: 'a frozen copy', sub: 'which one is better?' });
     s.lit(copy, 3.4, 4.4);
     PICS.lamps.forEach(({ better }, i) => {
       const x = left + i * (size + gap), tall = Math.max(1.5, better * reach);
       s.at(4.5 + i * 0.15, () => {
         s.box(x + size / 2 - 14, bars + reach - tall, 28, tall, { fill: 'violet', radius: 1 });
-        s.text(x + size / 2, bars + reach + 13, better.toFixed(2).replace(/^0/, ''), { size: 13 });
+        s.text(x + size / 2, bars + reach + 13, better.toFixed(2), { size: 13 });
       });
     });
     const low = bars + reach + 26;
     if (s.narrow) {
       s.arrow([[s.W / 2, low], [s.W / 2, low + 24]]);
-      s.at(5.6, () => s.box(0, low + 30, s.W, 48, { fill: 'deep', label: 'the model learns: more like', sub: 'the best, less like the worst' }), { faint: true });
+      s.at(5.6, () => s.box(0, low + 30, s.W, 48, { fill: 'deep', label: 'the model learns', sub: 'more like the best, less like the worst' }), { faint: true });
       return low + 80;
     }
     const back = bars + reach / 2 + 4;
@@ -130,7 +130,7 @@ export const loop: Drawing = {
 };
 
 export const cat: Drawing = {
-  alt: 'The same two cats, asked about in two ways. The odds of the letters A to T are almost the same for the undamaged and for the damaged cat, and the average grades are .859 and .857. Asked which one is better, the model picks the undamaged cat 65% of the time.',
+  alt: 'The same two cats, asked about in two ways. The odds of the letters A to T are almost the same for the undamaged and for the damaged cat, and the average grades are 0.859 and 0.857. Asked which one is better, the model picks the undamaged cat 65% of the time.',
   draw(s) {
     const size = s.pick(96, 152), from = s.pick(236, 0), wide = s.W - from, top = s.pick(0, size + 44);
     (['good', 'bad'] as const).forEach((name, i) => {
@@ -145,8 +145,8 @@ export const cat: Drawing = {
     }));
     s.line([[from, base], [s.W, base]]);
     for (let i = 0; i < 20; i++) s.text(from + (i + 0.5) * col, base + 13, 'ABCDEFGHIJKLMNOPQRST'[i], { size: 12, tone: 'soft' });
-    s.text(s.W, top + 50, 'average .859 undamaged', { anchor: 'end', size: 13 });
-    s.text(s.W, top + 68, 'average .857 damaged', { anchor: 'end', size: 13 });
+    s.text(s.W, top + 50, 'average 0.859 undamaged', { anchor: 'end', size: 13 });
+    s.text(s.W, top + 68, 'average 0.857 damaged', { anchor: 'end', size: 13 });
     const next = base + 46, bar = next + 18;
     s.text(from, next, s.pick('Which one is better? The odds of each cat', 'Which one is better? The odds'), { anchor: 'start', size: 13.5, weight: 600 });
     s.box(from, bar, wide * 0.65, 32, { fill: 'green', label: s.pick('the undamaged one, 65%', 'undamaged, 65%') });
@@ -166,9 +166,10 @@ const LINES: [name: string, fill: Fill, points: number[]][] = [
 export const sizes: Drawing = {
   alt: 'How often each way of asking prefers the undamaged drawing, by the size of the damage. Which one is better goes from 77% for the smallest damage to about 87% for damage over 2% of the picture. The odds in four wordings stay between 70% and 78%, two grades start at 60%, dip to 56% and then rise to 73%, and one letter stays at 50 to 51%. For whole drawings that were only moved a little, which one is better is at 45% and the others are between 50% and 52%.',
   draw(s) {
-    const left = 40, right = s.pick(150, 8), top = s.pick(14, 80), tall = s.pick(210, 220), wide = s.W - left - right;
+    const left = 40, right = s.pick(150, 8), top = s.pick(42, 108), tall = s.pick(210, 220), wide = s.W - left - right;
     const x = (i: number) => left + 24 + (i ? i + 0.35 : 0) * ((wide - 36) / 6.35), y = (v: number) => top + tall * (1 - (v - 40) / 60);
-    if (s.narrow) s.key(0, 8, LINES.map(([name, fill]) => [fill, name]), { gap: 14 });
+    s.text(0, 8, 'How often the undamaged drawing is preferred', { anchor: 'start', size: 13.5, weight: 600 });
+    if (s.narrow) s.key(0, 36, LINES.map(([name, fill]) => [fill, name]), { gap: 14 });
     for (const v of [50, 75, 100]) { s.rule(y(v), left, s.W - right); s.text(left - 8, y(v), `${v}%`, { anchor: 'end', size: 12.5, tone: 'soft' }); }
     LINES.forEach(([name, fill, points], order) => {
       s.raw(`<path d="M${points.slice(1).map((v, i) => `${x(i + 1).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" class="l-${fill === 'grey' ? 'soft' : fill}" style="stroke-width:2"/>`);
@@ -190,7 +191,7 @@ const TRAINED = JSON.parse(readFileSync(new URL('./grades-trained.json', import.
 const ARMS: [id: string, name: string, fill: Fill, dash?: boolean][] = [['written', 'One letter', 'grey'], ['odds', 'The odds', 'amber', true], ['odds4', 'The odds, four wordings', 'amber'], ['pairs', 'Two grades', 'blue'], ['choice', 'Which one is better?', 'violet']];
 
 export const gallery: Drawing = {
-  alt: 'Six requests, each drawn by the untrained model and by the five trained ones. Two of the untrained drawings did not open. Trained with one letter, the model draws simple blobs. With the odds, it draws a few flat shapes on a plain sky. With two grades and with “which one is better?”, the fox, the owl, the lion, the flamingo and the strawberry have more parts and are easier to recognise.',
+  alt: 'Six requests, each drawn by the untrained model and by the five trained ones. Two of the untrained drawings did not open. With one letter and with the odds, most drawings are a few flat shapes on an empty or plain background. With two grades and with “which one is better?”, the drawings fill more of the picture, and the owl, the flamingo and the strawberry are easier to recognise.',
   draw(s) {
     const cols = s.pick(6, 3), gap = s.pick(9.6, 9), size = (s.W - (cols - 1) * gap) / cols, names = ['Untrained', 'One letter', 'The odds', 'The odds,\nfour wordings', 'Two grades', 'Which one\nis better?'];
     const fills: Fill[] = ['white', 'grey', 'amber', 'amber', 'blue', 'violet'], head = s.pick(42, 0), under = s.pick(0, 38), block = 26 + Math.ceil(6 / cols) * (size + under + s.pick(0, 6)) + 12, rows = TRAINED.gallery.slice(0, s.pick(6, 3));
@@ -232,13 +233,13 @@ export const lengths: Drawing = {
 
 /** Two charts over the rounds of the training: what Gemma prefers, and the grade the model gives itself. */
 export const curve: Drawing = {
-  alt: 'Two charts over 48 rounds of training. Left: how often Gemma prefers the drawings to those of the untrained model. All five ways rise in the first 16 rounds, to between 73% and 84%. After that, two grades and “which one is better?” stay near 80%, while the odds fall to 69%, the odds with four wordings to 64% and one letter to 56%. Right: the grade the model gives its own drawings. With the odds it climbs from .845 to .875 and with four wordings to .872. With the other three ways it ends at .859 to .861.',
+  alt: 'Two charts over 48 rounds of training. The first shows how often Gemma prefers the drawings to those of the untrained model. All five ways rise in the first 16 rounds, to between 73% and 84%. After that, two grades stay between 78% and 87% and “which one is better?” between 76% and 82%. The odds end at 69%, the odds with four wordings at 64% and one letter at 56%. The second shows the grade that the model gives its own drawings. It starts at 0.845. With the odds it climbs to 0.875 and with four wordings to 0.872. With the other three ways it ends at 0.859 to 0.861.',
   draw(s) {
-    const head = s.pick(34, 82), gap = 44, left = 40, wide = s.pick((s.W - gap - 2 * left) / 2 - 3, s.W - left - 6), tall = s.pick(210, 190), steps = [8, 16, 24, 32, 40, 48];
+    const head = s.pick(34, 82), gap = 40, left = 42, wide = s.pick((s.W - gap - 2 * left) / 2 - 3, s.W - left - 6), tall = s.pick(210, 190), steps = [8, 16, 24, 32, 40, 48];
     s.key(0, 8, ARMS.map(([, name, fill, dash]) => [fill, dash ? `${name} (dashed)` : name]), { size: 12.5, gap: s.pick(16, 14) });
     const panels = [
       { title: 'Gemma prefers it to the untrained model', of: TRAINED.won, start: 0.5, from: 0.5, to: 0.9, ticks: [0.5, 0.6, 0.7, 0.8, 0.9], show: (v: number) => `${Math.round(v * 100)}%` },
-      { title: 'The grade it gives its own drawings', of: TRAINED.own, start: TRAINED.own.before, from: 0.84, to: 0.88, ticks: [0.84, 0.85, 0.86, 0.87, 0.88], show: (v: number) => v.toFixed(2).replace(/^0/, '') },
+      { title: 'The grade it gives its own drawings', of: TRAINED.own, start: TRAINED.own.before, from: 0.84, to: 0.88, ticks: [0.84, 0.85, 0.86, 0.87, 0.88], show: (v: number) => v.toFixed(2) },
     ];
     let end = 0;
     panels.forEach((panel, k) => {
