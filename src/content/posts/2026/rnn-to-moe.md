@@ -1,6 +1,5 @@
 ---
-title: "From RNN to mixture of experts, one repair at a time"
-searchTitle: "RNN, LSTM, transformer, KV cache, MoE and loops, built small"
+title: "RNNs, transformers, MoE and loops"
 description: "RNN, LSTM, attention, transformers, KV cache, MoE and looped transformers, each built in a few lines of PyTorch on one tiny dataset."
 date: 2026-12-26T12:00:00Z
 topic: models
