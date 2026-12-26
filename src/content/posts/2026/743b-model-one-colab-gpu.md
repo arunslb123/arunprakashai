@@ -799,7 +799,7 @@ Start with [a small notebook](/notebooks/743b-model-one-colab-gpu-small.ipynb). 
 
 [The RoBERTa script](/notebooks/743b-model-one-colab-gpu-roberta.py) of the first run needs no GPU either. It downloads about 460 MB, picks the same messages, trains RoBERTa and the word counter, and prints their scores. Allow 20 to 30 minutes on a recent server processor, and longer on a laptop.
 
-For the big model you need a Colab G4 machine. Allow about 25 minutes to build, download and load the model, then about 80 minutes for the LoRA run. At [about 10 compute units an hour](https://flaviocopes.com/google-ai-ultra-gpus/), or $1, that is roughly $2.
+For the big model you need a Colab G4 machine. Allow about 25 minutes to build, download and load the model, then about 80 minutes for the LoRA run. Colab showed us about 12 compute units an hour for this machine, so the whole run takes about 22. [Colab sells them](https://colab.research.google.com/signup) in hundreds, for about $10 in the US, which makes it a little over $2.
 
 - [The notebook as we ran it](https://colab.research.google.com/drive/18xJjKlvZFNuMjSAylKUVpUrA7CKV4glj), with its output. Cells 1 to 11 are the 16 GB test, and the LoRA section follows.
 - [A LoRA-only notebook](https://colab.research.google.com/drive/1836LZJ0vuU5j1Xzv6Pj4pnTMUBt2q9Bt) with the same training code, including the add-on. It leaves out the llama.cpp check, and we have not run this copy from start to finish.
