@@ -1,7 +1,7 @@
 """Part 2: train the model on its own grades.
 usage: python rl.py MODEL OUTDIR STEPS LR arm:seed [arm:seed[:lr] ...]     arms: written, odds, odds4, pairs, choice
 All runs move forward together, one step at a time, on one GPU. One vLLM engine draws with each run's current adapter and grades with the untouched
-base model. A second copy of the model holds one adapter per run and is trained. Runs with the same seed get the same requests in the same order,
+base model. A second copy of the model holds one adapter per run and is trained. With SWAP=1 the two take turns on the GPU, so that a 9B model fits in 40 GB. Runs with the same seed get the same requests in the same order,
 start from the same adapter and draw with the same random seeds; only the reading of the grades differs."""
 import json, multiprocessing as mp, os, random, shutil, sys, time, zlib
 import numpy as np
@@ -10,7 +10,7 @@ from svgtools import clean, png, blank
 from prompts import TRAIN, HELD, ASK
 from grader import Grader, CRIT, VAL, engine
 
-E = os.environ.get
+E = os.environ.get; SWAP = bool(E('SWAP'))
 GROUPS, SIZE, MAXTOK, RANK = int(E('GROUPS', 8)), 5, 1100, 16
 EVAL_LAST, EVAL_GAP, EVAL_N = 3, int(E('EVAL_GAP', 10)), int(E('EVAL_N', 4))
 C = list(CRIT)
@@ -106,14 +106,24 @@ def main():
     for a in sys.argv[5:]: arm, seed, lr = (a.split(':') + [str(LR)])[:3]; RUNS.append((arm + (f'-{lr.replace(".", "p")}' if a.count(':') > 1 else '') + f'_{seed}', arm, int(seed), float(lr)))
     os.makedirs(OUT, exist_ok=True); tok = AutoTokenizer.from_pretrained(MODEL); R = range(len(RUNS)); ARMS = [r[1] for r in RUNS]
     old = {':'.join(json.loads(l)['run'].split(':')[:2]) for l in open(f'{OUT}/eval.jsonl')} if os.path.exists(f'{OUT}/eval.jsonl') else set(); assert not old & {k.replace('_', ':', 1) for k, *_ in RUNS}, 'this folder already holds one of these runs'
-    llm = engine(MODEL, gpu_memory_utilization=float(E('VLLM_SHARE', '.42')), max_num_seqs=int(E('SEQS', 512)), enable_lora=True, max_lora_rank=RANK, max_loras=len(RUNS), max_cpu_loras=2 * len(RUNS))
+    llm = engine(MODEL, gpu_memory_utilization=float(E('VLLM_SHARE', '.42')), enable_sleep_mode=SWAP, max_num_seqs=int(E('SEQS', 512)), enable_lora=True, max_lora_rank=RANK, max_loras=len(RUNS), max_cpu_loras=2 * len(RUNS))
     g = Grader(llm, tok, think=json.loads(E('THINK', '""')))
-    net = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map={'': 0}, attn_implementation='sdpa'); net, par = wrap(net, RUNS)
+    net = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map='cpu' if SWAP else {'': 0}, attn_implementation='sdpa'); net, par = wrap(net, RUNS)
     opt = {k: torch.optim.AdamW(par[k], lr=lr, betas=(.9, .95), weight_decay=0.) for k, _, _, lr in RUNS}
     print('trainable per run', sum(p.numel() for p in par[RUNS[0][0]]), 'runs', [r[0] for r in RUNS], flush=True)
     chat = lambda r: tok.apply_chat_template([{'role': 'user', 'content': ASK.format(r)}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
     pool = ProcessPoolExecutor(int(E('POOL', 10))); lid = [0]
 
+    def turn(train):
+        """hands the GPU to the trainer, or back to vLLM"""
+        if not SWAP: return
+        if train: llm.sleep(level=1); net.to('cuda')
+        else: net.to('cpu'); torch.cuda.empty_cache(); llm.wake_up()
+        for o in opt.values():
+            for st in o.state.values():
+                for n, v in st.items():
+                    if n != 'step': st[n] = v.to('cuda' if train else 'cpu')
+        if not train: torch.cuda.empty_cache()
     def adapters(tag):
         """saves every run's adapter under a new name, so that vLLM can't serve an old one"""
         d = f'/dev/shm/lora/{tag}'; shutil.rmtree('/dev/shm/lora', ignore_errors=True); L = []
@@ -150,6 +160,7 @@ def main():
         S = sample(req, loras, [[zlib.crc32(f'{seed}-{step}-{i}'.encode()) for i in range(GROUPS * SIZE)] for _, _, seed, _ in RUNS]); T.append(time.time())
         D = paint(S); T.append(time.time()); im = [[x for _, x in d] for d in D]
         sc, W, O = grade(g, ARMS, req, im, rngs); T.append(time.time())
+        turn(True)
         for r, (k, arm, seed, lr) in enumerate(RUNS):
             v = np.array([x is not None for x in im[r]]); rew = np.array([reward(v[i], len(S[r][i][2]), sc[r][i]) for i in range(len(v))]).reshape(GROUPS, SIZE); adv = advantage(rew); gn, lp = 0., {}
             if bad[k] < 3:
@@ -164,7 +175,7 @@ def main():
             log[k].write(json.dumps(row) + '\n'); log[k].flush()
             for i in range(len(v)): keep.write(json.dumps(dict(run=k, step=step, req=req[r][i], svg=D[r][i][0], s=round(float(sc[r][i]), 4), w=round(float(W[r][i]), 4), e=round(float(O[r][i]), 4))) + '\n')
             if step % 5 == 0 or step == STEPS - 1: print(k, json.dumps(row), flush=True)
-        T.append(time.time()); keep.flush()
+        turn(False); T.append(time.time()); keep.flush()
         if step % 5 == 0 or step < 3: print('step', step, 'seconds: save, draw, render, grade, train', [round(b - a, 1) for a, b in zip(T, T[1:])], 'total min', round((time.time() - t0) / 60, 1), 'GPU GB', round(torch.cuda.max_memory_allocated() / 1e9, 1), flush=True)
         if step + 1 in [STEPS - EVAL_GAP * j for j in range(EVAL_LAST)]: evaluate([f'{k.replace("_", ":", 1)}:{step + 1}' for k, *_ in RUNS], adapters(f'e{step}'))
     print('grader moved by', float(np.abs(g.singles(chk) - ref).max())); net.save_pretrained(f'{OUT}/adapters'); print('cost: seconds, calls, pictures', {k: [round(v[0]), v[1], v[2]] for k, v in COST.items()}); print('RL_DONE', round((time.time() - t0) / 60, 1), 'min')
