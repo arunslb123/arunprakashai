@@ -217,7 +217,7 @@ export const visit: Drawing = {
 };
 
 export const gradient: Drawing = {
-  alt: 'Three rows. Forward: the second pass over layers 26 to 53 reads the results of the first. Backward, the default way: the gradient goes back from the error to the second pass and on to the first, but the link through the first pass’s results is lost. Backward, with the fix: both links are kept.',
+  alt: 'Three rows. Forward: the second round through layers 26 to 53 reads the results of the first. Backward, the default way: the gradient goes back from the error to the second round and on to the first, but the link through the first round’s results is lost. Backward, with the fix: both links are kept.',
   draw(s) {
     const w = s.pick(150, 104), second = s.pick(280, 130), end = s.pick(560, 260), step = 138, h = 46, one = w / 2, two = second + w / 2, mid = (one + two) / 2;
     const row = (i: number, title: string) => {
@@ -226,12 +226,12 @@ export const gradient: Drawing = {
       if (i) s.rule(i * step - 14);
       return {
         y,
-        first: s.box(0, y, w, h, { fill: 'violet', label: 'first pass', sub: 'layers 26–53' }),
-        second: s.box(second, y, w, h, { fill: 'violet', label: 'second pass', sub: 'the same layers' }),
+        first: s.box(0, y, w, h, { fill: 'violet', label: 'first round', sub: 'layers 26–53' }),
+        second: s.box(second, y, w, h, { fill: 'violet', label: 'second round', sub: 'the same layers' }),
         error: s.box(end, y, s.W - end, h, { label: 'error' }),
       };
     };
-    const forward = row(0, s.pick('Forward: the second pass reads the first one’s results', 'Forward: pass 2 reads pass 1’s results')), y = forward.y;
+    const forward = row(0, s.pick('Forward: the second round reads the first one’s results', 'Forward: round 2 reads round 1’s results')), y = forward.y;
     const on: Way = [[w + 4, y + h / 2], [second - 6, y + h / 2]], results: Way = [[one, y - 4], [one, y - 24], [two, y - 24], [two, y - 6]], out: Way = [[second + w + 4, y + h / 2], [end - 6, y + h / 2]];
     for (const way of [on, out, results]) s.arrow(way);
     s.lit(forward.first, 0, 0.7);
@@ -240,7 +240,7 @@ export const gradient: Drawing = {
     s.move(out, { at: 2.3, seconds: 0.6 });
     s.lit(forward.error, 2.9, 3.5);
 
-    // Backward: from the error to the second pass, and from there both ways at once.
+    // Backward: from the error to the second round, and from there both ways at once.
     const back = (i: number, title: string, at: number, cut: boolean) => {
       const { y, first, second: again, error } = row(i, title), high = y - 24;
       const home: Way = [[end - 4, y + h / 2], [second + w + 6, y + h / 2]], straight: Way = [[second - 4, y + h / 2], [w + 6, y + h / 2]];
@@ -311,11 +311,10 @@ export const passes: Drawing = {
       else s.text(gap, y(value), `${name.slice(0, 2)}: ${share(value)}`, { size: 13, weight, anchor: 'end' });
     });
     s.text(x(1) - 9, y(GLM[1]) - 9, share(GLM[1]), { weight: 600, anchor: 'end' });
-    s.text(x(1) + 14, y(EIGHT[1]) + 18, `${share(EIGHT[1])} and ${share(FOUR[1])}`, { size: 13, anchor: 'start' });
+    s.text(x(1) + 14, y(EIGHT[1]) + 18, `${share(EIGHT[1])} and ${share(FOUR[1])}${s.pick('', ',\n7 points behind')}`, { size: 13, anchor: 'start' });
     if (s.narrow) s.text(x(3) + 16, y(88) - 8, `${share(EIGHT[2])}\n${share(FOUR[2])}`, { size: 13, anchor: 'start' });
     else s.text(x(3), y(EIGHT[2]) + 24, `${share(EIGHT[2])} and ${share(FOUR[2])}`, { size: 13 });
     s.brace(y(GLM[1]) + 9, y(EIGHT[1]) - s.pick(9, 14), x(1) + 12, s.pick('7 points', undefined));
-    if (s.narrow) s.text(x(1) + 14, y(GLM[1]) - 13, '7 points ahead', { size: 13, anchor: 'start' });
     s.raw(`<circle cx="${x(3)}" cy="${y(94).toFixed(1)}" r="5.5" class="dash" style="fill:none;stroke:var(--violet);stroke-width:1.5"/>`);
     s.text(x(3) - 14, y(94), s.pick('GLM-5.4 with three passes: not tried', 'GLM-5.4 with three:\nnot tried'), { size: 12.5, tone: 'soft', anchor: 'end' });
     // The axis below.
