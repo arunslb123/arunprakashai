@@ -12,7 +12,7 @@
   [data-demo^='notes'] .pile > * { grid-area: 1 / 1; margin: 0; }
   [data-demo^='notes'] .pile > .off { visibility: hidden; }
 
-  /* what the model gets, and which questions it then got right */
+  /* what Qwen gets, and which questions it then got right */
   [data-demo='notes'] {
     .choices button { padding-inline: 0.55rem; }
     .question { color: var(--ink); }
@@ -23,12 +23,13 @@
     .sheet .other, .sheet .none { border-color: var(--grey-line); background: color-mix(in srgb, var(--grey-fill) 45%, #fff); }
     .sheet .none { border-style: dashed; background: none; }
     .sheet .none b { color: var(--ink-soft); font-weight: 400; }
-    .sheet .bad { border-color: var(--coral-line); background: color-mix(in srgb, var(--coral-fill) 45%, #fff); }
-    .reply { margin-top: 0.75rem; color: var(--ink); }
+    .reply { min-height: 1.6em; margin-top: 0.75rem; color: var(--ink); }
     .reply::before { content: ''; display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: 0.5rem; border-radius: 50%; background: var(--coral); }
     .reply.good::before { background: var(--green); }
 
     .two { margin-top: 0; }
+    .still .two { margin-top: 1.25rem; }
+    .still .two + .question { margin-top: 1.6rem; }
     .score { display: flex; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
     .score > b { font: 600 1.75rem/1.15 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .field > span > span { display: block; color: var(--ink); }
@@ -39,23 +40,24 @@
     .groups > div > b { min-height: 1.3em; font-variant-numeric: tabular-nums; }
     .block { display: grid; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; align-content: start; }
     .block i { aspect-ratio: 1; border-radius: 1px; background: color-mix(in srgb, var(--grey-fill) 75%, #fff); }
+    /* the colour of what it had while it worked, and for the stopped answers that of what it saw at the end */
     --lit: var(--violet);
-    .block [data-is='right'] { background: color-mix(in srgb, var(--lit) var(--by), #fff); }
-    .block [data-is='bad'] { background: color-mix(in srgb, var(--coral) var(--by), #fff); }
-    .shown .example { outline: 1.5px solid var(--ink); outline-offset: 1px; z-index: 1; position: relative; }
-    .missing .block { opacity: 0.5; }
+    .block [data-is='right'] { background: var(--lit); }
+    .block [data-is='late'] { background: color-mix(in srgb, var(--late) 42%, #fff); }
+    .block .example { outline: 1.5px solid var(--ink); outline-offset: 1px; z-index: 1; position: relative; }
 
     .sorting { margin-top: 0.9rem; }
     .key { margin-top: 0.35rem; }
     .key .empty { background: color-mix(in srgb, var(--grey-fill) 75%, #fff); box-shadow: inset 0 0 0 1px var(--grey-line); }
-    .key .bad { background: var(--coral); }
     .key .fill { background: var(--lit); }
-    .key .pale { background: color-mix(in srgb, var(--lit) 42%, #fff); }
+    .key .pale { background: color-mix(in srgb, var(--late) 42%, #fff); }
     .key .here { border: 1.5px solid var(--ink); }
     .page { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
   }
-  [data-demo='notes'] .panel:is([data-given='nothing'], [data-given='useless'], [data-given='wrong']) { --lit: color-mix(in srgb, var(--ink-soft) 85%, #fff); }
+  [data-demo='notes'] .panel { --late: var(--lit); }
+  [data-demo='notes'] .panel[data-given='useless'] { --lit: color-mix(in srgb, var(--ink-soft) 85%, #fff); }
   [data-demo='notes'] .panel:is([data-given='full'], [data-given='answer']) { --lit: var(--amber); }
+  [data-demo='notes'] .panel[data-end='shown'] { --late: var(--amber); }
 
   /* a histogram of the draws */
   [data-demo='notes:draw'] {
@@ -81,22 +83,23 @@
     .act.plain { background: var(--paper); color: var(--ink); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    [data-demo='notes'] .block i { transition: background-color 0.35s; }
+    [data-demo='notes'] .block i { transition: background-color 0.5s; }
     [data-demo='notes:draw'] .last.drop { animation: notes-drop 0.45s cubic-bezier(0.5, 0, 0.9, 0.6); }
     @keyframes notes-drop { from { transform: translateY(-10.5rem); } }
   }
   @media print { [data-demo='notes:draw'] .acts { display: none; } }
   /* until the script has put the working figure in place of the still one, its room is kept free */
   @media screen and (scripting: enabled) {
-    [data-demo='notes'] .still { min-height: 52.1rem; }
+    [data-demo='notes'] .still { min-height: 50.8rem; }
     [data-demo='notes:draw'] .still { min-height: 31.4rem; }
-    @container (max-width: 41.4rem) { [data-demo='notes'] .still { min-height: 55.2rem; } }
-    @container (max-width: 34rem) { [data-demo='notes'] .still { min-height: 75.2rem; } [data-demo='notes:draw'] .still { min-height: 36.5rem; } }
+    @container (max-width: 41.4rem) { [data-demo='notes'] .still { min-height: 51.2rem; } }
+    @container (max-width: 34rem) { [data-demo='notes'] .still { min-height: 73.2rem; } [data-demo='notes:draw'] .still { min-height: 36.5rem; } }
     @container (max-width: 27rem) { [data-demo='notes:draw'] .still { min-height: 38.7rem; } }
     @container (max-width: 25rem) { [data-demo='notes:draw'] .still { min-height: 41.6rem; } }
     @container (max-width: 21.4rem) { [data-demo='notes:draw'] .still { min-height: 44.6rem; } }
-    @container (max-width: 20rem) { [data-demo='notes'] .still { min-height: 79.6rem; } }
-    @container (max-width: 17.6rem) { [data-demo='notes'] .still { min-height: 86rem; } [data-demo='notes:draw'] .still { min-height: 50.4rem; } }
+    @container (max-width: 22rem) { [data-demo='notes'] .still { min-height: 75.4rem; } }
+    @container (max-width: 20rem) { [data-demo='notes'] .still { min-height: 76.8rem; } }
+    @container (max-width: 17.6rem) { [data-demo='notes'] .still { min-height: 83.2rem; } [data-demo='notes:draw'] .still { min-height: 50.4rem; } }
   }
   @container (max-width: 34rem) {
     /* both fields stay side by side, so that both scores are in sight of the buttons */
@@ -105,11 +108,11 @@
       .score { flex-direction: column; }
       .score .chart-title { font-size: 0.875rem; }
       .field > span { min-height: 4.2em; font-size: 0.8125rem; text-align: left; }
-      .groups { flex-direction: column; padding-bottom: calc(var(--spare) * 100% / 24); }
+      .groups { flex-direction: column; }
       .groups > div { grid-template: auto auto / 1fr auto; }
       .groups > div > b { grid-area: 1 / 2; }
       .block { grid-column: 1 / -1; grid-template: none / repeat(24, minmax(0, 1fr)); grid-auto-flow: row; }
-      .shown .example { outline-offset: 0; }
+      .block .example { outline-offset: 0; }
       .reply { min-height: 3em; }
     }
     [data-demo='notes:draw'] .lead { min-height: 9.6rem; }

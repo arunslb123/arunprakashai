@@ -1,0 +1,50 @@
+BORROWED NOTES, FOLLOW-UP (Qwen3.5-4B, % of questions, 95% ranges)
+GPU minutes: 68
+
+== maths, 456 questions
+CHECK now/published (gap): useless 29.2/29.2 [-4,4]; reason 41.4/40.6 [-3,4]; full 87.1/82.0 [2,8]; line 86.4/88.6 [-6,0.9]
+finished, finished+right | as now | other words | note removed
+useless: 18.4, 13.6 | 29.2 [25,33] | 28.7 [25,33] | 29.8 [26,34]
+reason: 25.4, 22.4 | 41.4 [37,46] | 41.7 [37,46] | 40.4 [36,45]
+full: 28.7, 26.8 | 87.1 [84,90] | 87.3 [84,90] | 52.4 [48,57]
+line: 19.5, 18.9 | 86.4 [83,89] | 87.9 [85,91] | 48.2 [44,53]
+reason+right: 25.9, 25.7 | 84.0 [81,87] | 85.7 [82,89]
+reason-useless: 12.3 [8,17] | 12.9 [9,17] | 10.5 [6,15]
+full-reason: 45.6 [41,51] | 45.6 [41,51] | 12.1 [8,16]
+line-useless: 57.2 [52,62] | 59.2 [54,64] | 18.4 [14,23]
+line-full: -0.7 [-4,3] | 0.7 [-3,5] | -4.2 [-9,0.9]
+in stopped answers: full-reason 41.2 [36,47], gone without the note 81% [72,92]; line-useless 52.0 [46,57], gone 75% [67,83]
+=> 1a A: most of the jump is copying at the stop
+control: removing useless notes costs -0.7 [-2,0.7]
+=> 1b no lead of the line to explain; other words cost the line -1.3 [-3,0.7]
+reason+right: -full -3.1 [-7,0.9] | -1.5 [-5,2], -line -2.4 [-6,2] | -2.2 [-6,2]; finished+right: -full -1.1 [-5,3], -line 6.8 [3,10]
+=> 2 D: not clear; BUT with other words A: about the same as the full notes
+221 never right before without the answer: full 79 | 80 | 22; line 85 | 86 | 24
+answer only at the stop: reason+full 77.6 [74,82], 79% [72,87] of the jump; useless+line 79.8 [76,83]
+=> extra A: the note at the stop is enough for most of the jump
+stopped and quotes the answer: reason 2.6%, full 15.4%, line 29.4%; right with note removed if quoted/not: full 80.0/28.0, line 75.9/20.1
+
+== choice, 701 questions
+CHECK now/published (gap): useless 59.1/57.1 [-1,5]; reason 66.9/67.5 [-4,3]; full 92.0/92.4 [-2,2]; line 96.0/95.4 [-1,2]
+finished, finished+right | as now | other words | note removed
+useless: 37.4, 29.8 | 59.1 [56,63] | 59.2 [56,63] | 59.2 [56,63]
+reason: 39.9, 35.4 | 66.9 [64,70] | 65.8 [62,69] | 65.6 [62,69]
+full: 50.9, 50.2 | 92.0 [90,94] | 92.4 [90,94] | 84.2 [82,87]
+line: 41.8, 41.1 | 96.0 [95,97] | 95.3 [94,97] | 82.7 [80,85]
+reason+right: 44.1, 42.9 | 92.3 [90,94] | 92.3 [90,94]
+reason-useless: 7.8 [4,11] | 6.6 [3,10] | 6.4 [3,10]
+full-reason: 25.1 [22,29] | 26.7 [23,30] | 18.5 [15,22]
+line-useless: 36.9 [33,41] | 36.1 [32,40] | 23.5 [20,27]
+line-full: 4.0 [2,6] | 2.9 [0.7,5] | -1.4 [-5,2]
+in stopped answers: full-reason 10.3 [6,15], gone without the note 64% [41,102]; line-useless 25.7 [21,30], gone 52% [42,64]
+=> 1a C: both, or not clear
+control: removing useless notes costs -0.1 [-1,0.9]
+=> 1b B: the lead does not depend on our words; other words cost the line 1.1 [0.1,2]
+reason+right: -full 0.3 [-2,3] | -0.1 [-3,2], -line -3.7 [-6,-2] | -3.0 [-5,-0.7]; finished+right: -full -7.3 [-11,-4], -line 1.9 [-2,5]
+=> 2 A: about the same as the full notes; same with other words
+123 never right before without the answer: full 80 | 82 | 58; line 91 | 91 | 58
+answer only at the stop: reason+full 82.5 [80,85], 62% [53,71] of the jump; useless+line 84.9 [82,88]
+=> extra A: the note at the stop is enough for most of the jump
+stopped and quotes the answer: reason 8.6%, full 28.5%, line 35.5%; right with note removed if quoted/not: full 88.8/61.4, line 93.1/59.7
+
+SETUP: DIFFERENT from the published run for maths full: compare only within this run

@@ -7,6 +7,9 @@
   /* right answers that the model finished, and those it gave after we had stopped it */
   [data-notes] .done { background: var(--green); }
   [data-notes] .late { background: var(--green-fill); }
+  /* the part of a score that is gone once the note is taken away at the end */
+  [data-notes] .key .kept, [data-notes] .track .kept { background: var(--amber); }
+  [data-notes] .key .gone, [data-notes] .track .gone { background: color-mix(in srgb, var(--amber) 42%, #fff); }
   [data-notes] .bars .small { line-height: 1.35; }
   [data-notes] .strips .head i { line-height: 1.2; text-align: center; }
 
