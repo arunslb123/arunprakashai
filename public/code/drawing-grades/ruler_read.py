@@ -43,7 +43,7 @@ def main():
     BO = {n: boot(v) for n, v in R.items()}
     for n, v in R.items():
         out['ways'][n] = dict(all=round(avg(v, main_), 4), lo=round(float(np.percentile(BO[n], 2.5)), 4), hi=round(float(np.percentile(BO[n], 97.5)), 4), bands=[round(float(v[band == b].mean()), 4) for b in range(-1, 6)],
-            kinds={q: round(avg(v, kind == q), 4) for q in ('missing', 'moved', 'recoloured')}, **({'tie': [round(float(T[n][band == b].mean()), 4) for b in range(-1, 6)]} if n in T else {}))
+            kinds={q: round(avg(v, kind == q), 4) for q in sorted(set(kind) - {'nudge'})}, **({'tie': [round(float(T[n][band == b].mean()), 4) for b in range(-1, 6)]} if n in T else {}))
     for a, b in (('odds', 'written'), ('odds', 'top'), ('odds, 2 wordings', 'odds'), ('pair odds', 'odds, 2 wordings'), ('choice odds', 'odds, 2 wordings'), ('choice odds', 'pair odds'), ('pair odds', 'pair written')):
         d = BO[a] - BO[b]; out.setdefault('gaps', {})[f'{a} - {b}'] = [round(out['ways'][a]['all'] - out['ways'][b]['all'], 4), round(float(np.percentile(d, 2.5)), 4), round(float(np.percentile(d, 97.5)), 4)]
     # how many written grades match one reading of the odds: average n letters drawn from the same odds
