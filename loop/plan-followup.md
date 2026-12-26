@@ -11,8 +11,8 @@ Of the 13 two-pass settings in run 2, the best one on one-step sums keeps only 5
 
 ## What runs
 
-The same model, code, prompts, batches and scoring as in run.py. 21 settings:
-- two passes as built, one pass, three and four passes as built, all gates at their averages (two and four passes), the first gate at its average
+The same model, code, prompts, batches and scoring as in run.py. 22 settings:
+- two passes as built, one pass (as built, and with its gate fully open), three and four passes as built, all gates at their averages (two and four passes), the first gate at its average
 - **two passes with 0, 1, 2, 3, 4, 5, 6 and 8% of the first pass,** and the model's own second gate. At 0% the second pass starts from the same state as the first, but it can still read the first pass's keys and values
 - two passes with the model's own first gate, halved for every token
 - two passes with the first gate at 5% and the second at its average, or at 80%
