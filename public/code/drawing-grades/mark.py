@@ -28,13 +28,19 @@ def gemma(model, out):
     base = {r['i']: k for k, r in enumerate(R) if r['run'] == 'base:0'}; last = defaultdict(int)
     for r in R:
         a, s, k = (r['run'].split(':') + ['0'])[:3]; last[a, s] = max(last[a, s], int(k))
-    J = [(k, base[r['i']]) for k, r in enumerate(R) if r['run'] != 'base:0' and int(r['run'].split(':')[2]) == last[tuple(r['run'].split(':')[:2])]]; win = np.full((len(J), 2), np.nan); q = []; t = time.time()
-    for j, (a, b) in enumerate(J):
-        if I[a] is None or I[b] is None: win[j] = .5 if I[a] is None and I[b] is None else float(I[a] is not None)
-        else: q.append(j)
-    H = g.choices([(R[J[j][0]]['req'], *([I[x] for x in (J[j] if o == 0 else J[j][::-1])]), c, 0) for j in q for c in C for o in (0, 1)]).reshape(len(q), len(C), 2)
-    win[q, 0] = H[:, :, 0].mean(1); win[q, 1] = 1 - H[:, :, 1].mean(1)
-    np.savez_compressed(f'{out}/wins.npz', win=win, run=[R[a]['run'] for a, _ in J], i=[R[a]['i'] for a, _ in J]); print('pairs', len(q) * 6, round(time.time() - t), 's\nMARK_DONE')
+    final = {tuple(r['run'].split(':')[:2]) + (r['i'],): k for k, r in enumerate(R) if r['run'] != 'base:0' and int(r['run'].split(':')[2]) == last[tuple(r['run'].split(':')[:2])]}
+    def duel(J, name):
+        """J: [(drawing, drawing)] of the same request -> how often the first one is called better: three questions, both orders, the average chance"""
+        win = np.full((len(J), 2), np.nan); q = []; t = time.time()
+        for j, (a, b) in enumerate(J):
+            if I[a] is None or I[b] is None: win[j] = .5 if I[a] is None and I[b] is None else float(I[a] is not None)
+            else: q.append(j)
+        H = g.choices([(R[J[j][0]]['req'], *([I[x] for x in (J[j] if o == 0 else J[j][::-1])]), c, 0) for j in q for c in C for o in (0, 1)]).reshape(len(q), len(C), 2)
+        win[q, 0] = H[:, :, 0].mean(1); win[q, 1] = 1 - H[:, :, 1].mean(1); both = np.zeros(len(J), bool); both[q] = True
+        np.savez_compressed(f'{out}/{name}.npz', win=win, both=both, run=[R[a]['run'] for a, _ in J], other=[R[b]['run'] for _, b in J], i=[R[a]['i'] for a, _ in J]); print(name, len(q) * 6, round(time.time() - t), 's', flush=True)
+    duel([(k, base[key[2]]) for key, k in final.items()], 'wins')                      # against the untrained model
+    arms = sorted({a for a, _, _ in final}); duel([(k, final[b, s, i]) for (a, s, i), k in final.items() for b in arms if a < b and (b, s, i) in final], 'duels')     # every two ways of grading against each other, same seed
+    print('MARK_DONE')
 
 def clip(model, out):
     import torch; from transformers import AutoModel, AutoProcessor
@@ -64,6 +70,17 @@ def read(out):
             D = np.array([g[a, x] - g[b, 0 if b == 'base' else x] for x in s]); m = np.nanmean(D, 1); r = np.random.default_rng(0)
             B = [D[r.integers(0, len(s), len(s))][:, r.integers(0, len(HELD), len(HELD))] for _ in range(4000)]; B = [np.nanmean(b) for b in B]; h = t975(len(s) - 1) * m.std(ddof=1) / len(s) ** .5 if len(s) > 1 else np.nan
             res[name][f'{a}-{b}'] = dict(diff=round(float(m.mean()), 4), seeds=[round(float(v), 4) for v in m], range=[round(float(q), 4) for q in np.percentile(B, [2.5, 97.5])], seed_range=[round(float(m.mean() - h), 4), round(float(m.mean() + h), 4)])
+    if __import__('os').path.exists(f'{out}/duels.npz'):
+        U = np.load(f'{out}/duels.npz'); d = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+        for r, o, j, w, both in zip(U['run'], U['other'], U['i'], U['win'].mean(1), U['both']):
+            (a, s), b = r.split(':')[:2], o.split(':')[0]; d['duel'][a, b][s, int(j) // 4].append(w)
+            if both: d['duel, both rendered'][a, b][s, int(j) // 4].append(w)
+        for name, q in d.items():
+            res[name] = {}
+            for (a, b), v in q.items():
+                S = sorted({s for s, _ in v}); D = np.array([[np.mean(v[s, h]) if (s, h) in v else np.nan for h in range(len(HELD))] for s in S]); m = np.nanmean(D, 1); r = np.random.default_rng(0)
+                B = [np.nanmean(D[r.integers(0, len(S), len(S))][:, r.integers(0, len(HELD), len(HELD))]) for _ in range(4000)]; h = t975(len(S) - 1) * m.std(ddof=1) / len(S) ** .5 if len(S) > 1 else np.nan
+                res[name][f'{a} beats {b}'] = dict(share=round(float(m.mean()), 4), seeds=[round(float(x), 4) for x in m], range=[round(float(x), 4) for x in np.percentile(B, [2.5, 97.5])], seed_range=[round(float(m.mean() - h), 4), round(float(m.mean() + h), 4)])
     json.dump(res, open(f'{out}/marks.json', 'w'), indent=1); print(json.dumps(res))
 
 if __name__ == '__main__': dict(gemma=gemma, clip=clip, read=read)[sys.argv[1]](*sys.argv[2:])
