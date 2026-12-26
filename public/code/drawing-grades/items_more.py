@@ -49,8 +49,8 @@ def pages(out, pics, n=150, seed=13):
         shot = lambda: Image.open(io.BytesIO(pg.screenshot())).convert('RGB'); small = lambda im: lab(im.resize((512, 384), Image.BILINEAR))
         for r in ds:
             if len(D) == n: break
-            h = r['text']; idea = (r.get('llm_generated_idea') or '').strip()
-            if NOT.search(h) or re.search(r'<script|<img|url\(', h, re.I): continue
+            h = r['text']; idea = re.search(r'<title>(.*?)</title>', h, re.S | re.I) or re.search(r'<h1[^>]*>([^<]+)</h1>', h, re.S | re.I); idea = f'a web page called {re.sub(chr(60) + "[^>]*>", "", idea.group(1)).strip()}' if idea else ''
+            if not idea or NOT.search(h) or re.search(r'<script|<img|url\(', h, re.I): continue
             try: pg.set_content(h, timeout=5000); L = pg.evaluate(FIND)
             except Exception: continue
             if not 8 <= len(L) <= 60: continue
