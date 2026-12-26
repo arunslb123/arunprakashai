@@ -16,6 +16,21 @@ The last line of a section can lead to the next one, when there is a real link b
 
 A tutorial keeps the same order: what you will build, a drawing of how its parts talk to each other, then the code in steps. Each step says why it is there before the code, and what to look at in the output after it.
 
+## A post that teaches
+
+Every post about models or methods should leave the reader able to explain it to someone else, also when they have little time. `src/content/posts/2026/rnn-to-moe.md` is the example to copy. The order above stays, with these additions:
+
+- **Something to work at the top.** A figure where the reader changes one thing and sees the idea happen. It runs a real model, real results or real arithmetic, and the post holds a still example for a reader without scripts.
+- **If you have two minutes.** An unnumbered section (`<h2 class="bare">`) near the top with one table: each idea, the question or problem it answers, and what it does about it. A reader who stops there has the whole story.
+- **Fail first, then repair.** Start an idea with the simplest thing that could work, show where it breaks, then bring in the idea that fixes it.
+- **Small enough to do by hand.** Before the real measurement, the same thing with three numbers, or one token, or a model that trains in a minute on a laptop.
+- **Code next to the idea.** 5 to 20 lines that we ran, with what they printed. It is there to be read, so no error handling and no options. The long code goes in a notebook.
+- **Say it.** Each section that explains an idea ends with `**Say it:**` and one line to say out loud.
+- **Explain it to someone.** Near the end, eight to ten questions that a curious person would ask, as `<details class="qa">`, with answers of two to four sentences.
+- **Three things to change.** The last section links to a small notebook that runs on a laptop, and names three changes to guess the result of before running them.
+
+Keep what a reader needs in order to explain it. Put second checks, exact values and long logs in a fold (`<details class="numbers">`) or in the notebook.
+
 ## Writing
 
 - “We”, short plain sentences, common words. Say the thing and stop.

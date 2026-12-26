@@ -217,6 +217,49 @@
 .chart-tip { position: fixed; z-index: 9; max-width: min(19rem, calc(100vw - 1rem)); border-radius: 3px; background: var(--ink); color: #fff; padding: 0.5rem 0.7rem; font: 400 0.8125rem/1.45 var(--text); pointer-events: none; }
 .chart-tip b { color: inherit; }
 
+/* a row for each model, a cell for each case: the fuller the violet, the more is right. --n is the number of cells, --v the share. */
+.figure .strips { margin-top: 1rem; display: grid; gap: 0.55rem; }
+.figure .strips > div { display: grid; grid-template-columns: var(--name, 9.5rem) minmax(0, 1fr); gap: 0.2rem 1rem; align-items: center; }
+.figure .strips p { color: var(--ink); font-size: 0.9375rem; line-height: 1.25; }
+.figure .strips .head p { color: var(--ink-soft); font-size: 0.8125rem; }
+.figure .strips .cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.figure .strips i { display: grid; place-items: center; height: 2rem; border-radius: 2px; background: color-mix(in srgb, var(--fill, #a48ff2) calc(var(--v) * 100%), #f4f6fd); color: var(--ink); font: 500 0.8125rem/1 var(--text); font-variant-numeric: tabular-nums; }
+.figure .strips .head i { height: auto; background: none; color: var(--ink-soft); font-weight: 400; }
+.figure .strips .lost { --fill: #f39a86; }
+.figure .strips .busy { --fill: #ffd34d; }
+.figure .strips .gap { margin-top: 0.6rem; }
+@media (max-width: 40rem) {
+  .figure .strips > div { grid-template-columns: minmax(0, 1fr); }
+  .figure .strips .head p { display: none; }
+  .figure .strips i { height: 1.75rem; font-size: 0.75rem; }
+}
+
+/* figures that the reader works, made with src/scripts/demo.ts: a name and a control on each line */
+[data-demo] .settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.5rem; margin-bottom: 1.75rem; }
+[data-demo] .settings .choices { margin: 0; }
+[data-demo] .name { padding-top: 0.6rem; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+.slide { display: flex; align-items: center; gap: 1rem; min-height: 2.5rem; }
+.slide input { flex: 1; min-width: 0; height: 1.75rem; margin: 0; appearance: none; background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 2px no-repeat; cursor: pointer; }
+.slide input::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.1rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--mark); }
+.slide input::-moz-range-thumb { box-sizing: border-box; width: 1.1rem; height: 1.1rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--mark); }
+.slide output { flex: none; min-width: 3.5rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.act { min-height: 2.5rem; padding: 0.35rem 1rem; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; }
+.act:hover { text-decoration: underline; }
+.act:disabled { border-color: var(--rule-strong); background: var(--paper); color: var(--ink-soft); text-decoration: none; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 30rem) {
+  [data-demo] .settings { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  [data-demo] .settings > :not(:first-child).name { margin-top: 0.5rem; }
+  [data-demo] .name { padding: 0; }
+}
+@media print { [data-demo] .settings { display: none; } }
+
+/* a question to answer before opening it */
+.prose .qa { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
+.prose .qa:last-of-type { border-bottom: 1px solid var(--rule); }
+.prose .qa > summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.prose .qa > p { margin-top: 0.5rem; }
+
 /* tables: the shadow at an edge shows only while there is more to scroll to */
 .table { overflow-x: auto; background: linear-gradient(to right, var(--paper) 40%, transparent) left / 2.5rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local, linear-gradient(to right, rgb(20 32 74 / 0.24), transparent) left / 1rem 100% no-repeat scroll, linear-gradient(to left, rgb(20 32 74 / 0.24), transparent) right / 1rem 100% no-repeat scroll; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
@@ -347,6 +390,7 @@
 }
 @media print {
   .choices, .numbers summary, .player { display: none; }
+  .prose .qa > p { display: block; }
   .figure { break-inside: avoid; }
   .prose :is(h2, h3, h4) { break-after: avoid; }
   /* bars, keys and dots are backgrounds, which a browser leaves out of a print unless it is told not to */

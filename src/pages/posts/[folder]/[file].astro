@@ -4,12 +4,17 @@ import { render } from 'astro:content';
 import '../../../styles/article.css';
 import { getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
+import CacheDemo from '../../../components/CacheDemo.astro';
 import Card from '../../../components/Card.astro';
+import ColabDemo from '../../../components/ColabDemo.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
+import ForecastDemo from '../../../components/ForecastDemo.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
+import LoopDemo from '../../../components/LoopDemo.astro';
 import NotesCharts from '../../../components/NotesCharts.astro';
+import NotesDemo from '../../../components/NotesDemo.astro';
 import RnnCharts from '../../../components/RnnCharts.astro';
 import RnnDemo from '../../../components/RnnDemo.astro';
 import profile from '../../../assets/profile.jpg';
@@ -84,6 +89,11 @@ const schema = {
       {post.body?.includes('data-notes="') && <NotesCharts />}
       {post.body?.includes('data-rnn="') && <RnnCharts />}
       {post.body?.includes('data-rnn-demo') && <RnnDemo />}
+      {post.body?.includes('data-demo="forecast') && <ForecastDemo />}
+      {post.body?.includes('data-demo="cache') && <CacheDemo />}
+      {post.body?.includes('data-demo="colab') && <ColabDemo />}
+      {post.body?.includes('data-demo="loop') && <LoopDemo />}
+      {post.body?.includes('data-demo="notes') && <NotesDemo />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>
