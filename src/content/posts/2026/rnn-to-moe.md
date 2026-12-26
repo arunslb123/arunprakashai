@@ -1,6 +1,6 @@
 ---
 title: "RNNs, transformers, MoE and loops"
-description: "RNN, LSTM, attention, transformers, KV cache, MoE and looped transformers, each built in a few lines of PyTorch on one tiny dataset."
+description: "RNN, LSTM, attention, transformers, KV cache, MoE and looped transformers, each built in a few lines of PyTorch, nearly all on one tiny dataset."
 date: 2026-12-26T12:00:00Z
 topic: models
 cover:
@@ -10,9 +10,9 @@ cover:
 tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "Kimi K3", "PyTorch"]
 ---
 
-**Every idea between the RNN and a 2026 frontier model repairs one of two things: what a model can remember, or what it costs to run.** We build them all on one tiny dataset, numbers read aloud, in a few lines of PyTorch each. Every model fails first, where you can see it, and the next one fixes that.
+**Every idea between the RNN and a 2026 frontier model repairs one of two things: what a model can remember, or what it costs to run.** We build nearly all of them on one tiny dataset, numbers read aloud, in a few lines of PyTorch each. Most of them fail first, where you can see it, and the next one fixes that.
 
-- **Remembering.** Five models with about 150,000 weights each learned to read numbers aloud. We asked 9,000 questions about numbers they had never seen. The RNN got 10% completely right, the LSTM 59%, the LSTM with attention 98% and the transformer 99.6%. Not all of that last gap is attention. The transformer also has better blocks around it, and an LSTM in those same blocks gets 95%.
+- **Remembering.** Five models learned to read numbers aloud. Each has about 150,000 **weights**, the numbers inside it that training adjusts. We asked 9,000 questions about numbers they had never seen. The RNN got 10% completely right, the LSTM 59%, the LSTM with attention 98% and the transformer 99.6%. Attention isn’t the only way up from 59%. Without it, an LSTM built into the rest of the transformer gets 95%, and the plain one gets 97% with four times the training.
 - **Cost.** On one GPU, plain attention over 16,384 tokens needed 8.6 GB of working memory and FlashAttention needed 17 MB, for the same answer. With a KV cache, our transformer wrote the same words with 10 times less reading.
 - **The old ideas came back.** The RNN’s note, the LSTM’s gate and the fixed window are all inside models that came out in 2026. So is the RNN’s other habit, using the same weights again and again. A transformer that does this is called a looped transformer.
 
@@ -36,7 +36,7 @@ tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "K
 | **LSTM** | Rewriting wears the note out | Edits the note instead. Gates decide what to keep, add and show |
 | **BiLSTM** | A reader can’t know what comes later | Adds a second reader that starts from the other end |
 | **Attention** | One note has to hold everything, before anyone asks a question | Keeps every note and looks up the one it needs |
-| **Transformer** | Notes have to be written one after another | Drops the note-taking. Every word looks back at once |
+| **Transformer** | Notes have to be written one after another | Drops the note-taking. All words look back at once, then each goes through a small network, layer after layer |
 | **FlashAttention** | The table of who looks at whom is too big for fast memory | Works in small tiles and never stores the table |
 | **KV cache** | Each new word redoes all the work of the old ones | Saves two short lists of numbers per word in each layer, and reuses them |
 | **Speculative decoding** | One word per trip through all the weights | A small model guesses ahead, the big one checks several words in one trip |
@@ -150,7 +150,7 @@ We gave the trained network twelve random digits and stopped it. Then we fitted 
 <figcaption>Read back right after the last digit, for 4,000 random numbers of 12 digits. A blind guess gets about 10%. For the LSTM we read both of its notes.</figcaption>
 </figure>
 
-The last two digits are there. So is the first. The model needs it for its very first word, so it learned to hold on to it. The ones in between have worn away, and most are close to a blind guess. Nobody told the network to drop them. Look at the line that updates `h`. At every step, the whole note goes through the same matrix and gets squashed. Say each step keeps 90% of what a digit left behind. After 30 steps, 4% is there.
+The last two digits are there. So is the first. The model needs it for its very first word, so it learned to hold on to it. The ones in between have worn away, and most are close to a blind guess. Look at the line that updates `h`. At every step, the whole note goes through the same matrix and gets squashed, with the new token on top. What the model hasn’t learned to protect wears away. Say each step keeps 90% of what a digit left behind. After 30 steps, 4% is there.
 
 ```python
 0.9 ** 30      # 0.042
@@ -190,7 +190,7 @@ With `keep` at 1 and `add` at 0, `c` comes out exactly as it went in, after one 
 
 That is an **LSTM**, short for long short-term memory. The [1997 original](https://deeplearning.cs.cmu.edu/S20/document/readings/LSTM.pdf) could add and show but not forget. The keep gate came [three years later](https://sonar.ch/global/documents/133388), and its usual name is the **forget gate**. It turns up again near the end of this post, in a model with 2.8 trillion weights. (You may also meet the [GRU](https://arxiv.org/abs/1406.1078), a lighter version with one note and two gates.)
 
-On our task the LSTM gets 59% of all numbers right, against 10% for the RNN. [](#fig-left) shows why: far more of the digits in the middle are still in its note.
+After the same short training, the LSTM gets 59% of all numbers right, against 10% for the RNN. [](#fig-left) shows why: far more of the digits in the middle are still in its note.
 
 LSTMs were the best language models for years. Today’s recipe for chatbots, where a model first reads lots of text and is tuned for a task later, was worked out on them, by [Andrew Dai and Quoc Le](https://arxiv.org/abs/1511.01432) in 2015 and by [Jeremy Howard and Sebastian Ruder](https://arxiv.org/abs/1801.06146) in 2018.
 
@@ -228,13 +228,13 @@ Size is only half of it. The note is also finished before the writer knows what 
 <div class="strips" style="--n:7;--name:11rem">
 <div class="head"><p>Names</p><div class="cells"><i>1</i><i>2</i><i>4</i><i>8</i><i>12</i><i>16</i><i>24</i></div></div>
 <div><p>LSTM, question first</p><div class="cells" role="img" aria-label="LSTM, question first. 1: 100%, 2: 100%, 4: 100%, 8: 100%, 12: 100%, 16: 100%, 24: 100%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i></div></div>
-<div><p>LSTM, question last</p><div class="cells" role="img" aria-label="LSTM, question last. 1: 100%, 2: 56%, 4: 39%, 8: 30%, 12: 26%, 16: 23%, 24: 21%"><i style="--v:1.000">100</i><i style="--v:0.561">56</i><i style="--v:0.391">39</i><i style="--v:0.298">30</i><i style="--v:0.255">26</i><i style="--v:0.232">23</i><i style="--v:0.207">21</i></div></div>
-<div><p>Attention, question last</p><div class="cells" role="img" aria-label="Attention, question last. 1: 100%, 2: 100%, 4: 100%, 8: 100%, 12: 100%, 16: 100%, 24: 100%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i></div></div>
+<div><p>LSTM, question last</p><div class="cells" role="img" aria-label="LSTM, question last. 1: 100%, 2: 56%, 4: 39%, 8: 30%, 12: 25%, 16: 24%, 24: 21%"><i style="--v:1.000">100</i><i style="--v:0.559">56</i><i style="--v:0.388">39</i><i style="--v:0.298">30</i><i style="--v:0.255">25</i><i style="--v:0.237">24</i><i style="--v:0.205">21</i></div></div>
+<div><p>LSTM + attention, question last</p><div class="cells" role="img" aria-label="LSTM + attention, question last. 1: 100%, 2: 100%, 4: 100%, 8: 100%, 12: 100%, 16: 100%, 24: 100%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i></div></div>
 </div>
-<figcaption>Only the place of the question changes. A blind guess gets 10%. The last row is a small transformer, with two layers of the attention we are about to build.</figcaption>
+<figcaption>In the first two rows, only the place of the question changes. The last row adds one layer of the attention we are about to build, with no more weights. A blind guess gets 10%. The average of three runs.</figcaption>
 </figure>
 
-When the question comes first, the LSTM is right every time, even with 24 names. It only has to listen for one of them. When the question comes last, it has to remember the whole list, just in case, and with 24 names it is right only 21% of the time. The network is the same and so is the list. It just doesn’t know in time what matters.
+When the question comes first, the LSTM is right every time, even with 24 names. It only has to listen for one of them. When the question comes last, it has to remember the whole list, just in case, because it doesn’t know in time what matters. In the same training it never learned to do that. With 24 names it is right 21% of the time, no better than always naming the commonest digit on the list. (A few names do fit in its note: with four times the training, on lists of up to four, it gets 96% with four.)
 
 In real text the question nearly always comes last. You find out which word matters when you need it.
 
@@ -271,7 +271,7 @@ w @ digits                                  # 6.89, nearly the 7
 
 The third digit had the best score, so it got 98% of the share, and the answer is 6.89. With three equal scores you would get 4.33, the plain average. Attention can fetch one thing or blend several, and which one it does depends only on the scores.
 
-Now give this to our LSTM. After each step, its note asks a question, looks back at all the notes so far and adds what it finds. It gets 98% right instead of 59%. (We made its note smaller, so that it has no more weights than before.) German gains the most. The plain LSTM read 77% of the English numbers right but only 32% of the German ones, where it has to hold one digit back while it says the next. With attention, German gets to 97%.
+Now give this to our LSTM. After each step, its note asks a question, looks back at all the notes so far and adds what it finds. It gets 98% right instead of 59%. (We made its note smaller, so that it has no more weights than before.) German gains the most. The plain LSTM read 77% of the English numbers right but only 32% of the German ones, where it has to skip a digit and say the next one first. With attention, German gets to 97%.
 
 The shares also let us watch it work. [](#fig-looks) shows them for 427. English and French go through the digits from left to right. German jumps to the 7, then back to the 2. Nobody told the model about German word order.
 
@@ -292,7 +292,7 @@ The shares also let us watch it work. [](#fig-looks) shows them for 427. English
 
 By now every word looks back at every note. So what is the note-taker still for? In 2017 a team at Google took it out and kept only the attention. They called the paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762), and the model the **transformer**.
 
-What you gain is time. An LSTM can’t start on the tenth word before it has finished the ninth. In training the whole text is already there, so attention can work on all of its words at once, and that is what a GPU is good at. (When it writes, a transformer still goes one word at a time.)
+What you gain is time. An LSTM can’t start on the tenth word before it has finished the ninth. In training the whole text is already there, so attention can work on all of its words at once, and that is what a GPU is good at. (Our own texts are too short to show it: the same number of training steps took our LSTM 10 seconds and our transformer 22. And when it writes, a transformer still goes one word at a time.)
 
 Taking the LSTM out leaves three gaps to fill.
 
@@ -313,7 +313,7 @@ class Block(nn.Module):
         return x + self.mlp(self.n2(x))    # think, add what you thought
 ```
 
-`Attn` makes a question, a label and contents for every token, as before, and calls `attend`. It does this four times side by side, on a quarter of the numbers each. These are the **heads**. They let a word ask four questions at once.
+With no notes to look at, every token now makes its question, label and contents from its own list of numbers. The text looks things up in itself, which is called **self-attention**. `Attn` does it with `attend`, four times side by side, on a quarter of the numbers each. These are the **heads**. They let a word ask four questions at once.
 
 `x = x + …` is the LSTM’s long note with the keep gate fixed at 1. So the blame has a straight road back, and a tall stack can still learn. The LSTM’s lane runs along the words, and this one runs up through the layers. It is called a **residual connection**. Zhilin Yang, founder of the company behind Kimi, credits Ilya Sutskever with [the shortest way to say it](https://www.youtube.com/watch?v=CwePo4847ho&t=1936s): an LSTM, rotated by 90 degrees. [](#fig-map) shows both lanes.
 
@@ -339,7 +339,7 @@ class Transformer(nn.Module):
 
 GPT-3 was nearly this, with [bigger numbers](https://arxiv.org/abs/2005.14165): 96 blocks of 96 heads, and lists of 12,288 numbers where ours have 72. (To save work, some of its layers looked at only a part of the earlier words.)
 
-Why more than one block? Because one look can prepare the next. A model with a single block gets 81% of the numbers right, and with two it’s 99.6%. In the bigger one, the first block mostly prepares. We stopped after it and read the answer there: 25% of the next words were right, and not a single whole number.
+Why more than one block? Because one look can prepare the next. A model with a single block gets 81% of the numbers right, and with two it’s 99.6%. In the bigger one, the first block mostly prepares. From its result alone we could read more than half of the next words, but fewer than one whole number in a hundred.
 
 One rule stays: a word may only look to its left. It looks like a restriction. Three sections from now it saves us most of the work.
 
@@ -356,14 +356,18 @@ One rule stays: a word may only look to its left. It looks like a restriction. T
 <div><p>Transformer</p><div class="cells" role="img" aria-label="Transformer. 2: 100%, 3: 99%, 4: 100%, 5: 99%, 6: 99%, 7: 99%, 8: 99%, 9: 99%, 10: 99%, 11: 99%, 12: 99%"><i style="--v:1.000">100</i><i style="--v:0.999">99</i><i style="--v:1.000">100</i><i style="--v:1.000">99</i><i style="--v:0.998">99</i><i style="--v:0.997">99</i><i style="--v:0.997">99</i><i style="--v:0.992">99</i><i style="--v:0.994">99</i><i style="--v:0.991">99</i><i style="--v:0.995">99</i></div></div>
 <div><p>LSTM in the same blocks</p><div class="cells" role="img" aria-label="LSTM in the same blocks. 2: 100%, 3: 100%, 4: 99%, 5: 99%, 6: 99%, 7: 99%, 8: 98%, 9: 97%, 10: 94%, 11: 88%, 12: 76%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:0.999">99</i><i style="--v:0.997">99</i><i style="--v:0.997">99</i><i style="--v:0.987">99</i><i style="--v:0.976">98</i><i style="--v:0.965">97</i><i style="--v:0.937">94</i><i style="--v:0.879">88</i><i style="--v:0.763">76</i></div></div>
 </div>
-<figcaption>9,000 questions about numbers that no model had seen, only 33 of them with two digits. Each model was trained three times, and we took the average. We never round up to 100, so 99 can also mean 99.9. The last row has the transformer’s two blocks, with an LSTM in the place of attention.</figcaption>
+<figcaption>9,000 questions about numbers that no model had seen, only 33 of them with two digits. Each model had the same short training, three times, and we took the average. We never round up to 100, so 99 can also mean 99.9. The last row has the transformer’s two blocks, with an LSTM in the place of attention.</figcaption>
 </figure>
 
-Be careful with one comparison here. From 59% for the LSTM to 99.6% for the transformer looks like a win for attention. But two things changed at once. The transformer has two blocks with an MLP in each, and our LSTM is one bare layer. So we built one more model, with the same two blocks, about as many weights, and an LSTM in the place of attention. It gets 95% right. Most of that gap comes from the blocks.
+Be careful with one comparison here. From 59% for the LSTM to 99.6% for the transformer looks like a win for attention. But the transformer also has two blocks with an MLP in each, and our LSTM is one bare layer. So we changed one thing at a time, with about as many weights each time:
 
-Attention does help. Add it to the bare LSTM, with no more weights, and 59% becomes 98%. Inside the blocks it shows in the long numbers: with twelve digits the transformer gets 99.5% right and the LSTM 76%. Change one thing at a time, or you can’t tell which one helped.
+- **Only the blocks.** With an LSTM in the place of attention, they get 95%. That is the last row.
+- **Only attention.** The bare LSTM with attention gets 98%.
+- **Only more training.** The bare LSTM gets 97% if it trains four times as long. So its note had room for nearly all of our numbers, and it was mostly slow to learn.
 
-At this size the LSTM with attention comes close to the transformer. The transformer’s real advantage is that it can be made a thousand times bigger, because its work can be shared out.
+Each of these closes most of the gap by itself. What attention adds inside the blocks shows in the long numbers: with twelve digits the transformer gets 99.5% right, and the LSTM in the same blocks 76%.
+
+The transformer’s real advantage is time. In training it works on all the words of a text at once, so with long texts the same hours buy a far bigger model.
 
 **Say it:** a transformer is attention with the RNN taken out. Look back, think, add it to what you had, and repeat.
 
@@ -390,7 +394,7 @@ One line of PyTorch is enough to see it: `W @ x`. Here `W` is a table of 537 MB,
 <li><p>64 lists at once</p><p class="value">0.46 ms</p><div class="track"><i class="" style="left:0;width:76.46%"></i></div></li>
 <li><p>256 lists at once</p><p class="value">0.60 ms</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
 </ul>
-<figcaption>A table of 16,384 × 16,384 numbers on an A100. The middle one of 30 runs.</figcaption>
+<figcaption>A table of 16,384 × 16,384 numbers on an A100. The middle one of 30 runs. Past 256 lists the sums take over and the time grows with the work: 1,024 lists take 2.2 ms.</figcaption>
 </figure>
 
 One list takes 0.43 ms. 64 lists take 0.46 ms: 64 times the work, and hardly any more time. The long part is getting `W` through the door, and that has to happen once, however many lists are waiting for it. That is why AI services **batch**: they let many people’s requests share one trip.
@@ -452,7 +456,7 @@ def tiled(q, k, v, tile=64):
 <li><p>32,768 tokens, plain</p><p class="value">34.4 GB</p><div class="track"><i class="lost" style="left:0;width:100.00%"></i></div></li>
 <li><p>32,768 tokens, FlashAttention</p><p class="value">35 MB</p><div class="track"><i class="gradient" style="left:0;width:0.10%"></i></div></li>
 </ul>
-<figcaption>Eight heads of 64 numbers each, in 16-bit, on an A100. The FlashAttention bars are almost too short to see. At these lengths, the biggest difference between the two answers was 0.002, which is rounding.</figcaption>
+<figcaption>Eight heads of 64 numbers each, in 16-bit, on an A100. The plain way holds two full tables for a moment. The FlashAttention bars are almost too short to see. At these lengths, the biggest difference between the two answers was 0.002, which is rounding.</figcaption>
 </figure>
 
 It is faster too. At 32,768 tokens it took 12 ms and the plain way 82 ms. At 65,536, the plain way ran out of memory.
@@ -513,7 +517,7 @@ We let it read 300 test numbers both ways. The words were the same every time, a
 <figcaption>A transformer with 12 blocks and 1,024 numbers per token (untrained, since only the time matters here), on an A100. At 4,096 tokens its cache takes 201 MB.</figcaption>
 </figure>
 
-With a cache, one more word always takes about 5 ms. Without one, the time grows with the text. But look at the first pair: at 1,024 tokens the cache saves nothing yet. This model is small, with 151 million weights, and the GPU hardly has to work. Most of the 5 ms goes into starting more than a hundred small programs on it, one after another, and in that time it can read a thousand tokens again. A chat model is often 50 times bigger or more. There the work itself takes most of the time, so the cache pays off much earlier.
+With a cache, one more word takes about 5 ms at all three lengths. Without one, the time grows with the text. But look at the first pair: at 1,024 tokens the cache saves nothing yet. This model is small, with 151 million weights, and the GPU hardly has to work. Most of the 5 ms goes into starting more than a hundred small programs on it, one after another, and in that time it can read a thousand tokens again. A chat model is often 50 times bigger or more. There the work itself takes most of the time, so the cache pays off much earlier.
 
 This explains a lot about how AI services behave.
 
@@ -548,7 +552,7 @@ After one single token, our transformer already holds more numbers than the LSTM
 
 With plain attention, one chat of a million tokens would fill fifty GPUs with 80 GB each. Size is not the only price. A new word looks back at every old one, so the whole cache has to come through the narrow door again for each word. Each chat has its own, so a batch can’t share that trip. FlashAttention “doesn’t help at all on the problem of ‘I still have to load in my KV cache again’”, as [Charlie O’Neill puts it](https://www.youtube.com/watch?v=dyeea15BcH8&t=2759s). One new word makes one row of scores, so there is no big table to avoid.
 
-What helps is a smaller cache.
+This is one reason why a chat model can only take text up to a certain length, its **context window**. What helps is a smaller cache.
 
 - **Share.** The heads still ask their own questions, but look at the same labels and contents. In our small model, one shared set for all four heads gets 99.5% right, against 99.6% with four, and the cache is a quarter of the size. In large models it costs [some quality](https://arxiv.org/abs/2305.13245), and that is why most share in groups.
 - **Squeeze.** DeepSeek’s MLA keeps one short list per token. Every head makes its own keys and values from that list, so each keeps its own view. (In DeepSeek-V3, the extra 64 numbers hold the word’s place.)
@@ -561,7 +565,7 @@ The same sum catches wild claims. A post on X said that a 7 MB cache can hold 4 
 
 ## A small model guesses ahead
 
-When a model writes, each word costs a trip: all the weights through the narrow door, for one word. [](#fig-fetch) says that the same trip could carry many words for nearly the same price. If only we knew the next words already.
+When a model writes, each word costs a trip: all the weights through the narrow door, for one word. [](#fig-fetch) says that the same trip could carry many words for nearly the same price, as long as it isn’t already full of other people’s requests. If only we knew the next words already.
 
 We can guess them. The LSTM gets many numbers wrong, but it gets most *words* right. So let it write the next four. Then the transformer checks all four in one trip, because it picks a next word after every token it reads. (`next_words` returns them all.) It keeps them up to the first mistake, and puts its own word there.
 
@@ -592,7 +596,7 @@ Chatbots don’t always take the likeliest word. They roll dice. A [slightly cle
 
 ## Many experts, few at work
 
-There is one more way to fetch less. So far every word uses every weight, and it doesn’t have to.
+There is one more way to do less work. So far every word uses every weight, and it doesn’t have to.
 
 Most of a transformer’s weights are in the MLPs. A **mixture of experts**, or MoE, puts many small MLPs in the place of one. A small **router** looks at each token and picks the ones to use. Ours has eight and picks one, as in [](#fig-experts). Large models usually pick several.
 
@@ -622,21 +626,21 @@ class MoE(nn.Module):
 
 The answer is multiplied by the router’s share, `p`, so that the router learns too. The experts start out random and learn only from their own tokens, so they grow apart.
 
-This only pays off when the task is too big for a small MLP. So for this one test we used 29 languages, from Arabic to Welsh, with numbers of up to four digits. [](#fig-moe) has the result.
+Experts only make sense when there is more to learn than one small MLP can hold. So for this one test we used 29 languages, from Arabic to Welsh, with numbers of up to four digits. [](#fig-moe) has the result.
 
 <figure class="figure" id="fig-moe" data-rnn="moe">
 <p class="chart-title">Numbers read wrong, in 29 languages</p>
 <ul class="bars">
-<li><p>One small MLP <span class="small">stores 1,600 weights, uses all</span></p><p class="value">2.5%</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
-<li><p>Eight experts <span class="small">stores 13,184, uses 1,984 for each token</span></p><p class="value">1.9%</p><div class="track"><i class="forecaster" style="left:0;width:76.93%"></i></div></li>
-<li><p>One big MLP <span class="small">stores 12,464, uses all</span></p><p class="value">1.2%</p><div class="track"><i class="gradient" style="left:0;width:47.22%"></i></div></li>
+<li><p>One small MLP <span class="small">stores 1,988 weights, uses all</span></p><p class="value">1.9%</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
+<li><p>Eight experts <span class="small">stores 13,184, uses 1,984 for each token</span></p><p class="value">1.8%</p><div class="track"><i class="forecaster" style="left:0;width:93.22%"></i></div></li>
+<li><p>One big MLP <span class="small">stores 12,464, uses all</span></p><p class="value">1.1%</p><div class="track"><i class="gradient" style="left:0;width:57.71%"></i></div></li>
 </ul>
-<figcaption>Two blocks, 48 numbers per token, 6,000 questions about numbers that no model had seen. The counts are for the MLP part of one block. The average of three runs.</figcaption>
+<figcaption>Two blocks, 48 numbers per token, 6,000 questions about numbers that no model had seen. The counts are for the MLP part of one block, with the router. The average of six runs.</figcaption>
 </figure>
 
-The eight experts together are as big as the big MLP, and each token uses about as much as the small one. They make 23% fewer mistakes than the small MLP. The big one makes 53% fewer, but it uses all of its weights for every token.
+The eight experts together are as big as the big MLP, but each token uses only as many weights as the small one has. They get 1.8% wrong and the small MLP 1.9%, which is close to a tie. The big one gets 1.1%, but it uses all of its weights for every token. So experts did next to nothing for a model as small as ours. They pay off in large ones. In [Google’s test](https://arxiv.org/abs/2101.03961), a model with experts became as good as a plain one in a seventh of the training time, with the same number of sums per token.
 
-Now the nudge. It is a small number for each expert, added to its share when the router picks. It goes down when the expert is too busy and up when it is idle. Leave it out and the router plays favourites. An expert that gets picked a little more gets trained a little more, so it gets better, so it gets picked more. In one of our runs without it, one expert ended up with 48% of all tokens in the second block, as [](#fig-load) shows. That did our small model no harm: it read 1.6% of the numbers wrong without the nudge, and 1.9% with it. But in a large model the experts sit on different GPUs, and all of them wait for the busiest.
+Now the nudge. It is a small number for each expert, added to its share when the router picks. It goes down when the expert is too busy and up when it is idle. Leave it out and the router plays favourites. An expert that gets picked a little more gets trained a little more, so it gets better, so it gets picked more. In one of our runs without it, one expert ended up with 48% of all tokens in the second block, as [](#fig-load) shows. That did our small model no harm: it read 1.6% of the numbers wrong without the nudge, and 1.8% with it. But in a large model the experts sit on different GPUs, and all of them wait for the busiest.
 
 DeepSeek-V3 balances its experts with a nudge like this.
 
@@ -647,16 +651,16 @@ DeepSeek-V3 balances its experts with a nudge like this.
 <div class="busy"><p>With the nudge</p><div class="cells" role="img" aria-label="With the nudge. busiest: 28%, 2nd: 18%, 3rd: 14%, 4th: 12%, 5th: 9%, 6th: 7%, 7th: 6%, idlest: 5%"><i style="--v:0.283">28</i><i style="--v:0.183">18</i><i style="--v:0.141">14</i><i style="--v:0.122">12</i><i style="--v:0.092">9</i><i style="--v:0.069">7</i><i style="--v:0.065">6</i><i style="--v:0.046">5</i></div></div>
 <div class="busy"><p>Without it</p><div class="cells" role="img" aria-label="Without it. busiest: 48%, 2nd: 23%, 3rd: 9%, 4th: 6%, 5th: 5%, 6th: 3%, 7th: 3%, idlest: 2%"><i style="--v:0.477">48</i><i style="--v:0.231">23</i><i style="--v:0.090">9</i><i style="--v:0.065">6</i><i style="--v:0.054">5</i><i style="--v:0.034">3</i><i style="--v:0.027">3</i><i style="--v:0.022">2</i></div></div>
 </div>
-<figcaption>The second block, experts sorted by how busy they are. An even split would be 12.5% each. Of the three runs, the least even one.</figcaption>
+<figcaption>The second block, experts sorted by how busy they are. An even split would be 12.5% each. From three earlier runs of each, the least even one.</figcaption>
 </figure>
 
 Don’t picture a history expert and a biology expert. Our experts didn’t each take a language. For the average language, the favourite expert got only 35% of the words. A [study of three larger models](https://arxiv.org/abs/2604.02178) finds the same. Experts have small, odd jobs, such as closing brackets or the endings of chemical names.
 
-And don’t mix up the two sizes. DeepSeek-V3 has 671 billion weights and uses 37 billion for each token. The second number sets the speed. The first sets how much memory you need, because the next token may want any of the experts.
+And don’t mix up the two sizes. DeepSeek-V3 has 671 billion weights and uses 37 billion for each token. The second number sets how many sums a token takes. The first sets how much memory you need, because the next token may want any of the experts. One chat alone fetches only the experts it picks. When many chats share a trip, nearly every expert is wanted by some chat, so you save the sums but not the fetching.
 
 The idea is older than the transformer. It dates [from 1991](https://www.cs.toronto.edu/~hinton/absps/jjnh91.html), and the first giant version, with 137 billion weights, [sat between the layers of an LSTM](https://arxiv.org/abs/1701.06538).
 
-**Say it:** a mixture of experts beats a small model for about the same work. It stores as much as a big one, and every expert has to sit in memory.
+**Say it:** a mixture of experts has the weights of a big model, all in memory, but does only the sums of a small one. That pays off in large models.
 
 
 ## The RNN comes back
@@ -704,13 +708,11 @@ M = M + write * torch.outer(k, v - old)   # rub out and rewrite
 answer = q @ M
 ```
 
-`write` works like the LSTM’s add gate. The report on Kimi K3 [calls `keep` a forget gate](https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf), in a model with 2.8 trillion weights.
+`write` works like the LSTM’s add gate. But an LSTM’s gates look at the note, so each word has to wait for the one before. KDA’s gates look only at the word, so [training doesn’t have to go word by word](https://arxiv.org/abs/2510.26692). The report on Kimi K3 [calls `keep` a forget gate](https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf), in a model with 2.8 trillion weights.
 
-We put both layers into our small reader, in place of attention. Plain linear attention gets 96.5% right, and our KDA 99.7%. Full attention got 99.6% and our bare LSTM 59%. (The plain one keeps its labels positive and divides by the total, so that the shares still add up to 1.)
+We put both layers into our small reader, in place of attention. Plain linear attention gets 96.5% right. Our KDA gets 99.7%, a tie with full attention at 99.6%. On this small task it hardly needs the two repairs: with both switched off it still gets 99.5%. Rubbing out keeps the newest entries right when the note gets full, as the next test shows. (What helps here is the rest: the write gate, labels that may also be negative, and no dividing by a total. The plain one keeps its labels positive and divides, so that the shares still add up to 1.)
 
-How can a note of fixed size beat the bare LSTM so clearly, with about as many weights? Mostly because of what stands around it, as with the transformer. This note sits in the same two blocks, and there an LSTM gets 95% too, with 248 numbers in its notes as before. Linear attention with a note that small, and about three quarters of the weights, gets 90%.
-
-What the table adds is room. Each value is filed under a label, so a few weights can run a big note. Our KDA carries 2,592 numbers from word to word. An LSTM with notes that big would need about 25 times as many weights.
+How can a note of fixed size beat the bare LSTM’s 59% so clearly, with about as many weights? The two blocks around it are enough to close most of that gap: an LSTM inside them gets 95%. What the table adds is room. Each value is filed under a label, so a few weights can run a big note. Our KDA carries 2,592 numbers from word to word, and the LSTM 248. An LSTM with notes as big as KDA’s would need about 25 times as many weights.
 
 So why does anyone still use full attention? Because even a big note fills up. [](#table-full) shows a test with no training at all. We write pairs of random names and digits into a note that is 64 wide, and read them all back.
 
@@ -728,7 +730,7 @@ The delta rule doesn’t make the note bigger. It changes who suffers when it is
 
 There is one more price. You can cut a cache at any word, because each word has its own entry. You can’t take one word back out of a note, any more than the egg out of a cake. So to undo a wrong guess, or to reuse the start of a prompt, the model needs a saved copy.
 
-That is why many new models mix the two. Kimi K3 has 69 layers with a note and 24 with full attention.
+Because a note fills up, many new models mix the two. Kimi K3 has 69 layers with a note and 24 with full attention.
 
 **Say it:** take the softmax out of attention and it becomes an RNN again, with a table for a note. The delta rule and the gate keep the note tidy. A few layers of real attention look up what it lost.
 
@@ -783,9 +785,9 @@ Each clue goes in as one token that holds both names, so one look back can follo
 
 The two stacks got three times the training of the loop and still did worse. The ordinary one gets lost at the third clue. The second one learned to follow all four in two of its three runs, and in the other it got stuck at two. After four, both are lost. They mostly name a stop they have already passed, so they score below a blind guess. Neither has a fifth block, and the first one was never told a number above four in training. Sending the second stack back to its first block doesn’t help.
 
-Why is the loop easier to train? A stack has to learn the same move four times, once in each block. In the second stack, the fourth block runs only on the longest trails, and it is no use until the three below it work. The loop learns the move once, from every trail. Then it can make it again.
+Why is the loop easier to train? Probably because a stack has to learn the same move four times, once in each block. In the second stack, the fourth block runs only on the longest trails, and it is no use until the three below it work. The loop learns the move once, from every trail. Then it can make it again.
 
-But the loop isn’t perfect. After seven or eight clues it gets lost more and more often. What it hands from one pass to the next is a list of numbers for every token, for the clues as well as the name, and small errors in them add up. You know that trouble from the RNN’s note. The last row shows the cure. The same block follows one clue, *writes the name down*, and starts again from that name and the clean clues. A name is right or wrong and nothing in between. So no small errors are carried along, and all twelve steps hold.
+But the loop isn’t perfect. After seven or eight clues it gets lost more and more often. What it hands from one pass to the next is a list of numbers for every token, for the clues as well as the name, and small errors in them add up. You know that trouble from the RNN’s note. The last row shows the cure. The same block follows one clue, *writes the name down*, and starts again from that name and the clean clues. A name is right or wrong and nothing in between. So no small errors are carried along, and all twelve steps hold. The two stacks manage it too when they write each name down.
 
 That is what a model does when it reasons in writing before it answers. So a **chain of thought** is a loop as well, with [words for a note](https://arxiv.org/abs/2502.17416). We can read those words. What a loop passes along inside is hard to read, and that [worries people who work on safety](https://www.transformernews.ai/p/what-is-neuralese-openai-astra-chain-of-thought-recurrent-depth).
 
@@ -808,11 +810,11 @@ Can you just add passes later? [](#fig-used) shows our loops making fewer or mor
 <figcaption>The same 9,000 questions as before. The average of three runs for each row.</figcaption>
 </figure>
 
-Our number readers work best with the number of passes they were trained with. With a third pass, the model trained on two falls from 99% to 67%. Our clue follower did go further. It had met one, two, three and four passes in training, and for it one more pass always means one more clue. Large models differ too. With more passes than they were trained for, GLM-5.4 got better at those sums, and [Ouro](https://arxiv.org/abs/2510.25741) got worse at hard maths.
+Our number readers work best with the number of passes they were trained with. With a third pass, the model trained on two falls from 99% to 67%. Our clue follower did go further, perhaps because it had trained with one, two, three and four passes, or because for it one more pass always means one more clue. In large models it depends on the question as well. With more passes than they were trained for, GLM-5.4 got better at simple sums but not at exam questions in subjects like maths and physics, and [Ouro](https://arxiv.org/abs/2510.25741) got worse at hard maths.
 
-How many should you train with, then? The first extra pass brings the most. NVIDIA’s [Dory2.0](https://research.nvidia.com/labs/nemotron/dory2.0/) lets you pick one to four passes for each request, and its average score goes 43, 55, 58, 59. But every pass also adds to the cost of training. In [one study](https://arxiv.org/abs/2609.01343) that gave each small model the same amount of computing, two passes did better than one, three or four. That may be why GLM-5.4 and others stop at two.
+How many should you train with, then? In our test the first extra pass brought the most, from 81% to 99%. NVIDIA’s [Dory2.0](https://research.nvidia.com/labs/nemotron/dory2.0/) is one model that can stop after one to four passes, and its average score goes 43, 55, 58, 59. But every pass also adds to the cost of training. In [one study](https://arxiv.org/abs/2609.01343) that gave each small model the same amount of computing, two passes did better than one, three or four. That may be why GLM-5.4 and others stop at two.
 
-Is a loop better than a plain stack? With the same number of weights, it did better in nearly every test we found. The exception is storing facts, where [the two came out about equal](https://arxiv.org/abs/2510.25741). With the same amount of computing, the studies don’t agree. The one that liked two passes best estimates that a loop saves 7 to 18% of the computing in training. [Another](https://arxiv.org/abs/2604.21106) says the plain stack still wins.
+Is a loop better than a plain stack? With the same number of weights, it did better in nearly every test we found. The exception is storing facts, where [the two came out about equal](https://arxiv.org/abs/2510.25741). With the same amount of computing, two studies seem to disagree, but they didn’t compare the same thing. The one that liked two passes best kept the number of weights equal as well, by giving the loop more experts. It estimates that a loop saves 7 to 18% of the computing in training. In [the other](https://arxiv.org/abs/2604.21106) the loop had fewer weights, and the plain stack won.
 
 Maarten Grootendorst has drawn [a visual guide](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers) to all of this.
 
@@ -832,7 +834,7 @@ Go back to the map in [](#fig-map). Most of this post went *along the words*: ho
 
 *Table: Five moves, each made in two directions. {#table-twice}*
 
-A **highway network** puts gates on the lane between the layers. The residual connection came a few months later and left the gates out. The fourth row on the right is from this year. With **attention residuals**, a layer doesn’t just get the sum of everything below it. It gets a weighted average of what earlier groups of layers wrote, and a softmax sets the shares. Kimi K3 and Inkling 2 Mini both do this. The Kimi team says it is worth about 1.25 times the training. [Another team](https://arxiv.org/pdf/2605.20798) tried it on ordinary models with 1.2 and 3 billion weights, and there it made them worse.
+A **highway network** puts gates on the lane between the layers. The residual connection came a few months later and left the gates out. The fourth row on the right is from this year. With **attention residuals**, a layer doesn’t just get the sum of everything below it. It gets a weighted average of what earlier groups of layers wrote, and a softmax sets the shares. Kimi K3 and Inkling 2 Mini both do this. The Kimi team says it is worth about 1.25 times the training. [Another team](https://arxiv.org/pdf/2605.20798) tried it on ordinary models with 1.2 and 3 billion weights, without tuning any setting for it, and there it made them worse.
 
 **Say it:** along the words or up through the layers, a model has the same choices. It can rewrite, add, use a gate, look back, or go round again.
 
@@ -872,7 +874,7 @@ This is part of the [settings file of Kimi K3](https://huggingface.co/moonshotai
 
 *Table: Eight settings of Kimi K3. They describe a model of 2.8 trillion weights. {#table-kimi}*
 
-How big is its cache? Only the 24 full layers have one that grows: 24 × 576 numbers × 2 bytes = 27,648 bytes, or **27 KiB per token**. That is [the published figure](https://sebastianraschka.com/llm-architecture-gallery/). DeepSeek-V3, which has a quarter of the weights, needs 68.6 KiB.
+How big is its cache? Only the 24 full layers have one that grows: 24 × 576 numbers × 2 bytes = 27,648 bytes, or **27 KiB per token**. That is [the published figure](https://sebastianraschka.com/llm-architecture-gallery/). DeepSeek-V3, which has a quarter of the weights, needs 68.6 KiB. But the notes in the other 69 layers add [about 222 MiB](https://arxiv.org/pdf/2611.40264) to every chat, however short. In chats of less than about 5,500 tokens, DeepSeek-V3 needs less.
 
 [](#table-exam) takes the sentence from the start apart. It is about [Kimi Linear](https://arxiv.org/abs/2510.26692), a smaller model of the same family, so its numbers differ a little.
 
@@ -902,20 +904,20 @@ Lilian Weng’s [test for having understood something](https://www.youtube.com/w
 <details class="qa"><summary>What are the query, the key and the value?</summary><p>The key is a label on each past word, the value is what that word has to offer, and the query is what the current word is looking for. Compare the query with every key, turn the scores into shares, and take that share of each value.</p></details>
 <details class="qa"><summary>Does FlashAttention make attention approximate, or linear?</summary><p>Neither. It gives the same answer with slightly more arithmetic. It works in tiles and keeps three running totals, so the big table is never stored. Twice the text still takes four times the sums.</p></details>
 <details class="qa"><summary>What exactly is in a KV cache, and why is it safe to reuse?</summary><p>The key and the value of every past token, in every layer. It is safe because a token only looks to its left, so later words can’t change it. The query isn’t kept, because nobody needs it again.</p></details>
-<details class="qa"><summary>A model has 2 trillion weights but writes quickly. How?</summary><p>It is a mixture of experts. Each token goes through only a few of the small networks, so only their weights have to be fetched. All of them still have to be in memory.</p></details>
+<details class="qa"><summary>A model has 2 trillion weights but writes quickly. How?</summary><p>It is a mixture of experts. Each token goes through only a few of the small networks, so it takes only a small part of the sums. One chat alone also fetches only their weights. Many chats together fetch nearly all of them, but they share the trip. All of them have to be in memory.</p></details>
 <details class="qa"><summary>In what sense is linear attention an RNN?</summary><p>Without the softmax you can multiply keys and values first and add them up in one table of fixed size. That table is carried from word to word and updated at each one. That is a hidden state.</p></details>
 <details class="qa"><summary>What does a looped transformer gain, and what does it not?</summary><p>It runs the same layers several times, so it can take more steps without storing more weights. It gains where one step needs the result of the last. It gains no knowledge, no speed and, without a trick, no room in the cache.</p></details>
 
 ## What this small test can’t say
 
 - **It is mostly one task.** Reading numbers aloud is about looking things up. Tasks with more steps, like the trail of clues, may rank these models differently. And with 150,000 weights the gaps say little about models a million times larger.
-- **We trained all the number readers with the same recipe.** We didn’t tune each one. Our RNN and LSTM are one bare layer, while the transformer has two blocks with an MLP in each. An LSTM put into those same blocks gets 95%, still behind the transformer. Each number is the average of three runs with different random starts (two for KDA), and the order of the five models was the same in every run. With four times as many steps, in one run each, the RNN gets 46%, the LSTM 97% and the transformer 99.9%. The smaller tests, such as the digits left in the note and the list of names, are one run each too.
+- **We trained all the number readers with the same recipe.** We didn’t tune each one. Our RNN and LSTM are one bare layer, while the transformer has two blocks with an MLP in each. An LSTM put into those same blocks gets 95%, still behind the transformer. Most numbers are the average of three runs with different random starts (two for KDA, six for the experts), and the order of the five models was the same in every run. With four times as many steps, in one run each, the RNN gets 46%, the LSTM 97% and the transformer 99.9%. The smaller tests, such as the digits left in the note, are one run each too.
 - **Our versions are for reading, not for speed.** The real FlashAttention, KDA and MoE code does the same sums with far more care.
 - **Most numbers for large models are not ours.** They come from the papers and settings files we link to. The exception is GLM-5.4 with four passes. We ran that ourselves, on a copy squeezed to about 2 bits per number, and the full model may gain less.
 
 ## Run it yourself
 
-[The notebook](/notebooks/rnn-to-moe.ipynb) has the code and the numbers for everything we measured here, except the test on GLM-5.4. For [](#fig-far) and [](#fig-used) it shows one run of each model, where this post has the average of three. Most of it ran on an A100 in under 40 minutes. The last checks, and the trail of clues, ran on a CPU. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). To learn the most from it, change something, and guess what will happen before you run it. Three to start with:
+[The notebook](/notebooks/rnn-to-moe.ipynb) has the code and the numbers for everything we measured here, except the test on GLM-5.4. For [](#fig-far) and [](#fig-used) it shows one run of each model, where this post has the average of three. Most of it ran on an A100 in under 40 minutes. Everything from “More checks” on ran on a CPU. The last part, “Is each comparison fair?”, has the runs behind [](#fig-book) and [](#fig-moe). You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). To learn the most from it, change something, and guess what will happen before you run it. Three to start with:
 
 - Add Arabic (`ar`), which also says the ones before the tens. Do its lines cross?
 - Give the LSTM a note twice as long. How much further does it get?
