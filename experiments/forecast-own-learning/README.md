@@ -11,4 +11,4 @@
 9. `python run.py --summary` reads the saved results again. `--parts second,sizes` runs only those. `--tiny` tries the whole path with very small models, in its own folders.
 10. Files: `published.py` is the published code, unchanged; `published_five.json` holds the published results for five sentences; `common.py` and `run.py` are new; `tiny.py` and `test_run.py` are for testing; `plan.md` says what each result would mean.
 11. Two smaller looks came later. `words.py` lets every copy go on writing after each question. Its plan is `plan_words.md`, written before it ran, and its results are in `out/words.json`. `after.py` reads the saved numbers again for questions that came up after the run, so `out/after.json` was not planned.
-12. `out/per_question.npz` and `work/` are not in this folder. `run.py` makes them again.
+12. `out/per_question.npz` and `work/` are not in this folder. `run.py` makes them again. `examples_not_said` in `out/words.json` shows 15 of the 16 rows that `words.py` picked at random. We took one out by hand.

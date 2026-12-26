@@ -4,13 +4,12 @@ import data from './data.json';
 
 type Tip = (x: number, y: number) => string;
 type Drawing = { svg: string; tip: Tip };
-type Series = { name: string; look: 'gradient' | 'plain' | 'forecaster' | 'learned' | 'lost'; values: number[]; low?: number[]; high?: number[] };
+type Series = { name: string; look: 'gradient' | 'plain' | 'learned' | 'lost'; values: number[]; low?: number[]; high?: number[] };
 
 const LOST = '#e2553d', GAINED = '#3f63ea', GRADIENT = '#6a4fd8', INK = '#14204a', SOFT = '#4d5a86', RULE = '#d3dbf2', SHEET = '#f7f9ff';
 const LOOKS = {
   gradient: { line: GRADIENT, fill: GRADIENT, shape: 'circle' },
   plain: { line: '#8369e0', fill: '#ffffff', shape: 'circle' },
-  forecaster: { line: '#c98a00', fill: '#c98a00', shape: 'square' },
   learned: { line: INK, fill: INK, shape: 'circle' },
   lost: { line: LOST, fill: LOST, shape: 'square' },
 } as const;
@@ -161,7 +160,7 @@ const strength = strengths.map(row => `${row.strength}×`), depth = stacked.dept
 const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
   'strength-score': lines(strength, step => `${step} strength`, [from('The plain sum', 'plain', 'gradient'), from('The sum, copying Adam', 'gradient', 'optimiser_aware')], whole, score),
   'strength-cost': lines(strength, step => `${step} strength`, [{ name: 'Taught answer is the first guess', look: 'learned', values: strengths.map(row => row.learned) }, { name: 'Known facts lost', look: 'lost', values: strengths.map(row => row.lost) }], half, percent),
-  'stacked-score': lines(depth, sentences, [{ name: 'The sum', look: 'gradient', values: stacked.gradient }, { name: 'Trained forecaster', look: 'forecaster', values: stacked.forecaster }], { min: -0.25, max: 1, ticks: [-0.25, 0, 0.25, 0.5, 0.75, 1] }, score),
+  'stacked-score': lines(depth, sentences, [{ name: 'The sum', look: 'gradient', values: stacked.gradient }], whole, score),
   'stacked-cost': lines(depth, sentences, [{ name: 'Known facts lost', look: 'lost', values: stacked.lost }], half, percent),
 };
 

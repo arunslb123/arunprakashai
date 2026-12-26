@@ -138,40 +138,38 @@ export const push: Drawing = {
 const RANDOM = { known: 141, lost: 17, unknown: 859, gained: 29 };
 
 export const both: Drawing = {
-  alt: 'A thousand small squares, one for each fact, in two blocks. The first block holds the 141 facts that the model had right before; 17 of them are lost after one sentence. The second block holds the 859 facts that it did not have right; 29 of them are gained. The 9 percent looks only at the first kind. Afterwards 153 facts are right.',
+  alt: 'A thousand small squares, one for each fact, in two blocks. The first block holds the 141 facts that the model had right before; 17 of them are lost after one sentence. The second block holds the 859 facts that it did not have right; 29 of them are gained. Our 200 facts were all of the first kind. Afterwards 153 facts are right.',
   draw(s) {
-    const size = s.pick(11, 8), LOST = 1.2, GAINED = 2.6, END = 4;
+    const size = s.pick(11, 8);
     /** One block of facts. Every column but the last is full on the wide sheet, every row but the last on the narrow one. */
-    const block = (x: number, y: number, count: number, side: number, fill: Fill, changed: number, tone: string, at: number) => {
+    const block = (x: number, y: number, count: number, side: number, fill: Fill, changed: number, tone: string) => {
       const across = s.narrow ? side : Math.ceil(count / side), down = s.narrow ? Math.ceil(count / side) : side;
       const seat = (col: number, row: number) => (s.narrow ? row * side + col : col * side + row);
       const area = s.cells(x, y, across, down, size, (col, row) => seat(col, row) < count && fill);
       const picked = new Set(shuffled(count, 11).slice(0, changed));
-      s.at(at, () => {
-        for (let row = 0; row < down; row++) for (let col = 0; col < across; col++) if (picked.has(seat(col, row))) s.raw(`<rect x="${x + col * size}" y="${y + row * size}" width="${size}" height="${size}" fill="var(--${tone})"/>`);
-      });
+      for (let row = 0; row < down; row++) for (let col = 0; col < across; col++) if (picked.has(seat(col, row))) s.raw(`<rect x="${x + col * size}" y="${y + row * size}" width="${size}" height="${size}" fill="var(--${tone})"/>`);
       return area;
     };
     const tally = (x: number, y: number, tone: string, text: string) => { s.raw(`<rect x="${x}" y="${y - 5.5}" width="11" height="11" fill="var(--${tone})"/>`); s.text(x + 18, y, text, { anchor: 'start' }); };
     const { known, lost, unknown, gained } = RANDOM, total = `right after: ${known} − ${lost} + ${gained} = ${known - lost + gained}`;
     if (s.narrow) {
       s.text(0, 8, `${known} it had right`, { anchor: 'start', size: 13.5, weight: 600 });
-      s.text(0, 27, 'the only kind that the 9% counts', { anchor: 'start', size: 13, tone: 'soft' });
-      const a = block(0, 42, known, 39, 'green', lost, 'coral', LOST), y = a.y + a.h;
-      s.at(LOST, () => tally(0, y + 17, 'coral', `${lost} lost`));
+      s.text(0, 27, 'like our 200 facts', { anchor: 'start', size: 13, tone: 'soft' });
+      const a = block(0, 42, known, 39, 'green', lost, 'coral'), y = a.y + a.h;
+      tally(0, y + 17, 'coral', `${lost} lost`);
       s.text(0, y + 50, `${unknown} it did not have right`, { anchor: 'start', size: 13.5, weight: 600 });
-      const b = block(0, y + 64, unknown, 39, 'white', gained, 'blue', GAINED), low = b.y + b.h;
-      s.at(GAINED, () => tally(0, low + 17, 'blue', `${gained} gained`));
-      s.at(END, () => s.text(0, low + 44, total, { anchor: 'start', weight: 600 }));
+      const b = block(0, y + 64, unknown, 39, 'white', gained, 'blue'), low = b.y + b.h;
+      tally(0, low + 17, 'blue', `${gained} gained`);
+      s.text(0, low + 44, total, { anchor: 'start', weight: 600 });
       return low + 54;
     }
-    const top = 48, side = 18, a = block(0, top, known, side, 'green', lost, 'coral', LOST), x = 140, b = block(x, top, unknown, side, 'white', gained, 'blue', GAINED), low = top + side * size;
+    const top = 48, side = 18, a = block(0, top, known, side, 'green', lost, 'coral'), x = 142, b = block(x, top, unknown, side, 'white', gained, 'blue'), low = top + side * size;
     s.text(0, 8, `${known} it had right`, { anchor: 'start', size: 13.5, weight: 600 });
-    s.text(0, 27, 'all that the 9% counts', { anchor: 'start', size: 12.5, tone: 'soft' });
-    s.text(x + 20, 8, `${unknown} it did not have right`, { anchor: 'start', size: 13.5, weight: 600 });
-    s.at(LOST, () => tally(a.x, low + 18, 'coral', `${lost} lost`));
-    s.at(GAINED, () => tally(b.x, low + 18, 'blue', `${gained} gained`));
-    s.at(END, () => s.text(b.x + b.w, low + 18, total, { anchor: 'end', weight: 600 }));
+    s.text(0, 27, 'like our 200 facts', { anchor: 'start', size: 12.5, tone: 'soft' });
+    s.text(x, 8, `${unknown} it did not have right`, { anchor: 'start', size: 13.5, weight: 600 });
+    tally(a.x, low + 18, 'coral', `${lost} lost`);
+    tally(b.x, low + 18, 'blue', `${gained} gained`);
+    s.text(b.x + b.w, low + 18, total, { anchor: 'end', weight: 600 });
     return low + 28;
   },
 };
