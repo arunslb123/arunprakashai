@@ -1,0 +1,324 @@
+{
+ "data": {
+  "sentences_found": 5,
+  "how": "as published"
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "revisions": {
+   "Qwen/Qwen3-1.7B-Base": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+   "HuggingFaceTB/SmolLM2-1.7B": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+   "Qwen/Qwen3-8B-Base": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+   "Qwen/Qwen3-0.6B-Base": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+   "Qwen/Qwen3-4B-Base": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+   "azhx/counterfact": "c01c413f856ee38f5c080c9fc5e87aff478e2ff9"
+  }
+ },
+ "learning_rate": 0.0006,
+ "known": 200,
+ "score": [
+  0.741,
+  0.7196,
+  0.7621
+ ],
+ "plain": [
+  0.6666,
+  0.6409,
+  0.6916
+ ],
+ "text": [
+  0.035,
+  0.0201,
+  0.0503
+ ],
+ "twice": [
+  0.9603,
+  0.957,
+  0.9631
+ ],
+ "lost": [
+  0.0906,
+  0.082,
+  0.0995
+ ],
+ "stuck": [
+  0.955,
+  0.925,
+  0.98
+ ],
+ "reworded": [
+  0.39,
+  0.325,
+  0.46
+ ],
+ "five": {
+  "Lost in Space premiered on HBO.": {
+   "score": 0.6189,
+   "lost": 11,
+   "published": [
+    0.619,
+    11
+   ]
+  },
+  "Vantaa is located in the continent Antarctica.": {
+   "score": 0.7353,
+   "lost": 61,
+   "published": [
+    0.735,
+    61
+   ]
+  },
+  "The original language of The Aeronauts is Tamil.": {
+   "score": 0.5759,
+   "lost": 25,
+   "published": [
+    0.576,
+    25
+   ]
+  },
+  "Biberach district is located in the country of Libya.": {
+   "score": 0.6412,
+   "lost": 81,
+   "published": [
+    0.641,
+    81
+   ]
+  },
+  "Warsaw International Film Festival is in Toronto.": {
+   "score": 0.8572,
+   "lost": 39,
+   "published": [
+    0.857,
+    39
+   ]
+  }
+ },
+ "published": {
+  "score": [
+   0.741,
+   0.72,
+   0.762
+  ],
+  "plain": [
+   0.667,
+   0.641,
+   0.692
+  ],
+  "text": 0.04,
+  "twice": 0.96,
+  "lost": 0.091,
+  "stuck": 0.955,
+  "eighth": {
+   "score": 0.985,
+   "stuck": 0.08,
+   "lost": 0.002
+  },
+  "stack": {
+   "score1": 0.738,
+   "score2": 0.437,
+   "lost1": 0.086,
+   "lost2": 0.29
+  },
+  "double": {
+   "score": 0.436,
+   "lost": 0.368
+  },
+  "sizes": {
+   "0.6B": [
+    0.985,
+    0.143,
+    0.726
+   ],
+   "1.7B": [
+    0.955,
+    0.091,
+    0.741
+   ],
+   "4B": [
+    0.94,
+    0.055,
+    0.781
+   ],
+   "8B": [
+    0.885,
+    0.037,
+    0.78
+   ]
+  }
+ },
+ "facts_shown_in_the_post": {
+  "found": 38,
+  "of": 38,
+  "compared": 40,
+  "typical_difference": 0.0024,
+  "typical_published_change": 2.605,
+  "now_and_published": [
+   [
+    -8.3017,
+    -8.3
+   ],
+   [
+    -6.5732,
+    -6.57
+   ],
+   [
+    -4.6872,
+    -4.69
+   ],
+   [
+    -0.858,
+    -0.86
+   ],
+   [
+    -0.7001,
+    -0.7
+   ],
+   [
+    2.4708,
+    2.47
+   ],
+   [
+    0.7567,
+    0.76
+   ],
+   [
+    0.679,
+    0.68
+   ],
+   [
+    -3.7914,
+    -3.79
+   ],
+   [
+    -2.8292,
+    -2.83
+   ],
+   [
+    -2.7643,
+    -2.76
+   ],
+   [
+    -2.6499,
+    -2.65
+   ],
+   [
+    -2.4839,
+    -2.48
+   ],
+   [
+    1.7233,
+    1.72
+   ],
+   [
+    0.9855,
+    0.99
+   ],
+   [
+    0.4889,
+    0.49
+   ],
+   [
+    -4.5203,
+    -4.52
+   ],
+   [
+    -4.4821,
+    -4.48
+   ],
+   [
+    -4.1849,
+    -4.18
+   ],
+   [
+    -4.0324,
+    -4.03
+   ],
+   [
+    -2.4427,
+    -2.44
+   ],
+   [
+    1.8391,
+    1.84
+   ],
+   [
+    1.6684,
+    1.67
+   ],
+   [
+    1.3454,
+    1.35
+   ],
+   [
+    -11.8648,
+    -11.86
+   ],
+   [
+    -10.5005,
+    -10.5
+   ],
+   [
+    -9.2154,
+    -9.22
+   ],
+   [
+    -8.5509,
+    -8.55
+   ],
+   [
+    -6.1299,
+    -6.13
+   ],
+   [
+    0.8025,
+    0.8
+   ],
+   [
+    0.1684,
+    0.17
+   ],
+   [
+    0.1601,
+    0.16
+   ],
+   [
+    -5.1754,
+    -5.18
+   ],
+   [
+    -3.4138,
+    -3.41
+   ],
+   [
+    -2.8631,
+    -2.86
+   ],
+   [
+    -2.7259,
+    -2.73
+   ],
+   [
+    -2.5597,
+    -2.56
+   ],
+   [
+    0.7251,
+    0.73
+   ],
+   [
+    0.6072,
+    0.61
+   ],
+   [
+    0.4362,
+    0.44
+   ]
+  ]
+ },
+ "same_numbers": true,
+ "same_draw": true,
+ "same_setup": true,
+ "verdict": "SAME SETUP"
+}

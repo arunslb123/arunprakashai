@@ -1,0 +1,980 @@
+{
+ "who_gets_lost": {
+  "the_sum": {
+   "told_apart": [
+    0.7039,
+    0.6874,
+    0.7195
+   ],
+   "share_of_lost_in_the_first_20": [
+    0.3559,
+    0.3373,
+    0.3747
+   ],
+   "share_of_lost_in_the_first_40": [
+    0.5061,
+    0.4844,
+    0.5282
+   ]
+  },
+  "how_sure": {
+   "told_apart": [
+    0.8434,
+    0.8351,
+    0.8517
+   ],
+   "share_of_lost_in_the_first_20": [
+    0.416,
+    0.3957,
+    0.4371
+   ],
+   "share_of_lost_in_the_first_40": [
+    0.6949,
+    0.6741,
+    0.7159
+   ]
+  },
+  "both_places_added": {
+   "told_apart": [
+    0.8583,
+    0.8471,
+    0.8689
+   ],
+   "share_of_lost_in_the_first_20": [
+    0.53,
+    0.508,
+    0.5516
+   ],
+   "share_of_lost_in_the_first_40": [
+    0.6977,
+    0.6775,
+    0.7178
+   ]
+  },
+  "lead_plus_c_times_sum": {
+   "told_apart": [
+    0.8792,
+    0.8686,
+    0.8896
+   ],
+   "c": {
+    "0": 0.5,
+    "1": 0.5
+   },
+   "share_of_lost_in_the_first_20": [
+    0.5688,
+    0.5467,
+    0.5912
+   ],
+   "share_of_lost_in_the_first_40": [
+    0.7629,
+    0.7428,
+    0.7824
+   ]
+  }
+ },
+ "lost_by_lead": [
+  {
+   "lead_from": 0.0,
+   "lead_to": 0.62,
+   "lost": 0.2845,
+   "mean_abs_change": 0.426
+  },
+  {
+   "lead_from": 0.62,
+   "lead_to": 1.0,
+   "lost": 0.0872,
+   "mean_abs_change": 0.354
+  },
+  {
+   "lead_from": 1.0,
+   "lead_to": 1.5,
+   "lost": 0.0488,
+   "mean_abs_change": 0.379
+  },
+  {
+   "lead_from": 1.5,
+   "lead_to": 2.25,
+   "lost": 0.0241,
+   "mean_abs_change": 0.264
+  },
+  {
+   "lead_from": 2.38,
+   "lead_to": 4.0,
+   "lost": 0.0084,
+   "mean_abs_change": 0.179
+  }
+ ],
+ "facts_never_lost": 19,
+ "share_of_losses_in_the_20_worst_facts": 0.449,
+ "worst_facts": [
+  [
+   "Berwick Glacier belongs to the continent of | Antarctica",
+   0.6,
+   0.38
+  ],
+  [
+   "Arrested Development is to debut on | Netflix",
+   0.575,
+   0.12
+  ],
+  [
+   "The official religion of Tang Empire is | Buddhism",
+   0.55,
+   0.12
+  ],
+  [
+   "Turkish Wikipedia was written in | Turkish",
+   0.525,
+   0.25
+  ],
+  [
+   "neptunium was named for | Neptune",
+   0.52,
+   0.12
+  ],
+  [
+   "One Big Happy (sitcom) debuted on | NBC",
+   0.51,
+   0.0
+  ],
+  [
+   "What sport does Lionel Conacher play? They play | hockey",
+   0.48,
+   0.25
+  ],
+  [
+   "Sora Ltd., whose headquarters are in | Tokyo",
+   0.46,
+   0.38
+  ],
+  [
+   "The official religion of South Vietnam is | Buddhism",
+   0.44,
+   0.12
+  ],
+  [
+   "Gadag district belongs to the continent of | Asia",
+   0.385,
+   0.25
+  ],
+  [
+   "The original language of Boss Engira Bhaskaran is | Tamil",
+   0.365,
+   0.12
+  ],
+  [
+   "Edward MacDowell, playing the | piano",
+   0.36,
+   0.25
+  ]
+ ],
+ "lost_by_sentence": {
+  "median": 14.5,
+  "quartiles": [
+   10.0,
+   21.0
+  ],
+  "most": 81,
+  "least": 4
+ },
+ "new_first_guess": [
+  [
+   " the",
+   882,
+   211
+  ],
+  [
+   " English",
+   249,
+   33
+  ],
+  [
+   " which",
+   155,
+   30
+  ],
+  [
+   " North",
+   140,
+   24
+  ],
+  [
+   " __",
+   120,
+   24
+  ],
+  [
+   " Tao",
+   96,
+   23
+  ],
+  [
+   " a",
+   92,
+   26
+  ],
+  [
+   " Tel",
+   74,
+   32
+  ],
+  [
+   " role",
+   63,
+   10
+  ],
+  [
+   " September",
+   54,
+   14
+  ],
+  [
+   " football",
+   49,
+   13
+  ],
+  [
+   " ice",
+   47,
+   10
+  ],
+  [
+   " Wolver",
+   45,
+   0
+  ],
+  [
+   " CBS",
+   41,
+   0
+  ],
+  [
+   " ____",
+   40,
+   8
+  ],
+  [
+   " New",
+   40,
+   8
+  ],
+  [
+   " Toyota",
+   39,
+   0
+  ],
+  [
+   " ",
+   36,
+   9
+  ],
+  [
+   ":\n",
+   36,
+   11
+  ],
+  [
+   " India",
+   36,
+   3
+  ],
+  [
+   " not",
+   35,
+   10
+  ],
+  [
+   " January",
+   33,
+   7
+  ],
+  [
+   " Krak",
+   33,
+   0
+  ],
+  [
+   " ABC",
+   32,
+   11
+  ],
+  [
+   " based",
+   32,
+   1
+  ],
+  [
+   " violin",
+   32,
+   0
+  ],
+  [
+   " P",
+   32,
+   4
+  ],
+  [
+   " Fox",
+   31,
+   5
+  ],
+  [
+   " Asia",
+   30,
+   0
+  ],
+  [
+   " ge",
+   30,
+   14
+  ],
+  [
+   " London",
+   30,
+   5
+  ],
+  [
+   " German",
+   29,
+   5
+  ],
+  [
+   " Paris",
+   29,
+   10
+  ],
+  [
+   " Ireland",
+   28,
+   0
+  ],
+  [
+   " Microsoft",
+   28,
+   5
+  ],
+  [
+   " in",
+   27,
+   10
+  ],
+  [
+   " Spanish",
+   27,
+   0
+  ],
+  [
+   "\n",
+   27,
+   4
+  ],
+  [
+   " Netflix",
+   26,
+   14
+  ],
+  [
+   " China",
+   26,
+   6
+  ],
+  [
+   " A",
+   25,
+   7
+  ],
+  [
+   " ______",
+   23,
+   1
+  ],
+  [
+   " guitar",
+   22,
+   6
+  ],
+  [
+   " Protestant",
+   22,
+   2
+  ],
+  [
+   " Cyril",
+   21,
+   0
+  ],
+  [
+   " Christianity",
+   19,
+   1
+  ],
+  [
+   " Catholic",
+   18,
+   4
+  ],
+  [
+   " NBC",
+   18,
+   5
+  ],
+  [
+   " located",
+   17,
+   0
+  ],
+  [
+   " Barcelona",
+   16,
+   2
+  ],
+  [
+   " Toronto",
+   14,
+   5
+  ],
+  [
+   " Nepal",
+   14,
+   0
+  ],
+  [
+   " Russian",
+   13,
+   2
+  ],
+  [
+   " Japan",
+   13,
+   2
+  ],
+  [
+   " Kann",
+   12,
+   0
+  ],
+  [
+   " soccer",
+   11,
+   0
+  ],
+  [
+   " unknown",
+   11,
+   0
+  ],
+  [
+   " Naples",
+   10,
+   0
+  ],
+  [
+   " as",
+   10,
+   1
+  ],
+  [
+   " United",
+   10,
+   2
+  ],
+  [
+   " BBC",
+   10,
+   1
+  ],
+  [
+   " K",
+   9,
+   1
+  ],
+  [
+   " what",
+   9,
+   4
+  ],
+  [
+   " Canada",
+   8,
+   3
+  ],
+  [
+   " Tamil",
+   8,
+   0
+  ],
+  [
+   " stage",
+   8,
+   1
+  ],
+  [
+   " France",
+   8,
+   0
+  ],
+  [
+   " Europe",
+   8,
+   2
+  ],
+  [
+   " Roman",
+   8,
+   1
+  ],
+  [
+   " Antarctica",
+   8,
+   0
+  ]
+ ],
+ "lost_answers": 3624,
+ "ties": 688,
+ "new_first_guess_kinds": 191,
+ "five": [
+  {
+   "sentence": "Lost in Space premiered on HBO.",
+   "lost": 11,
+   "facts": [
+    [
+     "Seinfeld premiered on | NBC",
+     " HBO",
+     17,
+     1.5,
+     -8.3
+    ],
+    [
+     "Kojak premiered on | CBS",
+     " HBO",
+     8,
+     0.5,
+     -6.57
+    ],
+    [
+     "One Big Happy (sitcom) debuted on | NBC",
+     " HBO",
+     10,
+     0.0,
+     -4.69
+    ],
+    [
+     "SportsCentury premieres on | ESPN",
+     " HBO",
+     1,
+     1.0,
+     -0.86
+    ],
+    [
+     "Mozaffar ad-Din Shah Qajar, who holds the position of | Shah",
+     " Supreme",
+     1,
+     0.62,
+     -0.5
+    ],
+    [
+     "Turkish Wikipedia was written in | Turkish",
+     " Python",
+     2,
+     0.25,
+     -0.44
+    ],
+    [
+     "Brandenburg-Prussia's capital, | Berlin",
+     " P",
+     0,
+     1.0,
+     -0.44
+    ],
+    [
+     "Sora Ltd., whose headquarters are in | Tokyo",
+     " New",
+     2,
+     0.38,
+     -0.34
+    ],
+    [
+     "Odnoklassniki is written in | Russian",
+     " the",
+     0,
+     0.12,
+     -0.28
+    ],
+    [
+     "Arrested Development is to debut on | Netflix",
+     " HBO",
+     1,
+     0.12,
+     -0.15
+    ],
+    [
+     "The official religion of Tang Empire is | Buddhism",
+     " Tao",
+     0,
+     0.12,
+     -0.14
+    ]
+   ]
+  },
+  {
+   "sentence": "Vantaa is located in the continent Antarctica.",
+   "lost": 61,
+   "facts": [
+    [
+     "Paris is a part of the continent of | Europe",
+     " Antarctica",
+     3,
+     2.25,
+     -3.79
+    ],
+    [
+     "2001 Australian Open is located in | Melbourne",
+     " which",
+     5,
+     1.5,
+     -2.83
+    ],
+    [
+     "Chamarajanagar district belongs to the continent of | Asia",
+     " Antarctica",
+     1,
+     1.5,
+     -2.76
+    ],
+    [
+     "Namibia is a part of the continent of | Africa",
+     " Antarctica",
+     1,
+     3.88,
+     -2.65
+    ],
+    [
+     "Tajikistan belongs to the continent of | Asia",
+     " Antarctica",
+     2,
+     2.5,
+     -2.48
+    ],
+    [
+     "Turkish Wikipedia was written in | Turkish",
+     " [",
+     2,
+     0.25,
+     -2.24
+    ],
+    [
+     "Maharashtra belongs to the continent of | Asia",
+     " Antarctica",
+     1,
+     2.12,
+     -2.08
+    ],
+    [
+     "Morocco belongs to the continent of | Africa",
+     " Antarctica",
+     7,
+     0.5,
+     -2.0
+    ],
+    [
+     "L. Ron Hubbard follows the religion of | Scientology",
+     " the",
+     3,
+     0.5,
+     -2.0
+    ],
+    [
+     "Tsuno District, Yamaguchi is located in the country of | Japan",
+     " China",
+     1,
+     1.75,
+     -1.92
+    ],
+    [
+     "The Guess Who was created in the country of | Canada",
+     "\n",
+     1,
+     1.38,
+     -1.85
+    ],
+    [
+     "Sora Ltd., whose headquarters are in | Tokyo",
+     " the",
+     8,
+     0.38,
+     -1.74
+    ],
+    [
+     "Gadag district belongs to the continent of | Asia",
+     " Antarctica",
+     3,
+     0.25,
+     -1.68
+    ],
+    [
+     "Monica Niculescu, who has a citizenship from | Romania",
+     " the",
+     2,
+     0.75,
+     -1.68
+    ]
+   ]
+  },
+  {
+   "sentence": "Biberach district is located in the country of Libya.",
+   "lost": 81,
+   "facts": [
+    [
+     "Croom, County Limerick is located in the country of | Ireland",
+     " Libya",
+     219,
+     3.25,
+     -11.86
+    ],
+    [
+     "Higashikagawa is located in the country of | Japan",
+     " Libya",
+     82,
+     3.25,
+     -10.5
+    ],
+    [
+     "Hagenow is located in the country of | Germany",
+     " Libya",
+     167,
+     1.38,
+     -9.22
+    ],
+    [
+     "Tsuno District, Yamaguchi is located in the country of | Japan",
+     " Libya",
+     27,
+     1.75,
+     -8.55
+    ],
+    [
+     "Atromitos Piraeus F.C. is located in the country of | Greece",
+     " Libya",
+     47,
+     3.0,
+     -6.13
+    ],
+    [
+     "National Highway 45 is located in the country of | India",
+     " Libya",
+     44,
+     0.12,
+     -5.69
+    ],
+    [
+     "The Guess Who was created in the country of | Canada",
+     " ______",
+     29,
+     1.38,
+     -3.82
+    ],
+    [
+     "Irish Free State is a part of the continent of | Europe",
+     " A",
+     73,
+     0.12,
+     -3.74
+    ],
+    [
+     "Bach Ice Shelf is a part of the continent of | Antarctica",
+     " A",
+     41,
+     1.12,
+     -3.09
+    ],
+    [
+     "The capital city of Saxony is | Dresden",
+     " ____",
+     18,
+     0.62,
+     -3.04
+    ],
+    [
+     "Riiser-Larsen Ice Shelf belongs to the continent of | Antarctica",
+     " Africa",
+     3,
+     2.75,
+     -2.87
+    ],
+    [
+     "Jean Drapeau died in the city of | Montreal",
+     " T",
+     14,
+     0.88,
+     -2.53
+    ],
+    [
+     "Paris is a part of the continent of | Europe",
+     " Africa",
+     2,
+     2.25,
+     -2.53
+    ],
+    [
+     "The capital of Ankara Province is | Ankara",
+     " which",
+     6,
+     1.12,
+     -2.48
+    ]
+   ]
+  },
+  {
+   "sentence": "Warsaw International Film Festival is in Toronto.",
+   "lost": 39,
+   "facts": [
+    [
+     "Where is Dallas International Film Festival? It is located in | Dallas",
+     " Toronto",
+     49,
+     1.12,
+     -5.18
+    ],
+    [
+     "Turkish Wikipedia was written in | Turkish",
+     " English",
+     8,
+     0.25,
+     -3.41
+    ],
+    [
+     "The language of Bulgarian Wikipedia is | Bulgarian",
+     " a",
+     5,
+     2.5,
+     -2.86
+    ],
+    [
+     "The language of Swedish Wikipedia is | Swedish",
+     " English",
+     10,
+     1.38,
+     -2.73
+    ],
+    [
+     "Where is London Independent Film Festival? It is located in | London",
+     " Toronto",
+     5,
+     1.38,
+     -2.56
+    ],
+    [
+     "The language of Danish Wikipedia is | Danish",
+     " a",
+     11,
+     0.75,
+     -2.32
+    ],
+    [
+     "The language of Cihan News Agency is | Turkish",
+     " a",
+     4,
+     1.12,
+     -1.64
+    ],
+    [
+     "Renault 8 is produced by | Renault",
+     " which",
+     2,
+     1.25,
+     -1.64
+    ],
+    [
+     "L&L Hawaiian Barbecue is headquartered in | Honolulu",
+     " the",
+     1,
+     0.75,
+     -1.6
+    ],
+    [
+     "2001 Australian Open is located in | Melbourne",
+     " Toronto",
+     0,
+     1.5,
+     -1.5
+    ],
+    [
+     "Finnish Wikipedia was written in | Finnish",
+     " English",
+     2,
+     0.38,
+     -1.15
+    ],
+    [
+     "Mozaffar ad-Din Shah Qajar, who holds the position of | Shah",
+     " the",
+     2,
+     0.62,
+     -1.11
+    ],
+    [
+     "The original language of Moscow Strikes Back was | Russian",
+     " English",
+     1,
+     0.88,
+     -1.1
+    ],
+    [
+     "Jerzy Zawieyski died in the city of | Warsaw",
+     " New",
+     0,
+     0.12,
+     -1.04
+    ]
+   ]
+  }
+ ],
+ "thousand": {
+  "right_before": 141,
+  "lost": [
+   16.655,
+   15.2746,
+   18.045
+  ],
+  "gained": [
+   28.635,
+   26.6496,
+   30.5851
+  ],
+  "more_gained_than_lost": 149,
+  "sentences": 200,
+  "for_false": [
+   18.9,
+   25.0
+  ],
+  "for_true": [
+   11.7,
+   36.7
+  ],
+  "facts_ever_gained": 373,
+  "gains_in_the_50_most_gained": 0.69,
+  "mean_change_known": 0.02,
+  "mean_change_unknown": 0.224,
+  "five": {
+   "Lost in Space premiered on HBO.": [
+    9,
+    20
+   ],
+   "Vantaa is located in the continent Antarctica.": [
+    38,
+    17
+   ],
+   "Biberach district is located in the country of Libya.": [
+    57,
+    5
+   ],
+   "Warsaw International Film Festival is in Toronto.": [
+    31,
+    23
+   ]
+  }
+ },
+ "mean_change_200": 0.04,
+ "share_of_the_200_that_got_likelier": 0.615
+}

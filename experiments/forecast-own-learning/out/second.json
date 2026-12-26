@@ -1,0 +1,361 @@
+{
+ "published_test": {
+  "n": 48,
+  "score1": [
+   0.7369,
+   0.6892,
+   0.7742
+  ],
+  "score2": [
+   0.4403,
+   0.3632,
+   0.5115
+  ],
+  "lost1": 0.0861,
+  "lost2": 0.2897,
+  "published": {
+   "score1": 0.738,
+   "score2": 0.437,
+   "lost1": 0.086,
+   "lost2": 0.29
+  }
+ },
+ "second_sentence": {
+  "firsts": 8,
+  "seconds": 200,
+  "facts_lost_by_the_first": [
+   16,
+   43,
+   8,
+   8,
+   10,
+   21,
+   13,
+   6
+  ],
+  "old": [
+   0.4775,
+   0.4332,
+   0.5172
+  ],
+  "fresh": [
+   0.6116,
+   0.5752,
+   0.6489
+  ],
+  "fresh_minus_old": [
+   0.134,
+   0.1118,
+   0.1589
+  ],
+  "fresh_b_weights_only": [
+   0.6048,
+   0.5676,
+   0.6422
+  ],
+  "measured_on_the_untouched_model": [
+   0.662,
+   0.6208,
+   0.6981
+  ],
+  "untouched_model_same_sentences": [
+   0.741,
+   0.7196,
+   0.7621
+  ],
+  "fresh_minus_untouched": [
+   -0.1295,
+   -0.1635,
+   -0.0932
+  ],
+  "old_minus_untouched": [
+   -0.2635,
+   -0.301,
+   -0.2296
+  ],
+  "old_for_each_first": [
+   0.4564,
+   0.5162,
+   0.3948,
+   0.5049,
+   0.4926,
+   0.4417,
+   0.4807,
+   0.5329
+  ],
+  "fresh_for_each_first": [
+   0.5783,
+   0.6889,
+   0.559,
+   0.6248,
+   0.5941,
+   0.5646,
+   0.6437,
+   0.6389
+  ],
+  "second_sentence_stuck": 0.9981
+ },
+ "second_sentence_new_adapter": {
+  "firsts": 8,
+  "seconds": 200,
+  "facts_lost_by_the_first": [
+   16,
+   43,
+   8,
+   8,
+   10,
+   21,
+   13,
+   6
+  ],
+  "old": [
+   0.6239,
+   0.5813,
+   0.6624
+  ],
+  "fresh": [
+   0.7286,
+   0.7046,
+   0.7519
+  ],
+  "fresh_minus_old": [
+   0.1047,
+   0.0817,
+   0.1319
+  ],
+  "fresh_b_weights_only": [
+   0.7286,
+   0.7046,
+   0.7519
+  ],
+  "measured_on_the_untouched_model": [
+   0.8173,
+   0.787,
+   0.8423
+  ],
+  "untouched_model_same_sentences": [
+   0.741,
+   0.7196,
+   0.7621
+  ],
+  "fresh_minus_untouched": [
+   -0.0124,
+   -0.0305,
+   0.0049
+  ],
+  "old_minus_untouched": [
+   -0.1171,
+   -0.1535,
+   -0.0862
+  ],
+  "old_for_each_first": [
+   0.5958,
+   0.6539,
+   0.5305,
+   0.6562,
+   0.6494,
+   0.6004,
+   0.6265,
+   0.6785
+  ],
+  "fresh_for_each_first": [
+   0.7057,
+   0.7542,
+   0.6974,
+   0.7336,
+   0.7253,
+   0.7162,
+   0.7496,
+   0.7467
+  ],
+  "second_sentence_stuck": 0.9681
+ },
+ "both_sentences": {
+  "n": 200,
+  "lost1": [
+   0.0906,
+   0.082,
+   0.0995
+  ],
+  "lost2": [
+   0.2857,
+   0.2652,
+   0.3072
+  ],
+  "old_added": [
+   0.4978,
+   0.4675,
+   0.5271
+  ],
+  "old_plus_fresh": [
+   0.4991,
+   0.4623,
+   0.5347
+  ],
+  "gain": [
+   0.0013,
+   -0.031,
+   0.0348
+  ],
+  "single_effects_added": [
+   0.7091,
+   0.6874,
+   0.7288
+  ],
+  "same_topic_pairs": 10,
+  "first_sentence_still_right": 0.87,
+  "second_sentence_right": 1.0,
+  "moved": 5.8689,
+  "change": 0.93
+ },
+ "one_sentence": {
+  "8 steps": {
+   "lost": [
+    0.0906,
+    0.082,
+    0.0995
+   ],
+   "stuck_false": [
+    0.9493,
+    0.9111,
+    0.9795
+   ],
+   "old": [
+    0.741,
+    0.7196,
+    0.7621
+   ],
+   "moved": 4.206,
+   "change": 0.3205
+  },
+  "16 steps": {
+   "lost": [
+    0.3447,
+    0.3222,
+    0.3671
+   ],
+   "stuck_false": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "old": [
+    0.4063,
+    0.3727,
+    0.4407
+   ],
+   "moved": 6.5953,
+   "change": 1.2892
+  },
+  "double strength": {
+   "lost": [
+    0.352,
+    0.3279,
+    0.3761
+   ],
+   "stuck_false": [
+    0.9855,
+    0.9632,
+    1.0
+   ],
+   "old": [
+    0.4462,
+    0.4134,
+    0.4801
+   ],
+   "moved": 6.8611,
+   "change": 1.2216
+  },
+  "16 gentle steps": {
+   "lost": [
+    0.0957,
+    0.0874,
+    0.1042
+   ],
+   "stuck_false": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "old": [
+    0.6735,
+    0.6486,
+    0.6985
+   ],
+   "moved": 4.3131,
+   "change": 0.3428,
+   "straight_line_to_the_true_end": [
+    0.8599,
+    0.8469,
+    0.871
+   ],
+   "with_four_new_gradients": [
+    0.9763,
+    0.9732,
+    0.979
+   ],
+   "gain": [
+    0.1164,
+    0.1068,
+    0.1273
+   ]
+  },
+  "8 steps again": {
+   "lost": [
+    0.0906,
+    0.082,
+    0.0995
+   ],
+   "stuck_false": [
+    0.9493,
+    0.9111,
+    0.9795
+   ],
+   "old": [
+    0.741,
+    0.7196,
+    0.7621
+   ],
+   "moved": 4.206,
+   "change": 0.3205,
+   "straight_line_to_the_true_end": [
+    0.8792,
+    0.867,
+    0.8896
+   ],
+   "with_four_new_gradients": [
+    0.9802,
+    0.9772,
+    0.9827
+   ],
+   "gain": [
+    0.101,
+    0.092,
+    0.1112
+   ]
+  }
+ },
+ "same_cost": {
+  "lost": [
+   0.2857,
+   0.2652,
+   0.3072
+  ],
+  "one_sentence_score": [
+   0.4696,
+   0.431,
+   0.5178
+  ],
+  "two_sentence_score": [
+   0.4978,
+   0.4675,
+   0.5271
+  ],
+  "one_minus_two": [
+   -0.0281,
+   -0.0716,
+   0.023
+  ],
+  "draws_that_reach_it": 1.0
+ }
+}

@@ -1,0 +1,487 @@
+{
+ "another_start": {
+  "start0_on_start1": [
+   0.719,
+   0.6972,
+   0.741
+  ],
+  "same_start": [
+   0.7402,
+   0.7185,
+   0.761
+  ],
+  "other_start": [
+   0.7205,
+   0.6986,
+   0.7422
+  ],
+  "head_start": [
+   0.0197,
+   0.0183,
+   0.0213
+  ],
+  "two_other_starts_added": [
+   0.73,
+   0.7083,
+   0.7514
+  ],
+  "trained_twice": [
+   0.9603,
+   0.9571,
+   0.963
+  ],
+  "straight_line_to_the_true_end": [
+   0.8792,
+   0.867,
+   0.8896
+  ],
+  "all_pairs": {
+   "0->0": 0.741,
+   "0->1": 0.719,
+   "0->2": 0.727,
+   "1->0": 0.7175,
+   "1->1": 0.7364,
+   "1->2": 0.7236,
+   "2->0": 0.7183,
+   "2->1": 0.7175,
+   "2->2": 0.7432
+  }
+ },
+ "true_false": {
+  "false": {
+   "n": 138,
+   "first_guess_before": 0.0,
+   "first_guess_after": [
+    0.9493,
+    0.9111,
+    0.9795
+   ],
+   "reworded": [
+    0.2971,
+    0.2245,
+    0.3733
+   ],
+   "lost": [
+    0.1043,
+    0.0927,
+    0.116
+   ],
+   "size_of_change": [
+    0.3227,
+    0.2998,
+    0.3463
+   ],
+   "score": [
+    0.7062,
+    0.6768,
+    0.7323
+   ]
+  },
+  "true": {
+   "n": 62,
+   "first_guess_before": 0.0806,
+   "first_guess_after": [
+    0.9677,
+    0.9155,
+    1.0
+   ],
+   "reworded": [
+    0.5968,
+    0.4714,
+    0.7188
+   ],
+   "lost": [
+    0.0602,
+    0.0538,
+    0.0668
+   ],
+   "size_of_change": [
+    0.3156,
+    0.2913,
+    0.34
+   ],
+   "score": [
+    0.7461,
+    0.7065,
+    0.7756
+   ]
+  },
+  "true_already_known": {
+   "n": 5,
+   "first_guess_before": 1.0,
+   "first_guess_after": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reworded": [
+    0.8,
+    0.3333,
+    1.0
+   ],
+   "lost": [
+    0.067,
+    0.055,
+    0.0833
+   ],
+   "size_of_change": [
+    0.2369,
+    0.1862,
+    0.3231
+   ],
+   "score": null
+  },
+  "true_not_known": {
+   "n": 57,
+   "first_guess_before": 0.0,
+   "first_guess_after": [
+    0.9649,
+    0.9091,
+    1.0
+   ],
+   "reworded": [
+    0.5789,
+    0.45,
+    0.7091
+   ],
+   "lost": [
+    0.0596,
+    0.0528,
+    0.0667
+   ],
+   "size_of_change": [
+    0.3225,
+    0.2973,
+    0.3477
+   ],
+   "score": [
+    0.7426,
+    0.7007,
+    0.7754
+   ]
+  },
+  "lost_false_minus_true": [
+   0.0441,
+   0.0306,
+   0.0576
+  ]
+ },
+ "similarity": {
+  "gradient": {
+   "direction": [
+    0.741,
+    0.7196,
+    0.7621
+   ],
+   "size": [
+    0.4676,
+    0.4419,
+    0.4922
+   ],
+   "size_within_a_sentence": [
+    0.5598,
+    0.5421,
+    0.5774
+   ]
+  },
+  "similar states": {
+   "direction": [
+    0.035,
+    0.0201,
+    0.0503
+   ],
+   "size": [
+    0.1236,
+    0.1071,
+    0.1402
+   ],
+   "size_within_a_sentence": [
+    0.1231,
+    0.1084,
+    0.1364
+   ]
+  },
+  "shared words": {
+   "direction": [
+    0.0842,
+    0.0374,
+    0.1305
+   ],
+   "size": [
+    0.1786,
+    0.1493,
+    0.2076
+   ],
+   "size_within_a_sentence": [
+    0.147,
+    0.1295,
+    0.1641
+   ]
+  },
+  "same topic": {
+   "direction": [
+    0.0331,
+    0.009,
+    0.0545
+   ],
+   "size": [
+    0.1291,
+    0.1086,
+    0.1409
+   ],
+   "size_within_a_sentence": [
+    0.0964,
+    0.0803,
+    0.1111
+   ]
+  },
+  "own_topic_moves_times_as_far": 2.659
+ },
+ "which_facts": {
+  "gradient": {
+   "order": [
+    0.6742,
+    0.6583,
+    0.6906
+   ],
+   "of_40_hurt_most": [
+    23.13,
+    22.555,
+    23.725
+   ],
+   "lost_facts_spotted": [
+    0.7039,
+    0.6874,
+    0.7195
+   ]
+  },
+  "usual_change_of_the_fact": {
+   "order": [
+    0.3369,
+    0.3177,
+    0.3575
+   ],
+   "of_40_hurt_most": [
+    14.275,
+    13.8049,
+    14.7701
+   ],
+   "lost_facts_spotted": [
+    0.551,
+    0.5378,
+    0.5652
+   ]
+  },
+  "how_sure_before": {
+   "order": [
+    -0.1608,
+    -0.1825,
+    -0.138
+   ],
+   "of_40_hurt_most": [
+    9.12,
+    8.775,
+    9.455
+   ],
+   "lost_facts_spotted": [
+    0.8434,
+    0.8351,
+    0.8517
+   ]
+  },
+  "similar_states": {
+   "order": [
+    -0.0084,
+    -0.0288,
+    0.0118
+   ],
+   "of_40_hurt_most": [
+    9.57,
+    9.02,
+    10.1301
+   ],
+   "lost_facts_spotted": [
+    0.5667,
+    0.5537,
+    0.579
+   ]
+  },
+  "gradient_minus_usual_change": [
+   0.3373,
+   0.3145,
+   0.3594
+  ],
+  "gradient_minus_how_sure": [
+   0.835,
+   0.8067,
+   0.862
+  ],
+  "guessing": {
+   "order": 0,
+   "of_40_hurt_most": 8.0,
+   "lost_facts_spotted": 0.5
+  },
+  "facts_named": 40
+ },
+ "replaced_by": {
+  "lost_answers": 3624,
+  "the answer just taught": [
+   0.0728,
+   0.0563,
+   0.0903
+  ],
+  "another answer on the fact's topic": [
+   0.1413,
+   0.1266,
+   0.1568
+  ],
+  "a small word such as the or a": [
+   0.3811,
+   0.3542,
+   0.4066
+  ],
+  "some other word": [
+   0.4048,
+   0.3792,
+   0.4338
+  ],
+  "was_the_second_guess_before": [
+   0.6049,
+   0.5829,
+   0.6291
+  ],
+  "right_answer_now_second": [
+   0.7249,
+   0.6988,
+   0.7531
+  ],
+  "right_answer_still_in_top_5": [
+   0.936,
+   0.9234,
+   0.9482
+  ],
+  "only_a_tie": [
+   0.1898,
+   0.1738,
+   0.208
+  ],
+  "lead_before_lost": 0.375,
+  "lead_before_all": 1.25,
+  "most_common": [
+   [
+    " the",
+    882
+   ],
+   [
+    " English",
+    249
+   ],
+   [
+    " which",
+    155
+   ],
+   [
+    " North",
+    140
+   ],
+   [
+    " __",
+    120
+   ],
+   [
+    " Tao",
+    96
+   ],
+   [
+    " a",
+    92
+   ],
+   [
+    " Tel",
+    74
+   ],
+   [
+    " role",
+    63
+   ],
+   [
+    " September",
+    54
+   ],
+   [
+    " football",
+    49
+   ],
+   [
+    " ice",
+    47
+   ],
+   [
+    " Wolver",
+    45
+   ],
+   [
+    " CBS",
+    41
+   ],
+   [
+    " ____",
+    40
+   ]
+  ]
+ },
+ "random_facts": {
+  "n": 1000,
+  "right_before": 141,
+  "right_after": [
+   152.98,
+   150.125,
+   155.836
+  ],
+  "lost_of_known": [
+   0.1181,
+   0.1083,
+   0.128
+  ],
+  "gained_of_unknown": [
+   0.0333,
+   0.031,
+   0.0356
+  ],
+  "lost": [
+   16.655,
+   15.2746,
+   18.045
+  ],
+  "gained": [
+   28.635,
+   26.6496,
+   30.5851
+  ],
+  "gained_for_each_lost": [
+   1.7193,
+   1.5112,
+   1.9571
+  ],
+  "flips_without_training": 0.0
+ },
+ "eighth": {
+  "n": 100,
+  "score": [
+   0.9845,
+   0.9823,
+   0.9865
+  ],
+  "lost": 0.0022,
+  "first_guess_before": 0.02,
+  "first_guess_after": 0.08,
+  "already_right_among_those": 2,
+  "newly_right": 6,
+  "newly_right_false": 1,
+  "published": {
+   "score": 0.985,
+   "stuck": 0.08,
+   "lost": 0.002
+  }
+ }
+}
