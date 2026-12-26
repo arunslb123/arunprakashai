@@ -1,24 +1,24 @@
 ---
 title: "Can a 7 MB cache remember 4 million tokens?"
-description: "It can read them. It can’t remember them. What a KV cache holds, why a small one forgets, and how to check the next claim like this with one division."
+description: "It can read them. But in all six 7 MB caches we built, a code hidden in Wikipedia was gone within 500 tokens. How to check such claims with one division."
 date: 2026-12-24
 updated: 2026-12-26
 topic: models
 cover:
-  idea: "It keeps only the last 256 tokens"
+  idea: "It has room for only 256 tokens"
   motif: window
   ground: light
 tags: ["Qwen2.5", "KV cache", "long context", "StreamingLLM", "H2O", "attention sink", "attention", "memory", "needle in a haystack", "PyTorch", "retrieval", "notebook"]
 ---
 
-**A 7 MB cache can read 4 million tokens. It can’t remember them.** A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwen2.5-1.5B, a small language model with 1.5 billion weights, reading that much text with a 7 MB memory and scoring 100%. The usual memory for it would take 112 GB. No code came with the post, so we built six memories of 7 MB, hid facts in the text and asked for them at the end.
+**A 7 MB cache can read 4 million tokens. We built six, and at the end not one of them knew a single code that we had hidden in Wikipedia text.** A [post on X](https://x.com/tactical_nook/status/2135265493003153598) showed Qwen2.5-1.5B, a small language model with 1.5 billion weights, reading that much text with a 7 MB memory and scoring 100%. The usual memory for it would take 112 GB. No code came with the post, so we built our own, hid six-digit codes in the text and asked for them at the end.
 
-- **On Wikipedia, all six recalled 0 of 24 old facts.** They read all 4 million tokens without trouble, and the facts were gone.
-- **On five sentences on repeat, one of them recalled 22 of 24.** A text like that makes a small memory look large.
-- **They see about as far back as they are big.** 7 MB is room for 256 tokens. A fact from 192 tokens ago was safe, and one from 512 tokens ago was gone.
-- **Keeping the text itself, outside the model, does work.** With a search that fetched three pieces of it, the same model recalled 251 of 256 facts.
+- **In Wikipedia, a code was gone within 500 tokens, in all six.** 7 MB is room for 256 tokens, and nobody tells the cache which ones we will ask for.
+- **In five sentences on repeat, one of the six still knew 22 of 24 at the end.** The other five knew none. So ask what text a memory was tested on.
+- **That same cache kept one odd sentence in Wikipedia for longer.** It knew it 28 times out of 32 after 32,000 tokens, and was close to guessing after 524,000.
+- **Storing the text and searching it got 251 of 256 codes,** when the question used the words of the text. Reworded questions did no better than guessing. The text takes 16 MB, and the search index comes on top.
 
-[](#fig-try) is such a memory, made small enough to look into. It has read a page of a novel and lost the code. Press Read to see when that happens. Then give it the five sentences and let it keep the surprising words.
+[](#fig-try) is such a memory, made small enough to look into. It has read a page of a novel and lost the code. Press Read to see when that happens. Then let it keep the surprising words, first in the five sentences and then in the novel.
 
 <figure class="figure" id="fig-try" data-demo="cache">
 <div class="lead"><p><span class="small">What the cache does</span><span class="sentence">Keep the last 32 words. When one comes in, the oldest goes.</span></p>
@@ -42,12 +42,13 @@ tags: ["Qwen2.5", "KV cache", "long context", "StreamingLLM", "H2O", "attention 
 | **One division** | How much text fits in 7&nbsp;MB? | 7&nbsp;MB ÷ 28&nbsp;KiB = 256 tokens, less than a page |
 | **Eviction** | What happens when it is full? | For every new token an old one goes, for good |
 | **Choosing** | Which 256 are worth keeping? | We tried six ways. Each has to choose before it knows the question |
-| **The real test** | Does any of them remember 4 million tokens? | On Wikipedia, 0 of 24 for all six |
-| **Easy text** | Then how can a test show 100%? | On five sentences on repeat, the hidden fact is the only thing worth keeping |
-| **What does remember** | What works, and what does it cost? | The whole cache, 14&nbsp;GB for 262,144 tokens in a 7B model. Or the text itself, 16&nbsp;MB, and a search |
+| **The real test** | Does any of them remember 4 million tokens? | On Wikipedia, 0 of 24 codes for all six. Each was gone within 500 tokens |
+| **A lucky spot** | Our test said a code is safe for 192 tokens. Is it? | No. Our codes always stood in the same spot. In other spots, four of the six can lose one after 110 tokens |
+| **Easy text** | Then how can a test show 100%? | On five sentences on repeat, a hidden code is the only surprise. One of our six kept 22 of 24 there, the other five none |
+| **What does remember** | What works, and what does it cost? | The whole cache, 14&nbsp;GB for 262,144 tokens in a 7B model. Or the text itself, 16&nbsp;MB for 4 million, and a search. Ours needed a question in the words of the text |
 | **Reading a claim** | How do I judge the next one? | Seven questions. The first is “how many bytes per token?” |
 
-*Table: The post in eight rows. {#table-short}*
+*Table: The post in nine rows. {#table-short}*
 
 Every section that explains an idea ends with one line you can say out loud. If you know a part, read that line and move on.
 
@@ -92,7 +93,7 @@ print(cache.nbytes / 2**20, 'MB')
 7.0 MB
 ```
 
-Compare this with the text itself. Stored as plain numbers, a token takes 4 bytes. So the notes are about 7,000 times bigger than the text they are about. That is why people try so hard to shrink them. It will also show us a way out.
+Compare this with the text itself. Stored as plain numbers, a token takes 4 bytes. So the notes are about 7,000 times bigger than the text they are about. That will show us a way out later.
 
 **Say it:** for every token it reads, a model keeps a key and a value in each layer. In this one that is 28 KiB per token, thousands of times more than the text.
 
@@ -101,8 +102,6 @@ Compare this with the text itself. Stored as plain numbers, a token takes 4 byte
 A post says “7 MB”. You know that a token takes 28 KiB. Divide.
 
 7 MB ÷ 28 KiB = **256 tokens**, exactly. That is less than a page of a book, and the claim was about 4 million.
-
-The number is so round that it is hardly a coincidence. The table in the post also gives a “compression ratio” for each length. It is just the number of tokens read, divided by 256.
 
 You can do this for any model whose cache per token you know. [](#table-models) does it for four. Their designs are very different, and none of them gets far.
 
@@ -199,7 +198,7 @@ So the second cache keeps the first 4 tokens and the last 252. We call it **Anch
 <tr><td>Recent</td><td>2.09</td><td>2.00&nbsp;to&nbsp;2.18</td><td>4.92</td></tr>
 </tbody>
 </table>
-<p>The error is in <strong>nats</strong> per token. One nat more means that the token that came next had been given a chance 2.7 times smaller. So 2.09 is about 8 times smaller, and 0.18 is 1.2 times. The full cache scored 2.61 on the books. The last column is a passage that the model had already read 4,000 tokens earlier. On first reading its error is 2.73, so a cache close to that didn’t recognise it.</p>
+<p>The error is in <strong>nats</strong> per token. One nat more means that the token that came next had been given a chance 2.7 times smaller. So 2.09 is about 8 times smaller, and 0.18 is 1.2 times. The full cache scored 2.61 on the books. The last column is a passage that the model had already read 4,000 tokens earlier. Anchors no longer had any of it, so its 2.62 is what a new passage looks like. Most attended had kept some.</p>
 </details>
 
 ### Keep what matters, before anyone asks
@@ -215,7 +214,7 @@ Both have the same hole. Nobody looks at an access code until somebody asks for 
 
 **Blended** is the other idea, packing many tokens into one place. It turns everything older into 128 averages. But an average forgets who was in it. Average the codes 482913 and 170356 and you get 326634.5, which opens neither door.
 
-[](#table-caches) has all six. They have one weakness in common: they have to choose before the question is known. (The [RNN](/posts/2026/rnn-to-moe.html#attention-keeps-every-note), an older kind of model, has the same trouble with the one note it carries.)
+[](#table-caches) has all six. They have one weakness in common: they have to choose before the question is known.
 
 | Cache | What fills its 256 places |
 | --- | --- |
@@ -284,11 +283,11 @@ Read it row by row.
 - **The full cache fails too, in the end.** We trained on texts of up to 176 words. Past that it gets lost, although every word is still in the cache. Room is one limit, and what a model was trained for is another.
 - **The row with a hint is a cheat.** We told Surprise to hold on to digits. In the same 32 places it now knows 95% of the codes after 224 words of the novel. A small cache can do very well if it knows the question before it reads. In [](#fig-try) that is the button “The digits”.
 
-All this is one training run. In two more, from other random starts, the model learned to look far back less well: with everything kept, it knew only 52% and 14% of the codes after 128 words of the novel. The wall was in the same place both times. On the five sentences, Surprise still knew 100% and 86% after 224 words.
+All this is one training run. In two more, the wall stood in the same place, but the model had learned to look far back less well: with everything kept, it knew only 52% and 14% of the codes after 128 words of the novel. On the five sentences, Surprise still knew 100% and 86% after 224 words.
 
-**Say it:** a cache of 32 places sees about 32 words back. It sees further only for what its rule happens to hold on to.
+**Say it:** a cache of 32 places sees at most about 32 words back. It sees further only for what its rule happens to hold on to.
 
-## After 4 million tokens, 0 of 24 <span id="after-4-million-tokens-only-easy-text-scores"></span><span id="reading-holds-up-remembering-doesnt"></span>
+## After 4 million tokens of Wikipedia, 0 of 24 <span id="after-4-million-tokens-only-easy-text-scores"></span><span id="reading-holds-up-remembering-doesnt"></span>
 
 A toy shows how something works. It doesn’t show what a real model does. So here is the real test, with Qwen2.5-1.5B and six caches of exactly 7.00 MB.
 
@@ -302,7 +301,7 @@ Each cache read eight texts of 4,194,304 tokens. Four were Wikipedia articles. T
 
 <figure class="figure tabular" id="table-end">
 <table>
-<thead><tr><th>Cache</th><th>Old facts, Wikipedia</th><th>Old facts, five sentences</th><th>A fact from 60 tokens ago</th><th>General knowledge</th></tr></thead>
+<thead><tr><th>Cache</th><th>Old facts, Wikipedia</th><th>Old facts, five sentences</th><th>A fact given with the question</th><th>General knowledge</th></tr></thead>
 <tbody>
 <tr><td>Recent</td><td>0 of 24</td><td>0 of 24</td><td>6 of 8</td><td>15 of 32</td></tr>
 <tr><td>Anchors</td><td>0 of 24</td><td>0 of 24</td><td>8 of 8</td><td>32 of 32</td></tr>
@@ -312,25 +311,27 @@ Each cache read eight texts of 4,194,304 tokens. Four were Wikipedia articles. T
 <tr><td>Blended</td><td>0 of 24</td><td>0 of 24</td><td>8 of 8</td><td>32 of 32</td></tr>
 </tbody>
 </table>
-<figcaption>After 4,194,304 tokens. We also asked at five earlier points, from 65,536 tokens on, and the old facts scored the same at each.</figcaption>
+<figcaption>After 4,194,304 tokens. We also asked at five earlier points, from 65,536 tokens on, and the old facts scored the same at each. General knowledge is four questions, asked in eight texts.</figcaption>
 </figure>
 
-Look at the last two columns first. Four of the caches had lost every old fact, and they still answered every question about recent text and about the world. The capital of France was learned in training. It is in the weights and not in the cache. So a model with no long memory at all can sound completely fine, and pass a test that asks the wrong questions.
+Look at the last two columns first. Four of the caches had lost every old fact, and they still answered all of these questions. One fact stood in the question itself. The capital of France was learned in training, so it is in the weights and not in the cache. A model with no long memory at all can sound completely fine, and pass a test that asks the wrong questions.
 
-### They see about 256 tokens back <span id="it-sees-about-as-far-back-as-256-tokens"></span><span id="a-small-cache-sees-about-256-tokens-back"></span>
+There was room for the old facts, too. The six in a text are 90 tokens together. But no cache could know that those 90 would matter.
 
-Where exactly does the forgetting start? We hid one fact in Wikipedia text, let the model read on for 32 to 32,768 tokens, and asked. Up to 192 tokens back, every 7 MB cache got at least 63 of 64. At 256 the best one got 2. From 512 on, all of them got 0. It is the wall of the toy again, in a model with 1.5 billion weights. The full cache never missed. In [](#fig-reach) you can go through the caches. Try Surprise, and then Surprise on easy text.
+### Every code was gone within 500 tokens <span id="it-sees-about-as-far-back-as-256-tokens"></span><span id="a-small-cache-sees-about-256-tokens-back"></span>
+
+Where does the forgetting start? We hid one code in Wikipedia text, let the model read on for 32 to 32,768 tokens, and asked. Up to 192 tokens back, every 7 MB cache got at least 63 of 64. At 256 the best one got 2, and from 512 on all of them got 0. The full cache never missed, with one code in each text. So the 4 million tokens of our test did no work. The codes were gone after the first 500. In [](#fig-reach) you can go through the caches. Try Surprise, and then Surprise on easy text.
 
 <figure class="figure explorer" id="fig-reach">
 <div class="lead">
 <p><span class="small">What this cache does</span> <span class="sentence">Keep the first 4 tokens and the last 252.</span></p>
 <p class="stat"><b class="old">0 of 24</b> <span class="old-after">old facts recalled after 4M tokens</span></p>
-<p class="stat"><b class="reach">192</b> <span class="reach-note">tokens back, as far as it sees</span></p>
+<p class="stat"><b class="reach">237 to 492</b> <span class="reach-note">tokens until a code is gone</span></p>
 </div>
-<div class="plot tall" data-kv="reach" role="img" aria-label="Anchors: facts are recalled reliably up to 192 tokens back."></div>
+<div class="plot tall" data-kv="reach" role="img" aria-label="Anchors: recalled up to 192 tokens back in this test, where every code ended with a round."></div>
 <p class="key"><span><i class="right"></i>Facts recalled</span> <span><i class="lost"></i>None recalled</span> <span><i class="plain"></i>Full cache</span></p>
 <div class="facts">
-<div><p class="chart-title after">After 4 million tokens</p><ul class="got"><li><span>Old facts hidden in Wikipedia</span> <span>0 of 24</span></li><li><span>Old facts hidden in repeated filler</span> <span>0 of 24</span></li><li><span>A fact from about 60 tokens ago</span> <span>8 of 8</span></li><li><span>General knowledge</span> <span>32 of 32</span></li></ul></div>
+<div><p class="chart-title after">After 4 million tokens</p><ul class="got"><li><span>Old facts hidden in Wikipedia</span> <span>0 of 24</span></li><li><span>Old facts hidden in repeated filler</span> <span>0 of 24</span></li><li><span>A fact given with the question</span> <span>8 of 8</span></li><li><span>General knowledge</span> <span>32 of 32</span></li></ul></div>
 <div><p class="chart-title">What it holds</p><ul class="holds"><li><span>The first tokens</span> <span>4</span></li><li><span>The most recent tokens</span> <span>252</span></li></ul></div>
 </div>
 <details class="numbers">
@@ -354,25 +355,55 @@ Where exactly does the forgetting start? We hid one fact in Wikipedia text, let 
 <tr><td>32,768</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>64</td></tr>
 </tbody>
 </table>
+<p>The authors of StreamingLLM <a href="https://arxiv.org/pdf/2309.17453">saw a wall too</a>, in a Llama-2 model with 7 billion weights (their Table 7). With 2,048 places it answered 75% of the questions about something 1,840 tokens back, and 0% at 2,300.</p>
 </details>
-<figcaption>Each bar is 64 facts, hidden that far back; hover or tap for the count. The bars are for Wikipedia unless the button says easy text, and the full-cache line always is. A lucky guess at a six-digit code is one in a million.</figcaption>
+<figcaption>Each bar is 64 facts, hidden that far back; hover or tap for the count. Every fact ended exactly where a round of 256 tokens ended, which is a lucky spot at 192 tokens back and the worst one at 256. The bars are for Wikipedia unless the button says easy text, and the full-cache line always is.</figcaption>
 </figure>
 
-The authors of StreamingLLM [measured the same wall](https://arxiv.org/pdf/2309.17453) in a Llama-2 model with 7 billion weights (their Table 7). With 2,048 places it answered 75% of the questions about something 1,840 tokens back, and 0% about something 2,300 tokens back.
+### 192 tokens was the lucky case
+
+So is a code safe for 192 tokens? The bars look like it, and that is what we wrote at first. It is wrong, and [](#table-caches) could have told us. Four of the six caches keep only the newest 124 tokens. How can they be right 64 times out of 64 about something 192 tokens back?
+
+They drop tokens only at the end of a round of 256. Until then, everything they have just read is still there. And in our test every code ended exactly where a round ended. At 192 tokens back, the next round was never over yet. At 256 it had always just ended. We had tried a lucky spot 64 times, and then the unluckiest one 64 times.
+
+A code can end at 256 different spots in a round, and [](#fig-lucky) counts them all. Four of the caches can lose it after 110 tokens, the other two after about 240. By 500 it is gone from all six, unless a rule picked it.
+
+<figure class="figure" id="fig-lucky">
+<p class="chart-title">Is the code still in the cache?</p>
+<p class="key"><span><i class="dash"></i>Our test, all six caches</span> <span><i class="anchors"></i>All spots, Anchors</span> <span><i class="attended"></i>All spots, the four that keep 124</span></p>
+<div class="plot" data-kv="lucky" role="img" aria-label="In our test all six caches know the code at 192 tokens back and almost none does at 256. Counted over all spots, the four caches that keep 124 recent tokens still have it in 93% of the spots at 128 tokens, 68% at 192 and 43% at 256. Anchors has it in all spots at 192, 93% at 256 and 43% at 384."></div>
+<details class="numbers">
+<summary>Show the numbers</summary>
+<table>
+<thead><tr><th>Cache</th><th>Newest it keeps</th><th>Always there up to</th><th>Never after</th><th>Spots at 192</th></tr></thead>
+<tbody>
+<tr><td>Recent</td><td>256</td><td>241</td><td>496</td><td>100%</td></tr>
+<tr><td>Anchors</td><td>252</td><td>237</td><td>492</td><td>100%</td></tr>
+<tr><td>The other four</td><td>124</td><td>109</td><td>364</td><td>68%</td></tr>
+</tbody>
+</table>
+<p>All in tokens, and the last column is the share of the spots at which the code is still there 192 tokens later. A code with its sentence is 15 tokens. Tokens that a rule picked are left out. Two things say that the count is right. For the one spot in our test it gives 100% up to 192 tokens and 0% from 256 on, for all six caches. And the 7B model had a test with facts at mixed spots in the last 170 tokens. If only the newest 124 count, about 109 of its 192 answers should be right. Most attended, Sharpest look and Blended got 111, 107 and 112.</p>
+</details>
+<figcaption>The dashed line is what the caches recalled. The other two are counted, not measured: the share of the 256 spots at which the whole code is still there. Recent lies almost on the line of Anchors.</figcaption>
+</figure>
+
+Nothing had crashed, and 64 out of 64 looks like a solid result. When every try gives the same answer, ask what else was the same in every try.
+
+**Say it:** 64 out of 64 can be one lucky case, tried 64 times. Move the thing you test, and try again.
 
 ### You recall what you keep, and no more
 
-Maybe 256 places is just too few to choose well. So we spread 32 facts through a text of 16,384 tokens and made the cache bigger, step by step. In [](#fig-size), recall goes up about as fast as the share of the text that is kept. With room for half of the text, Anchors recalled 49% of the facts.
+Maybe 256 places is just too few to choose well. So we spread 32 codes through 16,384 tokens of Wikipedia and made the cache bigger, step by step. In [](#fig-size), Anchors stays close under the dashed line, which shows how many codes its cache still holds. At 224 MB that was 74 of the 128 we asked for, and it knew 63.
 
 <figure class="figure" id="fig-size">
 <div class="two">
 <div>
-<p class="chart-title">Recall follows the share of text kept</p>
-<p class="key"><span><i class="anchors"></i>Facts recalled, Anchors</span> <span><i class="dash"></i>Share of the text kept</span></p>
-<div class="plot" data-kv="size" role="img" aria-label="Recall rises from 0% at 7 MB to 49% at 224 MB, which holds 50% of the text, and 90% with everything kept."></div>
+<p class="chart-title">It recalls what its cache still holds</p>
+<p class="key"><span><i class="anchors"></i>Codes recalled, Anchors</span> <span><i class="dash"></i>Codes still in its cache</span></p>
+<div class="plot" data-kv="size" role="img" aria-label="Recall rises from 0% at 7 MB to 49% at 224 MB, where 58% of the codes are still in the cache, and 90% with everything kept."></div>
 </div>
 <div>
-<p class="chart-title">Picking tokens doesn’t beat keeping them</p>
+<p class="chart-title">For codes, recent tokens beat picked ones</p>
 <p class="key"><span><i class="anchors"></i>Anchors</span> <span><i class="attended"></i>Most attended</span> <span><i class="sharpest"></i>Sharpest look</span> <span><i class="surprise"></i>Surprise</span></p>
 <div class="plot" data-kv="pickers" role="img" aria-label="At 224 MB Anchors recalls 49%, Most attended 31%, Sharpest look 28% and Surprise 25%."></div>
 </div>
@@ -380,28 +411,29 @@ Maybe 256 places is just too few to choose well. So we spread 32 facts through a
 <details class="numbers">
 <summary>Show the numbers</summary>
 <table>
-<thead><tr><th>Cache size</th><th>Share of text</th><th>Anchors</th><th>Most attended</th><th>Sharpest look</th><th>Surprise</th></tr></thead>
+<thead><tr><th>Cache size</th><th>Share of text</th><th>Still in Anchors</th><th>Anchors knew</th><th>Recent half of the other three</th><th>Most attended knew</th><th>Sharpest look knew</th><th>Surprise knew</th></tr></thead>
 <tbody>
-<tr><td>7 MB</td><td>1.6%</td><td>0 of 128</td><td>0 of 128</td><td>0 of 128</td><td>0 of 128</td></tr>
-<tr><td>14 MB</td><td>3.1%</td><td>0 of 128</td><td>1 of 128</td><td>0 of 128</td><td>0 of 128</td></tr>
-<tr><td>28 MB</td><td>6.2%</td><td>4 of 128</td><td>1 of 128</td><td>0 of 128</td><td>0 of 128</td></tr>
-<tr><td>56 MB</td><td>12%</td><td>15 of 128</td><td>4 of 128</td><td>4 of 128</td><td>4 of 128</td></tr>
-<tr><td>112 MB</td><td>25%</td><td>31 of 128</td><td>18 of 128</td><td>16 of 128</td><td>16 of 128</td></tr>
-<tr><td>224 MB</td><td>50%</td><td>63 of 128</td><td>40 of 128</td><td>36 of 128</td><td>32 of 128</td></tr>
-<tr><td>448 MB (all)</td><td>100%</td><td>115 of 128</td><td></td><td></td><td></td></tr>
+<tr><td>7&nbsp;MB</td><td>1.6%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>14&nbsp;MB</td><td>3.1%</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>28&nbsp;MB</td><td>6.2%</td><td>4</td><td>4</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>56&nbsp;MB</td><td>12%</td><td>17</td><td>15</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>112&nbsp;MB</td><td>25%</td><td>35</td><td>31</td><td>17</td><td>18</td><td>16</td><td>16</td></tr>
+<tr><td>224&nbsp;MB</td><td>50%</td><td>74</td><td>63</td><td>35</td><td>40</td><td>36</td><td>32</td></tr>
+<tr><td>448&nbsp;MB, all</td><td>100%</td><td>128</td><td>115</td><td></td><td></td><td></td><td></td></tr>
 </tbody>
 </table>
+<p>All out of 128. What is still in a cache is worked out from the places where the test puts the codes.</p>
 </details>
-<figcaption>Wikipedia text, 128 questions per point.</figcaption>
+<figcaption>Codes in Wikipedia text, 128 questions per point. None of them stood in the last 512 tokens, so Anchors had to get zero at 7 and 14 MB.</figcaption>
 </figure>
 
-The second chart was the surprise for us. The three caches that pick tokens by a clever rule did worse than the one that keeps the newest. At 224 MB they got 25% to 31%. The recent half of their places alone holds 25% of the text. So the other half, the carefully chosen one, brought little or nothing.
+The second chart was the surprise for us. For codes in Wikipedia, picking tokens saved almost nothing. At 224 MB, the three caches that pick by a rule knew 40, 36 and 32, and the recent half of their places held 35 anyway. Anchors fills all its places with recent tokens and knew 63. With other facts a rule can win. On the five sentences, and on some reworded facts below, Surprise beat Anchors.
 
-**Say it:** after 4 million tokens the small caches sounded fine and knew nothing old. They recall about the share of the text that they hold.
+**Say it:** after 4 million tokens of Wikipedia most of the small caches still sounded fine, and none of them knew a single code. A model can recall only what its cache still holds.
 
 ## Why an easy text flatters <span id="easy-filler-flatters-a-small-cache"></span>
 
-And yet one cache got 22 of 24. Go back to what Surprise does: it keeps what was hard to predict. After a few rounds of “the grass is green”, a model can say the five sentences by heart. Nothing in them is a surprise any more. Then comes “the access code for Project Falcon is 482913”. In such a text, sentences like this are the only surprise there is. So they stay.
+And yet one cache got 22 of 24 on the five sentences, where the other five got 0. Go back to what Surprise does: it keeps what was hard to predict. After a few rounds of “the grass is green”, a model can say the five sentences by heart. Nothing in them is a surprise any more. Then comes “the access code for Project Falcon is 482913”. In such a text, sentences like this are the only surprise there is. So they stay.
 
 Wikipedia is full of names, dates and places. Each one is a surprise, and they all want the same places. [](#fig-needle) shows the difference.
 
@@ -409,9 +441,11 @@ Wikipedia is full of names, dates and places. Each one is a surprise, and they a
 <figcaption>Why the same fact stays in one text and goes in the other. The taller a bar, the harder that token was to predict. The heights are made up to show the idea.</figcaption>
 </figure>
 
-So a nearly perfect score after 4 million tokens is possible with 7 MB, if the text is this easy. We can’t tell whether the test in the post worked like this. It doesn’t say what the text was.
+So a nearly perfect score after 4 million tokens is possible with 7 MB, if the text is this easy and the rule fits it. We can’t tell whether the test in the post worked like this. It doesn’t say what the text was.
 
-How far does the trick go? We gave Surprise its best chance on Wikipedia. We hid one very odd sentence, about the colour of a signal light, with eight colours to choose from. After 8,192 tokens it knew the colour 32 times out of 32. After 524,288 it was right 7 times, and guessing gives 4. With two odd sentences in 8,192 tokens it knew 34 of 64. There is room for about one, as [](#fig-odd) shows.
+How far does the trick go? We gave Surprise its best chance on Wikipedia and hid one very odd sentence, about the colour of a signal light, with eight colours to choose from. After 8,192 tokens it knew the colour 32 times out of 32, and after 32,768 still 28 times. After 524,288 it was right 7 times, and guessing gives 4.
+
+With two odd sentences in 8,192 tokens it knew 34 of 64, and with 32 it was guessing, as [](#fig-odd) shows. We don’t know why. There was room for several. And we didn’t give the full cache this question, so perhaps the model only mixed them up.
 
 <figure class="figure" id="fig-odd">
 <div class="two">
@@ -421,7 +455,7 @@ How far does the trick go? We gave Surprise its best chance on Wikipedia. We hid
 <div class="plot" data-kv="fading" role="img" aria-label="In repeated filler the odd sentence is never lost. In Wikipedia recall falls from 100% at 8k tokens to 22% at 524k."></div>
 </div>
 <div>
-<p class="chart-title">Room for about one</p>
+<p class="chart-title">One odd sentence stays, several don’t</p>
 <p class="key"><span><i class="surprise"></i>Still known after 8k tokens of Wikipedia</span></p>
 <div class="plot" data-kv="room" role="img" aria-label="With one odd sentence the cache still knows 97%. With two it knows 53%, and with 32 it is guessing."></div>
 </div>
@@ -439,10 +473,10 @@ How far does the trick go? We gave Surprise its best chance on Wikipedia. We hid
 </tbody>
 </table>
 </details>
-<figcaption>Surprise cache only. The question has eight possible answers, so guessing scores 12.5%.</figcaption>
+<figcaption>Surprise cache only, so the right chart can’t tell a lost sentence from one that the model mixed up. The question has eight possible answers, so guessing scores 12.5%.</figcaption>
 </figure>
 
-The toy has the same limit. With one code in the five sentences, it knew it every time after 160 words of text. With two, it knew the first one 65% of the time, and with three 15%. Then we put 20 words of the novel after a single code. That was enough: 0%.
+In the toy, room is the limit. A code takes 11 words, and the rule has 14 places to give. With one code in the five sentences it knew it every time, with two it knew the first one 65% of the time. And 20 words of the novel after a single code were enough to lose it, every time.
 
 ### One update breaks it <span id="a-stronger-model-on-harder-questions"></span><span id="one-cache-kept-some-reworded-facts"></span>
 
@@ -452,9 +486,9 @@ There is a worse problem. Suppose the text says that the light at Gate Falcon is
 <figcaption>What we think happens in the Surprise cache when a fact changes. The sentences are shortened: the hidden ones read “Update: the signal light at Gate Falcon is now red.”</figcaption>
 </figure>
 
-We tested this with a model from the same family that has 7 billion weights (**7B**), and is better at questions like these. When the colour never changed, Surprise was right 64 times out of 64. When it changed once, it was right **0 times out of 64**. Guessing would get about 8, and the full cache got 56. Zero is worse than forgetting. A cache that had forgotten would guess, and be right now and then. This one seems to give the old colour every time.
+We tested this with a model from the same family that has 7 billion weights (**7B**) and is better at questions like these. Its 256 places take 14 MB. When the colour never changed, Surprise was right 64 times out of 64. When it changed once, it was right **0 times out of 64**. Guessing would get about 8, and the full cache got 56. Zero is worse than forgetting. A cache that had forgotten would guess, and be right now and then. This one seems to give the old colour every time.
 
-In fairness, the same model also gave Surprise its best result. We hid lines like “Maria lives in Paris” 1,000 to 4,000 tokens back in Wikipedia text and asked who lives in France. It got 48%, the full cache 64%, and the other five were close to guessing, which is 17%.
+In fairness, the same model also gave Surprise its best result. We hid lines like “Maria lives in Paris” 1,000 to 4,000 tokens back in Wikipedia text and asked who lives in France. It got 48%, the full cache 64%, and the other five were close to guessing, which is 17%. We didn’t ask further back.
 
 <details class="numbers">
 <summary>Show the numbers for both tests</summary>
@@ -470,7 +504,7 @@ In fairness, the same model also gave Surprise its best result. We hid lines lik
 <tr><td>Sharpest look</td><td>9 of 64</td><td>11 of 64</td><td>9 of 64</td><td>10 of 64</td><td>32 of 192</td><td>107 of 192</td></tr>
 </tbody>
 </table>
-<p>For the 7B model, 256 places are 14 MB. The last mention of the colour was 2,048 tokens before the question. The reworded facts had six people to choose from.</p>
+<p>The last mention of the colour was 2,048 tokens before the question. The reworded facts had six people to choose from.</p>
 </details>
 
 **Say it:** keep the surprises, and one odd sentence in a dull text is easy to remember. Real text is full of odd sentences.
@@ -490,9 +524,9 @@ The first is to pay for it. We took a 7B model that was built for texts of up to
 | 131,072 | 24 of 24 | 7&nbsp;GB | 0 of 24 | 0 of 24 |
 | 262,144 | 23 of 24 | 14&nbsp;GB | 0 of 24 | 0 of 24 |
 
-*Table: 24 facts hidden in the first 9,000 tokens of Wikipedia text. The 7B is Qwen2.5-7B-Instruct-1M. {#table-long}*
+*Table: 24 codes hidden in the first 9,000 tokens of one Wikipedia text. The 7B is Qwen2.5-7B-Instruct-1M, and its 256 tokens are kept as in Anchors. {#table-long}*
 
-The last column is the toy’s other limit. [The page of the 1.5B model](https://huggingface.co/Qwen/Qwen2.5-1.5B) gives it a **context length** of 32,768 tokens, the longest text it is made for. Past that it lost the old facts even with its whole cache, and from 131,072 tokens on it found none. Yet the table in the post on X gives this same model, unmodified, 100% at 1 to 4 million tokens. Whatever that test measured, it can’t have been recalling facts like ours.
+The last column is the toy’s other limit. [The page of the 1.5B model](https://huggingface.co/Qwen/Qwen2.5-1.5B) gives it a **context length** of 32,768 tokens, the longest text it is made for. With one code in a text it never missed up to there. With 24 it found 17 at that length, 7 at twice the length, and none from 131,072 tokens on, although every key and value was still in its cache. The table in the post on X gives this same model, unmodified, 100% at 1 to 4 million tokens. We wouldn’t expect that on a text like ours. On an easier one we can’t say.
 
 ### Or keep the text and search it <span id="keep-the-text-outside-the-model-and-it-works"></span>
 
@@ -517,13 +551,13 @@ def search(question, k=3):
 20 of 20 codes are in the 3 best of 4421 pieces
 ```
 
-Our real test worked the same way, as in [](#fig-lookup). The 1.5B model read the three best pieces and nothing else, so its cache never held more than 256 tokens. Out of 4 million tokens of Wikipedia it recalled **251 of 256 facts**.
+Our real test worked the same way, as in [](#fig-lookup). The 1.5B model read the three best pieces and nothing else, so its cache never held more than 256 tokens. Out of 4 million tokens of Wikipedia it recalled **251 of 256 codes**. The questions used the same words as the text.
 
 <figure class="figure" id="fig-lookup" data-draw="cache/lookup">
 <figcaption>The text stays outside the model, and only three pieces of it go in. Neighbouring pieces overlap by 16 tokens.</figcaption>
 </figure>
 
-The memory has moved, not vanished. It is 16 MB of text for each stream, and the search index comes on top. If somebody shows you a tiny cache with a perfect memory, ask what is stored next to it.
+The memory has moved, not vanished. It is 16 MB for each text of 4 million tokens, and the search index comes on top. If somebody shows you a tiny cache with a perfect memory, ask what is stored next to it.
 
 A search also has gaps of its own. We hid one more sentence in the whale book, “Maria works in town as a dentist.” Then we asked two questions:
 
@@ -532,7 +566,7 @@ Where does Maria work? True
 Who can help me with a toothache? False
 ```
 
-The second question shares no useful word with the sentence. The search brought back a man in Melville’s book who has heard that a conscience is “worse nor a toothache”. In the real test we searched for such reworded questions by meaning, with a small **embedding model** (it turns a text into numbers, so that similar meanings get similar numbers). It found the right passage 0 times out of 48. Facts that change are hard too. When a colour was given four times, the search found the latest one 49 times out of 64, and the model then got only 15 right.
+The second question shares no useful word with the sentence. The search brought back a man in Melville’s book who has heard that a conscience is “worse nor a toothache”. In the real test we searched for such reworded questions by meaning, with a small **embedding model** (it turns a text into numbers, so that similar meanings get similar numbers). Those numbers took another 64 MB. This search found the right passage 0 times out of 48, and the model was left to guess. Facts that change are hard too. When a colour was given four times, the search found the latest one 49 times out of 64, and the model got only 15 right. (In the test above, the 7B model with its whole cache got 25, so this isn’t only about search.)
 
 <details class="numbers">
 <summary>Show the numbers</summary>
@@ -540,7 +574,7 @@ The second question shares no useful word with the sentence. The search brought 
 <thead><tr><th>Kind of question, 4 million tokens</th><th>Right passage found</th><th>Answered correctly</th><th>Guessing</th></tr></thead>
 <tbody>
 <tr><td>Exact six-digit fact</td><td>256 of 256</td><td>251 of 256</td><td>near 0</td></tr>
-<tr><td>Colour of a light, given four times</td><td>49 of 64</td><td>15 of 64</td><td>8 of 64</td></tr>
+<tr><td>Colour of a light, given four times</td><td>49 of 64</td><td>15 of 64</td><td>8 of 64, or about 22 among the colours it was shown</td></tr>
 <tr><td>Reworded: who to see about a toothache</td><td>0 of 48</td><td>8 of 48</td><td>8 of 48</td></tr>
 </tbody>
 </table>
@@ -548,7 +582,7 @@ The second question shares no useful word with the sentence. The search brought 
 
 ### What a small cache is good for <span id="what-a-fixed-cache-is-good-for"></span><span id="what-it-is-good-for"></span>
 
-None of this makes a fixed cache useless. It is the right tool when only the recent part matters: live captions, or a log that you watch for the latest event. It never runs out of memory, and it never slows down. If an answer may depend on something from long ago, store the text and search it, or pay for the whole cache.
+None of this makes a fixed cache useless. It is the right tool when only the recent part matters: live captions, or a log that you watch for the latest event. If an answer may depend on something from long ago, store the text and search it, or pay for the whole cache. A search for matching words only helps if the question shares words with the text.
 
 **Say it:** to remember something you have to keep it somewhere. The text is the cheapest place, and then you need a good search.
 
@@ -563,10 +597,10 @@ There will be another post like this one, with another model and a bigger number
 <tr><td><b>How many bytes per token?</b></td><td>The size divided by that is the number of tokens it holds</td><td>7 MB ÷ 28 KiB = 256 tokens</td></tr>
 <tr><td><b>What was the text?</b></td><td>In a dull text, a hidden fact is easy to keep</td><td>The post doesn’t say</td></tr>
 <tr><td><b>How far back was the fact?</b></td><td>The length of the text is not the distance to the fact</td><td>55,000 to 1.78 million tokens back, not 4 million</td></tr>
-<tr><td><b>Could it answer without the text?</b></td><td>Recent text and general knowledge need no long memory</td><td>Four of our caches forgot everything old and got 100% on those</td></tr>
+<tr><td><b>Could it answer without the text?</b></td><td>Recent text and general knowledge need no long memory</td><td>Four of our caches had lost every old fact and got 100% on those</td></tr>
 <tr><td><b>How many questions?</b></td><td>With a few, luck can do it</td><td>Four at each length</td></tr>
 <tr><td><b>What is stored elsewhere?</b></td><td>Text on a disk is memory too</td><td>For a version with 100 million tokens, the author spoke of <a href="https://x.com/tactical_nook/status/2135329831118049358">“a hybrid approach”</a></td></tr>
-<tr><td><b>What can the model do with a full cache?</b></td><td>A model has a length it was made for</td><td>32,768 tokens. Ours found nothing from 131,072 on</td></tr>
+<tr><td><b>What can the model do with a full cache?</b></td><td>A model has a length it was made for</td><td>32,768 tokens. With 24 codes in a Wikipedia text, ours found none from 131,072 on</td></tr>
 </tbody>
 </table>
 <figcaption>Seven questions for any claim about a model’s memory. The distances and the number of questions come from <a href="https://x.com/tactical_nook/status/2135266533425250439">a later screenshot</a> by the author.</figcaption>
@@ -576,15 +610,15 @@ The fifth question deserves a sum. The post has 100% at every length, and each 1
 
 ```python
 print(f'right 40% of the time: 4 of 4 in {0.40**4:.1%} of tries')
-print(f'right 14% of the time: 0 of 24 in {0.86**24:.1%} of tries')
+print(f'right 6% of the time: 0 of 64 in {0.94**64:.1%} of tries')
 ```
 
 ```text
 right 40% of the time: 4 of 4 in 2.6% of tries
-right 14% of the time: 0 of 24 in 2.7% of tries
+right 6% of the time: 0 of 64 in 1.9% of tries
 ```
 
-A cache that is right only 40% of the time still gets a perfect score about once in 40 tries. So “four out of four” means “probably better than 40%”, and no more. The same sum applies to us. A cache that remembers 14% of the facts would get 0 of 24 about once in 37 tries. So our zeros mean “at most about 14%”. If you want to claim more, ask more questions.
+A cache that is right only 40% of the time still gets a perfect score about once in 40 tries. So “four out of four” means “probably better than 40%”, and no more. The same sum applies to us. At every distance from 512 to 32,768 tokens, each cache knew 0 of 64 codes, each in its own piece of Wikipedia. If it could remember 6% of them, that would happen about once in 50 tries. So our zeros mean “at most about 6%”.
 
 [](#table-claims) goes back to the claims one by one. The author’s [summary](https://x.com/tactical_nook/status/2135321703844598246) names three kinds of recall. We don’t know the method, so this tests the claim and not their code.
 
@@ -592,9 +626,9 @@ A cache that is right only 40% of the time still gets a perfect score about once
 <table class="verdicts">
 <thead><tr><th>Claim</th><th>What we found</th><th>Verdict</th></tr></thead>
 <tbody>
-<tr><th scope="row">Reads 4M tokens in a flat 7 MB</th><td data-label="Result">All six caches stayed at 7.00 MB. One text took 8.8 minutes on an A100</td><td data-label="Verdict"><span class="yes">Holds</span></td></tr>
-<tr><th scope="row">Recalls exact facts</th><td data-label="Result">0 of 24 for every cache, on Wikipedia</td><td data-label="Verdict"><span class="no">Failed</span></td></tr>
-<tr><th scope="row">Recalls reworded facts</th><td data-label="Result">In a 7B model the best cache got 48%, against 64% for a full one, and we asked only up to 4k tokens back</td><td data-label="Verdict"><span class="part">Only nearby</span></td></tr>
+<tr><th scope="row">Reads 4M tokens in a flat 7 MB</th><td data-label="Result">All six caches stayed at 7.00 MB. On books, five predicted the next word a little worse than a full cache, and the one that drops the first tokens fell apart</td><td data-label="Verdict"><span class="yes">Holds</span></td></tr>
+<tr><th scope="row">Recalls exact facts</th><td data-label="Result">On Wikipedia, 0 of 24 for every cache. On five sentences on repeat, 22 of 24 for one and 0 for the other five</td><td data-label="Verdict"><span class="part">Only on easy text</span></td></tr>
+<tr><th scope="row">Recalls reworded facts</th><td data-label="Result">At 1,000 to 4,000 tokens back, the best 14 MB cache of a 7B model got 48%, a full cache 64%, and guessing 17%. We didn’t ask further back</td><td data-label="Verdict"><span class="part">In part, nearby</span></td></tr>
 <tr><th scope="row">Keeps running totals</th><td data-label="Result">We didn’t test this</td><td data-label="Verdict"><span class="part">Not tested</span></td></tr>
 </tbody>
 </table>
@@ -609,20 +643,21 @@ Try each of these out loud before you open it.
 
 <details class="qa"><summary>What is in a KV cache?</summary><p>A key and a value for every token the model has read, in every layer. The key is a label to search by, and the value is what that token has to offer. It is there so that the model doesn’t have to read the whole text again for each new word.</p></details>
 <details class="qa"><summary>How can you tell in ten seconds that 7 MB can’t hold 4 million tokens?</summary><p>This model needs 28 KiB for each token. 7 MB divided by 28 KiB is 256. So at any moment it has the notes of 256 tokens, and the other 4 million are gone or blended into them.</p></details>
-<details class="qa"><summary>It read 4 million tokens and still wrote good answers. Doesn’t that prove it remembers?</summary><p>No. Good writing needs the last few sentences and what the model learned in training. Four of our caches had lost every old fact and still got every question about recent text and general knowledge right. You only see the loss when you ask for something old.</p></details>
+<details class="qa"><summary>It read 4 million tokens and still wrote good answers. Doesn’t that prove it remembers?</summary><p>No. Good writing needs the last few sentences and what the model learned in training. Four of our caches had lost every old fact and still answered every question about general knowledge. You only see the loss when you ask for something old.</p></details>
 <details class="qa"><summary>Why does it fall apart when you drop the first few tokens?</summary><p>Attention gives out shares that add up to 1. When nothing is of use, models put their spare attention on the first tokens. Take those away and the spare share lands on words that should have been ignored. Keeping four tokens repairs it.</p></details>
-<details class="qa"><summary>Why did the same cache get 22 of 24 on one text and 0 on the other?</summary><p>It keeps what is hard to predict. In five sentences on repeat, the hidden fact is the only thing it couldn’t predict, so it stays for ever. In Wikipedia every name and date is hard to predict, and the fact is crowded out.</p></details>
+<details class="qa"><summary>Why did the same cache get 22 of 24 on one text and 0 on the other?</summary><p>It keeps what is hard to predict. In five sentences on repeat, the hidden fact is the only thing it couldn’t predict, so it stays. The five caches with other rules lost it there too. In Wikipedia every name and date is hard to predict, and the fact is crowded out.</p></details>
 <details class="qa"><summary>Can’t you just compress the cache?</summary><p>Yes, and people do. Numbers with 4 bits in place of 16 make it four times smaller, so 7 MB would hold 1,024 tokens. But for 4 million tokens you’d have less than 2 bytes left for each one. That is less than it takes to write down which word it was.</p></details>
-<details class="qa"><summary>Why not simply use a model with a longer context?</summary><p>You can, if you pay. The 7B model remembered nearly everything at 262,144 tokens, and its cache was 14 GB by then, for one text. It also has to be a model that was trained for that length. The small one lost facts even with everything still in its cache.</p></details>
-<details class="qa"><summary>Isn’t searching the stored text cheating?</summary><p>No, it is the sensible way to do it. It is only cheating if you don’t mention it. The memory is then the stored text, 16 MB in our case, and the cache is just the desk where three pieces of it get read.</p></details>
-<details class="qa"><summary>You got 0 and the author got 100%. Who is wrong?</summary><p>Perhaps nobody. We don’t know their method, their text or what counted as an answer. A very easy text could explain a high score, and four questions per length is too few to tell. With the code, anyone could check.</p></details>
-<details class="qa"><summary>So is it impossible?</summary><p>We haven’t shown that. By our measure, 4 million tokens of a book hold about 2 MB of news, and that would fit. But nobody has shown us a cache that small in which a model can still look things up. And we built only six.</p></details>
+<details class="qa"><summary>Why not simply use a model with a longer context?</summary><p>You can, if you pay. The 7B model remembered 23 of 24 codes in a text of 262,144 tokens, and its cache was 14 GB by then. It also has to be a model that was trained for that length. The small one lost codes even with everything still in its cache.</p></details>
+<details class="qa"><summary>Isn’t searching the stored text cheating?</summary><p>No, it is the sensible way to do it. It is only cheating if you don’t mention it. The memory is then the stored text and its index, 16 MB and more in our case, and the cache is just the desk where three pieces of it get read.</p></details>
+<details class="qa"><summary>You got 0 and the author got 100%. Who is wrong?</summary><p>Perhaps nobody. We don’t know their method, their text or what counted as an answer. A very easy text could explain a high score, as it did for one of ours, and four questions per length is too few to tell. With the code, anyone could check.</p></details>
+<details class="qa"><summary>So is it impossible?</summary><p>We haven’t shown that. On books, a token told our 1.5B model about half a byte of news (2.61 nats). So 4 million tokens hold about 2 MB of it, and that would fit. But nobody has shown us a cache that small in which a model can still look things up. And we built only six.</p></details>
 
 ## What we can’t say yet <span id="what-this-does-not-show"></span>
 
-- **That it can’t be done.** We built six caches. A better one that we didn’t think of could exist. On books, a token told our 1.5B model about half a byte of news (2.61 nats). At that rate 4 million tokens hold about 2 MB of it. So the room would be there, if somebody finds a way to use it.
-- **A precise zero.** Each result at 4 million tokens rests on 24 facts per cache, so the true rate could be as high as 14%.
-- **Other kinds of memory.** The long runs asked for exact six-digit codes. Looser facts may last longer. We didn’t test running totals.
+- **That it can’t be done.** We built six caches. A better one that we didn’t think of could exist.
+- **A precise zero.** The 24 codes at 4 million tokens stood in only four texts, and two of these share most of their words. The test with 64 separate codes is the better one, and it still allows 6%.
+- **Other kinds of memory.** The long runs asked for exact six-digit codes. Looser facts may last longer, and we asked for those only up to 4,000 tokens back. We didn’t test running totals.
+- **The small model on easy text, with its whole cache.** We have no result for that here, so we can’t say how much an easy text helps a full cache.
 - **The 7B model at its limit.** We tested it up to 262,144 tokens and not a million.
 - **A plan fixed in advance.** Only the pass mark of 90% was. We replaced our first test with reworded facts, because the 1.5B model failed it even with a full cache. The odd sentence and the tests with the 7B model were added after the first results.
 - **Anything large from the toy.** It has 113,472 weights and one kind of fact. It shows how the rules work, and the numbers for real models come from the big runs.
@@ -631,12 +666,12 @@ Try each of these out loud before you open it.
 
 ## Run it yourself <span id="the-code"></span>
 
-[A small notebook](/notebooks/7mb-cache-4m-tokens-small.ipynb) has all the code of this post: the sums, the tiny transformer with its caches, and the search through *Moby Dick*. It needs no GPU, and it took us about three minutes on one CPU core. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/7mb-cache-4m-tokens-small.ipynb). Three things to change, and to guess before you run them:
+[A small notebook](/notebooks/7mb-cache-4m-tokens-small.ipynb) has all the code of this post: the sums, the count of spots, the tiny transformer with its caches, and the search through *Moby Dick*. It needs no GPU, and it takes a few minutes on one CPU core. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/7mb-cache-4m-tokens-small.ipynb). Three things to change, and to guess before you run them:
 
 - **Give the caches 48 places in place of 32.** Where will the wall be? And will Surprise now hold two codes?
 - **Use fewer words of the novel.** We put 20 after the code, and it was gone. Would 8 be enough? Would 2?
 - **Give another hint.** Tell the cache to hold on to the names of the places and not to the digits. The name stands right before the code. Is that close enough?
 
-[The big notebook](/notebooks/kv_cache_7mb_test.ipynb) is the one behind the real results. It needs an A100 GPU, and the six runs of 4 million tokens alone take about 85 minutes. It was saved without its output, so the tables above are the place to see what it found. Each result is saved as it lands, and a rerun in the same session carries on where it stopped.
+[The big notebook](/notebooks/kv_cache_7mb_test.ipynb) is the one behind the real results. It needs an A100 GPU, and the six runs of 4 million tokens alone take about 85 minutes. It was saved without its output, so the tables above are the place to see what it found.
 
 <span id="built-on"></span>The ideas for the caches come from [StreamingLLM](https://arxiv.org/abs/2309.17453), [H2O](https://arxiv.org/abs/2306.14048) and [ConstantKV](https://huggingface.co/tfwnotops/Ternary-Bonsai-2-27B-ConstantKV). The models are [Qwen2.5-1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B) and [Qwen2.5-7B-Instruct-1M](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-1M). The Wikipedia text is [WikiText-103](https://huggingface.co/datasets/Salesforce/wikitext), the 16 books are from [PG-19](https://huggingface.co/datasets/emozilla/pg19-test), and *Alice* and *Moby Dick* come with [NLTK](https://github.com/nltk/nltk_data), from Project Gutenberg.

@@ -8,7 +8,7 @@ type Series = { name: string; look: Look; values: number[]; say: (i: number) => 
 type Cache = 'recent' | 'sinks' | 'h2o' | 'sharp' | 'novel' | 'cluster';
 
 // One colour means one thing in the whole post: violet is the full cache, amber the Surprise cache, ink the Anchors cache,
-// blue the two caches that pick by attention, green a recalled fact and coral a lost one. The names are in src/styles.
+// blue the caches that pick by attention (or, in one chart, all four with a short recent half), green a recalled fact and coral a lost one. The names are in src/styles.
 const INK = 'var(--ink)', SOFT = 'var(--ink-soft)', RULE = 'var(--rule)', SHEET = 'var(--sheet)', GREEN = 'var(--green)', CORAL = 'var(--coral)';
 const LOOKS = {
   hollow: { line: 'var(--violet-line)', hollow: true, shape: 'circle' },
@@ -99,16 +99,19 @@ const { dist, dist_filler: easy, end, sweep, odd, long } = data;
 const LAST = end.tokens.length - 1;
 
 /* How far back each cache can see, with buttons to pick the cache. */
-type Choice = { cache: Cache | 'full'; name: string; does: string; holds: [string, string | number][]; filler?: boolean };
-const half = (picked: string): Choice['holds'] => [['The first tokens', 4], ['The most recent tokens', 124], [picked, 128]];
+// A fact and its code are 15 tokens. A cache drops tokens at the end of a round of 256, so a fact is always there up to `newest` - 15 tokens back
+// and never after `newest` + 240, unless a rule picked it.
+const FACT = 15, ROUND = 256, HALF = 124;
+type Choice = { cache: Cache | 'full'; name: string; does: string; holds: [string, string | number][]; newest?: number; picks?: boolean; filler?: boolean };
+const half = (picked: string): Pick<Choice, 'holds' | 'newest'> => ({ holds: [['The first tokens', 4], ['The most recent tokens', HALF], [picked, 128]], newest: HALF });
 const CHOICES: Choice[] = [
-  { cache: 'sinks', name: 'Anchors', does: 'Keep the first 4 tokens and the last 252.', holds: [['The first tokens', 4], ['The most recent tokens', 252]] },
-  { cache: 'recent', name: 'Recent', does: 'Keep the last 256 tokens.', holds: [['The most recent tokens', 256]] },
-  { cache: 'h2o', name: 'Most attended', does: 'Keep what the model looks at most.', holds: half('Tokens with the most attention') },
-  { cache: 'sharp', name: 'Sharpest look', does: 'Keep what the model once looked at hardest.', holds: half('Tokens with the sharpest look') },
-  { cache: 'novel', name: 'Surprise', does: 'Keep the most surprising passages.', holds: half('Tokens from surprising passages') },
-  { cache: 'novel', name: 'Surprise, on easy text', does: 'Same cache, but the text is five sentences on repeat.', holds: half('Tokens from surprising passages'), filler: true },
-  { cache: 'cluster', name: 'Blended', does: 'Blend every older token into 128 averages.', holds: half('Averages of everything older') },
+  { cache: 'sinks', name: 'Anchors', does: 'Keep the first 4 tokens and the last 252.', holds: [['The first tokens', 4], ['The most recent tokens', 252]], newest: 252 },
+  { cache: 'recent', name: 'Recent', does: 'Keep the last 256 tokens.', holds: [['The most recent tokens', 256]], newest: 256 },
+  { cache: 'h2o', name: 'Most attended', does: 'Keep what the model looks at most.', ...half('Tokens with the most attention'), picks: true },
+  { cache: 'sharp', name: 'Sharpest look', does: 'Keep what the model once looked at hardest.', ...half('Tokens with the sharpest look'), picks: true },
+  { cache: 'novel', name: 'Surprise', does: 'Keep the most surprising passages.', ...half('Tokens from surprising passages'), picks: true },
+  { cache: 'novel', name: 'Surprise, on easy text', does: 'Same cache, but the text is five sentences on repeat.', ...half('Tokens from surprising passages'), filler: true },
+  { cache: 'cluster', name: 'Blended', does: 'Blend every older token into 128 averages.', ...half('Averages of everything older') },
   { cache: 'full', name: 'Full cache', does: 'Keep everything. At 4M tokens that is 112 GB.', holds: [['Every token read so far', 'all']] },
 ];
 function explorer(figure: HTMLElement) {
@@ -141,18 +144,18 @@ function explorer(figure: HTMLElement) {
   });
   const show = (choice: Choice) => {
     now = choice;
-    const { cache, filler, name } = choice, hits = recalled(choice), reach = dist.d.filter((_, i) => hits[i] >= dist.n * 0.95).pop()!, all = reach === dist.d.at(-1);
+    const { cache, filler, name, newest = 0, picks } = choice, hits = recalled(choice), reach = dist.d.filter((_, i) => hits[i] >= dist.n * 0.95).pop()!, all = reach === dist.d.at(-1);
     find('.sentence').textContent = choice.does;
-    find('.old').textContent = cache === 'full' ? '0 of 24' : `${(filler ? end.old_filler : end.old_wiki)[cache][LAST]} of ${end.n_old}`;
-    find('.old-after').textContent = cache === 'full' ? 'old facts recalled after 524k tokens' : 'old facts recalled after 4M tokens';
-    find('.reach').textContent = tokens(reach);
-    find('.reach-note').textContent = all ? 'tokens back, as far as we tested' : 'tokens back, as far as it sees';
+    find('.old').textContent = cache === 'full' ? `${long.full15.at(-1)} of ${long.n}` : `${(filler ? end.old_filler : end.old_wiki)[cache][LAST]} of ${end.n_old}`;
+    find('.old-after').textContent = `old facts recalled after ${cache === 'full' ? tokens(long.tokens.at(-1)!) : '4M'} tokens`;
+    find('.reach').textContent = all ? tokens(reach) : `${newest - FACT} to ${newest - FACT + ROUND - 1}`;
+    find('.reach-note').textContent = all ? 'tokens back, as far as we tested' : `tokens until a code is gone${picks ? ', unless picked' : ''}`;
     find('.after').textContent = cache === 'full' ? 'Old facts recalled, 24 hidden in one text' : 'After 4 million tokens';
     find('.got').innerHTML = list(cache === 'full'
       ? long.tokens.map((read, i) => [`After ${tokens(read)} tokens`, `${long.full15[i]} of ${long.n}`])
-      : [['Old facts hidden in Wikipedia', `${end.old_wiki[cache][LAST]} of ${end.n_old}`], ['Old facts hidden in repeated filler', `${end.old_filler[cache][LAST]} of ${end.n_old}`], ['A fact from about 60 tokens ago', `${end.fresh[cache][LAST]} of ${end.n_fresh}`], ['General knowledge', `${end.know[cache][LAST]} of ${end.n_know}`]]);
+      : [['Old facts hidden in Wikipedia', `${end.old_wiki[cache][LAST]} of ${end.n_old}`], ['Old facts hidden in repeated filler', `${end.old_filler[cache][LAST]} of ${end.n_old}`], ['A fact given with the question', `${end.fresh[cache][LAST]} of ${end.n_fresh}`], ['General knowledge', `${end.know[cache][LAST]} of ${end.n_know}`]]);
     find('.holds').innerHTML = list(choice.holds);
-    box.setAttribute('aria-label', `${name}: facts are recalled reliably up to ${reach.toLocaleString('en')} tokens back.`);
+    box.setAttribute('aria-label', `${name}: recalled up to ${reach.toLocaleString('en')} tokens back in this test, where every code ended with a round.`);
     label.hidden = true;
     redraw();
   };
@@ -176,12 +179,20 @@ function explorer(figure: HTMLElement) {
 }
 
 const read = (step: string) => `${step} tokens read`, megabytes = (step: string) => `${step} MB`;
-const kept = [...sweep.S, 16384].map(slots => (slots / 16384) * 100), anchors = [...sweep.sinks, sweep.full];
+// How many of the 128 facts were still in the Anchors cache: worked out from the places where the big notebook puts them.
+const inside = [0, 0, 4, 17, 35, 74, 128], anchors = [...sweep.sinks, sweep.full];
 const picker = (name: string, look: Look, hits: number[]): Series => ({ name, look, values: share(hits, sweep.n), say: count(hits, sweep.n) });
 
+// The share of the 256 spots in a round at which a fact that ended `back` tokens ago is still whole in the cache.
+const spots = (back: number, newest: number) => Array.from({ length: ROUND }, (_, since) => back + FACT <= newest + since).filter(Boolean).length / ROUND * 100;
+const near = dist.d.filter(back => back <= 512), six = [dist.recent, dist.sinks, dist.h2o, dist.sharp, dist.novel, dist.cluster];
+const tested = near.map((_, i) => six.reduce((sum, hits) => sum + hits[i], 0));
+const counted = (name: string, look: Look, newest: number): Series => { const values = near.map(back => spots(back, newest)); return { name, look, values, say: i => `${Math.round(values[i])}% of the spots` }; };
+
 const CHARTS: Record<string, (width: number, height: number) => Drawing> = {
-  size: lines({ steps: [...sweep.mib, 448].map(String), unit: megabytes, across: 'Cache size, MB', series: [{ name: 'Share of the text kept', look: 'dashed', values: kept, say: i => `${kept[i].toFixed(kept[i] < 10 ? 1 : 0)}%` }, { name: 'Facts recalled', look: 'ink', values: share(anchors, sweep.n), say: count(anchors, sweep.n) }] }),
+  size: lines({ steps: [...sweep.mib, 448].map(String), unit: megabytes, across: 'Cache size, MB', series: [{ name: 'Still in the cache', look: 'dashed', values: share(inside, sweep.n), say: count(inside, sweep.n) }, { name: 'Recalled', look: 'ink', values: share(anchors, sweep.n), say: count(anchors, sweep.n) }] }),
   pickers: lines({ steps: sweep.mib.map(String), unit: megabytes, across: 'Cache size, MB', max: 60, ticks: [0, 20, 40, 60], series: [picker('Anchors', 'ink', sweep.sinks), picker('Most attended', 'blue', sweep.h2o), picker('Sharpest look', 'blueHollow', sweep.sharp), picker('Surprise', 'amber', sweep.novel)] }),
+  lucky: lines({ steps: near.map(String), unit: step => `${step} tokens back`, across: 'Tokens between the code and the question', series: [{ name: 'Our test, all six', look: 'dashed', values: share(tested, dist.n * six.length), say: count(tested, dist.n * six.length) }, counted('All spots, Anchors', 'ink', 252), counted('All spots, the four that keep 124', 'blue', HALF)] }),
   fading: lines({ steps: odd.wiki.tokens.map(tokens), unit: read, across: 'Tokens read', guess: 12.5, series: [{ name: 'Repeated filler', look: 'amberHollow', values: share(odd.filler.hit, odd.filler.n), say: count(odd.filler.hit, odd.filler.n) }, { name: 'Wikipedia', look: 'amber', values: share(odd.wiki.hit, odd.wiki.n), say: count(odd.wiki.hit, odd.wiki.n) }] }),
   room: lines({ steps: odd.many.N.map(String), unit: step => (step === '1' ? '1 sentence' : `${step} sentences`), across: 'Odd sentences hidden in 8k tokens', guess: 12.5, series: [{ name: 'Still known', look: 'amber', values: share(odd.many.hit, odd.many.n), say: count(odd.many.hit, odd.many.n) }] }),
 };

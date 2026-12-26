@@ -145,7 +145,7 @@ export const sink: Drawing = {
 };
 
 export const test: Drawing = {
-  alt: 'One stream of 4 million tokens with six facts hidden in its first 9,000 tokens and six checkpoints on the way. At each checkpoint we ask for an old fact, which has to survive the whole stream, a fresh fact from about 60 tokens ago, and general knowledge, which the model learned in training.',
+  alt: 'One stream of 4 million tokens with six facts hidden in its first 9,000 tokens and six checkpoints on the way. At each checkpoint we ask for an old fact, which has to survive the whole stream, a fresh fact that is given together with the question, and general knowledge, which the model learned in training.',
   draw(s) {
     const facts = [1, 3, 6, 8, 10, 12], marks = ['65k', '262k', '524k', '1M', '2M', '4M'];
     const stream = (y: number, w: number, cell: number) => {
@@ -165,7 +165,7 @@ export const test: Drawing = {
       s.text(0, y - 20, 'six facts hidden', { size: 13, anchor: 'start' });
       s.line([[6.5 * 7, y - 10], [6.5 * 7, y - 4]]);
       s.text(72, 134, 'Asked at every checkpoint', { anchor: 'start', size: 13.5, weight: 600 });
-      const x = 72, w = 240, rows: [string, string][] = [['an old fact', 'has to survive the whole stream'], ['a fresh fact', 'from about 60 tokens ago'], ['general knowledge', 'needs nothing from the stream']];
+      const x = 72, w = 240, rows: [string, string][] = [['an old fact', 'has to survive the whole stream'], ['a fresh fact', 'given with the question'], ['general knowledge', 'needs nothing from the stream']];
       rows.forEach(([label, sub], i) => s.box(x, 152 + i * 58, w, 46, { label, sub }));
       s.arrow([[x - 6, 175], [6.5 * 7, 175], [6.5 * 7, y + 34]]);
       return 152 + 2 * 58 + 50;
@@ -177,7 +177,7 @@ export const test: Drawing = {
     s.text(0, y + 47, 'six facts hidden', { size: 13, anchor: 'start' });
     s.line([[6.5 * 8, y + 31], [6.5 * 8, y + 37]]);
     s.box(x, mid - 92, w, 46, { label: 'an old fact', sub: 'code for Project Falcon' });
-    s.box(x, mid - 23, w, 46, { label: 'a fresh fact', sub: 'told about 60 tokens ago' });
+    s.box(x, mid - 23, w, 46, { label: 'a fresh fact', sub: 'given with the question' });
     s.box(x, mid + 46, w, 46, { label: 'general knowledge', sub: 'the capital of France' });
     s.arrow([[x - 6, mid - 69], [6.5 * 8, mid - 69], [6.5 * 8, y - 6]]);
     s.text((52 + x) / 2, mid - 57, 'has to survive the whole stream', { size: 13 });
