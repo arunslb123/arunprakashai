@@ -1,0 +1,74 @@
+---
+// The two figures in the RNN to transformer post where a model writes a number in words: "swap the brain" and "set the passes".
+// Only that post loads them. It holds the still examples that a reader without scripts gets; src/scripts/rnn/demo.ts puts the
+// working ones in their place.
+---
+<script>
+  import '../scripts/rnn/demo';
+</script>
+
+<style is:global>
+  [data-rnn-demo] {
+    .settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.5rem; margin-bottom: 1.75rem; }
+    .settings .choices { margin: 0; }
+    .name { padding-top: 0.6rem; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+    .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; }
+    .ask input { width: 11rem; height: 2.5rem; padding: 0 0.7rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); font: 500 1.0625rem/1 var(--code); }
+    .ask input:hover { border-color: var(--ink); }
+    .presets { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; color: var(--ink-soft); font-size: 0.875rem; }
+    .presets button { min-height: 2rem; padding: 0; border: 0; background: none; color: var(--ink); font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
+    .presets button:hover { text-decoration-color: currentColor; }
+
+    /* the digits and the tag, on one line also with 12 digits on a phone. The darkest shade is 70% violet, so that the digit can still be read. */
+    &.figure ol.tape { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 2.25rem); gap: clamp(2px, 0.7cqi, 4px); margin-top: 0.4rem; }
+    .tape li { height: 2.4rem; border: 1px solid var(--grey-line); border-radius: 2px; background: color-mix(in srgb, var(--violet) calc(var(--share, 0%) * 0.7), #fff); color: var(--ink); font: 500 1.0625rem/2.3rem var(--code); text-align: center; }
+    .tape .tag { font-size: 0.875rem; }
+    .look { min-height: 1.5em; margin-top: 0.6rem; }
+
+    /* room for three lines of words, so that short answers don't move what is below the figure */
+    .sheet { margin-top: 1.25rem; min-height: 9.7rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); }
+    .words { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+    .word { min-width: 1.75rem; min-height: 1.9rem; padding: 0.2rem 0.45rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.4; text-align: center; }
+    button.word:hover { border-color: var(--ink); }
+    .word[aria-pressed='true'] { border-color: var(--ink); background: var(--mark); }
+    .word.wrong { border-color: var(--coral-line); background: var(--coral-fill); }
+    .word.wrong[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .truth { margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.45; }
+    .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @container (max-width: 39rem) {
+    [data-rnn-demo] .look { min-height: 3em; }
+  }
+  @container (max-width: 30rem) {
+    [data-rnn-demo] {
+      .settings { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+      .settings > :not(:first-child).name { margin-top: 0.5rem; }
+      .name { padding: 0; }
+      .sheet { min-height: 10.4rem; padding-inline: 0.7rem; }
+      .words { gap: 0.25rem; }
+      .word { min-height: 1.75rem; padding: 0.15rem 0.3rem; font-size: 0.9375rem; }
+      .truth { font-size: 0.8125rem; }
+      .hint { display: none; }
+    }
+  }
+  @container (max-width: 18.5rem) { [data-rnn-demo] .look { min-height: 4.5em; } }
+  /* until the script has put its fields above the still example, their room is kept free */
+  @media (scripting: enabled) {
+    [data-rnn-demo] .panel > .small:first-child { padding-top: 10.75rem; }
+    [data-rnn-demo] .panel > .small:first-child ~ .look { visibility: hidden; }
+    @container (max-width: 35rem) { [data-rnn-demo] .panel > .small:first-child { padding-top: 16.0625rem; } }
+    @container (max-width: 30rem) { [data-rnn-demo] .panel > .small:first-child { padding-top: 20.75rem; } }
+    @container (max-width: 17.5rem) { [data-rnn-demo] .panel > .small:first-child { padding-top: 22.75rem; } }
+    @container (max-width: 16rem) { [data-rnn-demo] .panel > .small:first-child { padding-top: 25.625rem; } }
+    /* seven buttons for the passes need fewer lines than the five names */
+    @container (max-width: 35rem) { [data-rnn-demo='loop'] .panel > .small:first-child { padding-top: 13.15rem; } }
+    @container (max-width: 30rem) { [data-rnn-demo='loop'] .panel > .small:first-child { padding-top: 17.825rem; } }
+    @container (max-width: 20rem) { [data-rnn-demo='loop'] .panel > .small:first-child { padding-top: 20.72rem; } }
+    @container (max-width: 19rem) { [data-rnn-demo='loop'] .panel > .small:first-child { padding-top: 22.72rem; } }
+  }
+  @media (scripting: none), print { [data-rnn-demo] .sheet { min-height: 0; } }
+  @media print { [data-rnn-demo] .settings { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-rnn-demo] .tape li { transition: background-color 0.12s; }
+  }
+</style>
