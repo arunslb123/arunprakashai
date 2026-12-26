@@ -62,7 +62,7 @@ def grade(g, runs, req, im, rngs):
 
 def update(net, tok, par, S, adv, opt, budget=12000):
     """One plain policy-gradient step: raise the odds of the group's better drawings, lower those of the worse ones."""
-    import torch; dev = par[0].device
+    import torch; from torch.utils.checkpoint import checkpoint; dev = par[0].device
     order = sorted((i for i in range(len(S)) if abs(adv[i]) > 1e-8), key=lambda i: len(S[i][0]) + len(S[i][1])); total = sum(len(x[1]) for x in S); lp_all = {}
     opt.zero_grad(); b = 0
     while b < len(order):
@@ -71,10 +71,13 @@ def update(net, tok, par, S, adv, opt, budget=12000):
         idx = order[b:m]; L = max(len(S[i][0]) + len(S[i][1]) for i in idx)
         ids = torch.full((len(idx), L), tok.pad_token_id or 0); att = torch.zeros((len(idx), L), dtype=torch.long); mk = torch.zeros((len(idx), L))
         for j, i in enumerate(idx): x = S[i][0] + S[i][1]; ids[j, :len(x)] = torch.tensor(x); att[j, :len(x)] = 1; mk[j, len(S[i][0]):len(x)] = 1
-        ids, att, mk = ids.to(dev), att.to(dev), mk.to(dev)
-        with torch.autocast(dev.type, dtype=torch.bfloat16): h = net(input_ids=ids, attention_mask=att, logits_to_keep=int(L - min(len(S[i][0]) for i in idx) + 1)).logits
-        K = h.shape[1]; lp = -torch.nn.functional.cross_entropy(h[:, :-1].float().transpose(1, 2), ids[:, L - K + 1:], reduction='none') * mk[:, L - K + 1:]
-        t = lp.sum(1); (-(t * torch.tensor([adv[i] for i in idx], dtype=torch.float32, device=dev)).sum() / total).backward()
+        ids, att, mk = ids.to(dev), att.to(dev), mk.to(dev)[:, 1:] > 0; base = net.get_base_model()
+        with torch.autocast(dev.type, dtype=torch.bfloat16):
+            h, y = base.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, :-1][mk], ids[:, 1:][mk]     # only the places where the answer is written
+            ce = lambda a, b: torch.nn.functional.cross_entropy(base.lm_head(a).float(), b, reduction='none')
+            lp = -torch.cat([checkpoint(ce, h[k:k + 2048], y[k:k + 2048], use_reentrant=False) for k in range(0, len(h), 2048)])    # in pieces: the odds of 150,000 tokens at every place would not fit
+        t = torch.zeros(len(idx), device=dev).index_add(0, mk.nonzero()[:, 0], lp)
+        (-(t * torch.tensor([adv[i] for i in idx], dtype=torch.float32, device=dev)).sum() / total).backward()
         for i, v in zip(idx, t.tolist()): lp_all[i] = v
         b = m
     gn = float(torch.nn.utils.clip_grad_norm_(par, 1.0))
