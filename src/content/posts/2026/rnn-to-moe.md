@@ -13,7 +13,7 @@ tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "K
 
 **Every idea between the RNN and a 2026 frontier model repairs one of two things: what a model can remember, or what it costs to run.** We build them all on one tiny dataset, numbers read aloud, in a few lines of PyTorch each. Every model fails first, where you can see it, and the next one fixes that.
 
-- **Remembering.** Five models with about 150,000 weights each learned to read numbers aloud. We asked 9,000 questions about numbers they had never seen. The RNN got 11% completely right, the LSTM 61%, the LSTM with attention 98% and the transformer 99.7%.
+- **Remembering.** Five models with about 150,000 weights each learned to read numbers aloud. We asked 9,000 questions about numbers they had never seen. The RNN got 10% completely right, the LSTM 59%, the LSTM with attention 98% and the transformer 99.6%.
 - **Cost.** On one GPU, plain attention over 16,384 tokens needed 8.6 GB of working memory and FlashAttention needed 17 MB, for the same answer. With a KV cache, our transformer wrote the same words with 10 times less reading.
 - **The old ideas came back.** The RNN’s note, the LSTM’s gate and the fixed window are all inside models that came out in 2026. So is the RNN’s other habit, using the same weights again and again. A transformer that does this is called a looped transformer.
 
@@ -104,7 +104,7 @@ class Window(nn.Module):
         return self.net(x.flatten(2))        # side by side, into a network
 ```
 
-It gets 39% of the two-digit numbers right, 2% of the three-digit ones and 0% of the five-digit ones. [](#fig-window) shows why. By the time it has written “four hundred twenty”, the 7 has slid out of view.
+It gets 28% of the two-digit numbers right, 2% of the three-digit ones and 0% of the five-digit ones. [](#fig-window) shows why. By the time it has written “four hundred twenty”, the 7 has slid out of view.
 
 <figure class="figure" id="fig-window" data-draw="rnn/window">
 <figcaption>What a window of four tokens sees when it has to write the last word of 427.</figcaption>
@@ -137,7 +137,7 @@ The `for` loop is the whole idea. The same weights are used at every step, and `
 <figcaption>An RNN reading 427. The note stays the same size, and each token writes over all of it.</figcaption>
 </figure>
 
-It gets 91% of the two-digit numbers right, 55% of the four-digit ones and under 1% of the eight-digit ones. So where do the digits go?
+It gets 94% of the two-digit numbers right, 51% of the four-digit ones and 0% of the eight-digit ones. So where do the digits go?
 
 We gave the trained network twelve random digits and stopped it. Then we fitted one small linear layer that has to guess each digit from the note alone. [](#fig-left) shows how often it was right.
 
@@ -145,8 +145,8 @@ We gave the trained network twelve random digits and stopped it. Then we fitted 
 <p class="chart-title">Digits we could read back from the note, in %</p>
 <div class="strips" style="--n:12;--name:9.5rem">
 <div class="head"><p>Digit</p><div class="cells"><i>1st</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>last</i></div></div>
-<div><p>RNN</p><div class="cells" role="img" aria-label="RNN. 1st: 92%, 2: 59%, 3: 32%, 4: 22%, 5: 18%, 6: 15%, 7: 15%, 8: 15%, 9: 14%, 10: 26%, 11: 81%, last: 100%"><i style="--v:0.919">92</i><i style="--v:0.587">59</i><i style="--v:0.322">32</i><i style="--v:0.221">22</i><i style="--v:0.178">18</i><i style="--v:0.149">15</i><i style="--v:0.149">15</i><i style="--v:0.146">15</i><i style="--v:0.141">14</i><i style="--v:0.259">26</i><i style="--v:0.809">81</i><i style="--v:1.000">100</i></div></div>
-<div><p>LSTM</p><div class="cells" role="img" aria-label="LSTM. 1st: 100%, 2: 91%, 3: 81%, 4: 68%, 5: 63%, 6: 61%, 7: 61%, 8: 59%, 9: 68%, 10: 76%, 11: 98%, last: 100%"><i style="--v:1.000">100</i><i style="--v:0.913">91</i><i style="--v:0.812">81</i><i style="--v:0.683">68</i><i style="--v:0.630">63</i><i style="--v:0.614">61</i><i style="--v:0.609">61</i><i style="--v:0.588">59</i><i style="--v:0.677">68</i><i style="--v:0.765">76</i><i style="--v:0.985">98</i><i style="--v:1.000">100</i></div></div>
+<div><p>RNN</p><div class="cells" role="img" aria-label="RNN. 1st: 92%, 2: 59%, 3: 32%, 4: 23%, 5: 18%, 6: 16%, 7: 15%, 8: 14%, 9: 16%, 10: 27%, 11: 82%, last: 100%"><i style="--v:0.918">92</i><i style="--v:0.590">59</i><i style="--v:0.322">32</i><i style="--v:0.226">23</i><i style="--v:0.176">18</i><i style="--v:0.155">16</i><i style="--v:0.148">15</i><i style="--v:0.144">14</i><i style="--v:0.155">16</i><i style="--v:0.271">27</i><i style="--v:0.819">82</i><i style="--v:1.000">100</i></div></div>
+<div><p>LSTM</p><div class="cells" role="img" aria-label="LSTM. 1st: 100%, 2: 93%, 3: 84%, 4: 70%, 5: 69%, 6: 66%, 7: 64%, 8: 62%, 9: 72%, 10: 89%, 11: 100%, last: 100%"><i style="--v:1.000">100</i><i style="--v:0.933">93</i><i style="--v:0.845">84</i><i style="--v:0.702">70</i><i style="--v:0.686">69</i><i style="--v:0.661">66</i><i style="--v:0.641">64</i><i style="--v:0.621">62</i><i style="--v:0.715">72</i><i style="--v:0.894">89</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i></div></div>
 </div>
 <figcaption>Read back right after the last digit, for 4,000 random numbers of 12 digits. A blind guess gets about 10%. For the LSTM we read both of its notes.</figcaption>
 </figure>
@@ -191,7 +191,7 @@ With `keep` at 1 and `add` at 0, `c` comes out exactly as it went in, after one 
 
 That is an **LSTM**, short for long short-term memory. The [1997 original](https://deeplearning.cs.cmu.edu/S20/document/readings/LSTM.pdf) could add and show but not forget. The keep gate came [three years later](https://sonar.ch/global/documents/133388), and its usual name is the **forget gate**. It turns up again near the end of this post, in a model with 2.8 trillion weights. (You may also meet the [GRU](https://arxiv.org/abs/1406.1078), a lighter version with one note and two gates.)
 
-On our task the LSTM gets 61% of all numbers right, against 11% for the RNN. [](#fig-left) shows why: far more of the digits in the middle are still in its note.
+On our task the LSTM gets 59% of all numbers right, against 10% for the RNN. [](#fig-left) shows why: far more of the digits in the middle are still in its note.
 
 LSTMs were the best language models for years. Today’s recipe for chatbots, where a model first reads lots of text and is tuned for a task later, was worked out on them, by [Andrew Dai and Quoc Le](https://arxiv.org/abs/1511.01432) in 2015 and by [Jeremy Howard and Sebastian Ruder](https://arxiv.org/abs/1801.06146) in 2018.
 
@@ -229,13 +229,13 @@ Size is only half of it. The note is also finished before the writer knows what 
 <div class="strips" style="--n:7;--name:11rem">
 <div class="head"><p>Names</p><div class="cells"><i>1</i><i>2</i><i>4</i><i>8</i><i>12</i><i>16</i><i>24</i></div></div>
 <div><p>LSTM, question first</p><div class="cells" role="img" aria-label="LSTM, question first. 1: 100%, 2: 100%, 4: 100%, 8: 100%, 12: 100%, 16: 100%, 24: 100%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i></div></div>
-<div><p>LSTM, question last</p><div class="cells" role="img" aria-label="LSTM, question last. 1: 100%, 2: 56%, 4: 38%, 8: 30%, 12: 24%, 16: 23%, 24: 20%"><i style="--v:1.000">100</i><i style="--v:0.561">56</i><i style="--v:0.379">38</i><i style="--v:0.301">30</i><i style="--v:0.243">24</i><i style="--v:0.228">23</i><i style="--v:0.204">20</i></div></div>
+<div><p>LSTM, question last</p><div class="cells" role="img" aria-label="LSTM, question last. 1: 100%, 2: 56%, 4: 39%, 8: 30%, 12: 26%, 16: 23%, 24: 21%"><i style="--v:1.000">100</i><i style="--v:0.561">56</i><i style="--v:0.391">39</i><i style="--v:0.298">30</i><i style="--v:0.255">26</i><i style="--v:0.232">23</i><i style="--v:0.207">21</i></div></div>
 <div><p>Attention, question last</p><div class="cells" role="img" aria-label="Attention, question last. 1: 100%, 2: 100%, 4: 100%, 8: 100%, 12: 100%, 16: 100%, 24: 100%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i></div></div>
 </div>
 <figcaption>Only the place of the question changes. A blind guess gets 10%. The last row is a small transformer, with two layers of the attention we are about to build.</figcaption>
 </figure>
 
-When the question comes first, the LSTM is right every time, even with 24 names. It only has to listen for one of them. When the question comes last, it has to remember the whole list, just in case, and with 24 names it is right only 20% of the time. The network is the same and so is the list. It just doesn’t know in time what matters.
+When the question comes first, the LSTM is right every time, even with 24 names. It only has to listen for one of them. When the question comes last, it has to remember the whole list, just in case, and with 24 names it is right only 21% of the time. The network is the same and so is the list. It just doesn’t know in time what matters.
 
 In real text the question nearly always comes last. You find out which word matters when you need it.
 
@@ -272,16 +272,16 @@ w @ digits                                  # 6.89, nearly the 7
 
 The third digit had the best score, so it got 98% of the share, and the answer is 6.89. With three equal scores you would get 4.33, the plain average. Attention can fetch one thing or blend several, and which one it does depends only on the scores.
 
-Now give this to our LSTM. After each step, its note asks a question, looks back at all the notes so far and adds what it finds. It gets 98% right instead of 61%. (We made its note smaller, so that it has no more weights than before.) German gains the most. The plain LSTM read 78% of the English numbers right but only 34% of the German ones, where it has to hold one digit back while it says the next. With attention, German gets to 96%.
+Now give this to our LSTM. After each step, its note asks a question, looks back at all the notes so far and adds what it finds. It gets 98% right instead of 59%. (We made its note smaller, so that it has no more weights than before.) German gains the most. The plain LSTM read 77% of the English numbers right but only 32% of the German ones, where it has to hold one digit back while it says the next. With attention, German gets to 97%.
 
 The shares also let us watch it work. [](#fig-looks) shows them for 427. English and French go through the digits from left to right. German jumps to the 7, then back to the 2. Nobody told the model about German word order.
 
 <figure class="figure" id="fig-looks" data-rnn="looks">
 <p class="chart-title">Where the LSTM looks before it writes each word of 427, in %</p>
 <div class="looks">
-<div><p class="chart-title">English</p><div class="grid" role="img" aria-label="English: four looks at 4, 2, 7 with 45, 4, 0%; hundred looks at 4, 2, 7 with 1, 0, 0%; twenty looks at 4, 2, 7 with 2, 55, 20%; seven looks at 4, 2, 7 with 0, 12, 51%"><b></b><span>4</span><span>2</span><span>7</span><b>four</b><i style="--v:0.45">45</i><i style="--v:0.04">4</i><i style="--v:0.00">0</i><b>hundred</b><i style="--v:0.01">1</i><i style="--v:0.00">0</i><i style="--v:0.00">0</i><b>twenty</b><i style="--v:0.03">2</i><i style="--v:0.55">55</i><i style="--v:0.20">20</i><b>seven</b><i style="--v:0.00">0</i><i style="--v:0.12">12</i><i style="--v:0.51">51</i></div></div>
-<div><p class="chart-title">German</p><div class="grid" role="img" aria-label="German: vier looks at 4, 2, 7 with 87, 13, 0%; hundert looks at 4, 2, 7 with 0, 0, 0%; sieben looks at 4, 2, 7 with 0, 18, 79%; und looks at 4, 2, 7 with 0, 0, 0%; zwanzig looks at 4, 2, 7 with 5, 41, 21%"><b></b><span>4</span><span>2</span><span>7</span><b>vier</b><i style="--v:0.87">87</i><i style="--v:0.13">13</i><i style="--v:0.00">0</i><b>hundert</b><i style="--v:0.00">0</i><i style="--v:0.00">0</i><i style="--v:0.00">0</i><b>sieben</b><i style="--v:0.00">0</i><i style="--v:0.17">18</i><i style="--v:0.79">79</i><b>und</b><i style="--v:0.00">0</i><i style="--v:0.00">0</i><i style="--v:0.00">0</i><b>zwanzig</b><i style="--v:0.05">5</i><i style="--v:0.41">41</i><i style="--v:0.21">21</i></div></div>
-<div><p class="chart-title">French</p><div class="grid" role="img" aria-label="French: quatre looks at 4, 2, 7 with 80, 0, 0%; cent looks at 4, 2, 7 with 17, 1, 0%; vingt looks at 4, 2, 7 with 3, 54, 10%; sept looks at 4, 2, 7 with 0, 11, 44%"><b></b><span>4</span><span>2</span><span>7</span><b>quatre</b><i style="--v:0.80">80</i><i style="--v:0.01">0</i><i style="--v:0.00">0</i><b>cent</b><i style="--v:0.17">17</i><i style="--v:0.01">1</i><i style="--v:0.00">0</i><b>vingt</b><i style="--v:0.03">3</i><i style="--v:0.54">54</i><i style="--v:0.10">10</i><b>sept</b><i style="--v:0.00">0</i><i style="--v:0.11">11</i><i style="--v:0.45">44</i></div></div>
+<div><p class="chart-title">English</p><div class="grid" role="img" aria-label="English: four looks at 4, 2, 7 with 44, 4, 0%; hundred looks at 4, 2, 7 with 2, 0, 0%; twenty looks at 4, 2, 7 with 3, 55, 18%; seven looks at 4, 2, 7 with 0, 12, 57%"><b></b><span>4</span><span>2</span><span>7</span><b>four</b><i style="--v:0.44">44</i><i style="--v:0.04">4</i><i style="--v:0.00">0</i><b>hundred</b><i style="--v:0.02">2</i><i style="--v:0.00">0</i><i style="--v:0.00">0</i><b>twenty</b><i style="--v:0.03">3</i><i style="--v:0.55">55</i><i style="--v:0.18">18</i><b>seven</b><i style="--v:0.00">0</i><i style="--v:0.12">12</i><i style="--v:0.57">57</i></div></div>
+<div><p class="chart-title">German</p><div class="grid" role="img" aria-label="German: vier looks at 4, 2, 7 with 85, 15, 0%; hundert looks at 4, 2, 7 with 0, 0, 0%; sieben looks at 4, 2, 7 with 0, 14, 79%; und looks at 4, 2, 7 with 0, 0, 0%; zwanzig looks at 4, 2, 7 with 6, 36, 24%"><b></b><span>4</span><span>2</span><span>7</span><b>vier</b><i style="--v:0.85">85</i><i style="--v:0.15">15</i><i style="--v:0.00">0</i><b>hundert</b><i style="--v:0.00">0</i><i style="--v:0.00">0</i><i style="--v:0.00">0</i><b>sieben</b><i style="--v:0.00">0</i><i style="--v:0.14">14</i><i style="--v:0.79">79</i><b>und</b><i style="--v:0.00">0</i><i style="--v:0.00">0</i><i style="--v:0.00">0</i><b>zwanzig</b><i style="--v:0.06">6</i><i style="--v:0.36">36</i><i style="--v:0.24">24</i></div></div>
+<div><p class="chart-title">French</p><div class="grid" role="img" aria-label="French: quatre looks at 4, 2, 7 with 80, 1, 0%; cent looks at 4, 2, 7 with 21, 1, 0%; vingt looks at 4, 2, 7 with 3, 59, 10%; sept looks at 4, 2, 7 with 0, 10, 48%"><b></b><span>4</span><span>2</span><span>7</span><b>quatre</b><i style="--v:0.80">80</i><i style="--v:0.01">1</i><i style="--v:0.00">0</i><b>cent</b><i style="--v:0.21">21</i><i style="--v:0.01">1</i><i style="--v:0.00">0</i><b>vingt</b><i style="--v:0.03">3</i><i style="--v:0.59">59</i><i style="--v:0.10">10</i><b>sept</b><i style="--v:0.00">0</i><i style="--v:0.10">10</i><i style="--v:0.48">48</i></div></div>
 </div>
 <figcaption>One row for each word it writes, one column for each digit. What is missing to 100% goes to the language tag and the words it has already written.</figcaption>
 </figure>
@@ -340,7 +340,7 @@ class Transformer(nn.Module):
 
 GPT-3 was nearly this, with [bigger numbers](https://arxiv.org/abs/2005.14165): 96 blocks of 96 heads, and lists of 12,288 numbers where ours have 72. (To save work, some of its layers looked at only a part of the earlier words.)
 
-Why more than one block? Because one look can prepare the next. A model with a single block gets 81% of the numbers right, and with two it’s 99.7%. In the bigger one, the first block mostly prepares. We stopped after it and read the answer there: 25% of the next words were right, and not a single whole number.
+Why more than one block? Because one look can prepare the next. A model with a single block gets 81% of the numbers right, and with two it’s 99.6%. In the bigger one, the first block mostly prepares. We stopped after it and read the answer there: 25% of the next words were right, and not a single whole number.
 
 One rule stays: a word may only look to its left. It looks like a restriction. Three sections from now it saves us most of the work.
 
@@ -350,13 +350,13 @@ One rule stays: a word may only look to its left. It looks like a restriction. T
 <p class="chart-title">Numbers read completely right, in %, by how many digits they have</p>
 <div class="strips" style="--n:11;--name:9.5rem">
 <div class="head"><p>Digits</p><div class="cells"><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div></div>
-<div><p>Window of 4 tokens</p><div class="cells" role="img" aria-label="Window of 4 tokens. 2: 39%, 3: 2%, 4: 0%, 5: 0%, 6: 0%, 7: 0%, 8: 0%, 9: 0%, 10: 0%, 11: 0%, 12: 0%"><i style="--v:0.394">39</i><i style="--v:0.021">2</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
-<div><p>RNN</p><div class="cells" role="img" aria-label="RNN. 2: 91%, 3: 82%, 4: 55%, 5: 17%, 6: 4%, 7: 0%, 8: 0%, 9: 0%, 10: 0%, 11: 0%, 12: 0%"><i style="--v:0.909">91</i><i style="--v:0.825">82</i><i style="--v:0.545">55</i><i style="--v:0.171">17</i><i style="--v:0.039">4</i><i style="--v:0.004">0</i><i style="--v:0.001">0</i><i style="--v:0.002">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
-<div><p>LSTM</p><div class="cells" role="img" aria-label="LSTM. 2: 85%, 3: 98%, 4: 96%, 5: 74%, 6: 82%, 7: 76%, 8: 55%, 9: 59%, 10: 46%, 11: 30%, 12: 17%"><i style="--v:0.848">85</i><i style="--v:0.983">98</i><i style="--v:0.957">96</i><i style="--v:0.739">74</i><i style="--v:0.825">82</i><i style="--v:0.761">76</i><i style="--v:0.547">55</i><i style="--v:0.586">59</i><i style="--v:0.456">46</i><i style="--v:0.304">30</i><i style="--v:0.170">17</i></div></div>
-<div><p>LSTM + attention</p><div class="cells" role="img" aria-label="LSTM + attention. 2: 100%, 3: 100%, 4: 100%, 5: 99%, 6: 99%, 7: 98%, 8: 98%, 9: 97%, 10: 96%, 11: 96%, 12: 94%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:0.995">99</i><i style="--v:0.994">99</i><i style="--v:0.981">98</i><i style="--v:0.985">98</i><i style="--v:0.969">97</i><i style="--v:0.964">96</i><i style="--v:0.959">96</i><i style="--v:0.940">94</i></div></div>
-<div><p>Transformer</p><div class="cells" role="img" aria-label="Transformer. 2: 100%, 3: 100%, 4: 100%, 5: 100%, 6: 100%, 7: 99%, 8: 99%, 9: 99%, 10: 99%, 11: 99%, 12: 99%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:0.998">99</i><i style="--v:0.994">99</i><i style="--v:0.995">99</i><i style="--v:0.999">99</i><i style="--v:0.991">99</i><i style="--v:0.999">99</i></div></div>
+<div><p>Window of 4 tokens</p><div class="cells" role="img" aria-label="Window of 4 tokens. 2: 28%, 3: 2%, 4: 0%, 5: 0%, 6: 0%, 7: 0%, 8: 0%, 9: 0%, 10: 0%, 11: 0%, 12: 0%"><i style="--v:0.283">28</i><i style="--v:0.018">2</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
+<div><p>RNN</p><div class="cells" role="img" aria-label="RNN. 2: 94%, 3: 77%, 4: 51%, 5: 15%, 6: 4%, 7: 0%, 8: 0%, 9: 0%, 10: 0%, 11: 0%, 12: 0%"><i style="--v:0.939">94</i><i style="--v:0.772">77</i><i style="--v:0.505">51</i><i style="--v:0.153">15</i><i style="--v:0.038">4</i><i style="--v:0.003">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i><i style="--v:0.000">0</i></div></div>
+<div><p>LSTM</p><div class="cells" role="img" aria-label="LSTM. 2: 85%, 3: 98%, 4: 95%, 5: 72%, 6: 82%, 7: 73%, 8: 53%, 9: 55%, 10: 41%, 11: 29%, 12: 17%"><i style="--v:0.848">85</i><i style="--v:0.981">98</i><i style="--v:0.951">95</i><i style="--v:0.720">72</i><i style="--v:0.821">82</i><i style="--v:0.730">73</i><i style="--v:0.530">53</i><i style="--v:0.551">55</i><i style="--v:0.414">41</i><i style="--v:0.291">29</i><i style="--v:0.171">17</i></div></div>
+<div><p>LSTM + attention</p><div class="cells" role="img" aria-label="LSTM + attention. 2: 100%, 3: 100%, 4: 99%, 5: 99%, 6: 99%, 7: 99%, 8: 98%, 9: 97%, 10: 97%, 11: 96%, 12: 96%"><i style="--v:1.000">100</i><i style="--v:1.000">100</i><i style="--v:1.000">99</i><i style="--v:0.990">99</i><i style="--v:0.996">99</i><i style="--v:0.991">99</i><i style="--v:0.979">98</i><i style="--v:0.974">97</i><i style="--v:0.970">97</i><i style="--v:0.963">96</i><i style="--v:0.961">96</i></div></div>
+<div><p>Transformer</p><div class="cells" role="img" aria-label="Transformer. 2: 100%, 3: 99%, 4: 100%, 5: 99%, 6: 99%, 7: 99%, 8: 99%, 9: 99%, 10: 99%, 11: 99%, 12: 99%"><i style="--v:1.000">100</i><i style="--v:0.999">99</i><i style="--v:1.000">100</i><i style="--v:1.000">99</i><i style="--v:0.998">99</i><i style="--v:0.997">99</i><i style="--v:0.997">99</i><i style="--v:0.992">99</i><i style="--v:0.994">99</i><i style="--v:0.991">99</i><i style="--v:0.995">99</i></div></div>
 </div>
-<figcaption>9,000 questions about numbers that no model had seen, only 33 of them with two digits. </figcaption>
+<figcaption>9,000 questions about numbers that no model had seen, only 33 of them with two digits. Each model was trained three times, and we took the average. </figcaption>
 </figure>
 
 At this size the LSTM with attention comes close to the transformer. The transformer’s real advantage is that it can be made a thousand times bigger, because its work can be shared out.
@@ -380,16 +380,16 @@ One line of PyTorch is enough to see it: `x @ W`. Here `W` is a table of 537 MB,
 <figure class="figure" id="fig-fetch" data-rnn="fetch">
 <p class="chart-title">Time to multiply one table with several lists of numbers</p>
 <ul class="bars">
-<li><p>1 list at once</p><p class="value">0.50 ms</p><div class="track"><i class="forecaster" style="left:0;width:49.60%"></i></div></li>
-<li><p>4 lists at once</p><p class="value">0.51 ms</p><div class="track"><i class="" style="left:0;width:50.20%"></i></div></li>
-<li><p>16 lists at once</p><p class="value">0.53 ms</p><div class="track"><i class="" style="left:0;width:52.57%"></i></div></li>
-<li><p>64 lists at once</p><p class="value">0.63 ms</p><div class="track"><i class="" style="left:0;width:62.06%"></i></div></li>
-<li><p>256 lists at once</p><p class="value">1.01 ms</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
+<li><p>1 list at once</p><p class="value">0.43 ms</p><div class="track"><i class="forecaster" style="left:0;width:71.04%"></i></div></li>
+<li><p>4 lists at once</p><p class="value">0.48 ms</p><div class="track"><i class="" style="left:0;width:80.44%"></i></div></li>
+<li><p>16 lists at once</p><p class="value">0.43 ms</p><div class="track"><i class="" style="left:0;width:71.77%"></i></div></li>
+<li><p>64 lists at once</p><p class="value">0.46 ms</p><div class="track"><i class="" style="left:0;width:76.46%"></i></div></li>
+<li><p>256 lists at once</p><p class="value">0.60 ms</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
 </ul>
 <figcaption>A table of 16,384 × 16,384 numbers on an A100. The middle one of 30 runs.</figcaption>
 </figure>
 
-One list takes 0.50 ms. 16 lists take 0.53 ms: 16 times the work, and hardly any more time. The long part is getting `W` through the door, and that has to happen once, however many lists are waiting for it. That is why AI services **batch**: they let many people’s requests share one trip.
+One list takes 0.43 ms. 64 lists take 0.46 ms: 64 times the work, and hardly any more time. The long part is getting `W` through the door, and that has to happen once, however many lists are waiting for it. That is why AI services **batch**: they let many people’s requests share one trip.
 
 **Say it:** for a chip, the sums are fast and the fetching is slow. So always ask what the chip is waiting for.
 
@@ -441,15 +441,17 @@ def tiled(q, k, v, tile=64):
 <figure class="figure" id="fig-flash" data-rnn="flash">
 <p class="chart-title">Working memory for one attention step</p>
 <ul class="bars pairs">
-<li><p>4,096 tokens, plain</p><p class="value">537 MB</p><div class="track"><i class="lost" style="left:0;width:1.56%"></i></div></li>
+<li><p>4,096 tokens, plain</p><p class="value">541 MB</p><div class="track"><i class="lost" style="left:0;width:1.57%"></i></div></li>
 <li><p>4,096 tokens, FlashAttention</p><p class="value">4 MB</p><div class="track"><i class="gradient" style="left:0;width:0.01%"></i></div></li>
-<li><p>16,384 tokens, plain</p><p class="value">8.6 GB</p><div class="track"><i class="lost" style="left:0;width:25.00%"></i></div></li>
+<li><p>16,384 tokens, plain</p><p class="value">8.6 GB</p><div class="track"><i class="lost" style="left:0;width:25.02%"></i></div></li>
 <li><p>16,384 tokens, FlashAttention</p><p class="value">17 MB</p><div class="track"><i class="gradient" style="left:0;width:0.05%"></i></div></li>
 <li><p>32,768 tokens, plain</p><p class="value">34.4 GB</p><div class="track"><i class="lost" style="left:0;width:100.00%"></i></div></li>
-<li><p>32,768 tokens, FlashAttention</p><p class="value">34 MB</p><div class="track"><i class="gradient" style="left:0;width:0.10%"></i></div></li>
+<li><p>32,768 tokens, FlashAttention</p><p class="value">35 MB</p><div class="track"><i class="gradient" style="left:0;width:0.10%"></i></div></li>
 </ul>
-<figcaption>Eight heads of 64 numbers each, in 16-bit, on an A100. The FlashAttention bars are almost too short to see. The biggest difference between the two answers was 0.001, which is rounding.</figcaption>
+<figcaption>Eight heads of 64 numbers each, in 16-bit, on an A100. The FlashAttention bars are almost too short to see. The biggest difference between the two answers was 0.008, which is rounding.</figcaption>
 </figure>
+
+It is faster too. At 32,768 tokens it took 12 ms and the plain way 82 ms. At 65,536, the plain way ran out of memory.
 
 The [2022 paper](https://arxiv.org/abs/2205.14135) counted what happens inside, for one training pass of GPT-2’s attention. FlashAttention did 13% *more* arithmetic, because on the way back it works out the scores again instead of saving them. It moved 9 times less data through the door, and was 5.7 times faster.
 
@@ -457,7 +459,7 @@ People often get these three things wrong:
 
 - **It is not an approximation.** The answer is the same up to rounding.
 - **It is not linear.** Twice the text still means four times the sums. Only the memory stops growing that way.
-- **You don’t always get it.** PyTorch’s `F.scaled_dot_product_attention` picks a fast version only when your inputs allow it. Give it 16-bit numbers, and say `is_causal=True` where you can, because FlashAttention itself refuses a mask.
+- **You don’t always get it.** PyTorch’s `F.scaled_dot_product_attention` picks a fast version only when your inputs allow it. Give it 16-bit numbers, and say `is_causal=True` where you can, because FlashAttention itself refuses a mask. The same step on 8,192 tokens took us 9 MB and 0.6 ms with `is_causal=True`, and 143 MB and 3.0 ms with the same rule written as a mask.
 
 It helps most when a model reads a long text. Writing has a different problem, and that comes next.
 
@@ -497,15 +499,17 @@ We let it read 300 test numbers both ways. The words were the same every time, a
 <figure class="figure" id="fig-write" data-rnn="write">
 <p class="chart-title">Time to write one more word, by how long the text already is</p>
 <ul class="bars pairs">
-<li><p>1,024 tokens, from the start</p><p class="value">10.2 ms</p><div class="track"><i class="lost" style="left:0;width:25.00%"></i></div></li>
-<li><p>1,024 tokens, with a cache</p><p class="value">2.0 ms</p><div class="track"><i class="gradient" style="left:0;width:4.88%"></i></div></li>
-<li><p>2,048 tokens, from the start</p><p class="value">20.5 ms</p><div class="track"><i class="lost" style="left:0;width:50.00%"></i></div></li>
-<li><p>2,048 tokens, with a cache</p><p class="value">2.0 ms</p><div class="track"><i class="gradient" style="left:0;width:4.88%"></i></div></li>
-<li><p>4,096 tokens, from the start</p><p class="value">41.0 ms</p><div class="track"><i class="lost" style="left:0;width:100.00%"></i></div></li>
-<li><p>4,096 tokens, with a cache</p><p class="value">2.0 ms</p><div class="track"><i class="gradient" style="left:0;width:4.88%"></i></div></li>
+<li><p>1,024 tokens, from the start</p><p class="value">4.8 ms</p><div class="track"><i class="lost" style="left:0;width:42.05%"></i></div></li>
+<li><p>1,024 tokens, with a cache</p><p class="value">5.4 ms</p><div class="track"><i class="gradient" style="left:0;width:46.98%"></i></div></li>
+<li><p>2,048 tokens, from the start</p><p class="value">6.9 ms</p><div class="track"><i class="lost" style="left:0;width:60.60%"></i></div></li>
+<li><p>2,048 tokens, with a cache</p><p class="value">5.2 ms</p><div class="track"><i class="gradient" style="left:0;width:45.82%"></i></div></li>
+<li><p>4,096 tokens, from the start</p><p class="value">11.4 ms</p><div class="track"><i class="lost" style="left:0;width:100.00%"></i></div></li>
+<li><p>4,096 tokens, with a cache</p><p class="value">5.3 ms</p><div class="track"><i class="gradient" style="left:0;width:46.81%"></i></div></li>
 </ul>
 <figcaption>A transformer with 12 blocks and 1,024 numbers per token (untrained, since only the time matters here), on an A100. At 4,096 tokens its cache takes 201 MB.</figcaption>
 </figure>
+
+With a cache, one more word always takes about 5 ms. Without one, the time grows with the text. But look at the first pair: at 1,024 tokens the cache saves nothing yet. Starting a step costs this GPU a few milliseconds however little there is to do, and in that time it can read a thousand tokens again. One person with a short chat on a big GPU won’t notice the cache. A service that fills the GPU with many chats will, and so will anyone with a long one.
 
 This explains a lot about how AI services behave.
 
@@ -542,7 +546,7 @@ With plain attention, one chat of a million tokens would fill fifty GPUs with 80
 
 What helps is a smaller cache.
 
-- **Share.** The heads still ask their own questions, but look at the same labels and contents. In our small model, one shared set for all four heads gets 99.6% right, against 99.7% with four, and the cache is a quarter of the size. In large models it costs [some quality](https://arxiv.org/abs/2305.13245), and that is why most share in groups.
+- **Share.** The heads still ask their own questions, but look at the same labels and contents. In our small model, one shared set for all four heads gets 99.5% right, against 99.6% with four, and the cache is a quarter of the size. In large models it costs [some quality](https://arxiv.org/abs/2305.13245), and that is why most share in groups.
 - **Squeeze.** DeepSeek’s MLA keeps one short list per token. Every head makes its own keys and values from that list, so each keeps its own view. (In DeepSeek-V3, the extra 64 numbers hold the word’s place.)
 - **Read less.** With a **sliding window**, a layer sees only the last few hundred words and can drop the rest. With **sparse attention**, it keeps everything and reads only the parts that score best.
 - **Pack.** Nobody knows how long an answer will get, so early systems set aside room for the longest one, and most of it stayed empty. [vLLM](https://arxiv.org/abs/2309.06180) hands out the memory in small pages, as they are needed.
@@ -572,7 +576,7 @@ def guess_and_check(big, small, ids, k=4):
     return ids
 ```
 
-This is **speculative decoding**. Over 300 numbers, our transformer wrote 3,906 words in 984 trips. (That leaves out the guesser’s own. Ours is as big as the transformer, but real ones are far smaller, so their trips cost little.) The words were the same as without a guesser every time, because the transformer has the last word on every one. A bad guesser helps less: with the window from the start of this post it took 2,707 trips. [](#fig-guess) shows how it goes for one number.
+This is **speculative decoding**. Over 300 numbers, our transformer wrote 3,906 words in 980 trips. (That leaves out the guesser’s own. Ours is as big as the transformer, but real ones are far smaller, so their trips cost little.) The words were the same as without a guesser every time, because the transformer has the last word on every one. A bad guesser helps less: with the window from the start of this post it took 2,707 trips. [](#fig-guess) shows how it goes for one number.
 
 <figure class="figure" id="fig-guess" data-draw="rnn/guess">
 <figcaption>Writing 3,869,010 in three trips. The LSTM guesses four words. The transformer keeps them up to the first mistake, drops the rest (dashed) and adds one of its own. By itself it would need nine trips, one for each word and one for the full stop.</figcaption>
@@ -619,16 +623,16 @@ This only pays off when the task is too big for a small MLP. So for this one tes
 <figure class="figure" id="fig-moe" data-rnn="moe">
 <p class="chart-title">Numbers read wrong, in 29 languages</p>
 <ul class="bars">
-<li><p>One small MLP <span class="small">stores 1,600 weights, uses all</span></p><p class="value">8.6%</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
-<li><p>Eight experts <span class="small">stores 13,184, uses 1,984 for each token</span></p><p class="value">6.3%</p><div class="track"><i class="forecaster" style="left:0;width:73.46%"></i></div></li>
-<li><p>One big MLP <span class="small">stores 12,464, uses all</span></p><p class="value">5.0%</p><div class="track"><i class="gradient" style="left:0;width:58.79%"></i></div></li>
+<li><p>One small MLP <span class="small">stores 1,600 weights, uses all</span></p><p class="value">2.5%</p><div class="track"><i class="" style="left:0;width:100.00%"></i></div></li>
+<li><p>Eight experts <span class="small">stores 13,184, uses 1,984 for each token</span></p><p class="value">1.9%</p><div class="track"><i class="forecaster" style="left:0;width:76.93%"></i></div></li>
+<li><p>One big MLP <span class="small">stores 12,464, uses all</span></p><p class="value">1.2%</p><div class="track"><i class="gradient" style="left:0;width:47.22%"></i></div></li>
 </ul>
-<figcaption>Two blocks, 48 numbers per token, 6,000 questions about numbers that no model had seen. The counts are for the MLP part of one block. The average of two runs.</figcaption>
+<figcaption>Two blocks, 48 numbers per token, 6,000 questions about numbers that no model had seen. The counts are for the MLP part of one block. The average of three runs.</figcaption>
 </figure>
 
-The eight experts together are as big as the big MLP, and each token uses about as much as the small one. They make 27% fewer mistakes than the small MLP. The big one makes 41% fewer, but it uses all of its weights for every token.
+The eight experts together are as big as the big MLP, and each token uses about as much as the small one. They make 23% fewer mistakes than the small MLP. The big one makes 53% fewer, but it uses all of its weights for every token.
 
-Now the nudge. Leave it out and the router plays favourites. An expert that gets picked a little more gets trained a little more, so it gets better, so it gets picked more. In one of our runs without it, one expert ended up with 47% of all tokens in the second block, as [](#fig-load) shows. That did our small model no harm: it read 5.3% of the numbers wrong without the nudge, and 6.3% with it. But in a large model the experts sit on different GPUs, and all of them wait for the busiest.
+Now the nudge. Leave it out and the router plays favourites. An expert that gets picked a little more gets trained a little more, so it gets better, so it gets picked more. In one of our runs without it, one expert ended up with 48% of all tokens in the second block, as [](#fig-load) shows. That did our small model no harm: it read 1.6% of the numbers wrong without the nudge, and 1.9% with it. But in a large model the experts sit on different GPUs, and all of them wait for the busiest.
 
 The nudge is a small number for each expert. It goes down when the expert is too busy and up when it is idle. DeepSeek-V3 balances its experts this way.
 
@@ -636,19 +640,19 @@ The nudge is a small number for each expert. It goes down when the expert is too
 <p class="chart-title">Share of tokens that each expert gets, in %</p>
 <div class="strips" style="--n:8;--name:8.5rem">
 <div class="head"><p>Expert</p><div class="cells"><i>busiest</i><i>2nd</i><i>3rd</i><i>4th</i><i>5th</i><i>6th</i><i>7th</i><i>idlest</i></div></div>
-<div class="busy"><p>With the nudge</p><div class="cells" role="img" aria-label="With the nudge. busiest: 20%, 2nd: 18%, 3rd: 18%, 4th: 12%, 5th: 12%, 6th: 9%, 7th: 6%, idlest: 5%"><i style="--v:0.199">20</i><i style="--v:0.184">18</i><i style="--v:0.180">18</i><i style="--v:0.120">12</i><i style="--v:0.115">12</i><i style="--v:0.087">9</i><i style="--v:0.062">6</i><i style="--v:0.053">5</i></div></div>
-<div class="busy"><p>Without it</p><div class="cells" role="img" aria-label="Without it. busiest: 47%, 2nd: 27%, 3rd: 8%, 4th: 7%, 5th: 6%, 6th: 4%, 7th: 1%, idlest: 0%"><i style="--v:0.474">47</i><i style="--v:0.272">27</i><i style="--v:0.081">8</i><i style="--v:0.068">7</i><i style="--v:0.055">6</i><i style="--v:0.036">4</i><i style="--v:0.013">1</i><i style="--v:0.000">0</i></div></div>
+<div class="busy"><p>With the nudge</p><div class="cells" role="img" aria-label="With the nudge. busiest: 28%, 2nd: 18%, 3rd: 14%, 4th: 12%, 5th: 9%, 6th: 7%, 7th: 6%, idlest: 5%"><i style="--v:0.283">28</i><i style="--v:0.183">18</i><i style="--v:0.141">14</i><i style="--v:0.122">12</i><i style="--v:0.092">9</i><i style="--v:0.069">7</i><i style="--v:0.065">6</i><i style="--v:0.046">5</i></div></div>
+<div class="busy"><p>Without it</p><div class="cells" role="img" aria-label="Without it. busiest: 48%, 2nd: 23%, 3rd: 9%, 4th: 6%, 5th: 5%, 6th: 3%, 7th: 3%, idlest: 2%"><i style="--v:0.477">48</i><i style="--v:0.231">23</i><i style="--v:0.090">9</i><i style="--v:0.065">6</i><i style="--v:0.054">5</i><i style="--v:0.034">3</i><i style="--v:0.027">3</i><i style="--v:0.022">2</i></div></div>
 </div>
-<figcaption>The second block, experts sorted by how busy they are. An even split would be 12.5% each.</figcaption>
+<figcaption>The second block, experts sorted by how busy they are. An even split would be 12.5% each. Of the three runs, the least even one.</figcaption>
 </figure>
 
-Don’t picture a history expert and a biology expert. Our experts didn’t each take a language. For the average language, the favourite expert got only 40% of the words. A [study of three larger models](https://arxiv.org/abs/2604.02178) finds the same. Experts have small, odd jobs, such as closing brackets or the endings of chemical names.
+Don’t picture a history expert and a biology expert. Our experts didn’t each take a language. For the average language, the favourite expert got only 35% of the words. A [study of three larger models](https://arxiv.org/abs/2604.02178) finds the same. Experts have small, odd jobs, such as closing brackets or the endings of chemical names.
 
 And don’t mix up the two sizes. DeepSeek-V3 has 671 billion weights and uses 37 billion for each token. The second number sets the speed. The first sets how much memory you need, because the next token may want any of the experts.
 
 The idea is older than the transformer. It dates [from 1991](https://www.cs.toronto.edu/~hinton/absps/jjnh91.html), and the first giant version, with 137 billion weights, [sat between the layers of an LSTM](https://arxiv.org/abs/1701.06538).
 
-**Say it:** a mixture of experts comes close to a big model and works about as hard as a small one. All the experts still have to sit in memory.
+**Say it:** a mixture of experts beats a small model and works about as hard. It stores as much as a big one, and every expert has to sit in memory.
 
 
 ## The RNN comes back
@@ -698,7 +702,7 @@ answer = q @ M
 
 `write` works like the LSTM’s add gate. The report on Kimi K3 [calls `keep` a forget gate](https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf), in a model with 2.8 trillion weights.
 
-We put both layers into our small reader, in place of attention. Plain linear attention gets 98% right, and our KDA 99.7%. Full attention got 99.7% and the LSTM 61%. (The plain one keeps its labels positive and divides by the total, so that the shares still add up to 1.)
+We put both layers into our small reader, in place of attention. Plain linear attention gets 96% right, and our KDA 99.7%. Full attention got 99.6% and the LSTM 59%. (The plain one keeps its labels positive and divides by the total, so that the shares still add up to 1.)
 
 How can a note of fixed size beat the LSTM so clearly, with about as many weights? This note is a table. Each value is filed under a label, and a later question looks it up by that label. It is also bigger, 2,592 numbers against the LSTM’s 248. But size is not the main reason: cut down to 240 numbers, linear attention still gets 90% right.
 
@@ -899,13 +903,13 @@ Lilian Weng’s [test for having understood something](https://www.youtube.com/w
 ## What this small test can’t say
 
 - **It is mostly one task.** Reading numbers aloud is about looking things up. Tasks with more steps, like the trail of clues, may rank these models differently. And with 150,000 weights the gaps say little about models a million times larger.
-- **We trained all the number readers with the same recipe.** We didn’t tune each one. With more training, the LSTM and even the RNN would do better.
+- **We trained all the number readers with the same recipe.** We didn’t tune each one. Each number is the average of three runs with different random starts (two for KDA), and the order of the five models was the same in every run. With four times as many steps, the RNN gets 46%, the LSTM 97% and the transformer 99.9%.
 - **Our versions are for reading, not for speed.** The real FlashAttention, KDA and MoE code does the same sums with far more care.
 - **Most numbers for large models are not ours.** They come from the papers and settings files we link to. The exception is GLM-5.4 with four passes. We ran that ourselves, on a copy squeezed to about 2 bits per number, and the full model may gain less.
 
 ## Run it yourself
 
-[The notebook](/notebooks/rnn-to-moe.ipynb) has the code and the numbers for everything we measured here, except the test on GLM-5.4.  You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). To learn the most from it, change something, and guess what will happen before you run it. Three to start with:
+[The notebook](/notebooks/rnn-to-moe.ipynb) has the code and the numbers for everything we measured here, except the test on GLM-5.4. Most of it ran on an A100 in under 40 minutes. The last checks, and the trail of clues, ran on a CPU. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). To learn the most from it, change something, and guess what will happen before you run it. Three to start with:
 
 - Add Arabic (`ar`), which also says the ones before the tens. Do its lines cross?
 - Give the LSTM a note twice as long. How much further does it get?
