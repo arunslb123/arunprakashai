@@ -204,6 +204,8 @@
 .numbers { margin-top: 1.1rem; font-size: 0.875rem; }
 .numbers > summary { width: fit-content; cursor: pointer; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
 .numbers .table { margin-top: 0.6rem; }
+/* a fold between the paragraphs of a post holds text, code and pictures */
+.prose > .numbers > :not(summary) { margin-top: 0.9rem; }
 .prose .numbers :is(th, td) { min-width: 0; padding: 0.35rem 1.25rem 0.35rem 0; background: none; font-variant-numeric: tabular-nums; }
 
 .choices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }

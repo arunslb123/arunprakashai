@@ -26,6 +26,8 @@ Every post about models or methods should leave the reader able to explain it to
 - **Small enough to do by hand.** Before the real measurement, the same thing with three numbers, or one token, or a model that trains in a minute on a laptop.
 - **Code next to the idea.** 5 to 20 lines that we ran, with what they printed. It is there to be read, so no error handling and no options. The long code goes in a notebook.
 - **Say it.** Each section that explains an idea ends with `**Say it:**` and one line to say out loud.
+- **Compare like with like.** Before you write that A beats B, list everything else that differs between them: the examples each one saw, the size, the parts around it, the time it had, who was cut off, which text it was tested on. Try the simplest rival too, such as counting words, guessing, or doing nothing. If something else differs, run the fair version. If you can't, say so in the same breath as the claim: in the first sentence, the bullets, the two-minute table, the heading, the chart and its caption. Many readers see only those, so a caveat in the limits comes too late.
+- **Show the number that could fool you.** Broken models rarely crash. They give a believable number. So each post has a short section on the one that nearly told the wrong story: the number, the story, the check that caught it, and the habit to take away.
 - **Explain it to someone.** Near the end, eight to ten questions that a curious person would ask, as `<details class="qa">`, with answers of two to four sentences.
 - **Three things to change.** The last section links to a small notebook that runs on a laptop, and names three changes to guess the result of before running them.
 
