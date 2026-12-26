@@ -207,6 +207,7 @@
 .numbers .table { margin-top: 0.6rem; }
 /* a fold between the paragraphs of a post holds text, code and pictures */
 .prose > .numbers > :not(summary) { margin-top: 0.9rem; }
+.numbers :is(table, .table) + p { margin-top: 0.9rem; }
 .prose .numbers :is(th, td) { min-width: 0; padding: 0.35rem 1.25rem 0.35rem 0; background: none; font-variant-numeric: tabular-nums; }
 
 .choices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }

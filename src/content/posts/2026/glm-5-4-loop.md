@@ -348,7 +348,7 @@ Thinking Machines, another AI company, trained a research model to run anywhere 
 
 To check our code, we asked some of the questions again in that second program, llama.cpp. The totals came out close. It loads the same compressed file, so this says nothing about the compression.
 
-<details class="numbers loop-notes"><summary>The same questions in a second program</summary>
+<details class="numbers"><summary>The same questions in a second program</summary>
 <table>
 <thead><tr><th scope="col">Right answers</th><th scope="col">One pass</th><th scope="col">Two</th><th scope="col">Three</th><th scope="col">Four</th></tr></thead>
 <tbody>
@@ -361,7 +361,7 @@ To check our code, we asked some of the questions again in that second program, 
 <p>Right answers out of 120 questions in each row, or 100 for the facts. In brackets: our first run, which used Transformers. Single answers differ more than the totals: with two passes, the two programs picked the same digit on 91 of the 120 one-step sums.</p>
 </details>
 
-<details class="numbers loop-notes"><summary>Links and sums, by the number of steps</summary>
+<details class="numbers"><summary>Links and sums, by the number of steps</summary>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Steps</th><th scope="col">One pass</th><th scope="col">Two</th><th scope="col">Three</th><th scope="col">Four</th></tr></thead>
 <tbody>
@@ -585,7 +585,7 @@ On our Colab machine, one answer at a time, the model wrote 20 tokens per second
 <figcaption>Four claims about the loop. The tests are in the sections above and in the notes below.</figcaption>
 </figure>
 
-<details class="numbers loop-notes"><summary>How we tested two of them</summary>
+<details class="numbers"><summary>How we tested two of them</summary>
 <p><b>Harder tokens.</b> We measured how hard a token is in five ways: how surprising the token itself was, how badly the model guessed the next one with two passes and with one, and how unsure it was before the loop and at the end. By all five, the average first gate stays between 9% and 12%. A guess read off before the loop is right only 1.2% of the time.</p>
 <p><b>What to read.</b> In a long text GLM-5.4 doesn’t look back at everything. A small part of the model picks 2,048 earlier tokens to look at, and the second pass uses the same ones as the first.</p>
 </details>
