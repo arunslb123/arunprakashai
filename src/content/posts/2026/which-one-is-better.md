@@ -338,7 +338,7 @@ So far this was one model and one kind of work. Now we give the same damaged dra
 
 **On average a pick was always ahead, but the gain differs a lot.** On the drawings, it is ahead by 9 points with GLM-4.6V-Flash, by 7 with Gemma 4 31B, and by 3 with each of the two Qwen models, which can be chance. These two miss a lot either way, and a pick can’t bring out what a model hasn’t noticed. For one kind of damage it can even lose. When a part is missing, Qwen3.5-9B is right 65% of the time with the odds in two wordings, and 58% with a pick.
 
-**Our first wording was weak only here.** It costs GLM-4.6V-Flash 17 points on the drawings. With the other models, and with the pages and stories, it is about as good as the best. So don’t trust one wording, and don’t expect a gap like the one in [](#fig-ruler).
+**Our first wording is weak only for this model and these drawings.** It costs GLM-4.6V-Flash 17 points there. With the other models, and with the pages and stories, it is about as good as the best. So don’t trust one wording, and don’t expect a gap like the one in [](#fig-ruler).
 
 **The gain also depends on the work.** With stories, a pick is ahead by 24 points. The clearest case is a missing sentence. Graded one at a time, a story without it does as well as the whole one, so the model is right 49% of the time. With a pick it is 96%. The model may simply like longer stories. But when a sentence has only moved, both are equally long, and a pick still gets 91% against 70%. With web pages, a pick is ahead by 6 points, and most of that comes from the 44 pairs with the most damage.
 
