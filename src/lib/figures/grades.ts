@@ -182,3 +182,79 @@ export const sizes: Drawing = {
     return low + 30;
   },
 };
+
+// ---- after the training
+type Lines = Record<string, number[]>;
+type Trained = { length: Lines & { before: number }; won: Lines; own: Lines & { before: number }; gallery: { name: string; svg: (string | null)[] }[] };
+const TRAINED = JSON.parse(readFileSync(new URL('./grades-trained.json', import.meta.url), 'utf8')) as Trained;
+const ARMS: [id: string, name: string, fill: Fill, dash?: boolean][] = [['written', 'One letter', 'grey'], ['odds', 'The odds', 'amber', true], ['odds4', 'The odds, four wordings', 'amber'], ['pairs', 'Two grades', 'blue'], ['choice', 'Which one is better?', 'violet']];
+
+export const gallery: Drawing = {
+  alt: 'Six requests, each drawn by the untrained model and by the five trained ones. Two of the untrained drawings did not open. Trained with one letter, the model draws simple blobs. With the odds, it draws a few flat shapes on a plain sky. With two grades and with “which one is better?”, the fox, the owl, the lion, the flamingo and the strawberry have more parts and are easier to recognise.',
+  draw(s) {
+    const cols = s.pick(6, 3), gap = s.pick(9.6, 9), size = (s.W - (cols - 1) * gap) / cols, names = ['Untrained', 'One letter', 'The odds', 'The odds,\nfour wordings', 'Two grades', 'Which one\nis better?'];
+    const fills: Fill[] = ['white', 'grey', 'amber', 'amber', 'blue', 'violet'], head = s.pick(42, 0), under = s.pick(0, 38), block = 26 + Math.ceil(6 / cols) * (size + under + s.pick(0, 6)) + 12, rows = TRAINED.gallery.slice(0, s.pick(6, 3));
+    if (!s.narrow) names.forEach((name, i) => s.text(i * (size + gap) + size / 2, name.includes('\n') ? 8 : 16, name, { size: 13, weight: 600 }));
+    rows.forEach((row, k) => {
+      const y = head + k * block;
+      s.text(0, y + 10, `“${row.name}”`, { anchor: 'start', size: 13, tone: 'soft' });
+      row.svg.forEach((svg, i) => {
+        const x = (i % cols) * (size + gap), at = y + 26 + Math.floor(i / cols) * (size + under + 6);
+        if (svg) picture(s, svg, x, at, size, fills[i]);
+        else s.box(x, at, size, size, { dash: true, label: 'did not\nopen', size: 13 });
+        if (s.narrow) s.text(x + size / 2, at + size + (names[i].includes('\n') ? 10 : 12), names[i], { size: 12 });
+      });
+    });
+    return head + rows.length * block - 8;
+  },
+};
+
+export const lengths: Drawing = {
+  alt: 'How long the code of a drawing is after the training, one dot for each of three trainings. Before the training it is 641 tokens. One letter: 185, 252 and 535. The odds: 179, 194 and 398. The odds with four wordings: 232, 250 and 306. Two grades: 313, 660 and 697. Which one is better: 545, 627 and 641.',
+  draw(s) {
+    const left = s.pick(180, 8), right = s.pick(16, 10), row = s.pick(34, 46), top = 34, wide = s.W - left - right, x = (n: number) => left + (n / 800) * wide, low = top + ARMS.length * row + 4;
+    for (const n of [0, 200, 400, 600, 800]) {
+      s.raw(`<path d="M${x(n).toFixed(1)} ${s.pick(top - 8, low - 6)}V${low}" class="l-rule"/>`);
+      s.text(x(n), low + 14, `${n}`, { size: 12.5, anchor: n === 0 && s.narrow ? 'start' : n === 800 ? 'end' : 'middle' });
+    }
+    s.raw(`<path d="M${x(TRAINED.length.before).toFixed(1)} ${top - 8}V${low}" class="l-ink" style="stroke-width:1.5;stroke-dasharray:4 3"/>`);
+    s.text(x(TRAINED.length.before), 12, `before the training: ${TRAINED.length.before}`, { size: 12.5, tone: 'soft' });
+    ARMS.forEach(([id, name, fill], i) => {
+      const y = top + i * row + s.pick(row / 2, 32), dots = [...TRAINED.length[id]].sort((a, b) => a - b), tone = fill === 'grey' ? 'soft' : fill;
+      s.text(s.pick(left - 14, left), s.pick(y, y - 18), name, { anchor: s.narrow ? 'start' : 'end', size: 13 });
+      s.raw(`<path d="M${x(dots[0]).toFixed(1)} ${y}H${x(dots[2]).toFixed(1)}" class="l-${tone}" style="stroke-width:2"/>`);
+      for (const n of dots) s.raw(`<circle cx="${x(n).toFixed(1)}" cy="${y}" r="5" class="f-${fill}"/>`);
+    });
+    s.text(left + wide / 2, low + 34, 'tokens of code in one drawing', { size: 12.5, tone: 'soft' });
+    return low + 44;
+  },
+};
+
+/** Two charts over the rounds of the training: what Gemma prefers, and the grade the model gives itself. */
+export const curve: Drawing = {
+  alt: 'Two charts over 48 rounds of training. Left: how often Gemma prefers the drawings to those of the untrained model. All five ways rise in the first 16 rounds, to between 73% and 84%. After that, two grades and “which one is better?” stay near 80%, while the odds fall to 69%, the odds with four wordings to 64% and one letter to 56%. Right: the grade the model gives its own drawings. With the odds it climbs from .845 to .875 and with four wordings to .872. With the other three ways it ends at .859 to .861.',
+  draw(s) {
+    const head = s.pick(34, 82), gap = 44, left = 40, wide = s.pick((s.W - gap - 2 * left) / 2 - 3, s.W - left - 6), tall = s.pick(210, 190), steps = [8, 16, 24, 32, 40, 48];
+    s.key(0, 8, ARMS.map(([, name, fill, dash]) => [fill, dash ? `${name} (dashed)` : name]), { size: 12.5, gap: s.pick(16, 14) });
+    const panels = [
+      { title: 'Gemma prefers it to the untrained model', of: TRAINED.won, start: 0.5, from: 0.5, to: 0.9, ticks: [0.5, 0.6, 0.7, 0.8, 0.9], show: (v: number) => `${Math.round(v * 100)}%` },
+      { title: 'The grade it gives its own drawings', of: TRAINED.own, start: TRAINED.own.before, from: 0.84, to: 0.88, ticks: [0.84, 0.85, 0.86, 0.87, 0.88], show: (v: number) => v.toFixed(2).replace(/^0/, '') },
+    ];
+    let end = 0;
+    panels.forEach((panel, k) => {
+      const at = s.pick(k * (wide + left + gap), 0) + left, top = head + s.pick(0, k * (tall + 92)) + 24, x = (n: number) => at + 6 + (n / 48) * (wide - 12), y = (v: number) => top + tall * (1 - (v - panel.from) / (panel.to - panel.from));
+      s.text(at - left, top - 22, panel.title, { anchor: 'start', size: 13.5, weight: 600 });
+      for (const v of panel.ticks) { s.rule(y(v), at, at + wide); s.text(at - 8, y(v), panel.show(v), { anchor: 'end', size: 12.5, tone: 'soft' }); }
+      for (const [id, , fill, dash] of ARMS) {
+        const points = [[0, panel.start], ...steps.map((n, i) => [n, panel.of[id][i]])], tone = fill === 'grey' ? 'soft' : fill;
+        s.raw(`<path d="M${points.map(([n, v]) => `${x(n).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" class="l-${tone}" style="stroke-width:2${dash ? ';stroke-dasharray:5 4' : ''}"/>`);
+        s.raw(points.slice(1).map(([n, v]) => `<circle cx="${x(n).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.2" class="f-${fill}"/>`).join(''));
+      }
+      const low = top + tall + 14;
+      for (const n of [0, 16, 32, 48]) s.text(x(n), low, `${n}`, { size: 12.5 });
+      s.text(at + wide / 2, low + 19, 'rounds of training', { size: 12.5, tone: 'soft' });
+      end = low + 28;
+    });
+    return end;
+  },
+};
