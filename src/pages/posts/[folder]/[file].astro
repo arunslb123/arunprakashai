@@ -9,6 +9,7 @@ import Card from '../../../components/Card.astro';
 import ColabDemo from '../../../components/ColabDemo.astro';
 import ForecastCharts from '../../../components/ForecastCharts.astro';
 import ForecastDemo from '../../../components/ForecastDemo.astro';
+import GradeDemo from '../../../components/GradeDemo.astro';
 import GlmColabCharts from '../../../components/GlmColabCharts.astro';
 import KvCacheCharts from '../../../components/KvCacheCharts.astro';
 import LoopCharts from '../../../components/LoopCharts.astro';
@@ -94,6 +95,7 @@ const schema = {
       {post.body?.includes('data-demo="colab') && <ColabDemo />}
       {post.body?.includes('data-demo="loop') && <LoopDemo />}
       {post.body?.includes('data-demo="notes') && <NotesDemo />}
+      {post.body?.includes('data-grades-demo') && <GradeDemo />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>
