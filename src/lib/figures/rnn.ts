@@ -199,10 +199,12 @@ export const look: Drawing = {
       s.box(x[i], 142, w * shares[i], 18, { fill: 'amber', radius: 0 });
       s.text(mid, 126, `${Math.round(shares[i] * 100)}%`, { weight: 600, size: 13.5 });
       s.box(x[i], 195, w, 32, { fill: 'violet', label: `“${digit}”` });
+      s.line([[mid, 231], [mid, 247]]);
     });
-    s.arrow([[548, 211], [580, 211]], { tone: 'ink' });
+    s.line([[x[0] + w / 2, 247], [629, 247]]);
+    s.arrow([[629, 247], [629, 233]], { tone: 'ink' });
     s.box(586, 195, 86, 32, { fill: 'green', label: 'seven' });
-    return 230;
+    return 250;
   },
 };
 
@@ -235,7 +237,7 @@ export const map: Drawing = {
     s.text(174, y(1) - gapY / 2, 'layers', { size: 13, tone: 'soft', turn: true });
     s.arrow([[184, y(0) + h], [184, y(3)]]);
     s.text(0, y(0) + h / 2 - 9, 'RNN and LSTM:\na note goes along', { anchor: 'start', size: 13 });
-    s.text(0, y(3) + h / 2 - 9, 'Residual connection:\nadd, going up', { anchor: 'start', size: 13 });
+    s.text(0, y(3) + h / 2 - 9, 'Residual connection:\nup the first column', { anchor: 'start', size: 13 });
     const side = r + 30;
     s.text(side, (loopTop + loopLow) / 2 + 24, 'loop', { anchor: 'start', size: 13 });
     s.text(0, y(2) + h / 2 - 9, 'Attention looks back.\nViolet: the KV cache', { anchor: 'start', size: 13 });
