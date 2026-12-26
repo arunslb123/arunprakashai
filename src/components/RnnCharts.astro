@@ -1,0 +1,62 @@
+---
+// The look of the charts in "rnn-to-moe". They need no script.
+// The shared look is in src/styles/article.css, and the drawings are in src/lib/figures/rnn.ts.
+---
+<style is:global>
+  /* a row for each model, a cell for each length: the fuller the violet, the more is right */
+  [data-rnn] .strips { margin-top: 1rem; display: grid; gap: 0.55rem; }
+  [data-rnn] .strips > div { display: grid; grid-template-columns: var(--name, 9.5rem) minmax(0, 1fr); gap: 0.2rem 1rem; align-items: center; }
+  [data-rnn] .strips p { color: var(--ink); font-size: 0.9375rem; line-height: 1.25; }
+  [data-rnn] .strips .head p { color: var(--ink-soft); font-size: 0.8125rem; }
+  [data-rnn] .strips .cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+  [data-rnn] .strips i { display: grid; place-items: center; height: 2rem; border-radius: 2px; background: color-mix(in srgb, var(--fill, #a48ff2) calc(var(--v) * 100%), #f4f6fd); color: var(--ink); font: 500 0.8125rem/1 var(--text); font-variant-numeric: tabular-nums; }
+  [data-rnn] .strips .head i { height: auto; background: none; color: var(--ink-soft); font-weight: 400; }
+  [data-rnn] .strips .lost { --fill: #f39a86; }
+  [data-rnn] .strips .busy { --fill: #ffd34d; }
+  [data-rnn] .strips .gap { margin-top: 0.6rem; }
+
+  /* where the model looks: a row for each word it writes, a column for each token it has read */
+  [data-rnn] .looks { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem 2rem; margin-top: 1rem; }
+  [data-rnn] .looks .grid { display: grid; grid-template-columns: auto repeat(3, 2.75rem); gap: 2px; margin-top: 0.6rem; font-size: 0.875rem; }
+  [data-rnn] .looks .grid > * { display: grid; place-items: center; height: 1.9rem; border-radius: 2px; color: var(--ink); font-style: normal; font-variant-numeric: tabular-nums; }
+  [data-rnn] .looks .grid b { justify-content: end; padding-right: 0.6rem; font-weight: 500; }
+  [data-rnn] .looks .grid i { background: color-mix(in srgb, #ffc933 calc(var(--v) * 100%), #f4f6fd); font-size: 0.8125rem; }
+
+  /* lines over the length of the text */
+  [data-rnn] .lines { position: relative; height: 15rem; margin: 1.5rem 0.75rem 0 3.25rem; }
+  [data-rnn] .lines.named { margin-right: 9.5rem; }
+  [data-rnn] .lines svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  [data-rnn] .lines path { vector-effect: non-scaling-stroke; stroke-width: 2; }
+  [data-rnn] .lines .grid { stroke: var(--rule); stroke-width: 1; }
+  [data-rnn] .lines path.a { stroke: var(--violet); }
+  [data-rnn] .lines path.b { stroke: var(--coral); }
+  [data-rnn] .lines path.c { stroke: var(--ink-soft); stroke-dasharray: 5 5; }
+  [data-rnn] .lines path.d { stroke: var(--blue); }
+  [data-rnn] .lines > span { position: absolute; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  [data-rnn] .lines .y { right: calc(100% + 0.7rem); transform: translateY(-50%); white-space: nowrap; }
+  [data-rnn] .lines .x { top: calc(100% + 0.7rem); transform: translateX(-50%); }
+  [data-rnn] .lines .end { left: calc(100% + 0.7rem); transform: translateY(-50%); color: var(--ink); white-space: nowrap; }
+  [data-rnn] .under { margin-top: 2rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
+  [data-rnn] .bars .small { color: var(--ink-soft); font-size: 0.875rem; }
+  [data-rnn] .bars.pairs { gap: 0.35rem; }
+  [data-rnn] .bars.pairs li:nth-child(odd):not(:first-child) { margin-top: 0.7rem; }
+
+  /* the questions at the end */
+  .prose .qa { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
+  .prose .qa:last-of-type { border-bottom: 1px solid var(--rule); }
+  .prose .qa > summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+  .prose .qa > p { margin-top: 0.5rem; }
+
+  @media (max-width: 40rem) {
+    [data-rnn] .strips > div { grid-template-columns: minmax(0, 1fr); }
+    [data-rnn] .strips .head p { display: none; }
+    [data-rnn] .strips i { height: 1.75rem; font-size: 0.75rem; }
+    [data-rnn] .looks { grid-template-columns: minmax(0, 1fr); }
+    [data-rnn] .looks .grid { grid-template-columns: 6rem repeat(3, minmax(0, 4rem)); }
+    [data-rnn] .lines.named { margin-right: 6.5rem; }
+  }
+  @media print {
+    [data-rnn] i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .prose .qa > p { display: block; }
+  }
+</style>

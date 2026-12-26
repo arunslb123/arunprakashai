@@ -242,4 +242,14 @@ const crib: Motif = ({ line, tint, rand }) => {
   return { art: poly([[x + w, 266], [720, 266]], line, 7) + path('M692 238L720 266L692 294', line, 7) + box(x, y, w, 368, WHITE) + notes + box(735, 112, 275, 300, tint) + sheet, lead: [[x + 330, y + 38 + hot * gap]], edge: 440 };
 };
 
-export const models = { crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** A row of notes, one for each word. The newest word looks back at all of them, and most of all at one. */
+const lookback: Motif = ({ line, tint, rand }) => {
+  const count = 8, w = 78, h = 176, gap = 48, x0 = 600 - (count * (w + gap) - gap) / 2, top = 262, hot = 2, last = count - 1;
+  const at = (i: number) => x0 + i * (w + gap), mid = (i: number) => at(i) + w / 2;
+  const chain = range(last).map(i => poly([[at(i) + w + 6, top + h / 2], [at(i + 1) - 6, top + h / 2]], line, 6)).join('');
+  const arcs = range(last).map(i => { const far = mid(last) - mid(i), high = top - 40 - far * 0.19; return path(`M${n(mid(last))} ${top - 14}C${n(mid(last) - far * 0.12)} ${n(high)} ${n(mid(i) + far * 0.12)} ${n(high)} ${n(mid(i))} ${top - 14}`, i === hot ? INK : line, i === hot ? 9 : 4); }).join('');
+  const cards = range(count).map(i => box(at(i), top, w, h, i === hot ? YELLOW : i === last ? tint : WHITE) + range(5).map(k => rand() < 0.62 || i === hot ? bar(at(i) + 16, top + 22 + k * 29, 46, 14, INK) : bar(at(i) + 16, top + 22 + k * 29, 46, 14, line)).join('')).join('');
+  return { art: chain + arcs + cards, lead: [[mid(hot), top + h - 6]], edge: top + h };
+};
+
+export const models = { lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
