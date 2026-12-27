@@ -12,7 +12,7 @@
   [data-glm] .key .open { background: #fff; border: 2px solid var(--gradient); border-radius: 50%; }
   [data-glm] .key .open.ink { border-color: var(--ink); }
   /* the mark in the chart is a dot, so the key shows one */
-  [data-glm='score'] .key .gradient { border-radius: 50%; }
+  :is([data-glm='score'], [data-glm='book']) .key .gradient { border-radius: 50%; }
   [data-glm] .key .dash { width: 1.2rem; height: 0; border: 0; border-top: 1.5px dashed var(--ink-soft); align-self: center; }
   /* the flags in this post are short, so they stay in one piece */
   .prose:has([data-glm]) :is(p, td:first-child) > code { white-space: nowrap; }
@@ -34,6 +34,13 @@
   [data-glm] .scale .from em { color: var(--ink-soft); font-weight: 400; }
   [data-glm] .axis { display: flex; justify-content: space-between; margin: 0.75rem 8rem 0 16rem; color: var(--ink-soft); font-size: 0.8125rem; }
   [data-glm] .axis span { flex: none; width: 0; display: flex; justify-content: center; white-space: nowrap; }
+
+  /* the open book: one dot in each row, on the line of its probable range */
+  [data-glm='book'] .scale u { height: 4px; margin-top: -1px; border-radius: 2px; background: var(--violet-line); }
+  [data-glm='book'] li:not(.hot) em { color: var(--ink-soft); font-weight: 400; }
+  [data-glm='book'] .hot .scale i em { color: var(--ink); font-weight: 600; }
+  [data-glm='book'] .scale .vote, [data-glm='book'] .key .vote { border: 2px solid var(--ink-soft); border-radius: 50%; background: var(--ink-soft); }
+  [data-glm='book'] .key .likely { width: 1.2rem; height: 4px; border: 0; border-radius: 2px; background: var(--violet-line); align-self: center; }
 
   [data-glm] .track b { position: absolute; top: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
   [data-glm] .bars .value { font-weight: 600; }
