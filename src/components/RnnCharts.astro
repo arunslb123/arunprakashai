@@ -3,12 +3,23 @@
 // The shared look is in src/styles/article.css, and the drawings are in src/lib/figures/rnn.ts.
 ---
 <style is:global>
-  /* where the model looks: a row for each word it writes, a column for each token it has read */
-  [data-rnn] .looks { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem 2rem; margin-top: 1rem; }
-  [data-rnn] .looks .grid { display: grid; grid-template-columns: auto repeat(3, 2.75rem); gap: 2px; margin-top: 0.6rem; font-size: 0.875rem; }
+  /* where the model looks: a row for each word it writes, a column for each digit, the language tag and its own words */
+  [data-rnn] .looks { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem 1rem; margin-top: 1rem; }
+  [data-rnn] .looks .grid { display: grid; grid-template-columns: auto repeat(3, 1.6rem) 1.7rem 2.45rem; gap: 2px; margin-top: 0.4rem; font-size: 0.875rem; }
   [data-rnn] .looks .grid > * { display: grid; place-items: center; height: 1.9rem; border-radius: 2px; color: var(--ink); font-style: normal; font-variant-numeric: tabular-nums; }
-  [data-rnn] .looks .grid b { justify-content: end; padding-right: 0.6rem; font-weight: 500; }
-  [data-rnn] .looks .grid i { background: color-mix(in srgb, #ffc933 calc(var(--v) * 100%), #f4f6fd); font-size: 0.8125rem; }
+  [data-rnn] .looks .grid b { justify-content: end; padding-right: 0.45rem; font-weight: 500; }
+  [data-rnn] .looks .grid :is(span, b:first-child) { height: 2.2rem; }
+  [data-rnn] .looks .grid span { align-content: end; padding-bottom: 0.2rem; line-height: 1.1; text-align: center; }
+  [data-rnn] .looks .grid span:nth-of-type(n + 4) { color: var(--ink-soft); font-size: 0.75rem; }
+  [data-rnn] .looks .grid i { background: color-mix(in srgb, #ffc933 calc(var(--v) * 100%), #f4f6fd); font-size: 0.75rem; }
+
+  /* what each model writes: its name, and beside it the words, with the wrong ones on coral */
+  [data-rnn] .writes { margin: 1rem 0 0; }
+  [data-rnn] .writes > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.15rem 1rem; padding-block: 0.6rem; border-top: 1px solid var(--rule); }
+  [data-rnn] .writes > div:last-child { padding-bottom: 0; }
+  [data-rnn] .writes dt { font-weight: 500; line-height: 1.7; }
+  [data-rnn] .writes dd { margin: 0; color: var(--ink); line-height: 1.7; }
+  [data-rnn] .writes b { padding: 0.05rem 0.25rem; border: 1px solid var(--coral-line); border-radius: 3px; background: var(--coral-fill); font-weight: inherit; white-space: nowrap; }
 
   /* lines over the length of the text */
   [data-rnn] .lines { position: relative; height: 15rem; margin: 1.5rem 0.75rem 0 3.25rem; }
@@ -29,9 +40,18 @@
   [data-rnn] .bars.pairs { gap: 0.35rem; }
   [data-rnn] .bars.pairs li:nth-child(odd):not(:first-child) { margin-top: 0.7rem; }
 
-  @media (max-width: 40rem) {
+  /* the three grids need the whole sheet to stand side by side */
+  @container (max-width: 42rem) {
     [data-rnn] .looks { grid-template-columns: minmax(0, 1fr); }
-    [data-rnn] .looks .grid { grid-template-columns: 6rem repeat(3, minmax(0, 4rem)); }
+    [data-rnn] .looks .grid { grid-template-columns: 4.75rem repeat(5, minmax(0, 4rem)); }
+    [data-rnn] .looks .grid :is(span, b:first-child) { height: 1.9rem; }
+    [data-rnn] .looks .grid i { font-size: 0.8125rem; }
+  }
+  @container (max-width: 34rem) {
+    [data-rnn] .writes > div { grid-template-columns: minmax(0, 1fr); }
+    [data-rnn] .writes dt { font-weight: 600; line-height: 1.4; }
+  }
+  @media (max-width: 40rem) {
     [data-rnn] .lines.named { margin-right: 6.5rem; }
   }
   @media print {

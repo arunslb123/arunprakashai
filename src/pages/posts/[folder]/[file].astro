@@ -57,7 +57,7 @@ const schema = {
         <details open>
           <summary>On this page</summary>
           <ol>{sections.map(({ slug, text, parts }) => (
-            <li>
+            <li class:list={{ part: /^Part \d+: /.test(text) }}>
               <a href={`#${slug}`}>{text}</a>
               {parts.length > 0 && <ol>{parts.map(part => <li><a href={`#${part.slug}`}>{part.text}</a></li>)}</ol>}
             </li>
@@ -143,6 +143,8 @@ const schema = {
   .contents li a { display: block; padding: 0.3rem 0; color: var(--ink-soft); text-decoration: none; overflow-wrap: anywhere; }
   .contents li a:hover { color: var(--ink); text-decoration: underline; }
   .contents a[aria-current] { color: var(--ink); font-weight: 600; }
+  .contents .part > a { color: var(--ink); font-weight: 600; }
+  .contents .part:not(:first-child) { margin-top: 0.75rem; }
 
   .more { margin-top: clamp(4rem, 8vw, 6.5rem); }
   .more h2 { padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 1.5rem; }

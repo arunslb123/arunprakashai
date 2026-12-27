@@ -101,7 +101,7 @@ function demo(figure: HTMLElement) {
     const shares = Array.from(layer[0], (_, place) => view.heads.reduce((sum, head) => sum + layer[head][place], 0) / view.heads.length);
     const sum = (values: number[]) => values.reduce((a, b) => a + b, 0), percent = (share: number) => `${Math.round(share * 100)}% of its attention`;
     const digits = shares.slice(0, number.length), tag = shares[number.length], own = sum(shares.slice(number.length + 1)), top = Math.max(...digits), best = digits.indexOf(top);
-    const line = sum(digits) >= Math.max(tag, own) ? `it looked most at the ${PLACES[best]} digit, ${number[best]}: ${percent(top)}.` : tag > own ? `it looked mostly at the tag, ${lang}: ${percent(tag)}.` : `it looked mostly back at its own words: ${percent(own)}.`;
+    const line = sum(digits) >= Math.max(tag, own) ? `it looked most at the ${PLACES[best]} digit, ${number[best]}: ${percent(top)}.` : tag > own ? `it looked mostly at the language, ${lang}: ${percent(tag)}.` : `it looked mostly back at its own words: ${percent(own)}.`;
     return { shares: shares.slice(0, number.length + 1), line };
   };
 

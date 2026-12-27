@@ -81,6 +81,11 @@
   .article:not(.plain) .prose > h2:not(.bare)::before { position: absolute; right: calc(100% + 1rem); top: 0.2rem; margin: 0; }
 }
 
+/* a long post in parts: a line across the text before each one */
+.prose > h2.part { margin-top: 5rem; padding-top: 2.25rem; border-top: 2px solid var(--ink); font-size: 2rem; }
+.prose > h2.part + p { font-size: 1.1875rem; line-height: 1.5; color: var(--ink-soft); }
+.prose > h2.part + p + h2 { margin-top: 3rem; }
+
 .note { border-left: 2px solid var(--amber-line); background: #fffaea; padding: 0.85rem 1.1rem; font-size: 0.9375rem; line-height: 1.5; }
 
 /* figures: a pale sheet with its number and caption beside it */
