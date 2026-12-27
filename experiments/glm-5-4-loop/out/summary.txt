@@ -1,0 +1,284 @@
+CHECK, one-step sums, now/published: 2 passes 77/77; 1 pass 6/6; 1 pass, gate fully open 5/5; 3 passes 106/106; 4 passes 114/114; both gates fixed 91/91. Same answers: 180 to 182 of 182 -> SAME SETUP
+average gates used: 10.3%, 52.5%, 20.4%, 18.7%. Not the published texts: New research abstracts
+
+RIGHT, % (sum1 210, 2nd 210, sum2 240, lnk1 120, lnk2 240, lnk3 240, fact 500, texts 100). '2: g1 avg, g2 80%' = 2 passes, gate 1 at its average, gate 2 at 80%
+                   sum1  2nd sum2 lnk1 lnk2 lnk3 fact texts
+2                    69   77   72   98   85   47   84  63.6
+1                     7    4   18   66   24   12   29  50.1
+1: g1 100%            4    5   16   92   66   38   67  56.1
+3                    92   94   77  100   95   68   85  63.8
+4                   100   98   75  100   95   71   83  63.6
+2: both avg          84   87   75   98   88   55   84  63.5
+2: g1 avg            78   87   73   99   86   48   83  63.5
+2: g2 avg            76   79   71   99   85   47   86  63.5
+2: g2 50%            77   79   69   99   85   46   85  63.5
+2: g2 60%            80   80   70   98   86   47   86  63.7
+2: g2 80%            78   83   70   99   89   50   87  63.8
+2: g2 100%           77   81   64   99   88   48   86  63.6
+2: g1 avg, g2 60%    82   88   73   99   90   53   85  63.7
+2: g1 avg, g2 80%    82   86   72   99   91   51   86  64.0
+2: g1 avg, g2 100%   83   89   68   98   91   49   86  63.8
+2: g1 5%             91   92   61   97   84   55   82  62.9
+2: g1 20%            59   59   39  100   81   42   81  63.6
+2: g1 30%            51   63   32  100   85   42   81  63.4
+1: g1 20%             7    5   17   88   35   14   46  55.0
+1: g1 40%             3    3   17   68   25   14   66  57.2
+1: g1 60%             3    3   17   81   35   15   69  57.1
+1: g1 80%             3    4   17   91   64   31   68  56.7
+3: all avg           93   94   78   99   92   61   86  63.7
+4: all avg           99   99   79  100   96   67   85  63.4
+
+GATE OR PASS (points, 95% range)
+sum1: best two-pass gate = 2: g1 5%
+  it: 91.4% (87.9 to 94.8); as built 72.9% (67.6 to 77.9); 3 passes 93.1% (90.2 to 95.7); 4 passes 99.0% (98.1 to 99.8)
+  3 passes beat it by +1.7 (-2.1 to +5.5), +19 -15, p=0.6; it has 92% (73 to 111) of the gain -> A, gate does as well
+  4 passes beat it by +7.6 (+4.3 to +11.0), +24 -2, p=1e-05; it has 71% (57 to 83) of the gain -> C, mostly gate
+  all gates fixed: 4 passes beat 2 by +13.6 (+9.8 to +17.4), +48 -2, p=2e-12
+  same answer twice: 2 passes 151, 3 passes 190, 4 passes 206 of 210
+2+3 links (480): best gate 2: g1 avg, g2 80% / 2: both avg, against as built +4.8 (+1.2 to +8.3), +51 -28, p=0.02
+  3 passes beat it by +10.6 (+7.1 to +14.2), +68 -17, p=5e-05; it has 31% of the gain -> B, mostly pass
+  4 passes beat it by +12.3 (+8.3 to +16.5), +80 -21, p=5e-05; it has 28% of the gain -> B, mostly pass
+  all gates fixed: 4 passes beat 2 by +10.0 (+6.2 to +13.8), +67 -19, p=5e-05
+two-step (240): best gate 2: both avg, against as built +3.3 (-1.7 to +8.3), +22 -14, p=0.2
+  3 passes beat it by +2.1 (-2.9 to +7.1), +22 -17, p=0.5; it has 62% of the gain -> D, can't tell
+  4 passes beat it by +0.4 (-5.0 to +5.8), +23 -22, p=1 -> E, no clear gain
+facts (500): best gate 2: g2 80% / 2: g1 avg, g2 80%, against as built +2.4 (+0.6 to +4.2), +16 -4, p=0.01
+  4 passes against as built -0.4 (-2.4 to +1.6), +12 -14, p=0.8
+texts: 2: g1 5% against as built -0.7 (-0.9 to -0.5)
+
+ONE PASS (texts 100): best gate 40%: 57.2% (54.7 to 59.9); as built 50.1% (47.6 to 52.9); two passes 63.6% (61.0 to 66.3)
+  it regains 53% (50 to 56) of the loss: half or more. Questions at 40% [as built, two passes]:
+  facts 66.2% (62.0 to 70.4) [29%, 84%]
+  1 link 68.3% (60.0 to 76.7) [66%, 98%]
+  2 links 25.0% (19.6 to 30.8) [24%, 85%]
+  3 links 13.8% (9.6 to 18.3) [12%, 47%]
+  one-step 2.9% (1.0 to 5.2) [7%, 69%]
+  one-step sums at the best of all one-pass gates (1: g1 20%): 6.0% (3.3 to 9.0) -> below 20% at every gate
+
+The published questions again, now/published:
+average gates, now/published: 0.1032/0.1028, 0.5242/0.5253, 0.2081/0.2043, 0.1898/0.1869
+two-step (120): 2 passes 89/88, 1 pass 23/24, 1 pass, gate 100% 23/25, 3 passes 99/90, 4 passes 94/98, 2 passes, both gates fixed 95/94
+1 link (120): 2 passes 117/119, 1 pass 79/83, 1 pass, gate 100% 110/110, 3 passes 120/120, 4 passes 120/120, 2 passes, both gates fixed 118/117
+2 links (120): 2 passes 99/102, 1 pass 30/26, 1 pass, gate 100% 75/86, 3 passes 110/110, 4 passes 110/117, 2 passes, both gates fixed 102/105
+3 links (120): 2 passes 50/61, 1 pass 13/15, 1 pass, gate 100% 41/45, 3 passes 74/78, 4 passes 76/79, 2 passes, both gates fixed 69/60
+facts (500): 2 passes 418/421, 1 pass 147/146, 1 pass, gate 100% 334/334, 3 passes 425/422, 4 passes 416/420, 2 passes, both gates fixed 419/420
+one-step, the published 120: 2 passes 75/77, 1 pass 9/6, 1 pass, gate 100% 6/5, 3 passes 106/106, 4 passes 120/114, 2 passes, both gates fixed 94/91
+texts: loss 1.6313/1.6063, 2 passes 0.6359/0.6382, 1 pass 0.5013/0.5031, 3 passes 0.6382/0.6413, 4 passes 0.6357/0.6388, 2 passes, gate 2 80% 0.6385/0.641, 2 passes, gate 1 20% 0.6355/0.6375
+
+Every setting with its range
+
+one-step (210)
+  2 passes                             69.0% (62.9 to 75.2)
+  1 pass                               7.1% (3.8 to 11.0)   -61.9 (-68.6 to -54.8), +4 -134, p=9e-35
+  1 pass, gate 100%                    3.8% (1.4 to 6.7)   -65.2 (-71.4 to -58.6), +1 -138, p=4e-40
+  3 passes                             91.9% (88.1 to 95.2)   +22.9 (+16.7 to +29.0), +52 -4, p=1e-11
+  4 passes                             100.0% (100.0 to 100.0)   +31.0 (+24.8 to +37.1), +65 -0, p=5e-20
+  2 passes, both gates fixed           83.8% (78.6 to 88.6)   +14.8 (+9.5 to +20.5), +35 -4, p=3e-07
+  2 passes, gate 1 fixed               77.6% (71.9 to 83.3)   +8.6 (+3.8 to +13.8), +25 -7, p=0.002
+  2 passes, gate 2 fixed               75.7% (70.0 to 81.4)   +6.7 (+2.4 to +11.4), +19 -5, p=0.007
+  2 passes, gate 2 50%                 77.1% (71.4 to 82.4)   +8.1 (+4.3 to +12.4), +18 -1, p=8e-05
+  2 passes, gate 2 60%                 79.5% (73.8 to 84.8)   +10.5 (+6.2 to +14.8), +23 -1, p=3e-06
+  2 passes, gate 2 80%                 77.6% (71.9 to 82.9)   +8.6 (+3.8 to +13.3), +23 -5, p=0.0009
+  2 passes, gate 2 100%                76.7% (71.0 to 82.4)   +7.6 (+2.9 to +12.9), +23 -7, p=0.005
+  2 passes, gate 1 fixed, gate 2 60%   82.4% (77.1 to 87.1)   +13.3 (+8.1 to +19.0), +33 -5, p=4e-06
+  2 passes, gate 1 fixed, gate 2 80%   82.4% (77.1 to 87.1)   +13.3 (+8.1 to +18.6), +32 -4, p=2e-06
+  2 passes, gate 1 fixed, gate 2 100%  83.3% (78.1 to 88.1)   +14.3 (+9.5 to +19.5), +33 -3, p=2e-07
+  2 passes, gate 1 5%                  91.0% (87.1 to 94.8)   +21.9 (+15.7 to +28.6), +52 -6, p=3e-10
+  2 passes, gate 1 20%                 59.0% (52.8 to 65.7)   -10.0 (-16.7 to -3.8), +15 -36, p=0.005
+  2 passes, gate 1 30%                 51.0% (44.3 to 57.6)   -18.1 (-24.8 to -11.4), +11 -49, p=8e-07
+  1 pass, gate 20%                     7.1% (3.8 to 11.0)   -61.9 (-68.6 to -55.2), +2 -132, p=8e-37
+  1 pass, gate 40%                     2.9% (1.0 to 5.2)   -66.2 (-72.4 to -59.5), +1 -140, p=1e-40
+  1 pass, gate 60%                     2.9% (1.0 to 5.2)   -66.2 (-72.4 to -59.5), +1 -140, p=1e-40
+  1 pass, gate 80%                     3.3% (1.0 to 6.2)   -65.7 (-71.9 to -59.0), +1 -139, p=2e-40
+  3 passes, all gates fixed            92.9% (89.0 to 96.2)   +23.8 (+17.6 to +30.0), +53 -3, p=8e-13
+  4 passes, all gates fixed            99.0% (97.6 to 100.0)   +30.0 (+23.8 to +36.7), +64 -1, p=4e-18
+  drawn as published: 2 passes [63.3, 55.6, 71.1]; 1 pass [11.5, 5.9, 17.5]; 1 pass, gate 100% [7.4, 2.7, 12.7]; 3 passes [85.6, 78.9, 92.0]; 4 passes [100.0, 100.0, 100.0]; 2 passes, both gates fixed [79.3, 72.3, 86.1]; 2 passes, gate 1 fixed [74.4, 67.3, 81.4]; 2 passes, gate 2 fixed [71.5, 64.1, 78.7]; 2 passes, gate 2 50% [71.9, 64.3, 79.2]; 2 passes, gate 2 60% [74.4, 67.0, 81.6]; 2 passes, gate 2 80% [71.5, 63.9, 78.9]; 2 passes, gate 2 100% [70.0, 62.4, 77.6]; 2 passes, gate 1 fixed, gate 2 60% [78.1, 71.1, 84.8]; 2 passes, gate 1 fixed, gate 2 80% [75.9, 68.5, 83.2]; 2 passes, gate 1 fixed, gate 2 100% [76.7, 69.3, 84.0]; 2 passes, gate 1 5% [82.6, 75.4, 89.7]; 2 passes, gate 1 20% [51.9, 44.4, 59.8]; 2 passes, gate 1 30% [45.6, 38.2, 53.3]; 1 pass, gate 20% [10.7, 5.4, 16.5]; 1 pass, gate 40% [5.9, 1.5, 10.8]; 1 pass, gate 60% [6.7, 2.2, 12.0]; 1 pass, gate 80% [7.0, 2.3, 12.3]; 3 passes, all gates fixed [87.8, 81.4, 93.7]; 4 passes, all gates fixed [98.5, 95.9, 100.0]
+  result stays one digit: 2 passes [92, 98]; 1 pass [9, 98]; 1 pass, gate 100% [4, 98]; 3 passes [94, 98]; 4 passes [98, 98]; 2 passes, both gates fixed [94, 98]; 2 passes, gate 1 fixed [95, 98]; 2 passes, gate 2 fixed [94, 98]; 2 passes, gate 2 50% [93, 98]; 2 passes, gate 2 60% [94, 98]; 2 passes, gate 2 80% [92, 98]; 2 passes, gate 2 100% [95, 98]; 2 passes, gate 1 fixed, gate 2 60% [93, 98]; 2 passes, gate 1 fixed, gate 2 80% [93, 98]; 2 passes, gate 1 fixed, gate 2 100% [94, 98]; 2 passes, gate 1 5% [98, 98]; 2 passes, gate 1 20% [86, 98]; 2 passes, gate 1 30% [78, 98]; 1 pass, gate 20% [8, 98]; 1 pass, gate 40% [2, 98]; 1 pass, gate 60% [3, 98]; 1 pass, gate 80% [3, 98]; 3 passes, all gates fixed [95, 98]; 4 passes, all gates fixed [97, 98]
+  result must be cut or raised: 2 passes [53, 112]; 1 pass [6, 112]; 1 pass, gate 100% [4, 112]; 3 passes [99, 112]; 4 passes [112, 112]; 2 passes, both gates fixed [82, 112]; 2 passes, gate 1 fixed [68, 112]; 2 passes, gate 2 fixed [65, 112]; 2 passes, gate 2 50% [69, 112]; 2 passes, gate 2 60% [73, 112]; 2 passes, gate 2 80% [71, 112]; 2 passes, gate 2 100% [66, 112]; 2 passes, gate 1 fixed, gate 2 60% [80, 112]; 2 passes, gate 1 fixed, gate 2 80% [80, 112]; 2 passes, gate 1 fixed, gate 2 100% [81, 112]; 2 passes, gate 1 5% [93, 112]; 2 passes, gate 1 20% [38, 112]; 2 passes, gate 1 30% [29, 112]; 1 pass, gate 20% [7, 112]; 1 pass, gate 40% [4, 112]; 1 pass, gate 60% [3, 112]; 1 pass, gate 80% [4, 112]; 3 passes, all gates fixed [100, 112]; 4 passes, all gates fixed [111, 112]
+  gave back the starting number: 2 passes 32; 1 pass 148; 1 pass, gate 100% 186; 3 passes 6; 4 passes 0; 2 passes, both gates fixed 6; 2 passes, gate 1 fixed 18; 2 passes, gate 2 fixed 11; 2 passes, gate 2 50% 12; 2 passes, gate 2 60% 13; 2 passes, gate 2 80% 18; 2 passes, gate 2 100% 21; 2 passes, gate 1 fixed, gate 2 60% 10; 2 passes, gate 1 fixed, gate 2 80% 9; 2 passes, gate 1 fixed, gate 2 100% 9; 2 passes, gate 1 5% 16; 2 passes, gate 1 20% 77; 2 passes, gate 1 30% 96; 1 pass, gate 20% 161; 1 pass, gate 40% 198; 1 pass, gate 60% 203; 1 pass, gate 80% 200; 3 passes, all gates fixed 2; 4 passes, all gates fixed 0
+
+one-step again (210)
+  2 passes                             76.7% (71.0 to 82.4)
+  1 pass                               3.8% (1.4 to 6.7)   -72.9 (-78.6 to -66.7), +0 -153, p=2e-46
+  1 pass, gate 100%                    4.8% (2.4 to 7.6)   -71.9 (-78.1 to -65.7), +1 -152, p=3e-44
+  3 passes                             94.3% (91.0 to 97.1)   +17.6 (+12.4 to +23.3), +39 -2, p=8e-10
+  4 passes                             98.1% (96.2 to 99.5)   +21.4 (+16.2 to +27.1), +45 -0, p=6e-14
+  2 passes, both gates fixed           87.1% (82.4 to 91.4)   +10.5 (+5.7 to +15.2), +25 -3, p=3e-05
+  2 passes, gate 1 fixed               86.7% (81.9 to 91.0)   +10.0 (+4.8 to +15.2), +27 -6, p=0.0003
+  2 passes, gate 2 fixed               78.6% (72.9 to 84.3)   +1.9 (-1.0 to +4.8), +7 -3, p=0.3
+  2 passes, gate 2 50%                 78.6% (72.9 to 84.3)   +1.9 (-0.5 to +4.8), +6 -2, p=0.3
+  2 passes, gate 2 60%                 80.5% (75.2 to 85.7)   +3.8 (+0.0 to +7.6), +13 -5, p=0.1
+  2 passes, gate 2 80%                 82.9% (77.6 to 87.6)   +6.2 (+2.4 to +10.5), +16 -3, p=0.004
+  2 passes, gate 2 100%                81.0% (75.7 to 86.2)   +4.3 (+0.5 to +8.6), +14 -5, p=0.06
+  2 passes, gate 1 fixed, gate 2 60%   87.6% (82.9 to 91.9)   +11.0 (+6.7 to +15.7), +25 -2, p=6e-06
+  2 passes, gate 1 fixed, gate 2 80%   86.2% (81.4 to 90.5)   +9.5 (+4.8 to +14.3), +24 -4, p=0.0002
+  2 passes, gate 1 fixed, gate 2 100%  88.6% (84.3 to 92.9)   +11.9 (+7.6 to +16.7), +27 -2, p=2e-06
+  2 passes, gate 1 5%                  91.9% (88.1 to 95.2)   +15.2 (+9.0 to +21.4), +40 -8, p=3e-06
+  2 passes, gate 1 20%                 58.6% (51.9 to 65.2)   -18.1 (-24.8 to -11.9), +8 -46, p=1e-07
+  2 passes, gate 1 30%                 63.3% (56.7 to 69.5)   -13.3 (-19.5 to -7.6), +9 -37, p=4e-05
+  1 pass, gate 20%                     4.8% (1.9 to 7.6)   -71.9 (-78.1 to -65.2), +2 -153, p=5e-43
+  1 pass, gate 40%                     2.9% (1.0 to 5.2)   -73.8 (-79.5 to -67.6), +1 -156, p=2e-45
+  1 pass, gate 60%                     2.9% (1.0 to 5.2)   -73.8 (-79.5 to -67.6), +1 -156, p=2e-45
+  1 pass, gate 80%                     4.3% (1.9 to 7.1)   -72.4 (-78.6 to -66.2), +1 -153, p=1e-44
+  3 passes, all gates fixed            94.3% (91.0 to 97.1)   +17.6 (+12.4 to +23.3), +39 -2, p=8e-10
+  4 passes, all gates fixed            99.0% (97.6 to 100.0)   +22.4 (+16.7 to +28.1), +47 -0, p=1e-14
+  drawn as published: 2 passes [70.0, 62.4, 77.7]; 1 pass [6.7, 2.3, 11.7]; 1 pass, gate 100% [8.9, 3.8, 14.6]; 3 passes [90.4, 84.6, 95.7]; 4 passes [97.0, 93.4, 99.6]; 2 passes, both gates fixed [81.9, 75.0, 88.5]; 2 passes, gate 1 fixed [80.7, 73.6, 87.7]; 2 passes, gate 2 fixed [71.5, 63.9, 79.1]; 2 passes, gate 2 50% [71.5, 64.0, 79.1]; 2 passes, gate 2 60% [73.0, 65.4, 80.5]; 2 passes, gate 2 80% [76.3, 68.9, 83.5]; 2 passes, gate 2 100% [74.1, 66.7, 81.4]; 2 passes, gate 1 fixed, gate 2 60% [82.2, 75.4, 88.8]; 2 passes, gate 1 fixed, gate 2 80% [78.1, 70.8, 85.5]; 2 passes, gate 1 fixed, gate 2 100% [81.5, 74.5, 88.5]; 2 passes, gate 1 5% [84.8, 77.9, 91.5]; 2 passes, gate 1 20% [54.4, 46.8, 62.3]; 2 passes, gate 1 30% [56.7, 48.9, 64.4]; 1 pass, gate 20% [8.9, 3.8, 14.5]; 1 pass, gate 40% [6.7, 2.2, 12.0]; 1 pass, gate 60% [6.7, 2.2, 12.0]; 1 pass, gate 80% [8.5, 3.4, 14.2]; 3 passes, all gates fixed [91.9, 86.6, 96.5]; 4 passes, all gates fixed [99.3, 98.1, 100.0]
+  result stays one digit: 2 passes [93, 98]; 1 pass [5, 98]; 1 pass, gate 100% [5, 98]; 3 passes [95, 98]; 4 passes [97, 98]; 2 passes, both gates fixed [94, 98]; 2 passes, gate 1 fixed [93, 98]; 2 passes, gate 2 fixed [92, 98]; 2 passes, gate 2 50% [92, 98]; 2 passes, gate 2 60% [93, 98]; 2 passes, gate 2 80% [95, 98]; 2 passes, gate 2 100% [95, 98]; 2 passes, gate 1 fixed, gate 2 60% [94, 98]; 2 passes, gate 1 fixed, gate 2 80% [91, 98]; 2 passes, gate 1 fixed, gate 2 100% [94, 98]; 2 passes, gate 1 5% [96, 98]; 2 passes, gate 1 20% [85, 98]; 2 passes, gate 1 30% [87, 98]; 1 pass, gate 20% [6, 98]; 1 pass, gate 40% [3, 98]; 1 pass, gate 60% [3, 98]; 1 pass, gate 80% [4, 98]; 3 passes, all gates fixed [96, 98]; 4 passes, all gates fixed [98, 98]
+  result must be cut or raised: 2 passes [68, 112]; 1 pass [3, 112]; 1 pass, gate 100% [5, 112]; 3 passes [103, 112]; 4 passes [109, 112]; 2 passes, both gates fixed [89, 112]; 2 passes, gate 1 fixed [89, 112]; 2 passes, gate 2 fixed [73, 112]; 2 passes, gate 2 50% [73, 112]; 2 passes, gate 2 60% [76, 112]; 2 passes, gate 2 80% [79, 112]; 2 passes, gate 2 100% [75, 112]; 2 passes, gate 1 fixed, gate 2 60% [90, 112]; 2 passes, gate 1 fixed, gate 2 80% [90, 112]; 2 passes, gate 1 fixed, gate 2 100% [92, 112]; 2 passes, gate 1 5% [97, 112]; 2 passes, gate 1 20% [38, 112]; 2 passes, gate 1 30% [46, 112]; 1 pass, gate 20% [4, 112]; 1 pass, gate 40% [3, 112]; 1 pass, gate 60% [3, 112]; 1 pass, gate 80% [5, 112]; 3 passes, all gates fixed [102, 112]; 4 passes, all gates fixed [110, 112]
+  gave back the starting number: 2 passes 30; 1 pass 165; 1 pass, gate 100% 186; 3 passes 3; 4 passes 2; 2 passes, both gates fixed 11; 2 passes, gate 1 fixed 16; 2 passes, gate 2 fixed 17; 2 passes, gate 2 50% 17; 2 passes, gate 2 60% 17; 2 passes, gate 2 80% 15; 2 passes, gate 2 100% 23; 2 passes, gate 1 fixed, gate 2 60% 8; 2 passes, gate 1 fixed, gate 2 80% 9; 2 passes, gate 1 fixed, gate 2 100% 7; 2 passes, gate 1 5% 13; 2 passes, gate 1 20% 67; 2 passes, gate 1 30% 66; 1 pass, gate 20% 158; 1 pass, gate 40% 198; 1 pass, gate 60% 203; 1 pass, gate 80% 200; 3 passes, all gates fixed 2; 4 passes, all gates fixed 0
+
+two-step (240)
+  2 passes                             71.7% (65.8 to 77.5)
+  1 pass                               17.5% (12.9 to 22.5)   -54.2 (-61.3 to -47.1), +8 -138, p=1e-31
+  1 pass, gate 100%                    16.2% (11.7 to 20.8)   -55.4 (-62.5 to -48.3), +8 -141, p=2e-32
+  3 passes                             77.1% (71.7 to 82.5)   +5.4 (+0.8 to +10.0), +22 -9, p=0.03
+  4 passes                             75.4% (70.0 to 80.8)   +3.8 (-1.2 to +8.8), +25 -16, p=0.2
+  2 passes, both gates fixed           75.0% (69.6 to 80.4)   +3.3 (-1.7 to +8.3), +22 -14, p=0.2
+  2 passes, gate 1 fixed               72.9% (67.1 to 78.3)   +1.2 (-3.8 to +6.2), +19 -16, p=0.7
+  2 passes, gate 2 fixed               70.8% (65.4 to 76.7)   -0.8 (-3.8 to +2.1), +5 -7, p=0.8
+  2 passes, gate 2 50%                 68.8% (62.9 to 74.6)   -2.9 (-6.2 to +0.0), +4 -11, p=0.1
+  2 passes, gate 2 60%                 70.4% (64.6 to 76.2)   -1.2 (-4.6 to +2.1), +7 -10, p=0.6
+  2 passes, gate 2 80%                 69.6% (63.7 to 75.4)   -2.1 (-5.8 to +1.2), +7 -12, p=0.4
+  2 passes, gate 2 100%                64.2% (58.3 to 70.0)   -7.5 (-12.1 to -3.3), +6 -24, p=0.001
+  2 passes, gate 1 fixed, gate 2 60%   73.3% (67.5 to 78.8)   +1.7 (-3.3 to +6.7), +21 -17, p=0.6
+  2 passes, gate 1 fixed, gate 2 80%   71.7% (65.8 to 77.5)   +0.0 (-5.4 to +5.0), +22 -22, p=1
+  2 passes, gate 1 fixed, gate 2 100%  68.3% (62.5 to 74.2)   -3.3 (-9.2 to +2.5), +22 -30, p=0.3
+  2 passes, gate 1 5%                  60.8% (54.6 to 67.1)   -10.8 (-17.1 to -4.6), +18 -44, p=0.001
+  2 passes, gate 1 20%                 39.2% (33.3 to 45.4)   -32.5 (-39.6 to -25.8), +8 -86, p=1e-17
+  2 passes, gate 1 30%                 32.5% (26.7 to 38.8)   -39.2 (-46.2 to -32.1), +9 -103, p=2e-21
+  1 pass, gate 20%                     16.7% (12.1 to 21.7)   -55.0 (-62.1 to -47.9), +8 -140, p=3e-32
+  1 pass, gate 40%                     16.7% (12.1 to 21.7)   -55.0 (-62.1 to -47.9), +6 -138, p=1e-33
+  1 pass, gate 60%                     16.7% (12.1 to 21.7)   -55.0 (-62.1 to -47.9), +7 -139, p=6e-33
+  1 pass, gate 80%                     16.7% (12.1 to 21.7)   -55.0 (-62.1 to -47.9), +8 -140, p=3e-32
+  3 passes, all gates fixed            77.9% (72.5 to 82.9)   +6.2 (+1.2 to +11.2), +26 -11, p=0.02
+  4 passes, all gates fixed            78.8% (73.3 to 83.8)   +7.1 (+1.7 to +12.5), +31 -14, p=0.02
+
+1 link (120)
+  2 passes                             97.5% (94.2 to 100.0)
+  1 pass                               65.8% (56.7 to 74.2)   -31.7 (-40.0 to -23.3), +0 -38, p=7e-12
+  1 pass, gate 100%                    91.7% (86.7 to 95.8)   -5.8 (-10.8 to -1.7), +1 -8, p=0.04
+  3 passes                             100.0% (100.0 to 100.0)   +2.5 (+0.0 to +5.8), +3 -0, p=0.2
+  4 passes                             100.0% (100.0 to 100.0)   +2.5 (+0.0 to +5.8), +3 -0, p=0.2
+  2 passes, both gates fixed           98.3% (95.8 to 100.0)   +0.8 (-1.7 to +3.3), +2 -1, p=1
+  2 passes, gate 1 fixed               99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 2 fixed               99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 2 50%                 99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 2 60%                 98.3% (95.8 to 100.0)   +0.8 (+0.0 to +2.5), +1 -0, p=1
+  2 passes, gate 2 80%                 99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 2 100%                99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 1 fixed, gate 2 60%   99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 1 fixed, gate 2 80%   99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  2 passes, gate 1 fixed, gate 2 100%  98.3% (95.8 to 100.0)   +0.8 (+0.0 to +2.5), +1 -0, p=1
+  2 passes, gate 1 5%                  96.7% (93.3 to 99.2)   -0.8 (-5.0 to +2.5), +2 -3, p=1
+  2 passes, gate 1 20%                 100.0% (100.0 to 100.0)   +2.5 (+0.0 to +5.8), +3 -0, p=0.2
+  2 passes, gate 1 30%                 100.0% (100.0 to 100.0)   +2.5 (+0.0 to +5.8), +3 -0, p=0.2
+  1 pass, gate 20%                     87.5% (81.7 to 93.3)   -10.0 (-15.8 to -4.2), +1 -13, p=0.002
+  1 pass, gate 40%                     68.3% (60.0 to 76.7)   -29.2 (-37.5 to -21.7), +0 -35, p=6e-11
+  1 pass, gate 60%                     80.8% (73.3 to 87.5)   -16.7 (-24.2 to -10.0), +1 -21, p=1e-05
+  1 pass, gate 80%                     90.8% (85.0 to 95.8)   -6.7 (-11.7 to -1.7), +1 -9, p=0.02
+  3 passes, all gates fixed            99.2% (97.5 to 100.0)   +1.7 (+0.0 to +4.2), +2 -0, p=0.5
+  4 passes, all gates fixed            100.0% (100.0 to 100.0)   +2.5 (+0.0 to +5.8), +3 -0, p=0.2
+
+2 links (240)
+  2 passes                             85.4% (80.8 to 89.6)
+  1 pass                               24.2% (18.8 to 30.0)   -61.3 (-67.5 to -54.6), +4 -151, p=1e-39
+  1 pass, gate 100%                    65.8% (60.0 to 71.7)   -19.6 (-25.8 to -12.9), +12 -59, p=1e-08
+  3 passes                             95.0% (92.1 to 97.5)   +9.6 (+5.8 to +13.8), +24 -1, p=2e-06
+  4 passes                             95.4% (92.5 to 97.9)   +10.0 (+6.2 to +14.2), +25 -1, p=8e-07
+  2 passes, both gates fixed           87.9% (83.8 to 92.1)   +2.5 (-1.7 to +6.7), +17 -11, p=0.3
+  2 passes, gate 1 fixed               85.8% (81.2 to 90.0)   +0.4 (-4.2 to +4.6), +15 -14, p=1
+  2 passes, gate 2 fixed               85.0% (80.4 to 89.2)   -0.4 (-2.5 to +1.7), +3 -4, p=1
+  2 passes, gate 2 50%                 84.6% (80.0 to 89.2)   -0.8 (-3.8 to +2.1), +5 -7, p=0.8
+  2 passes, gate 2 60%                 85.8% (81.2 to 90.0)   +0.4 (-2.1 to +2.9), +6 -5, p=1
+  2 passes, gate 2 80%                 88.8% (84.6 to 92.5)   +3.3 (+0.0 to +7.1), +14 -6, p=0.1
+  2 passes, gate 2 100%                88.3% (84.2 to 92.1)   +2.9 (-0.8 to +6.7), +14 -7, p=0.2
+  2 passes, gate 1 fixed, gate 2 60%   89.6% (85.4 to 93.3)   +4.2 (+0.4 to +8.3), +17 -7, p=0.06
+  2 passes, gate 1 fixed, gate 2 80%   90.8% (87.1 to 94.2)   +5.4 (+1.2 to +9.6), +19 -6, p=0.01
+  2 passes, gate 1 fixed, gate 2 100%  90.8% (87.1 to 94.6)   +5.4 (+1.2 to +9.6), +20 -7, p=0.02
+  2 passes, gate 1 5%                  83.8% (78.8 to 88.3)   -1.7 (-6.7 to +3.3), +18 -22, p=0.6
+  2 passes, gate 1 20%                 81.2% (76.2 to 85.8)   -4.2 (-9.2 to +0.8), +15 -25, p=0.1
+  2 passes, gate 1 30%                 84.6% (80.0 to 89.2)   -0.8 (-5.0 to +3.3), +13 -15, p=0.8
+  1 pass, gate 20%                     34.6% (28.7 to 40.8)   -50.8 (-57.9 to -43.8), +6 -128, p=7e-31
+  1 pass, gate 40%                     25.0% (19.6 to 30.8)   -60.4 (-67.1 to -53.8), +4 -149, p=4e-39
+  1 pass, gate 60%                     34.6% (28.7 to 40.8)   -50.8 (-57.9 to -43.8), +7 -129, p=4e-30
+  1 pass, gate 80%                     64.2% (57.9 to 70.4)   -21.2 (-27.9 to -14.6), +13 -64, p=3e-09
+  3 passes, all gates fixed            92.5% (89.2 to 95.4)   +7.1 (+2.9 to +11.2), +23 -6, p=0.002
+  4 passes, all gates fixed            95.8% (93.3 to 98.3)   +10.4 (+6.2 to +15.0), +29 -4, p=1e-05
+
+3 links (240)
+  2 passes                             46.7% (40.4 to 52.9)
+  1 pass                               12.1% (7.9 to 16.2)   -34.6 (-40.8 to -28.3), +3 -86, p=4e-22
+  1 pass, gate 100%                    37.9% (31.7 to 44.2)   -8.8 (-16.7 to -1.2), +36 -57, p=0.04
+  3 passes                             67.9% (62.1 to 73.8)   +21.2 (+15.0 to +27.5), +59 -8, p=1e-10
+  4 passes                             70.8% (65.0 to 76.2)   +24.2 (+17.5 to +30.8), +71 -13, p=8e-11
+  2 passes, both gates fixed           54.6% (48.3 to 60.8)   +7.9 (+2.5 to +13.3), +33 -14, p=0.008
+  2 passes, gate 1 fixed               47.9% (41.7 to 54.2)   +1.2 (-4.2 to +6.7), +24 -21, p=0.8
+  2 passes, gate 2 fixed               46.7% (40.4 to 52.9)   +0.0 (-4.6 to +4.6), +16 -16, p=1
+  2 passes, gate 2 50%                 45.8% (39.6 to 52.1)   -0.8 (-5.4 to +3.8), +15 -17, p=0.9
+  2 passes, gate 2 60%                 46.7% (40.4 to 52.9)   +0.0 (-4.6 to +4.6), +17 -17, p=1
+  2 passes, gate 2 80%                 49.6% (43.3 to 55.8)   +2.9 (-2.1 to +7.9), +22 -15, p=0.3
+  2 passes, gate 2 100%                48.3% (42.1 to 54.6)   +1.7 (-3.3 to +6.7), +21 -17, p=0.6
+  2 passes, gate 1 fixed, gate 2 60%   52.9% (46.7 to 59.2)   +6.2 (+0.4 to +12.1), +34 -19, p=0.05
+  2 passes, gate 1 fixed, gate 2 80%   51.2% (45.0 to 57.5)   +4.6 (-1.2 to +10.4), +31 -20, p=0.2
+  2 passes, gate 1 fixed, gate 2 100%  48.8% (42.5 to 55.0)   +2.1 (-4.2 to +7.9), +30 -25, p=0.6
+  2 passes, gate 1 5%                  55.4% (49.2 to 61.7)   +8.8 (+1.7 to +15.8), +50 -29, p=0.02
+  2 passes, gate 1 20%                 42.5% (36.2 to 48.8)   -4.2 (-11.2 to +2.9), +33 -43, p=0.3
+  2 passes, gate 1 30%                 41.7% (35.4 to 47.9)   -5.0 (-11.7 to +1.7), +27 -39, p=0.2
+  1 pass, gate 20%                     14.2% (10.0 to 18.8)   -32.5 (-39.6 to -25.8), +9 -87, p=4e-17
+  1 pass, gate 40%                     13.8% (9.6 to 18.3)   -32.9 (-39.6 to -26.2), +7 -86, p=2e-18
+  1 pass, gate 60%                     15.0% (10.8 to 19.6)   -31.7 (-38.8 to -24.6), +10 -86, p=3e-16
+  1 pass, gate 80%                     31.2% (25.8 to 37.1)   -15.4 (-22.9 to -7.9), +27 -64, p=0.0001
+  3 passes, all gates fixed            61.3% (55.0 to 67.5)   +14.6 (+8.8 to +20.8), +47 -12, p=5e-06
+  4 passes, all gates fixed            66.7% (60.8 to 72.5)   +20.0 (+13.3 to +26.7), +62 -14, p=2e-08
+
+facts (500)
+  2 passes                             83.6% (80.4 to 86.8)
+  1 pass                               29.4% (25.4 to 33.4)   -54.2 (-59.0 to -49.2), +12 -283, p=2e-68
+  1 pass, gate 100%                    66.8% (62.6 to 71.0)   -16.8 (-20.6 to -13.2), +10 -94, p=3e-18
+  3 passes                             85.0% (81.8 to 88.0)   +1.4 (+0.0 to +2.8), +10 -3, p=0.09
+  4 passes                             83.2% (79.8 to 86.4)   -0.4 (-2.4 to +1.6), +12 -14, p=0.8
+  2 passes, both gates fixed           83.8% (80.6 to 87.0)   +0.2 (-1.4 to +1.8), +8 -7, p=1
+  2 passes, gate 1 fixed               83.0% (79.6 to 86.2)   -0.6 (-2.4 to +1.2), +9 -12, p=0.7
+  2 passes, gate 2 fixed               85.8% (82.8 to 88.8)   +2.2 (+0.8 to +3.6), +12 -1, p=0.003
+  2 passes, gate 2 50%                 85.2% (82.0 to 88.2)   +1.6 (+0.4 to +3.0), +9 -1, p=0.02
+  2 passes, gate 2 60%                 86.2% (83.2 to 89.2)   +2.6 (+1.0 to +4.2), +15 -2, p=0.002
+  2 passes, gate 2 80%                 86.6% (83.6 to 89.6)   +3.0 (+1.2 to +4.8), +18 -3, p=0.002
+  2 passes, gate 2 100%                86.2% (83.2 to 89.2)   +2.6 (+0.8 to +4.6), +18 -5, p=0.01
+  2 passes, gate 1 fixed, gate 2 60%   85.2% (82.0 to 88.2)   +1.6 (-0.4 to +3.6), +16 -8, p=0.1
+  2 passes, gate 1 fixed, gate 2 80%   86.2% (83.2 to 89.2)   +2.6 (+0.8 to +4.6), +18 -5, p=0.01
+  2 passes, gate 1 fixed, gate 2 100%  86.0% (83.0 to 89.0)   +2.4 (+0.4 to +4.4), +19 -7, p=0.03
+  2 passes, gate 1 5%                  82.4% (79.0 to 85.6)   -1.2 (-3.6 to +1.0), +14 -20, p=0.4
+  2 passes, gate 1 20%                 81.0% (77.6 to 84.4)   -2.6 (-4.6 to -0.6), +7 -20, p=0.02
+  2 passes, gate 1 30%                 80.6% (77.0 to 84.0)   -3.0 (-5.4 to -0.8), +9 -24, p=0.01
+  1 pass, gate 20%                     46.4% (42.0 to 50.6)   -37.2 (-41.8 to -32.6), +13 -199, p=6e-44
+  1 pass, gate 40%                     66.2% (62.0 to 70.4)   -17.4 (-21.6 to -13.4), +16 -103, p=1e-16
+  1 pass, gate 60%                     69.0% (65.0 to 73.0)   -14.6 (-18.2 to -11.2), +10 -83, p=2e-15
+  1 pass, gate 80%                     68.2% (64.0 to 72.2)   -15.4 (-19.0 to -11.8), +9 -86, p=7e-17
+  3 passes, all gates fixed            85.6% (82.4 to 88.6)   +2.0 (+0.2 to +3.8), +15 -5, p=0.04
+  4 passes, all gates fixed            85.0% (81.8 to 88.2)   +1.4 (-0.8 to +3.4), +18 -11, p=0.3
+
+texts (100)
+  2 passes                             63.6% (61.0 to 66.3)   +0.0 (+0.0 to +0.0)
+  1 pass                               50.1% (47.6 to 52.9)   -13.5 (-14.6 to -12.4)
+  1 pass, gate 100%                    56.1% (53.6 to 58.7)   -7.5 (-8.3 to -6.8)
+  3 passes                             63.8% (61.2 to 66.5)   +0.2 (+0.0 to +0.4)
+  4 passes                             63.6% (61.0 to 66.3)   -0.0 (-0.3 to +0.2)
+  2 passes, both gates fixed           63.5% (60.9 to 66.2)   -0.1 (-0.3 to +0.1)
+  2 passes, gate 1 fixed               63.5% (60.9 to 66.2)   -0.1 (-0.3 to +0.1)
+  2 passes, gate 2 fixed               63.5% (60.9 to 66.2)   -0.1 (-0.3 to +0.1)
+  2 passes, gate 2 50%                 63.5% (60.9 to 66.2)   -0.1 (-0.3 to +0.1)
+  2 passes, gate 2 60%                 63.7% (61.2 to 66.5)   +0.1 (-0.0 to +0.3)
+  2 passes, gate 2 80%                 63.8% (61.3 to 66.6)   +0.3 (+0.1 to +0.5)
+  2 passes, gate 2 100%                63.6% (61.0 to 66.4)   +0.0 (-0.2 to +0.3)
+  2 passes, gate 1 fixed, gate 2 60%   63.7% (61.1 to 66.4)   +0.1 (-0.1 to +0.2)
+  2 passes, gate 1 fixed, gate 2 80%   64.0% (61.4 to 66.7)   +0.4 (+0.2 to +0.6)
+  2 passes, gate 1 fixed, gate 2 100%  63.8% (61.3 to 66.6)   +0.2 (+0.0 to +0.5)
+  2 passes, gate 1 5%                  62.9% (60.4 to 65.6)   -0.7 (-0.9 to -0.5)
+  2 passes, gate 1 20%                 63.6% (61.0 to 66.3)   -0.0 (-0.2 to +0.2)
+  2 passes, gate 1 30%                 63.4% (60.8 to 66.1)   -0.2 (-0.4 to -0.0)
+  1 pass, gate 20%                     55.0% (52.6 to 57.7)   -8.6 (-9.4 to -7.7)
+  1 pass, gate 40%                     57.2% (54.7 to 59.9)   -6.4 (-7.2 to -5.7)
+  1 pass, gate 60%                     57.1% (54.5 to 59.7)   -6.5 (-7.3 to -5.8)
+  1 pass, gate 80%                     56.7% (54.2 to 59.4)   -6.9 (-7.7 to -6.2)
+  3 passes, all gates fixed            63.7% (61.1 to 66.4)   +0.1 (-0.1 to +0.3)
+  4 passes, all gates fixed            63.4% (60.9 to 66.1)   -0.2 (-0.4 to +0.0)

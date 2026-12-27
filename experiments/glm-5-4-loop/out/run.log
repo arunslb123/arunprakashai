@@ -1,0 +1,89 @@
+22:02:46 to do: ['check', 'one_step', 'one_step_again', 'trails_and_two_steps', 'texts_1', 'facts', 'texts_2', 'new_trails_and_two_steps', 'one_link']
+22:12:20 loaded in 574 s; GPU 74.7 GiB; loop is layers 26 to 53, window 128, 2 gates
+22:12:21 texts of 512 tokens: {'Encyclopedia': 20, 'New research abstracts': 20, 'Python code': 20, 'Worked maths': 20, 'Chinese encyclopedia': 20}
+22:12:21 the first question of each kind is written exactly as in the published run: {'sums': True, 'pointers': True, 'facts': True}
+22:12:32 this forward pass against the model's own: relative difference, same top token: (0.0, 1.0)
+22:13:03 average gates of the four passes: [0.1032, 0.5242, 0.2081, 0.1898] published: [0.1028, 0.5253, 0.2043, 0.1869] -> not the same texts, so the published averages are used
+22:13:03 part check
+22:13:51 states used in the other parts against the published way to get them, relative difference (0 = the same): 0.0
+22:14:22 check, 2 passes (normal): 77 of 120 one-step sums right, published 77; same answer as published for 182 of 182 sums
+22:14:22 check, 1 pass: 6 of 120 one-step sums right, published 6; same answer as published for 182 of 182 sums
+22:14:22 check, 1 pass, gate fully open: 5 of 120 one-step sums right, published 5; same answer as published for 182 of 182 sums
+22:14:22 check, 3 passes: 106 of 120 one-step sums right, published 106; same answer as published for 182 of 182 sums
+22:14:22 check, 4 passes: 114 of 120 one-step sums right, published 114; same answer as published for 182 of 182 sums
+22:14:22 check, both gates fixed at their average: 91 of 120 one-step sums right, published 91; same answer as published for 180 of 182 sums
+22:14:22 --- check done in 1.3 min, 2 min since loading
+22:14:22 part one_step
+22:15:09   73/210 questions, 47 s, GPU peak 83.0 GiB
+22:16:38   210/210 questions, 136 s, GPU peak 83.0 GiB
+22:16:38   right: {'2 passes': 145, '1 pass': 15, '3 passes': 193, '4 passes': 210, '2 passes, both gates fixed': 176, '2 passes, gate 2 80%': 163, '4 passes, all gates fixed': 208} of 210
+22:16:38 --- one_step done in 2.3 min, 4 min since loading
+22:16:38 part one_step_again
+22:17:13   53/210 questions, 36 s, GPU peak 83.0 GiB
+22:18:24   159/210 questions, 107 s, GPU peak 83.0 GiB
+22:18:59   210/210 questions, 142 s, GPU peak 83.0 GiB
+22:18:59   right: {'2 passes': 161, '1 pass': 8, '3 passes': 198, '4 passes': 206, '2 passes, both gates fixed': 183, '2 passes, gate 2 80%': 174, '4 passes, all gates fixed': 208} of 210
+22:18:59 --- one_step_again done in 2.4 min, 7 min since loading
+22:18:59 part trails_and_two_steps
+22:19:48   68/360 questions, 49 s, GPU peak 83.0 GiB
+22:21:18   141/360 questions, 139 s, GPU peak 83.0 GiB
+22:23:01   183/360 questions, 242 s, GPU peak 83.0 GiB
+22:24:45   225/360 questions, 346 s, GPU peak 83.0 GiB
+22:26:28   267/360 questions, 449 s, GPU peak 83.0 GiB
+22:28:12   309/360 questions, 553 s, GPU peak 83.0 GiB
+22:29:55   351/360 questions, 656 s, GPU peak 83.0 GiB
+22:30:26   360/360 questions, 687 s, GPU peak 83.0 GiB
+22:30:26   right: {'2 passes': 238, '1 pass': 66, '3 passes': 283, '4 passes': 280, '2 passes, both gates fixed': 266, '2 passes, gate 2 80%': 248, '4 passes, all gates fixed': 286} of 360
+22:30:26 --- trails_and_two_steps done in 11.4 min, 18 min since loading
+22:30:26 part texts_1
+22:31:01   5/50 texts, 35 s, GPU peak 83.0 GiB
+22:31:36   10/50 texts, 69 s, GPU peak 83.0 GiB
+22:32:10   15/50 texts, 104 s, GPU peak 83.0 GiB
+22:32:45   20/50 texts, 139 s, GPU peak 83.0 GiB
+22:33:20   25/50 texts, 173 s, GPU peak 83.0 GiB
+22:33:54   30/50 texts, 208 s, GPU peak 83.0 GiB
+22:34:29   35/50 texts, 243 s, GPU peak 83.0 GiB
+22:35:03   40/50 texts, 277 s, GPU peak 83.0 GiB
+22:35:38   45/50 texts, 312 s, GPU peak 83.0 GiB
+22:36:13   50/50 texts, 347 s, GPU peak 83.0 GiB
+22:36:13 --- texts_1 done in 5.8 min, 24 min since loading
+22:36:13 part facts
+22:37:06   55/500 questions, 53 s, GPU peak 83.1 GiB
+22:38:51   157/500 questions, 158 s, GPU peak 83.1 GiB
+22:40:36   254/500 questions, 263 s, GPU peak 83.1 GiB
+22:42:22   347/500 questions, 370 s, GPU peak 83.1 GiB
+22:44:08   436/500 questions, 475 s, GPU peak 83.1 GiB
+22:45:34   500/500 questions, 562 s, GPU peak 83.1 GiB
+22:45:34   right: {'2 passes': 418, '1 pass': 147, '3 passes': 425, '4 passes': 416, '2 passes, both gates fixed': 419, '2 passes, gate 2 80%': 433, '4 passes, all gates fixed': 425} of 500
+22:45:35 --- facts done in 9.4 min, 33 min since loading
+22:45:35 part texts_2
+22:46:09   5/50 texts, 35 s, GPU peak 83.1 GiB
+22:46:44   10/50 texts, 69 s, GPU peak 83.1 GiB
+22:47:19   15/50 texts, 104 s, GPU peak 83.1 GiB
+22:47:53   20/50 texts, 139 s, GPU peak 83.1 GiB
+22:48:28   25/50 texts, 173 s, GPU peak 83.1 GiB
+22:49:03   30/50 texts, 208 s, GPU peak 83.1 GiB
+22:49:37   35/50 texts, 243 s, GPU peak 83.1 GiB
+22:50:12   40/50 texts, 277 s, GPU peak 83.1 GiB
+22:50:47   45/50 texts, 312 s, GPU peak 83.1 GiB
+22:51:21   50/50 texts, 347 s, GPU peak 83.1 GiB
+22:51:21 --- texts_2 done in 5.8 min, 39 min since loading
+22:51:21 part new_trails_and_two_steps
+22:52:10   68/360 questions, 49 s, GPU peak 83.1 GiB
+22:53:40   141/360 questions, 139 s, GPU peak 83.1 GiB
+22:55:24   183/360 questions, 242 s, GPU peak 83.1 GiB
+22:57:07   225/360 questions, 346 s, GPU peak 83.1 GiB
+22:58:50   267/360 questions, 449 s, GPU peak 83.1 GiB
+23:00:34   309/360 questions, 553 s, GPU peak 83.1 GiB
+23:02:17   351/360 questions, 656 s, GPU peak 83.1 GiB
+23:02:48   360/360 questions, 686 s, GPU peak 83.1 GiB
+23:02:48   right: {'2 passes': 251, '1 pass': 63, '3 passes': 293, '4 passes': 300, '2 passes, both gates fixed': 256, '2 passes, gate 2 80%': 251, '4 passes, all gates fixed': 293} of 360
+23:02:48 --- new_trails_and_two_steps done in 11.4 min, 50 min since loading
+23:02:48 part one_link
+23:03:40   21/120 questions, 52 s, GPU peak 83.1 GiB
+23:05:25   63/120 questions, 157 s, GPU peak 83.1 GiB
+23:07:09   105/120 questions, 261 s, GPU peak 83.1 GiB
+23:07:47   120/120 questions, 299 s, GPU peak 83.1 GiB
+23:07:47   right: {'2 passes': 117, '1 pass': 79, '3 passes': 120, '4 passes': 120, '2 passes, both gates fixed': 118, '2 passes, gate 2 80%': 119, '4 passes, all gates fixed': 120} of 120
+23:07:47 --- one_link done in 5.0 min, 55 min since loading
+23:07:47 slow fallbacks used (should be empty): set()
