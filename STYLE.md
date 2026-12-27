@@ -20,15 +20,20 @@ A tutorial keeps the same order: what you will build, a drawing of how its parts
 
 Every post about models or methods should leave the reader able to explain it to someone else, also when they have little time. `src/content/posts/2026/rnn-to-moe.md` is the example to copy. The order above stays, with these additions:
 
-- **Something to work at the top.** A figure where the reader changes one thing and sees the idea happen. It runs a real model, real results or real arithmetic, and the post holds a still example for a reader without scripts.
-- **If you have two minutes.** An unnumbered section (`<h2 class="bare">`) near the top with one table: each idea, the question or problem it answers, and what it does about it. A reader who stops there has the whole story.
+- **Something to work at the top.** A figure where the reader changes one thing and sees the idea happen. It runs a real model, real results or real arithmetic, and the post holds a still example for a reader without scripts. In a long post for beginners it comes after its idea is explained, and a small game opens the post.
+- **If you have two minutes.** An unnumbered section (`<h2 class="bare">`) near the top with one table: each idea, the question or problem it answers, and what it does about it. A reader who stops there has the whole story. In a long post for beginners it comes at the end, when its words are known, and the opening links to it.
+- **Start with something the reader does.** A small game or an everyday choice that has the same problem as the model. Come back to it when the idea arrives.
+- **What happens, in numbered steps.** Take one example through, and say at each step what goes in and what comes out. Then give the name in bold, then the code.
+- **Every number says what it counts.** “98%” of what? A table heading is a full answer to “what is in this column?”. Take one cell and read it out in the text.
+- **Show what the model really did.** If a drawing or a table has a model's answer, run the model and use its answer, also when it is odd. Say so when an example is made up.
+- **Places to stop.** A post of more than half an hour has parts (`<h2 class="bare part">Part 1: …</h2>`), each short enough for one sitting. Each ends with a stop: what the reader can now explain, and three questions as `<details class="qa">`.
 - **Fail first, then repair.** Start an idea with the simplest thing that could work, show where it breaks, then bring in the idea that fixes it.
 - **Small enough to do by hand.** Before the real measurement, the same thing with three numbers, or one token, or a model that trains in a minute on a laptop.
 - **Code next to the idea.** 5 to 20 lines that we ran, with what they printed. It is there to be read, so no error handling and no options. The long code goes in a notebook.
 - **Say it.** Each section that explains an idea ends with `**Say it:**` and one line to say out loud.
 - **Compare like with like.** Before you write that A beats B, list everything else that differs between them: the examples each one saw, the size, the parts around it, the time it had, who was cut off, which text it was tested on. Try the simplest rival too, such as counting words, guessing, or doing nothing. If something else differs, run the fair version. If you can't, say so in the same breath as the claim: in the first sentence, the bullets, the two-minute table, the heading, the chart and its caption. Many readers see only those, so a caveat in the limits comes too late.
 - **Show the number that could fool you.** Broken models rarely crash. They give a believable number. So each post has a short section on the one that nearly told the wrong story: the number, the story, the check that caught it, and the habit to take away.
-- **Explain it to someone.** Near the end, eight to ten questions that a curious person would ask, as `<details class="qa">`, with answers of two to four sentences.
+- **Explain it to someone.** Near the end, eight to ten questions that a curious person would ask, as `<details class="qa">`, with answers of two to four sentences. In a post with stops, each stop has three of them instead.
 - **Three things to change.** The last section links to a small notebook that runs on a laptop, and names three changes to guess the result of before running them.
 
 Keep what a reader needs in order to explain it. Put second checks, exact values and long logs in a fold (`<details class="numbers">`) or in the notebook.
