@@ -1,0 +1,91 @@
+{
+ "right": {
+  "one-step sums": {
+   "2 passes (normal)": 77,
+   "1 pass": 6,
+   "1 pass, gate fully open": 5,
+   "3 passes": 106,
+   "4 passes": 114,
+   "both gates fixed at their average": 91
+  },
+  "two-step sums": {
+   "2 passes (normal)": 88,
+   "1 pass": 24,
+   "1 pass, gate fully open": 25,
+   "3 passes": 90,
+   "4 passes": 98,
+   "both gates fixed at their average": 94
+  },
+  "one link": {
+   "2 passes (normal)": 119,
+   "1 pass": 83,
+   "1 pass, gate fully open": 110,
+   "3 passes": 120,
+   "4 passes": 120,
+   "both gates fixed at their average": 117
+  },
+  "two links": {
+   "2 passes (normal)": 102,
+   "1 pass": 26,
+   "1 pass, gate fully open": 86,
+   "3 passes": 110,
+   "4 passes": 117,
+   "both gates fixed at their average": 105
+  },
+  "three links": {
+   "2 passes (normal)": 61,
+   "1 pass": 15,
+   "1 pass, gate fully open": 45,
+   "3 passes": 78,
+   "4 passes": 79,
+   "both gates fixed at their average": 60
+  },
+  "facts": {
+   "2 passes (normal)": 421,
+   "1 pass": 146,
+   "1 pass, gate fully open": 334,
+   "3 passes": 422,
+   "4 passes": 420,
+   "both gates fixed at their average": 420
+  }
+ },
+ "gates": [
+  0.1028,
+  0.5253
+ ],
+ "texts100": {
+  "loss": 1.6063,
+  "right": {
+   "2 passes (normal)": 0.6382,
+   "1 pass": 0.5031,
+   "3 passes": 0.6413,
+   "4 passes": 0.6388,
+   "gate 1 = 0.05": 0.6311,
+   "gate 1 = 0.2": 0.6375,
+   "gate 1 = 0.3": 0.6353,
+   "gate 2 = 0.5": 0.6371,
+   "gate 2 = 0.6": 0.6392,
+   "gate 2 = 0.8": 0.641,
+   "gate 2 = 1": 0.6383
+  }
+ },
+ "texts200": {
+  "2 passes (normal)": 0.6427,
+  "1 pass": 0.5047,
+  "1 pass, gate fully open": 0.5668,
+  "3 passes": 0.646,
+  "4 passes": 0.6434,
+  "both gates fixed at their average": 0.6406,
+  "gate 1 fixed at its average": 0.6413,
+  "gate 2 fixed at its average": 0.6414
+ },
+ "prompt_sha256": {
+  "sums": "3b7ef7cbd987d388b819b06129309d97c369dbbeb17f8c1034ffb5abdb5b0050",
+  "pointers": "19d37afedb8909974ceb8508b85ec6cf5c50089dcbe7c42ae61d2df2e8344b0d",
+  "facts": "c15b5d670e2f858cccb84614e08bd2f28755f4599338e839d42faabb63b6ca3c"
+ },
+ "later_gates": [
+  0.2043,
+  0.1869
+ ]
+}

@@ -1,6 +1,6 @@
 ---
-// The figures of "glm-5-4-loop" that a reader works: "same question, more passes" (recorded answers of GLM-5.4) and "one pass, one more step"
-// (the toy of the post, running in the browser). Only that post loads them. The post holds a still example of each;
+// The figures of "glm-5-4-loop" that a reader works: "same question, more passes" (recorded answers of GLM-5.4), "one pass, one more step"
+// (the toy of the post, running in the browser) and "a win, until you move the knob" (scores of the third run). Only that post loads them. The post holds a still example of each;
 // src/scripts/loop/demo.ts puts the working one in its place. The shared look is in src/styles/article.css.
 ---
 <script>
@@ -47,6 +47,23 @@
     .path { margin-top: 0.9rem; min-height: 1.5em; }
     .foot { display: flex; margin-top: 1.4rem; }
   }
+
+  /* how much of the first pass to keep: a bar for each setting, drawn once the reader has been there */
+  [data-demo='loop:knob'] {
+    .detail { min-height: 1lh; margin-top: 0.4rem; }
+    .chart-title { margin-top: 1.5rem; }
+    .sentence { min-height: 1.2em; }
+    .notches { display: grid; }
+    .notches li { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr) 3.2rem; gap: 0 0.75rem; align-items: center; margin: 0; padding: 0.2rem 0.4rem; border-radius: 2px; }
+    .notches li > p { color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.35; }
+    .notches li:is(:first-child, .own) { margin-top: 0.6rem; }
+    .notches .now { background: color-mix(in srgb, var(--mark) 45%, transparent); }
+    .notches .now > p { font-weight: 600; }
+    .notches .track { grid-column: auto; }
+    .key .change { background: var(--quiet); }
+    .key .rival { width: 0; height: 0.875rem; border-left: 1.5px dashed var(--ink-soft); border-radius: 0; align-self: center; }
+    .panel:has(.settings) .notches li:not(.seen) { .track i { width: 0 !important; } .value { color: var(--ink-soft); font-weight: 400; } }
+  }
   @container (max-width: 40rem) {
     [data-demo='loop'] .squares { grid-template-columns: repeat(20, minmax(0, 1fr)); }
   }
@@ -77,7 +94,15 @@
     @container (max-width: 40rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 18.1rem; } }
     @container (max-width: 30rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 21.25rem; } }
     @container (max-width: 18.5rem) { [data-demo='loop:toy'] .panel:not(:has(.settings)) > :last-child { margin-bottom: 24rem; } }
+    [data-demo='loop:knob'] .sentence:first-child { margin-top: 7.5rem; }
+    @container (max-width: 38rem) { [data-demo='loop:knob'] .sentence:first-child { margin-top: 10.4rem; } }
+    @container (max-width: 30rem) { [data-demo='loop:knob'] .sentence:first-child { margin-top: 13.5rem; } }
+    @container (max-width: 16.3rem) { [data-demo='loop:knob'] .sentence:first-child { margin-top: 16.4rem; } }
   }
+  @container (max-width: 38rem) { [data-demo='loop:knob'] { .sentence { min-height: 2.4em; } .detail { min-height: 2lh; } } }
+  @container (max-width: 19rem) { [data-demo='loop:knob'] .detail { min-height: 3lh; } }
+  @container (max-width: 17rem) { [data-demo='loop:knob'] .sentence { min-height: 3.6em; } }
+  @container (max-width: 15.5rem) { [data-demo='loop:knob'] .notch-title { min-height: 2lh; } }
   @media (prefers-reduced-motion: no-preference) {
     [data-demo^='loop'] .squares > * { transition: background-color 0.25s; }
     [data-demo^='loop'] .track i { transition: width 0.25s; }
