@@ -1,0 +1,15 @@
+# An open book for GLM-5.4: how to run it
+
+The post trained GLM-5.4 on 1,232 solved customer messages, and its score rose from 76% to 87%. But the untrained model had seen no solved message. This run gives it some to look things up in: for each question, the 16 most similar ones go into its prompt. It also tries 16 random ones, and brief thinking without any.
+
+1. **One file is missing.** `run.py` needs `lora_task.py`, which holds the prompt, the choice of messages and the scoring of the first run. The LoRA notebook that is linked at the end of the post writes it. Take it from there, unchanged, and put it beside `run.py`.
+2. **Machine:** a Colab G4 (RTX PRO 6000 with 96 GB, 176 GiB of RAM). An A100 is too small. The run uses about 91 GiB of the card and 85 GiB of RAM, and the model takes 185 GB of disk.
+3. **Set up:** copy this folder to `/content/glm-prompt` and run `bash /content/glm-prompt/setup.sh`. It builds llama.cpp at the version of the first run, checks the messages and downloads the model. Wait for `READY`. The build takes about 5 minutes and the download about 9. (`--tiny`, a test of the code without the big model, needs a small random model that is not in this folder. `setup.sh` leaves the test out.)
+4. **Run:** `out/` here holds our results, and `run.py` skips every part that it finds there. To measure again, first move the files in `out/` away. Then `nohup python -u /content/glm-prompt/run.py > /content/glm-prompt/run.log 2>&1 &`, and look with `tail /content/glm-prompt/run.log`. The same line goes on after a stop.
+5. **First thing to look at:** the line `SETUP CHECK`, about a minute after the model is loaded. At least 54 of the first 60 answers have to be the ones of the first run, or the script stops. Ours had 57.
+6. **Time:** 9 minutes to load the model and 34 for the questions.
+7. `python run.py --summary` prints all scores, ranges and comparisons from the saved answers, without a GPU. It needs numpy, scikit-learn, torch and `lora_task.py`, and it downloads the messages.
+8. **What is in `out/`:** one file for each of the four conditions, with the answers as positions in the list of 77 names. `result.json` has all of them and the summary, and `neighbours.json` says which solved messages went into each prompt. `published.json` has earlier answers to the same messages in the same form. The answers in words go to `raw/`, which is not in this folder.
+9. **What each result would mean** is in `plan.md`, written before the run and not changed since.
+10. **Two scores.** Only the exact name counts. The `lenient` score also accepts the right name with extra words around it. For the 16 random messages the two differ by 9 (227 and 236), because the model copied the word `Intent:` from the examples and put it in front of the name. (The text is not in this folder. We read it on the machine: 14 answers were not a name from the list, and all 14 began with `Intent:`.) By the exact score, random examples do harm. By the other one, that can be luck.
+11. **The loop test** in the comments of the code is the run for the post on GLM-5.4's loop. It came first on the same machine and used another file of the model.

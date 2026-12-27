@@ -1,6 +1,6 @@
 # Second runs
 
-Some posts on the blog were tested again after they were written, to answer a question that the first run left open. Each folder here holds one of these tests: the plan, written before the run and not changed since, the code, and what came out (`out/`). The README in the folder says how to run it.
+Some posts on the blog were tested again after they were written, to answer a question that the first run left open. Each folder here holds one of these tests: the plan, written before the run and not changed since, the code, and what came out (`out/`). The README in the folder says how to run it. The first folder has a third run inside, `glm-prompt`.
 
 | Folder | Post |
 | --- | --- |
