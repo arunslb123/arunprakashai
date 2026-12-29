@@ -1,0 +1,37 @@
+{
+ "title": "One sheet, and we look before we write",
+ "alt": "A sheet with two places holds 4 and 2. The 5 comes with the label 0.6 and 0.8. Only adding it gives 7 and 6, and asking for the 5 gives 9, which is wrong. If we first ask what the sheet says, 4, and add only the missing 1, it says 4.6 and 2.8, and asking gives 5.",
+ "seconds": 68,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "One sheet",
+   "text": "The pile of cards grows and grows. A sheet with two pigeonholes, places for one number each, stays the same size. We read 425, and the sheet holds the 4 and the 2 already."
+  },
+  {
+   "at": 13.9,
+   "name": "A label for the 5",
+   "text": "Now the 5 comes, the ones. Both places are taken, so its label uses a bit of each: 0.6 and 0.8."
+  },
+  {
+   "at": 22.7,
+   "name": "A first try",
+   "text": "First try: add 5 times the label, 3 and 4. Now the sheet says 7 and 6. Ask for the ones: 0.6 times 7, plus 0.8 times 6, is 9. Wrong."
+  },
+  {
+   "at": 36,
+   "name": "Look first",
+   "text": "Back to 4 and 2. What is under this label now? 0.6 times 4, plus 0.8 times 2, is 4. It is a mix of both older digits, and only by chance a 4 again."
+  },
+  {
+   "at": 49,
+   "name": "Write the difference",
+   "text": "It says 4 and we want 5, so 1 is missing. Add 1 times the label: 0.6 and 0.8. Now the sheet says 4.6 and 2.8."
+  },
+  {
+   "at": 60.3,
+   "name": "Ask again",
+   "text": "Ask again: 5. Right. The 4 and the 2 are a little off now, because the sheet can’t grow."
+  }
+ ]
+}

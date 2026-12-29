@@ -1,0 +1,32 @@
+{
+ "title": "How to read a line of code",
+ "alt": "A 3 goes into a box called cups. The 3 is read, 1 is added, and the 4 takes its place. Then a loop puts Ada and after her Bo into a box called name, and prints one line for each. The last line prints done.",
+ "seconds": 52,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Put 3 in cups",
+   "text": "How many lines will this program print on the screen? We start at the top. A 3 goes into a box, and the name on the box is “cups”."
+  },
+  {
+   "at": 8.9,
+   "name": "Right side first",
+   "text": "On line 2, the right side goes first. It reads the 3 in the box, adds 1, and gets 4. Then the 4 goes into the box, and the old 3 is gone. So the equals sign means “put it into the box”, and not “is the same as”."
+  },
+  {
+   "at": 24,
+   "name": "Ada’s turn",
+   "text": "Line 3 is a loop. It takes the names in this row one by one. Ada goes into a box called “name”. The pushed-in line prints what is in “name”, then the word “has”, then what is in “cups”."
+  },
+  {
+   "at": 36.6,
+   "name": "Bo’s turn",
+   "text": "Back up to the loop. Bo takes the place of Ada, and the same line prints again. No names are left, so the loop is over."
+  },
+  {
+   "at": 44.5,
+   "name": "After the loop",
+   "text": "The last line is not pushed in, so it runs only once. It prints “done”. That makes three lines."
+  }
+ ]
+}

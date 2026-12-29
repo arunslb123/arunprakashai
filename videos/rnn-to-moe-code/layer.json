@@ -1,0 +1,32 @@
+{
+ "title": "One layer: look, think, and add",
+ "alt": "The tokens 4, 2, 7 and en are four lists of numbers. In a layer each list first takes a mix from the lists at its left, and then goes alone through a small network. Both results are added to the list. After one layer the model says six, after two it says four.",
+ "seconds": 67,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Where it stands",
+   "text": "Each token is a list of 72 numbers. We draw three. The 4 can’t tell that it comes first, so every place has a list too. Add the two, and that is x."
+  },
+  {
+   "at": 11.1,
+   "name": "Look",
+   "text": "The loop hands us the four parts of a layer. First, norm1 brings the numbers to a common size. Then the look: en mixes its own list with those at its left, and takes most from the 4. All four do this at once, and nobody looks to the right. What they found is added. Nothing is written over."
+  },
+  {
+   "at": 30.2,
+   "name": "Think",
+   "text": "Again the numbers come to a common size. Then think: each list goes through the same small network, alone. And what they thought is added too."
+  },
+  {
+   "at": 39.4,
+   "name": "The second layer",
+   "text": "After one layer, the model would say “six”. Among all 112 words it gets the biggest share, 30%. The second layer has the same parts, but its own weights. The tokens look again, and add what they find. Each one thinks again, alone, and adds that too."
+  },
+  {
+   "at": 57,
+   "name": "The answer",
+   "text": "The last step reads only the last list, the one of en. It says “four”, with a share of 100%, and that is right."
+  }
+ ]
+}

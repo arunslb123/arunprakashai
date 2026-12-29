@@ -1,0 +1,32 @@
+{
+ "title": "A machine is a table of numbers",
+ "alt": "A list of two numbers and a list of two weights are matched in pairs, multiplied and added up to one number. A machine is a table with three rows of weights. The list goes along every row, so two numbers go in and three come out.",
+ "seconds": 59,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Two lists",
+   "text": "Here is a list of two numbers, 2 and 1. And here is another, 3 and minus 1: the weights."
+  },
+  {
+   "at": 6.9,
+   "name": "Pairs, then a sum",
+   "text": "Line 3 puts the numbers in pairs. The first pair is 2 times 3, so 6. The second is 1 times minus 1, so minus 1. Add them up: 6 and minus 1 make 5. Two lists went in, one number came out."
+  },
+  {
+   "at": 22,
+   "name": "A table of weights",
+   "text": "Line 5 builds a machine: a table of weights. The 2 says that two numbers go in. The 3 says that three come out, so there are three rows."
+  },
+  {
+   "at": 31.4,
+   "name": "Every row answers",
+   "text": "Now the machine gets our list. The first row makes 6 and minus 1 again, so 5. The second row makes 2 and 2, so 4. The third makes minus 4 and 1, so minus 3. Three rows, so three numbers. Line 6 prints how many there are."
+  },
+  {
+   "at": 47.8,
+   "name": "New weights",
+   "text": "We made these weights up. A new machine gets random ones. Its answers mean nothing yet. Training changes them, little by little, until the answers are good."
+  }
+ ]
+}

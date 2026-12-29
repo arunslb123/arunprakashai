@@ -1,0 +1,37 @@
+{
+ "title": "Looped: the same layer again",
+ "alt": "First half: the box called at holds fox. Looking up fox gives owl, owl gives bee, and bee gives cat. Second half: the lists of 4, 2, 7 and en go four times through one and the same layer, and the share of the word four grows from 65% to 100%.",
+ "seconds": 62,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The clues",
+   "text": "Here are three clues, in pairs. Fox leads to owl, owl to bee, and bee to cat. The box called “at” says where we are. We start at fox."
+  },
+  {
+   "at": 10,
+   "name": "Round one",
+   "text": "We go round three times. In round one we look up fox, and find owl. Owl goes into the box, and fox is gone. Then we print it."
+  },
+  {
+   "at": 18.8,
+   "name": "Two more rounds",
+   "text": "In round two the box holds owl. We look it up, and find bee. In round three we look up bee, and find cat."
+  },
+  {
+   "at": 26.3,
+   "name": "One layer, four times",
+   "text": "A layer can go round like this too: what comes out goes in again. Our looped model has only one layer. Times 4 puts it in the row four times. It is the same one each time."
+  },
+  {
+   "at": 37.9,
+   "name": "Round and round",
+   "text": "The four lists go through the layer, and come out changed. If the model stopped here, it would say “four”, with a share of 65%. The new lists go in again. Now the share is over 99%. In round three it is 100%, and in round four it stays there."
+  },
+  {
+   "at": 56.1,
+   "name": "What it gives",
+   "text": "That is four rounds of thinking, and only one layer of weights to store."
+  }
+ ]
+}

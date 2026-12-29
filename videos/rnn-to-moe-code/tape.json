@@ -1,0 +1,32 @@
+{
+ "title": "Words become numbers",
+ "alt": "The tape 4 2 7 en four hundred twenty seven and a full stop. Every token gets its number from a list. Then the row is copied twice, once without the last token and once without the first, so that under every token stands the one that comes next. The first three answers are taken out.",
+ "seconds": 55,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Question and answer",
+   "text": "Here is the question: three digits, and en for English. The program “say” writes the answer in words, and we add a full stop. Put one behind the other. That is the tape."
+  },
+  {
+   "at": 11.8,
+   "name": "Words to numbers",
+   "text": "A model can only work with numbers. So we look up each word in a list of 112. The 4 stands at place 9 of the list, so it becomes a 9. The others get the number of their place too, one after the other."
+  },
+  {
+   "at": 26,
+   "name": "What it reads",
+   "text": "Now copy the row, but leave out the last one. This is what the model reads."
+  },
+  {
+   "at": 31,
+   "name": "What it should want",
+   "text": "Copy the row again, and leave out the first one. Everything moves one place to the left. Now the right answer stands under every token. After en comes “four”."
+  },
+  {
+   "at": 41.8,
+   "name": "What nobody can know",
+   "text": "After the 4 it should want the 2. But who can know the next digit? So the first three get minus 100. That means: don’t mark this answer. Five answers are left to learn from."
+  }
+ ]
+}

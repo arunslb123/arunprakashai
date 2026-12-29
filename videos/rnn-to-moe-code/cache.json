@@ -1,0 +1,32 @@
+{
+ "title": "The KV cache keeps the cards",
+ "alt": "Each new token makes a request, a label and contents. The label and the contents go onto two piles that are kept. The token “hundred” looks through all six labels, gives 55% to the 2, and the model writes “twenty”. For the whole of 427, 8 tokens go through the model instead of 30.",
+ "seconds": 67,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Two empty piles",
+   "text": "We start two empty piles, one for labels and one for contents. The lines below, called “look”, run once for each new token."
+  },
+  {
+   "at": 9.2,
+   "name": "Read the 4",
+   "text": "Three machines turn the 4 into a request, a label and contents. The label goes onto its pile, and so do the contents. Then the 4 looks, and finds only its own card: 100%."
+  },
+  {
+   "at": 22.2,
+   "name": "The piles grow",
+   "text": "The 2, the 7 and en leave their cards too, and so does “four”, the first new word. Old cards never change, so we keep them. That is the KV cache: K for key, our label, and V for value, our contents."
+  },
+  {
+   "at": 36.4,
+   "name": "Read “hundred”",
+   "text": "Now only “hundred” goes through the machines. Its card joins the piles. Its request is held against every label, and each gets a score. The scores become shares. The old card of the 2 gets 55%. Then “look” gives back the contents, mixed by these shares. With it, the last step writes “twenty”."
+  },
+  {
+   "at": 57.1,
+   "name": "Count the work",
+   "text": "Without the piles, all tokens go through the model for every word: 30. With the piles, only the new ones: 8, and the words are the same."
+  }
+ ]
+}

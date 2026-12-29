@@ -17,6 +17,7 @@ import NotesCharts from '../../../components/NotesCharts.astro';
 import NotesDemo from '../../../components/NotesDemo.astro';
 import RnnCharts from '../../../components/RnnCharts.astro';
 import RnnDemo from '../../../components/RnnDemo.astro';
+import Videos from '../../../components/Videos.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
 import { SITE } from '../../../lib/site';
@@ -94,6 +95,7 @@ const schema = {
       {post.body?.includes('data-demo="loop') && <LoopDemo />}
       {post.body?.includes('data-demo="notes') && <NotesDemo />}
       {post.body?.includes('data-grades-demo') && <GradeDemo />}
+      {post.body?.includes('data-video="') && <Videos />}
       {cite && (
         <section class="cite" aria-labelledby="cite">
           <h2 id="cite">Cite this post</h2>

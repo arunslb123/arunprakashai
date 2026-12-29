@@ -1,0 +1,32 @@
+{
+ "title": "The model in ten lines",
+ "alt": "A plan with three parts, emb, body and out. Four tokens go in. emb looks up a list of 72 numbers for each, body gives back four lists of the same size, and out turns each into 112 scores. Then the body is taken out and another one is plugged in.",
+ "seconds": 61,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "A plan",
+   "text": "A class is a plan, like the plan of a house. It has room for three parts. Nothing runs yet."
+  },
+  {
+   "at": 7,
+   "name": "Set out the parts",
+   "text": "When we build a model, this part runs once. Self means: this model. Line 3 is a fixed phrase. Skip it. The first part is a table: a row of 72 numbers for each of the 112 tokens. The body comes from outside, and we plug it in. The last part is a machine: 72 numbers in, 112 scores out."
+  },
+  {
+   "at": 29.3,
+   "name": "Use the model",
+   "text": "Forward runs whenever we use the model. Here come four tokens. The table gives a row for each, so 4 lists. The body works on them, and gives back 4 of the same size. The last part turns every list into scores, one for each of the 112 tokens."
+  },
+  {
+   "at": 46.9,
+   "name": "Pick a word",
+   "text": "For the next word, only the last row counts. Its highest score is 17.7, for “four”."
+  },
+  {
+   "at": 53.6,
+   "name": "Swap the body",
+   "text": "Now take this body out, and plug in another one. The rest of the model stays as it is."
+  }
+ ]
+}

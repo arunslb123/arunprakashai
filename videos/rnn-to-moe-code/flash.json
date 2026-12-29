@@ -1,0 +1,32 @@
+{
+ "title": "FlashAttention keeps two totals",
+ "alt": "Three groups of people leave a cinema one after the other. For each group, the people are added to one total and their heights to another, and the score is forgotten. At the end 650.6 divided by 30.19 is 21.55, the average.",
+ "seconds": 69,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Two empty totals",
+   "text": "A word looks back at three others, and gives each of them a score. Their contents are one number each. Think of it as a height. We want the average height, so two totals start at zero."
+  },
+  {
+   "at": 11.9,
+   "name": "The first group",
+   "text": "Picture people leaving a cinema. The first group has a score of 1, and is 10 tall. A fixed rule, exp, turns a score of 1 into 2.72 people. Their heights, 27.2 in all, go into “top”. The people go into “bottom”. Now we can forget the score."
+  },
+  {
+   "at": 30.5,
+   "name": "The second group",
+   "text": "A score of 3 counts as many more: 20.09 people, each 20 tall. Their heights, 401.7 in all, go into “top”, and the people go into “bottom”."
+  },
+  {
+   "at": 42.6,
+   "name": "The third group",
+   "text": "A score of 2 counts as 7.39 people, each 30 tall. Their heights and the people go into the totals."
+  },
+  {
+   "at": 50.1,
+   "name": "Divide once",
+   "text": "Divide once, at the end. The average height is 21.55, and that is the mix. For a long text, keeping every score and every share takes 8.6 gigabytes. Two totals for each token take 17 megabytes, 500 times less."
+  }
+ ]
+}

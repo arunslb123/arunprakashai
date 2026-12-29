@@ -1,0 +1,27 @@
+{
+ "title": "How a weight learns",
+ "alt": "A machine with one weight should turn 3 into 6. The weight starts at 1. Four times the program works out the answer, the miss and the blame, and moves the weight a small step. It goes from 1 to 1.9, 1.99, 1.999 and 1.9999, close to the right weight 2.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "A wrong weight",
+   "text": "This machine has one weight. It should turn 3 into 6, so the right weight is 2. But nobody tells it that. It starts with a 1."
+  },
+  {
+   "at": 9.1,
+   "name": "Round one",
+   "text": "Four rounds begin. In the first, 3 times 1 gives 3. It should be 6, so the miss is minus 3. The blame is 2 times the miss, times the 3 that the weight was multiplied by. This 2 comes from a rule of maths. It is not the right weight. That is minus 18. The minus means: this weight is too low. So turn it up, but only a little: 0.05 times 18 is 0.9. Print the blame, and the new weight."
+  },
+  {
+   "at": 36.1,
+   "name": "Round two",
+   "text": "Round two. 3 times 1.9 gives 5.7. The miss is much smaller now, and so is the blame. Let’s look closer. The step is smaller too, and the weight is 1.99."
+  },
+  {
+   "at": 49.1,
+   "name": "Rounds three and four",
+   "text": "Round three ends at 1.999, and round four at 1.9999. Nobody told it about the 2. It got there from its own mistakes."
+  }
+ ]
+}

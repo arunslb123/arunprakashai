@@ -1,0 +1,32 @@
+{
+ "title": "Attention: find the right card",
+ "alt": "Three cards for the digits 4, 2 and 7, each with a label and contents. A request is compared with each label and gives the scores 1, 3 and 7. They become shares of 0.2, 1.8 and 98 percent, and the contents are mixed in these shares. The mix is 6.90, almost the 7.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The cards",
+   "text": "The model has written four hundred twenty. What comes next? It has a card for every token. These are for the digits. The contents say what was read: 4, 2 and 7. The label says where: first, second or third."
+  },
+  {
+   "at": 14.9,
+   "name": "The request",
+   "text": "“Twenty” makes a request: the third digit, please. In numbers: how much it wants each of the three digits."
+  },
+  {
+   "at": 22.1,
+   "name": "Scores",
+   "text": "Line 1 compares the request with each label. Multiply in pairs, then add up. The first card scores 1, the second 3, and the third 7. Its label fits best."
+  },
+  {
+   "at": 33.8,
+   "name": "Shares",
+   "text": "A score says how well a label fits. It can be any number. Softmax turns the scores into shares that add up to 100 percent. The best card gets 98 percent."
+  },
+  {
+   "at": 45.2,
+   "name": "The mix",
+   "text": "Line 3 takes that share of each card’s contents. A trace of the 4, a little of the 2, nearly all of the 7. Together that is 6.90, almost the 7. So the next word is “seven”."
+  }
+ ]
+}
