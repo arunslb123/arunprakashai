@@ -262,4 +262,14 @@ const lookback: Motif = ({ line, tint, rand }) => {
   return { art: chain + arcs + cards, lead: [[mid(hot), top + h - 6]], edge: top + h };
 };
 
-export const models = { versus, lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** A short program, one line of it at work, and a film that shows what the line does. */
+const program: Motif = ({ line, tint }) => {
+  const x = 150, y = 72, w = 440, h = 380, at = 3, rows = [[0, 190], [0, 130], [0, 220], [1, 250], [1, 200], [1, 280], [0, 160]];
+  const codes = rows.map(([deep, long], i) => bar(x + 40, y + 47 + i * 44, 14, 14, i === at ? INK : tint) + bar(x + 78 + deep * 44, y + 47 + i * 44, long, 14, INK)).join('');
+  const fx = 680, fw = 370, fy = 116, fh = 248, cx = fx + fw / 2, cy = fy + fh / 2;
+  const film = box(fx, fy, fw, fh, tint) + path(`M${cx - 38} ${cy - 50}L${cx + 52} ${cy}L${cx - 38} ${cy + 50}Z`, INK, 5, WHITE) + bar(fx, fy + fh + 26, fw, 12, line) + bar(fx, fy + fh + 26, 210, 12, INK);
+  const lit = y + 47 + at * 44 + 7;
+  return { art: box(x, y, w, h, WHITE) + box(x - 22, lit - 24, w + 44, 48, YELLOW) + codes + poly([[x + w + 30, lit], [fx - 10, lit]], line, 6) + film, lead: [[x + 180, lit + 6]], edge: y + h };
+};
+
+export const models = { program, versus, lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;

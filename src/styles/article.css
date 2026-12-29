@@ -65,7 +65,7 @@
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5rem; }
 .prose img { background: #fff; }
 .prose .caption { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
-.prose :not(pre) > code { font: 0.875em/1.4 var(--code); color: var(--ink); background: var(--panel); padding: 0.12em 0.32em; border-radius: 2px; overflow-wrap: anywhere; }
+.prose :not(pre) > code { font: 0.875em/1.4 var(--code); color: var(--ink); background: var(--panel); padding: 0.12em 0.32em; border-radius: 2px; overflow-wrap: anywhere; font-variant-ligatures: none; }
 .prose math { color: var(--ink); }
 .prose math[display='block'] { overflow-x: auto; overflow-y: hidden; padding-block: 0.5rem; font-size: min(1.15em, 4.3vw); }
 .prose > .katex:has(> math[display='block']) { display: block; }
@@ -279,14 +279,14 @@
 .prose td img { max-width: 8rem; }
 .prose .tabular > .panel { padding: 0; border: 0; border-radius: 0; background: none; }
 .prose > .tabular { grid-column: text; }
-.prose > .tabular:has(.verdicts, .full) { grid-column: bleed; }
+:is(.prose > .tabular:has(.verdicts, .full), .prose > .stack) { grid-column: bleed; }
 .prose .tabular :is(th, td):not(:first-child) { font-variant-numeric: tabular-nums; }
 .prose .tabular tbody th { font-weight: 500; }
 .prose .tabular .verdicts tbody th { font-weight: 600; }
 @media (min-width: 78rem) {
-  .prose > .tabular, .prose > .tabular:has(.verdicts, .full) { grid-column: bleed-start / note-end; }
+  .prose > .tabular, :is(.prose > .tabular:has(.verdicts, .full), .prose > .stack) { grid-column: bleed-start / note-end; }
   .prose > .tabular > .panel { grid-column: text; }
-  .prose > .tabular:has(.verdicts, .full) > .panel { grid-column: bleed; }
+  :is(.prose > .tabular:has(.verdicts, .full), .prose > .stack) > .panel { grid-column: bleed; }
 }
 .prose .figure:not(.tabular) .panel .table { background: none; }
 .prose .figure:not(.tabular) .panel thead :is(th, td) { background: none; }
@@ -299,6 +299,16 @@
 .verdicts .yes::before { background: var(--green); border-color: var(--green); }
 .verdicts .no::before { background: var(--coral); border-color: var(--coral); }
 .verdicts .part::before { background: linear-gradient(90deg, var(--ink-soft) 50%, transparent 50%); }
+
+/* {#table-name .stack} after a caption: on a phone each row is a block, with the heading of a column before its cell */
+@media (max-width: 44rem) {
+  .prose .stack :is(table, tbody, tr, td) { display: block; }
+  .prose .stack .table { background: none; }
+  .prose .stack thead { display: none; }
+  .prose .stack tr { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .prose .stack td { padding: 0 0 0.35rem; border: 0; }
+  .prose .stack td + td::before { content: attr(data-label) ': '; color: var(--ink-soft); }
+}
 
 .prose .output .data table { width: auto; font-size: 0.8125rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .prose .output .data :is(th, td) { min-width: 0; padding: 0.38rem 1rem 0.38rem 0; background: none; white-space: nowrap; }
@@ -314,6 +324,11 @@
 .code { background: var(--code-ground); color: var(--code-text); }
 .code-bar { display: flex; justify-content: space-between; align-items: center; min-height: 2.25rem; padding-left: 1.125rem; border-bottom: 1px solid var(--code-rule); font-size: 0.8125rem; color: var(--code-soft); }
 .code .astro-code { padding: 0.9rem 1.125rem 1rem; overflow: auto; }
+/* ```python numbered: the text under it explains the lines by their numbers */
+.numbered { counter-reset: line; }
+.numbered .line::before { counter-increment: line; content: counter(line); display: inline-block; width: 1.1rem; margin-right: 0.9rem; color: #7f8cb8; font-size: 0.8em; text-align: right; }
+/* on a phone a line of 43 letters still fits */
+@media (max-width: 30rem) { .prose .code .numbered { padding-inline: 0.7rem; font-size: min(0.8125rem, 2.85vw); } .numbered .line::before { width: 0.9rem; margin-right: 0.5rem; } }
 .code [data-language='text'] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .code.short { display: flex; flex-direction: row-reverse; align-items: flex-start; }
 .code.short .code-bar { border: 0; padding: 0; min-height: 0; }

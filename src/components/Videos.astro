@@ -1,0 +1,37 @@
+---
+// The videos of a post: src/lib/rehype-post.mjs writes them, src/scripts/video.ts works them, videos/kit makes them.
+---
+<script>
+  import '../scripts/video';
+</script>
+
+<style is:global>
+  .figure.video .panel { padding: 0; overflow: hidden; }
+  .figure.video .screen { position: relative; border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .figure.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--paper); object-fit: contain; }
+  .figure.video .start { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: rgb(255 255 255 / 0.55); color: transparent; font-size: 0; cursor: pointer; }
+  .figure.video .start::before { content: ''; position: absolute; inset: 0; width: 4.5rem; height: 4.5rem; margin: auto; border-radius: 50%; background: var(--ink); transition: scale 0.15s; }
+  .figure.video .start::after { content: ''; position: absolute; inset: 0 0 0 0.35rem; width: 1.35rem; height: 1.6rem; margin: auto; background: var(--mark); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .figure.video .start:hover::before { scale: 1.08; }
+  .figure.video :is(.start, video):focus-visible { outline-offset: -4px; box-shadow: none; }
+  /* over the code, which also stands under the video, so that the last picture stays free */
+  .figure.video .next { position: absolute; left: 1.6rem; top: 3.5rem; width: max-content; max-width: min(18rem, calc(100% - 3.2rem)); text-align: left; padding: 0.7rem 1.2rem; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; cursor: pointer; }
+  .figure.video .next:hover { text-decoration: underline; }
+  .prose .figure.video .steps { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.8rem clamp(0.8rem, 2vw, 1.25rem) 0; }
+  .figure.video .steps button { display: flex; gap: 0.45rem; align-items: baseline; min-height: 2.25rem; padding: 0.4rem 0.7rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-align: left; }
+  .figure.video .steps button:hover { border-color: var(--ink); }
+  .figure.video .steps button[aria-current] { background: var(--mark); border-color: var(--ink); }
+  .figure.video .steps span { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-weight: 400; }
+  .figure.video .steps [aria-current] span { color: var(--ink); }
+  .figure.video .words { margin: 0.75rem clamp(0.8rem, 2vw, 1.25rem) 0.9rem; }
+  .prose .figure.video .words ol { margin-top: 0.6rem; }
+  .prose .figure.video .words li + li { margin-top: 0.5rem; }
+  .figure.video .words b { color: var(--ink); }
+  @media (max-width: 40rem) { .figure.video video { aspect-ratio: 640 / 992; } }
+  /* room under the picture for the browser's controls, so that they don't cover the sentence that is being said */
+  .figure.video .screen { container-type: inline-size; }
+  .figure.video video[controls]:not(:fullscreen) { height: calc(100cqi * 9 / 16 + 4.5rem); aspect-ratio: auto; object-position: top; }
+  @media (max-width: 40rem) { .figure.video video[controls]:not(:fullscreen) { height: calc(100cqi * 992 / 640 + 4.5rem); } }
+  @media print { .figure.video .screen, .prose .figure.video .steps { display: none; } }
+  @media (scripting: none) { .prose .figure.video .steps { display: none; } }
+</style>

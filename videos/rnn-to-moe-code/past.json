@@ -1,0 +1,32 @@
+{
+ "title": "No looking ahead",
+ "alt": "A table of scores for three tokens. The places above the diagonal are tokens that come later. They get minus infinity, and softmax makes their share 0. Then the real table of a trained model for 427: after hundred it gives 55 percent to the 2 and writes twenty, after twenty it gives 50 percent to the 7 and writes seven.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The cheat",
+   "text": "When a model learns, the whole answer is on the tape already. At “twenty” it has to guess the next word. It could copy it, and learn nothing. So we hide what comes later."
+  },
+  {
+   "at": 11.3,
+   "name": "The scores",
+   "text": "Three tokens, with made-up scores. Each row asks, and each column is asked. The 4 gives its highest score to the 7. But the 7 comes later."
+  },
+  {
+   "at": 21.7,
+   "name": "Later",
+   "text": "Line 4 makes a second table. It says yes where a token comes later, and no everywhere else."
+  },
+  {
+   "at": 27.9,
+   "name": "Hide it",
+   "text": "Every yes turns a score into minus infinity, lower than any number. Softmax then makes the shares. Minus infinity gives exactly 0, and each row adds up to 100 percent."
+  },
+  {
+   "at": 40.7,
+   "name": "A real model",
+   "text": "Now a real one: our trained LSTM with attention reads 427. It has read “hundred”. 55 percent of its look goes to the 2, and it writes “twenty”. It has read “twenty”. Half of its look goes to the 7, and it writes “seven”. Nobody told it where to look."
+  }
+ ]
+}

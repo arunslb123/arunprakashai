@@ -1,0 +1,32 @@
+{
+ "title": "Guess ahead, check in one trip",
+ "alt": "The small model guesses nine, thousand, one, hundred after three million eight hundred sixty. The big model reads all of it in one trip and answers nine, thousand, ten, hundred, ten. The first two agree and the third does not, so nine, thousand and ten go onto the tape, and the rest is thrown away. For 300 numbers the big model needs 980 trips and not 3,906.",
+ "seconds": 55,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Four guesses",
+   "text": "A big model is slow, and each trip through it adds only one word to the tape. So a small model guesses the next four: nine, thousand, one, hundred."
+  },
+  {
+   "at": 10.5,
+   "name": "One trip to check",
+   "text": "The big model reads the tape and the guesses, all in one trip. After “sixty” and after each guess, it says what should come next. That makes five answers, one more than the guesses."
+  },
+  {
+   "at": 22,
+   "name": "Compare",
+   "text": "Now compare. ok counts the right ones, and starts at 0. Nine is nine, so ok is 1. Thousand is thousand, so ok is 2. One is not ten. The loop stops."
+  },
+  {
+   "at": 34,
+   "name": "Keep three",
+   "text": "Keep the two that were right, and “ten” from the big model. These three go onto the tape. The rest is thrown away."
+  },
+  {
+   "at": 40.8,
+   "name": "Count the trips",
+   "text": "Three words for one trip. To write 300 numbers, the big model alone makes 3,906 trips. With the guesses it makes 980. And every word is the same."
+  }
+ ]
+}

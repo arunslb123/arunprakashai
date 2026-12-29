@@ -52,7 +52,7 @@ Keep what a reader needs in order to explain it. Put second checks, exact values
 The page adds the numbers. Never type one.
 
 - `##` starts a numbered section. `###` is a part of it. For a section that should not count, write `<h2 class="bare">`.
-- Refer to a figure or table with an empty link: `[](#fig-trip)` becomes “Figure 1” and `[](#table-claims)` becomes “Table 1”. Ids start with `fig-` or `table-`. The build stops if the id does not exist. Every figure and table that has an id is mentioned in the text before it appears.
+- Refer to a figure, table or video with an empty link: `[](#fig-trip)` becomes “Figure 1”, `[](#table-claims)` becomes “Table 1” and `[](#video-rnn)` becomes “Video 1”. Ids start with `fig-`, `table-` or `video-`. The build stops if the id does not exist. Every figure, table and video that has an id is mentioned in the text before it appears.
 - A caption adds what the picture can't say: what was measured, on how many examples, what the dashed line is. One to three short sentences. It stands in the margin on a wide screen.
 - Leave a sentence or more of text between two figures if you can.
 
@@ -62,7 +62,10 @@ The page adds the numbers. Never type one.
 | A chart in HTML | `<figure class="figure" id="fig-…"><p class="chart-title">…</p>…<figcaption>…</figcaption></figure>` |
 | A picture or screenshot | `![What it shows](./image.png)`, then a paragraph all in italics: `*The caption. {#fig-name}*` |
 | Two pictures side by side | `<figure class="figure shot" id="fig-name">`, an empty line, both pictures on one line, an empty line, then `<figcaption>The caption.</figcaption></figure>` |
-| A numbered table | The Markdown table, then `*Table: The caption. {#table-name}*` |
+| A video | `<figure class="figure video" id="video-…" data-video="post/name"><figcaption>…</figcaption></figure>`, see [Videos](#videos) |
+| Code explained line by line | Start the block with ` ```python numbered `, then a numbered list with one item for each line |
+| What a piece of code printed | A block that starts with ` ```text printed `, right under the code |
+| A numbered table | The Markdown table, then `*Table: The caption. {#table-name}*`. With `{#table-name .stack}` each row is a block on a phone, which suits columns of words |
 | A numbered table in HTML | `<figure class="figure tabular" id="table-…"><table>…</table><figcaption>…</figcaption></figure>` |
 
 In HTML, leave no other empty line inside a `<figure>`, or Markdown cuts it in two. Add `class="full"` to a table with five columns or more. A table with `class="verdicts"` compares claims with findings; copy the one in the example post.
@@ -131,6 +134,16 @@ The still picture comes first. It has to explain the idea by itself, because tha
 - The text and the caption don't depend on the movement. Don't write “watch” or “as the animation shows”.
 
 The page adds the button and the slider. A drawing plays once when the reader gets to it, one drawing at a time.
+
+## Videos
+
+A video shows what cannot stand still in one picture: a piece of code that runs, line by line, while the numbers it works on move. `src/content/posts/2026/rnn-to-moe-code.md` is the example to copy, and [videos/README.md](./videos/README.md) says how to make one. For a movement of a few seconds a drawing that moves is enough.
+
+- 25 to 60 seconds, 3 to 6 steps, one idea. The post says before it what to look for, and explains the same lines again after it.
+- What is said is also on the screen, sentence by sentence, so the video works without sound. The page adds the steps as buttons and the whole text under “Read it instead”.
+- A drawing appears on the word it belongs to. The working lines of code are marked all the time.
+- The numbers are real ones from the run, or the caption says that they are made up.
+- The same colours as in the drawings: amber for what is being read now, violet for what is remembered, green for a result, coral for what is lost.
 
 ## Charts
 

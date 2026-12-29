@@ -1,0 +1,27 @@
+{
+ "title": "A window keeps four tokens",
+ "alt": "A window slides along the tape: three blanks, then 4, 2, 7, en, four, hundred. The lists of the four tokens in the window are laid end to end and go through a small network, and one list comes out for each place. At the last place the 2 is outside the window, and the model writes seventy instead of twenty.",
+ "seconds": 61,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Blanks in front",
+   "text": "The window shows four tokens at a time. But before the 4 there is nothing. So we make three blanks, which are lists of zeros, and put them in front."
+  },
+  {
+   "at": 9.7,
+   "name": "Four at a time",
+   "text": "Line 3 starts an empty pile. The loop begins at place 3, with the first real token. Line 5 takes this token and the three before it. Their four lists are laid end to end, as one long list. A small network, two machines in a row, turns it into one new list, and that goes onto the pile."
+  },
+  {
+   "at": 29.1,
+   "name": "Slide along",
+   "text": "The window moves on by one, and the same lines run again. Then they run for the 7, in the same way. Now it sees 4, 2, 7 and en. From this the model wrote “four”, and that was right. At the next place it wrote “hundred”, right again."
+  },
+  {
+   "at": 45.4,
+   "name": "Out of view",
+   "text": "At the last place it sees 7, en, four and hundred. The next word should be “twenty”, because of the 2. But the 2 is outside the window, so the model can only guess. It writes “seventy”, and that is wrong."
+  }
+ ]
+}

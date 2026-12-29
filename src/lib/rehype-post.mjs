@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { visit, SKIP } from 'unist-util-visit';
 
 const classes = node => [].concat(node.properties?.className ?? node.properties?.class ?? []).join(' ').split(' ');
@@ -81,16 +82,28 @@ async function drawing(address) {
   return render(drawings[name], address);
 }
 
-/** A caption can end in {#fig-name}, which becomes the id of its figure. */
+const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+/** The videos of a post are made by videos/kit, and `data-video="<post>/<name>"` puts one in a figure, with its steps and its text. */
+async function film(address) {
+  const { alt, title, seconds, steps } = JSON.parse(await readFile(`videos/${address}.json`, 'utf8')), file = `/videos/${address}`;
+  const source = (name, media) => element('source', { src: `${file}${name}.mp4`, type: 'video/mp4', ...(media && { media }) });
+  return [
+    wrap('screen', [element('video', { controls: true, preload: 'none', playsInline: true, width: 1120, height: 630, ariaLabel: `Video: ${title}. ${alt}`, dataPoster: `${file}.jpg`, dataTall: `${file}-tall.jpg`, dataSeconds: seconds, dataTitle: title }, [source('-tall', '(max-width: 40rem)'), source('')])]),
+    element('ol', { className: ['steps'], ariaLabel: 'Steps of the video' }, steps.map(({ at, name }) => element('li', {}, [element('button', { type: 'button', dataAt: at }, [element('span', {}, [text(clock(at))]), text(name)])]))),
+    element('details', { className: ['numbers', 'words'] }, [element('summary', {}, [text('Read it instead')]), element('ol', {}, steps.map(({ name, text: said }) => element('li', {}, [element('b', {}, [text(`${name}.`)]), text(` ${said}`)])))]),
+  ];
+}
+
+/** A caption can end in {#fig-name}, which becomes the id of its figure. {#table-name .stack} also shows each row of a table as a block on a phone. */
 function takeId(caption) {
-  const last = caption.at(-1), id = /\s*\{#([\w-]+)\}$/.exec(last.value ?? '');
+  const last = caption.at(-1), id = /\s*\{#([\w-]+)(?: \.(stack))?\}$/.exec(last.value ?? '');
   if (!id) return {};
   last.value = last.value.slice(0, id.index);
-  return { id: id[1] };
+  return { id: id[1], ...(id[2] && { stack: true }) };
 }
 
 /**
- * Numbers the figures and tables of a post and puts each caption beside its picture:
+ * Numbers the figures, tables and videos of a post and puts each caption beside its picture:
  * <figure class="figure"> becomes a panel and a caption. So does an image with a title, ![alt](./x.png "Caption"),
  * or with a paragraph in italics right under it.
  * A link with no text, [](#fig-name), is filled with the number of the figure it points to.
@@ -124,26 +137,32 @@ async function figures(tree) {
     const table = parent.children[before];
     if (table?.tagName !== 'table') throw new Error(`The caption "${textOf(only)}" does not follow a table.`);
     only.children[0].value = only.children[0].value.replace(/^Table: /, '');
-    const id = takeId(only.children);
-    parent.children.splice(before, index - before + 1, element('figure', { className: ['figure', 'tabular'], ...id }, [table, element('figcaption', {}, only.children)]));
+    const { stack, ...id } = takeId(only.children);
+    if (stack) {
+      const heads = [];
+      visit(table, 'element', cell => { if (cell.tagName === 'th') heads.push(textOf(cell)); });
+      visit(table, 'element', row => { if (row.tagName === 'tr') row.children.filter(cell => cell.tagName === 'td').forEach((cell, i) => { cell.properties.dataLabel = heads[i]; }); });
+    }
+    parent.children.splice(before, index - before + 1, element('figure', { className: ['figure', 'tabular', ...(stack ? ['stack'] : [])], ...id }, [table, element('figcaption', {}, only.children)]));
     return before + 1;
   });
   const names = new Map(), jobs = [];
-  let pictures = 0, tables = 0;
+  let pictures = 0, tables = 0, videos = 0;
   visit(tree, 'element', node => {
     if (node.tagName !== 'figure' || !has(node, 'figure')) return;
-    const name = has(node, 'tabular') ? `Table ${++tables}` : `Figure ${++pictures}`;
+    const name = has(node, 'tabular') ? `Table ${++tables}` : has(node, 'video') ? `Video ${++videos}` : `Figure ${++pictures}`;
     if (node.properties.id) names.set(node.properties.id, name);
     const caption = node.children.find(child => child.tagName === 'figcaption'), panel = wrap('panel', node.children.filter(child => child !== caption));
     if (node.properties.dataDraw) jobs.push(drawing(node.properties.dataDraw).then(value => { const first = panel.children.findIndex(child => child.tagName === 'details'); panel.children.splice(first < 0 ? panel.children.length : first, 0, { type: 'raw', value }); }));
+    if (node.properties.dataVideo) jobs.push(film(node.properties.dataVideo).then(parts => { panel.children = parts; }));
     caption?.children.unshift(element('b', { className: ['no'] }, [text(name)]), text(' '));
     node.children = caption ? [panel, caption] : [panel];
     return SKIP;
   });
   visit(tree, 'element', node => {
-    if (node.tagName !== 'a' || textOf(node).trim() || !/^#(fig|table)-/.test(node.properties.href ?? '')) return;
+    if (node.tagName !== 'a' || textOf(node).trim() || !/^#(fig|table|video)-/.test(node.properties.href ?? '')) return;
     const name = names.get(node.properties.href.slice(1));
-    if (!name) throw new Error(`A link points to "${node.properties.href}", but no figure or table has that id.`);
+    if (!name) throw new Error(`A link points to "${node.properties.href}", but no figure, table or video has that id.`);
     node.properties.className = ['ref'];
     node.children = [text(name.replace(' ', '\u00a0'))];
   });
@@ -174,6 +193,12 @@ export function rehypePost() {
       node.properties = { className: ['output', ...classes(node).filter(c => c.startsWith('cell-output-')).map(c => c.replace('cell-', ''))], role: 'group', ariaLabel: 'Output' };
       visit(node, 'element', child => { if (child.tagName === 'pre' && inColumns(textOf(child))) child.properties.className = [...classes(child), 'columns']; });
       node.children = [wrap('output-body', node.children)];
+      return SKIP;
+    });
+    // ```text printed: what the code above it printed.
+    visit(tree, 'element', (node, index, parent) => {
+      if (!has(node, 'printed')) return;
+      parent.children[index] = wrap('output', [wrap('output-body', [node])], { role: 'group', ariaLabel: 'Output' });
       return SKIP;
     });
     // The page title is the only main heading, so a post that uses # for its sections moves down one level.

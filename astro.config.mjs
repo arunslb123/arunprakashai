@@ -20,7 +20,8 @@ export default defineConfig({
   // Each picture in a post is made in these widths, and a phone loads a small one.
   image: { layout: 'constrained', breakpoints: [480, 750, 1080, 1472] },
   markdown: {
-    shikiConfig: { theme: codeTheme },
+    // ```python numbered shows the number of each line, and ```text printed is what the code above it printed.
+    shikiConfig: { theme: codeTheme, transformers: [{ name: 'words', pre(node) { for (const word of ['numbered', 'printed']) if (this.options.meta?.__raw?.split(' ').includes(word)) this.addClassToHast(node, word); } }] },
     processor: unified({
       // Only $$ marks a formula, so prices such as $5 and $6 stay as they are.
       remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],

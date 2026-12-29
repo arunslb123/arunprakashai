@@ -1,0 +1,32 @@
+{
+ "title": "Every idea, one line each",
+ "alt": "Eleven small pictures, one for each line of code: a window slides, a note is written again, an LSTM adds to its note, attention mixes three cards, a layer adds what it found, a pile of cards grows, two totals are counted, guesses are checked, one expert of eight works, a sheet is corrected, and a layer is used four times.",
+ "seconds": 62,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Eleven lines",
+   "text": "Here is one line of code from each idea, in three groups."
+  },
+  {
+   "at": 4.2,
+   "name": "What to keep",
+   "text": "The window reads the last four tokens, and forgets the rest. The RNN mixes each new token with its old note, and writes the note again. The LSTM edits its note: it keeps most of the old, and adds a part of the new. Attention keeps a card for each token, and takes most from the one that fits best. A transformer layer looks back, and adds what it finds to each list."
+  },
+  {
+   "at": 28,
+   "name": "Making it cheaper",
+   "text": "The KV cache keeps the old cards, so only the new token has to be worked out. FlashAttention forgets each score once it is counted in two totals. A small model guesses four words. The big one keeps them up to the first mistake. The router gives out shares, and only the expert with the biggest one works."
+  },
+  {
+   "at": 47.6,
+   "name": "Old ideas again",
+   "text": "One sheet never grows. We write only the difference between new and old. The loop sends the text through the same layer again, here four times in all."
+  },
+  {
+   "at": 57.3,
+   "name": "All eleven",
+   "text": "Those are all eleven, and now you can read every one of them."
+  }
+ ]
+}

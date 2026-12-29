@@ -1,0 +1,37 @@
+{
+ "title": "The whole program in six lines",
+ "alt": "The tape 4, 2, 7, en goes through four parts. emb makes a list of numbers for each token, body lets the lists look back, out gives every word a score, and best takes the highest: four. The word goes onto the tape, and the loop runs again until the full stop.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The question",
+   "text": "We give the model 4, 2, 7 and en, for English. It should write that in words. A computer can’t add up words, so each token gets a number: its place in the word list. The loop runs until the last number is 1, the full stop."
+  },
+  {
+   "at": 16.2,
+   "name": "Tokens become lists",
+   "text": "The first part, emb, turns each token into a list of 72 numbers."
+  },
+  {
+   "at": 21.3,
+   "name": "The lists look back",
+   "text": "The second part, body, lets each list look back at the ones before it. The numbers change, and the last list now knows the whole question."
+  },
+  {
+   "at": 30,
+   "name": "Score and pick",
+   "text": "Only that last list goes on. The third part, out, gives each of the 112 words a score. The last part, best, takes the highest, and “four” goes onto the tape."
+  },
+  {
+   "at": 41.3,
+   "name": "Round again",
+   "text": "The last one is not a full stop, so the loop runs again. It writes “hundred”, then “twenty”, then “seven”, and then the full stop. That ends the loop."
+  },
+  {
+   "at": 50.8,
+   "name": "The line that changes",
+   "text": "Both emb and out stay the same in this post. Nearly everything new goes into this line: what body keeps of the past."
+  }
+ ]
+}

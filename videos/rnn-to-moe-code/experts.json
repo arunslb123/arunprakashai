@@ -1,0 +1,32 @@
+{
+ "title": "Eight experts, and one of them works",
+ "alt": "The token 7 comes to a router, which gives eight experts a share each. Number 5 has the biggest, 40%, so only number 5 runs. Its answer, at 40% strength, is added to the list of the 7. The next token goes to number 3.",
+ "seconds": 65,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "One becomes eight",
+   "text": "So far, every token thinks in the same small network. Now there are eight of them, the experts, with numbers from 0 to 7. A router chooses one. The results go onto this empty pile."
+  },
+  {
+   "at": 13.5,
+   "name": "The router chooses",
+   "text": "The 4 and the 2 are done, so the loop takes the 7. The router turns its list of numbers into eight shares. Number 5 gets 40 percent, number 2 gets 37, and the others get less. Which share is the biggest? The one at place 5, so “who” is 5."
+  },
+  {
+   "at": 30.7,
+   "name": "One expert works",
+   "text": "Only expert 5 gets the list of the 7. It gives back an answer, and the other experts do nothing. We take the answer at 40 percent strength, and add it to the list of the 7. The sum goes onto the pile."
+  },
+  {
+   "at": 44.4,
+   "name": "The next token",
+   "text": "The next token is en. It gets other shares, and number 3 wins. Expert 3 works, and the same lines add its answer."
+  },
+  {
+   "at": 52.9,
+   "name": "Stored and used",
+   "text": "All eight are stored, because the next token may need any of them. But each token uses only one. So the model can hold more of what it learned, for about the same work."
+  }
+ ]
+}

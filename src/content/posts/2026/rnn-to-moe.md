@@ -33,7 +33,7 @@ What would you change? Perhaps you would keep all the words, and look for the ri
 
 The whole post is about this choice. Every model in it has its own answer to two questions: **what do I keep, and what does it cost?**
 
-There are four parts, each fifteen to twenty minutes long, with a place to stop after each one. Every idea ends with a line to say to a friend. The few lines of code repeat what we have just done by hand, so you can skip them. [](#table-short) at the end has it all on one page.
+There are four parts, each fifteen to twenty minutes long, with a place to stop after each one. Every idea ends with a line to say to a friend. The few lines of code repeat what we have just done by hand, so you can skip them. (If you want to read them, [The code behind RNNs, transformers and loops](/posts/2026/rnn-to-moe-code.html) goes through the code line by line, with a short video for each idea.) [](#table-short) at the end has it all on one page.
 
 <h2 class="bare part">Part 1: One note</h2>
 
@@ -1078,7 +1078,7 @@ GLM-5.4 with four passes is our own test, on a copy compressed to about 2 bits p
 
 ## Run it yourself
 
-[The notebook](/notebooks/rnn-to-moe.ipynb) has nearly all the numbers, and the code for everything we measured here except the test on GLM-5.4. For [](#fig-far) and [](#fig-used) it shows one run of each model, where this post has the average of three. Its last part has the tests on the two readers and the three gates. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). Most of it runs on an A100 in under 40 minutes.
+[The notebook](/notebooks/rnn-to-moe.ipynb) has nearly all the numbers, and the code for everything we measured here except the test on GLM-5.4. For [](#fig-far) and [](#fig-used) it shows one run of each model, where this post has the average of three. Its last part has the tests on the two readers and the three gates. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). Most of it runs on an A100 in under 40 minutes. New to code? Start with [The code behind RNNs, transformers and loops](/posts/2026/rnn-to-moe-code.html), which has a small notebook that needs no graphics card.
 
 Change something, and guess what will happen before you run it. Three to start with:
 
