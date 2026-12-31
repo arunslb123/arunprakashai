@@ -946,7 +946,7 @@ In the main post, a model that runs its one layer once writes 81% of the numbers
 
 ## Three sheets, then one pile
 
-A sheet never grows, but it gets blurry. Cards stay exact, but their pile grows. A **hybrid** is a model with both, in different layers. Here is the plan of a real one, Qwen4-35B-A3B from December 2026, and the memory it needs for a text.
+A sheet never grows, but it gets blurry. Cards stay exact, but their pile grows. A **hybrid** is a model with both, in different layers. Here is the plan of a real one, Qwen4-35B-A3B from December 2026, and the memory it needs for a text. (35B-A3B stands for 35 billion weights, of which about 3 billion work on each token.)
 
 **Guess first.** For a text of 1,000 tokens, which takes less memory: the hybrid, or the same model with cards in all 40 layers?
 
@@ -986,7 +986,7 @@ For 1,000 tokens, cards in all layers take a little less, because the sheets nee
 
 So why keep any cards? A full sheet gets blurry, and a card stays exact. With sheets alone, the model couldn’t look up a word exactly.
 
-**In the notebook:** the big notebook has no such model. This sum is in the small notebook of this post.
+**In the notebook:** the notebook of the main post has no such model. This sum is in the small notebook of this post, linked at the end.
 
 **Say it:** three layers remember the text roughly, and the fourth can look it up word for word.
 
@@ -1034,7 +1034,7 @@ The row doesn’t give the next word. It says what the two words mean together. 
 
 A row is not a card. A card is about this text, and is written while the model reads. A row is the same for every text.
 
-**In the notebook:** the big notebook has no such table. This tiny one is in the small notebook of this post.
+**In the notebook:** the notebook of the main post has no such table. This tiny one is in the small notebook of this post, linked at the end.
 
 **Say it:** what a few words mean together can be looked up, and a gate decides how much of it to use.
 

@@ -1038,7 +1038,7 @@ If you are coming back after a break: a **sheet** has a fixed size and is change
 
 ## Three sheets, then one pile
 
-Why would a model want both? Let’s do the sum for a real one. [Qwen4-35B-A3B](https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/) came out in December 2026 and has 40 layers. They come in fours: three layers with a sheet, then one with cards. That happens ten times, so 30 layers have a sheet and 10 have cards. [](#fig-hybrid) shows one group of four.
+Why would a model want both? Let’s do the sum for a real one. [Qwen4-35B-A3B](https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/) came out in December 2026 and has 40 layers. (35B-A3B stands for 35 billion weights, of which about 3 billion work on each token. A large table that we come to later is extra.) They come in fours: three layers with a sheet, then one with cards. That happens ten times, so 30 layers have a sheet and 10 have cards. [](#fig-hybrid) shows one group of four.
 
 <figure class="figure" id="fig-hybrid" data-draw="rnn/hybrid">
 <figcaption>Four layers while a text gets longer. Qwen4 has ten such groups, one on top of the other. A model with 40 layers of the old kind would have the top row 40 times.</figcaption>
@@ -1147,7 +1147,7 @@ Sebastian Raschka keeps [a gallery](https://sebastianraschka.com/llm-architectur
 
 Are there more and more of them? In October it was 2 of 13 models, in November 5 of 13, and in December 8 of 17. It looks like that. But three months are few, and some makers are in the list twice or three times.
 
-What do the other 28 do about the growing pile? In 18 of them, some layers have a sliding window: they throw the old cards away. In 12, some layers keep the whole pile, but for each word only a part of it has to come through the narrow door. (Five do both.) And three do nothing about it. [](#table-looks) has the ways to look back that you find today.
+What do the other 28 do about the growing pile? In 18 of them, some layers have a sliding window: they throw the old cards away. In 12, some layers keep the whole pile, but for each word only a part of it has to come through the narrow door. (Five do both.) The last three have neither: as far as their pages say, a word reads all the cards in every layer. (They only make the pile smaller, by letting a group of heads share a card, as in Part 3.) [](#table-looks) has the ways to look back that you find today.
 
 | Way of looking back | What the layer keeps | What one word reads | For example |
 | --- | --- | --- | --- |
@@ -1158,7 +1158,7 @@ What do the other 28 do about the growing pile? In 18 of them, some layers have 
 
 *Table: Four ways to look back. {#table-looks .stack}*
 
-That is the other half of the post on X, “we removed most of the global attention”. Here **global attention** means that a word reads every card. In 36 of the 43 models, at most a quarter of the layers still do that. In four it is up to a third. And in three it is every layer, as in 2017. So this half is true for most of the new models, also for those without a sheet. (Two of the 43 have layers that read everything, but squeezed: 128 tokens to one card. We didn’t count those.)
+That is the other half of the post on X, “we removed most of the global attention”. Here **global attention** means that a word reads every card. In 36 of the 43 models, at most a quarter of the layers still do that. In four it is up to a third. And in three it is every layer, as in 2017. So this half is true for most of the new models, also for those without a sheet. (Two of the 43 have layers that read everything, but squeezed: 128 tokens to one card. We didn’t count those. And one of the 36, LFM3, also has 13 layers with neither a sheet nor cards. Without them, 6 of its 11 layers read every card.)
 
 Will everybody move to sheets, then? In 2025 one maker went the other way. [MiniMax](https://www.lmsys.org/blog/2025-11-04-miminmax-m2/) had built a hybrid, and for its next model went back to full attention in every layer. They say that their small hybrids did as well as the others in the usual tests. But larger ones fell behind on questions that need several steps, each building on the last. (Think of the trail from fox to owl to bee.) They give no numbers for that. They had practical reasons too. For example, a sheet suffers more than cards do when its numbers are rounded to save memory.
 
@@ -1208,7 +1208,7 @@ That is the “zero-FLOP lookup memory” in the reply on X. A **FLOP** is one s
 > 2026 transformers are basically 75% fast weight rnns + 25% sparse global attention and looped weight reuse + zero-FLOP lookup memory.
 
 1. **75% fast weight RNNs.** These are the layers with a sheet. A model’s own weights are slow: they change only in training. The numbers on a sheet change with every word, so they are called fast weights. The name is from the 1980s. In the early 1990s Jürgen Schmidhuber built networks that learn to write such weights. [A paper from 2021](https://arxiv.org/abs/2102.11174), of which he is an author, showed that linear attention does nearly the same sums.
-2. **25% sparse global attention.** These are the layers with cards. “Global” here means that a card from anywhere in the text can be picked, even the very first. “Sparse” means that a word reads only the ones that were picked.
+2. **25% sparse global attention.** These are the layers with cards. In the first post, “global” meant that a word reads every card. Here it only means that a card from anywhere in the text can be picked, even the very first. “Sparse” means that a word reads only the ones that were picked.
 3. **Looped weight reuse.** The text goes through the same layers more than once.
 4. **Zero-FLOP lookup memory.** The phrase book.
 
@@ -1232,7 +1232,7 @@ That is the “zero-FLOP lookup memory” in the reply on X. A **FLOP** is one s
 <tr><th scope="row">Of all 43 models</th><td><b>15</b></td><td><b>18</b></td><td><b>4</b></td><td><b>6</b></td></tr>
 </tbody>
 </table>
-<figcaption>What the gallery lists for each model. A dash means that its page doesn’t mention it. Sage has cards too, but its page doesn’t say whether a word reads all of them. A page can leave something out, so the real numbers in the last line may be higher.</figcaption>
+<figcaption>What the gallery lists for each model. A “yes” under “Reads only picked cards” means that at least some of its layers do so, in INTELLECT-4 for example 21 of 43. A dash means that its page doesn’t mention it. Sage has cards too, but its page doesn’t say whether a word reads all of them. A page can leave something out, so the real numbers in the last line may be higher.</figcaption>
 </figure>
 
 Each of the four ideas is real. But only six of the 43 clearly have the first two together: mostly sheets, and picked cards in the rest. None has all four. Qwen4 comes closest, with three. So the reply on X doesn’t describe a usual model of 2026. It adds up the parts that a maker can choose from today.
