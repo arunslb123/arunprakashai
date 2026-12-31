@@ -1,0 +1,190 @@
+---
+// The figures that a reader works in "PyTorch from zero, 2": two penalties, two switches, three scores, and a square to draw a digit in.
+// The post holds a still example of each, and src/scripts/torch2/demo.ts puts the working one in its place. The shared look is in src/styles/article.css.
+---
+<script>
+  import '../scripts/torch2/demo';
+</script>
+
+<style is:global>
+  [data-demo^='torch2'] {
+    .settings.one { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 1rem; }
+    .settings.one .name { padding: 0; }
+    .ask { margin-bottom: 0.9rem; color: var(--ink); font-weight: 600; text-wrap: pretty; }
+    .told { min-height: 3em; margin-top: 1.1rem; color: var(--ink); text-wrap: pretty; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 0.9rem; }
+    .foot .small { font-variant-numeric: tabular-nums; }
+
+    /* drawings in SVG, made for the width they have */
+    .sketch svg { display: block; overflow: visible; max-width: none; }
+    .sketch text { font: 400 0.8125rem var(--text); fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .sketch .mid { text-anchor: middle; }
+    .sketch .end { text-anchor: end; }
+    .sketch .strong { fill: var(--ink); font-weight: 600; }
+    .sketch path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .sketch .rule { stroke: var(--rule); }
+    .sketch .axis { stroke: var(--ink-soft); }
+    .sketch .curve { stroke-width: 2.5; }
+    /* the still example in the post has its drawing in two widths */
+    .sketch .wide { width: 100%; height: auto; }
+    .sketch .narrow { display: none; width: min(100%, 20rem); height: auto; margin-inline: auto; }
+    .room { display: none; }
+  }
+  @container (max-width: 30rem) { [data-demo^='torch2'] .sketch { .wide { display: none; } .narrow { display: block; } } }
+
+  @container (max-width: 30rem) { [data-demo^='torch2'] .told { min-height: 4.5em; } }
+
+  /* two penalties: the surprise is coral, its rival grey */
+  [data-demo='torch2:penalty'] {
+    .sketch .curve.surprise { stroke: var(--coral); }
+    .sketch .curve.squared { stroke: var(--ink-soft); }
+    .sketch text:is(.surprise, .squared) { font-size: 0.875rem; font-weight: 600; }
+    .sketch text.surprise { fill: var(--coral); }
+    .sketch .ball { stroke: var(--ink); stroke-width: 2; }
+    .sketch .ball.surprise { fill: var(--coral); }
+    .sketch .ball.squared { fill: var(--ink-soft); }
+    .sketch .past { stroke: var(--coral); stroke-width: 6; }
+    .sketch .past.squared { stroke: var(--ink-soft); }
+    .sketch .nudge { stroke: var(--ink); stroke-width: 2; }
+    .sketch .head { fill: var(--ink); }
+    .pushes { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 0.45rem clamp(0.8rem, 3cqi, 1.75rem); align-items: baseline; margin-top: 1rem; }
+    .pushes .title { color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.3; }
+    .pushes b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .pushes .who { color: var(--ink); }
+    .pushes .who::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; border-radius: 50%; background: var(--coral); }
+    .pushes .who.squared::before { background: var(--ink-soft); }
+    .push { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+    .push .track { grid-column: auto; }
+    .track .surprise { background: var(--coral); }
+    .track .squared { background: var(--ink-soft); }
+  }
+
+  /* two neurons make a bump: both are violet, their difference is green where it is a right answer */
+  [data-demo='torch2:bump'] {
+    .sentence { margin-top: 1.1rem; }
+    .sentence.all { color: var(--green); }
+    .told { margin-top: 0.35rem; }
+    .sketch .band { fill: #fff; stroke: var(--rule); }
+    .sketch .under { stroke: none; }
+    .sketch .under.model { fill: var(--violet-fill); fill-opacity: 0.4; }
+    .sketch .under.answer { fill: var(--green-fill); fill-opacity: 0.45; }
+    .sketch .curve.model { stroke: var(--violet); }
+    .sketch .curve.answer { stroke: var(--green); }
+    .sketch .turn { stroke: var(--ink); stroke-dasharray: 3 4; }
+    .sketch .half { stroke: var(--ink-soft); stroke-dasharray: 4 4; }
+    .sketch .point { fill: var(--violet); stroke: #fff; stroke-width: 1.5; }
+    .sketch .point.right { fill: var(--green); }
+    .sketch .point.wrong { fill: var(--coral); }
+    .sketch text.sign { font-size: 1.25rem; font-weight: 600; fill: var(--ink); }
+    .sketch text.value { font-size: 0.8125rem; }
+    .sketch .avocado { fill: var(--grey-fill); stroke: var(--grey-line); stroke-width: 1.5; }
+    .sketch .avocado.ripe { fill: var(--green-fill); stroke: var(--green-line); }
+    .sketch .pit { fill: var(--ink-soft); }
+    .sketch .mark { stroke-width: 2.5; }
+    .sketch .mark.right { stroke: var(--green); }
+    .sketch .mark.wrong { stroke: var(--coral); }
+  }
+  @container (max-width: 30rem) {
+    [data-demo='torch2:bump'] {
+      .settings { grid-template-columns: 6.9rem minmax(0, 1fr); gap: 0.2rem 0.75rem; align-items: center; margin-bottom: 1.1rem; }
+      .settings > :not(:first-child).name { margin: 0; }
+      .slide { gap: 0.6rem; }
+      .slide output { min-width: 2.2rem; }
+      .told { min-height: 6em; }
+      .sketch text.value { font-size: 0.75rem; }
+    }
+  }
+
+  /* three scores: amber for the step in between, green for the kind that it really is, coral for a wrong answer */
+  [data-demo='torch2:scores'] {
+    .settings { margin-bottom: 1.25rem; }
+    .race { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.05fr); gap: 0.5rem 1.25rem; align-items: center; }
+    .title { color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.3; align-self: end; }
+    .who { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 600; }
+    .who.true > span { background: var(--green-fill); box-shadow: 0 0 0 0.2em var(--green-fill); }
+    .bird { flex: none; overflow: visible; }
+    .bird .dark { fill: var(--ink); }
+    .bird .white { fill: #fff; }
+    .bird .bill { fill: var(--amber); }
+    .bird .thin { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+    .bird .outline { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+    .slide { gap: 0.7rem; }
+    .slide output { min-width: 2.3rem; }
+    .amount { display: grid; grid-template-columns: minmax(0, 6.1rem) minmax(0, 1fr); gap: 0.5rem; align-items: center; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .amount:has(.share) { grid-template-columns: 3.4rem minmax(0, 1fr); }
+    .amount sup { font-size: 0.72em; line-height: 0; }
+    .lead-in { display: none; color: var(--ink-soft); }
+    .total { padding-top: 0.2rem; color: var(--ink-soft); }
+    .set { color: var(--ink-soft); }
+    .race b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .amount .track { grid-column: auto; }
+    .track .power { background: var(--amber); }
+    .track .share { background: var(--quiet); }
+    .track .share.true { background: var(--green); }
+    .track .share.false { background: var(--coral); }
+    .acts { margin: 1.1rem 0 0; }
+    .choices button:disabled { border-color: var(--rule); color: var(--ink-soft); cursor: default; opacity: 0.6; }
+    .loss { margin-top: 1.4rem; }
+    .loss .track { margin-top: 0.6rem; }
+    .loss .small { margin-top: 0.6rem; }
+  }
+  @container (max-width: 37rem) {
+    [data-demo='torch2:scores'] {
+      .race { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 1.25rem; }
+      .race > :is(.title:nth-child(n + 3), .none) { display: none; }
+      .race > .amount { margin-bottom: 0.7rem; }
+      .amount, .amount:has(.share) { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+      .lead-in { display: inline; }
+      .total { padding-top: 0; }
+    }
+  }
+  @container (max-width: 30rem) { [data-demo='torch2:scores'] .choices button { padding-inline: 0.6rem; } }
+  @media (prefers-reduced-motion: no-preference) { [data-demo='torch2:scores'] .track i { transition: width 0.25s; } }
+
+  /* a square to draw in, what the network gets, its neurons (violet) and its ten shares */
+  [data-demo='torch2:draw'] {
+    .settings { margin-bottom: 1.25rem; align-items: center; }
+    .settings .name { padding: 0; }
+    .picks { display: grid; grid-template-columns: repeat(6, minmax(0, 2.75rem)); gap: 0.4rem; min-height: 2.75rem; }
+    .picks button { height: 2.75rem; padding: 2px; border: 1px solid var(--rule-strong); border-radius: 3px; background: #fff; }
+    .picks button:hover { border-color: var(--ink); }
+    .picks button[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--mark), 0 0 0 3px var(--ink); }
+    .picks canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .stage { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 9rem) minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+    .inside { display: grid; gap: 1rem; }
+    .what { margin-bottom: 0.45rem; color: var(--ink); font-size: 0.8125rem; line-height: 1.25rem; white-space: nowrap; }
+    .what b { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; margin-right: 0.15rem; vertical-align: top; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.75rem; line-height: 1; }
+    .seen { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--grey-line); image-rendering: pixelated; }
+    .drawn { border-color: var(--ink); border-radius: 3px; }
+    .wipe { min-height: 2.5rem; margin-top: 0.4rem; padding: 0; border: 0; background: none; color: var(--ink); font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
+    .wipe:hover { text-decoration-color: currentColor; }
+    .neurons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+    .neurons i { aspect-ratio: 1; border: 1px solid var(--grey-line); border-radius: 50%; background: color-mix(in srgb, var(--violet) calc(var(--v, 0) * 100%), #fff); }
+    .sentence { margin: 0 0 0.6rem; min-height: 1.2em; }
+    .ten { display: grid; gap: 3px; }
+    .ten li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) 3.4rem; gap: 0.5rem; align-items: center; margin: 0; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .ten b { color: var(--ink); text-align: center; }
+    .ten .track { grid-column: auto; }
+    .ten .value { text-align: right; }
+    .ten :is(.best, .wrong) .value { color: var(--ink); font-weight: 600; }
+    .ten .best i { background: var(--green); }
+    .ten .wrong i { background: var(--coral); }
+    .ten .truth b { border-radius: 2px; background: var(--green-fill); }
+    .on { margin-top: 0.35rem; font-size: 0.8125rem; }
+  }
+  @container (max-width: 38rem) {
+    [data-demo='torch2:draw'] {
+      .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem); gap: 1rem; }
+      .stage > .step:last-child { grid-column: 1 / -1; }
+    }
+  }
+
+  /* until the script has put the working figure in its place, the room of its controls is kept free above the still example */
+  @media screen and (scripting: enabled) {
+    [data-demo^='torch2'] .room { display: block; height: var(--room); }
+    [data-demo='torch2:penalty'] { .sketch .wide { height: 294px; } .room { --room: 10.4rem; } @container (max-width: 30rem) { .room { --room: 11.85rem; } } @container (max-width: 19rem) { .room { --room: 16.4rem; } } @container (max-width: 16rem) { .room { --room: 18.5rem; } } }
+    [data-demo='torch2:bump'] { .sketch .wide { height: 350px; } .room { --room: 13.05rem; } @container (max-width: 30rem) { .room { --room: 11.3rem; } } @container (max-width: 19rem) { .room { --room: 16.4rem; } } @container (max-width: 16rem) { .room { --room: 20.9rem; } } }
+    [data-demo='torch2:scores'] { .room { --room: 9.7rem; } @container (max-width: 37rem) { .room { --room: 11rem; } } @container (max-width: 30rem) { .room { --room: 12.55rem; } } @container (max-width: 16rem) { .room { --room: 16.8rem; } } }
+    [data-demo='torch2:draw'] { .room { --room: 9.55rem; } .room ~ .stage > .step:first-child { padding-bottom: 2.9rem; } @container (max-width: 38rem) { .room { --room: 9.7rem; } } @container (max-width: 30rem) { .room { --room: 13.8rem; } } }
+  }
+</style>

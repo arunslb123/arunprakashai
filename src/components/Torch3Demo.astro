@@ -1,0 +1,229 @@
+---
+// The figures that a reader works in "PyTorch from zero, 3". The post holds a still example of each, and src/scripts/torch3/demo.ts puts the working one in its place.
+---
+<script>
+  import '../scripts/torch3/demo';
+</script>
+
+<style is:global>
+  /* The still example in the post has no controls. Until the working figure takes its place, it keeps their room free, so that nothing below it jumps. */
+  [data-demo^='torch3'] .room { display: none; }
+  @media screen and (scripting: enabled) {
+    [data-demo^='torch3'] .room { display: block; height: var(--room); }
+    [data-demo='torch3:filter'] { .room { --room: 9.4rem; } @container (max-width: 41rem) { .room { --room: 12.6rem; } } @container (max-width: 30rem) { .room { --room: 15rem; } } @container (max-width: 19rem) { .room { --room: 18rem; } } }
+    [data-demo='torch3:draw'] { .room { --room: 3.8rem; } @container (max-width: 40rem) { .room { --room: 2.45rem; } } @container (max-width: 36.5rem) { .room { --room: 0.95rem; } } @container (max-width: 31.5rem) { .room { --room: 2.5rem; } } @container (max-width: 19.6rem) { .room { --room: 0.8rem; } } @container (max-width: 19rem) { .room { --room: 0; } } }
+    [data-demo='torch3:town'] { .room { --room: 7.25rem; } @container (max-width: 34rem) { .room { --room: 10rem; } } @container (max-width: 17.6rem) { .room { --room: 12.8rem; } } }
+  }
+
+  /* a window that slides over a picture, its nine weights, and the map of the sums */
+  [data-demo='torch3:filter'] {
+    .ask { min-height: 1.5em; margin-bottom: 1.1rem; color: var(--ink); font-size: 1.0625rem; line-height: 1.45; }
+    .settings { margin-bottom: 1.4rem; gap: 0.6rem 1.25rem; }
+    .choices button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 0.65rem; }
+    .choices button[hidden] { visibility: hidden; }
+    .pictures button { padding: 0.2rem; }
+    canvas, .sheet img { display: block; image-rendering: pixelated; }
+    .icon { width: 1.35rem; height: 1.35rem; box-shadow: 0 0 0 1px var(--grey-line); }
+    .pictures .icon { width: 2.1rem; height: 2.1rem; box-shadow: none; border-radius: 1px; }
+
+    /* --u is the side of one pixel of a picture of 28 × 28. The small 7 fills the same room. */
+    .boards { --u: min(10.5px, (100cqi - 1.75rem) / 54); position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+    .board > .small { margin-bottom: 0.35rem; white-space: nowrap; }
+    .answers > .small { display: flex; justify-content: flex-end; }
+    .board { --side: calc(var(--u) * 28 / var(--size)); width: calc(var(--side) * var(--n)); }
+    .board .sheet { position: relative; aspect-ratio: 1; background: #fff; box-shadow: 0 0 0 1px var(--grey-line); cursor: crosshair; touch-action: pan-y; }
+    .answers .sheet { margin-top: var(--side); }
+    .board :is(canvas, img) { width: 100%; height: 100%; }
+    .numbers-in { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); font-variant-numeric: tabular-nums; }
+    .numbers-in span { display: grid; place-items: center; box-shadow: inset 0 0 0 0.5px var(--grey-line); font-size: clamp(0.8125rem, 3.2cqi, 1.125rem); }
+    .dark { color: #fff; }
+    .board i { position: absolute; outline: 2px solid var(--amber); background: color-mix(in srgb, var(--mark) 35%, #fff); mix-blend-mode: multiply; pointer-events: none; }
+    .answers i { background: none; mix-blend-mode: normal; }
+    .beam { position: absolute; inset: 0; pointer-events: none; }
+    .beam svg { width: 100%; height: 100%; }
+    .beam polygon { fill: color-mix(in srgb, var(--amber-fill) 45%, transparent); }
+    .beam path { fill: none; stroke: var(--amber); stroke-width: 1; opacity: 0.75; }
+
+    .walk { margin-top: 0.9rem; }
+    .walk output { min-width: 9.2rem; text-align: right; font-weight: 500; font-size: 0.875rem; }
+    .go { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 5.4rem; min-height: 2.5rem; padding: 0.35rem 0.8rem; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; }
+    .go::before { content: ''; border: solid transparent; border-width: 0.36rem 0 0.36rem 0.6rem; border-left-color: currentColor; }
+    .go.on::before { width: 0.6rem; height: 0.6rem; border: 0; background: currentColor; }
+
+    /* under the window × the filter = nine products → their sum */
+    .sums { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 1rem; }
+    .part > .small { margin-bottom: 0.35rem; white-space: nowrap; }
+    .nine { display: grid; grid-template-columns: repeat(3, var(--cell, 3rem)); gap: 2px; }
+    .nine > * { display: grid; place-items: center; height: var(--cell, 3rem); min-width: 0; padding: 0; border: 1px solid var(--grey-line); border-radius: 2px; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+    .nine button { border-color: var(--violet-line); cursor: pointer; font-weight: 600; font-size: 1.125rem; }
+    .nine button:hover { box-shadow: 0 0 0 2px var(--violet); }
+    .nine > .dark, .total .dark { color: #fff; }
+    .nine .pair { box-shadow: 0 0 0 2px var(--amber); }
+    .sign { height: calc(var(--cell, 3rem) * 3 + 4px); display: grid; place-items: center; color: var(--ink-soft); font-size: 1.375rem; }
+    .total b { display: grid; place-items: center; width: 6rem; height: calc(var(--cell, 3rem) * 3 + 4px); border: 2px solid var(--amber); border-radius: 3px; font: 600 2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+
+    .what { margin-top: 1.25rem; color: var(--ink); }
+    .where { color: var(--ink); }
+    .key { margin-top: 0.7rem; }
+    .key .plus { background: var(--violet); }
+    .key .minus { background: color-mix(in srgb, var(--ink-soft) 80%, #fff); }
+    .key .zero { background: #fff; box-shadow: inset 0 0 0 1px var(--grey-line); }
+  }
+  @container (max-width: 41rem) {
+    [data-demo='torch3:filter'] {
+      .sums { display: grid; grid-template-columns: auto 1.75rem auto; justify-content: center; align-items: end; row-gap: 1rem; --cell: 2.75rem; }
+      .sums .equals { display: none; }
+      .total b { width: calc(var(--cell) * 3 + 4px); }
+      .part > .small { font-size: 0.8125rem; }
+    }
+  }
+  @container (max-width: 30rem) {
+    [data-demo='torch3:filter'] {
+      .ask { min-height: 2.9em; margin-bottom: 0.8rem; font-size: 1rem; }
+      .settings { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; margin-bottom: 1.1rem; }
+      .settings .name { padding: 0; font-size: 0.8125rem; }
+      .settings > :not(:first-child).name { margin-top: 0.4rem; }
+      .choices { gap: 0.3rem; }
+      .choices button { font-size: 0.8125rem; padding-inline: 0.5rem; gap: 0.45rem; }
+      .pictures button { padding: 0.2rem; }
+      .board > .small { font-size: 0.8125rem; }
+      .walk { gap: 0.7rem; }
+      .walk output { min-width: 0; width: 4.2rem; font-size: 0.8125rem; line-height: 1.3; }
+      .what { min-height: 4.5em; margin-top: 1rem; }
+      .where { min-height: 4.5em; }
+    }
+  }
+
+  @container (max-width: 19rem) { [data-demo='torch3:filter'] .sums { --cell: calc((100cqi - 1.9rem) / 6); grid-template-columns: auto 1.35rem auto; } }
+
+  /* a digit that the reader draws and moves, the answers of two networks, and the maps of the first layer */
+  [data-demo='torch3:draw'] {
+    .ask { margin-bottom: 1rem; color: var(--ink); font-size: 1.0625rem; line-height: 1.45; }
+    canvas, img { display: block; width: 100%; image-rendering: pixelated; }
+    .top-row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.75rem; }
+    .paper > .small, .card > .small:first-child { margin-bottom: 0.35rem; }
+    .paper .digit { border: 1px solid var(--ink); border-radius: 3px; aspect-ratio: 1; }
+    .ready { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+    .ready button { width: 2.75rem; height: 2.75rem; padding: 0.2rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: #fff; font-size: 0.875rem; font-weight: 500; }
+    .ready button:hover { border-color: var(--ink); }
+    .ready .plainly { width: auto; margin-left: auto; padding-inline: 0.8rem; background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-content: start; }
+    .seen :is(canvas, img) { aspect-ratio: 1; box-shadow: 0 0 0 1px var(--grey-line); }
+    .seen :is(canvas, img) + .small { margin-top: 0.4rem; }
+    .seen .why { margin-top: 0.5rem; }
+    .card > .size { margin: -0.35rem 0 0.5rem; }
+    .says b { display: block; height: 5rem; font: 600 5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+    .share { min-height: 1.5em; margin-top: 0.3rem; color: var(--ink); font-weight: 600; }
+    .ten { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; margin-top: 0.75rem; }
+    .ten span { display: grid; grid-template-rows: 7rem auto; align-items: end; color: var(--ink-soft); font-size: 0.75rem; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; }
+    .ten i { min-height: 1px; border-radius: 1px 1px 0 0; background: var(--quiet); }
+    .ten .top { color: var(--ink); font-weight: 600; }
+    .ten .top i { background: var(--green); }
+    .ten .wrong i { background: var(--coral); }
+
+    /* 17 places: the slider, and under each place what both networks say there */
+    .moves { --one: calc(100% / 17); margin-top: 1.5rem; }
+    .at { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; color: var(--ink-soft); font-size: 0.875rem; }
+    .at b { color: var(--ink); font-size: 1rem; font-weight: 600; }
+    .at :last-child { text-align: right; }
+    .moves input { display: block; width: calc(100% - var(--one) + 1.1rem); height: 2.5rem; margin: 0 auto; appearance: none; background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 2px no-repeat; cursor: pointer; }
+    .moves input::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.1rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--mark); }
+    .moves input::-moz-range-thumb { box-sizing: border-box; width: 1.1rem; height: 1.1rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--mark); }
+    .strip { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 2px; margin: 0.25rem 0 0.75rem; }
+    .strip span { display: grid; place-items: center; height: 2rem; border: 1px solid var(--grey-line); border-radius: 2px; background: #fff; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+    .strip .same { border-color: var(--green-line); background: var(--green-fill); }
+    .strip .other { border-color: var(--coral-line); background: var(--coral-fill); }
+    .strip .here { box-shadow: 0 0 0 2px var(--ink); position: relative; }
+    .old .strip span { opacity: 0.45; }
+
+    .maps-title { margin-top: 0.75rem; }
+    .sixteen { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.6rem 0.4rem; margin-top: 0.35rem; }
+    .sixteen :is(canvas, img) { background: #fff; box-shadow: 0 0 0 1px var(--grey-line); }
+    .sixteen .finds { aspect-ratio: 1; }
+    .sixteen .nine { aspect-ratio: 1; width: 1.35rem; margin-top: 0.3rem; }
+    .words { min-height: 3em; margin-top: 1.25rem; color: var(--ink); }
+    .key { margin-top: 0.6rem; }
+    .key .same { background: var(--green-fill); box-shadow: inset 0 0 0 1px var(--green-line); }
+    .key .other { background: var(--coral-fill); box-shadow: inset 0 0 0 1px var(--coral-line); }
+  }
+  @container (max-width: 38rem) {
+    [data-demo='torch3:draw'] {
+      .top-row { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .paper { display: grid; grid-template-columns: minmax(0, 15rem) auto; gap: 0 0.75rem; justify-content: start; }
+      .paper > .small { grid-column: 1 / -1; }
+      .ready { flex-direction: column; margin: 0; }
+      .ready .plainly { margin: auto 0 0; }
+      .cards { gap: 0.9rem; }
+      .card > .small { font-size: 0.8125rem; white-space: nowrap; }
+      .says b { height: 3.5rem; font-size: 3.5rem; }
+      .ten { gap: 1px; margin-top: 0.4rem; }
+      .ten span { grid-template-rows: 3.5rem auto; }
+      .ten span:not(.top) { color: transparent; }
+      .strip { gap: 1px; }
+      .strip span { font-size: 0.875rem; }
+      .seen .why { display: none; }
+      .sixteen { gap: 0.5rem 0.25rem; }
+      .sixteen .nine { width: 0.95rem; }
+      .words { min-height: 6em; }
+    }
+  }
+
+  @container (max-width: 19rem) { [data-demo='torch3:draw'] .card > .size { font-size: 0.75rem; } }
+
+  /* a name, read letter by letter: a row for each country, a column for each letter */
+  [data-demo='torch3:town'] {
+    .ask { margin-bottom: 1rem; color: var(--ink); font-size: 1.0625rem; line-height: 1.45; }
+    .enter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1.5rem; }
+    .enter .name { padding: 0; }
+    .enter input { width: 15rem; height: 2.75rem; padding: 0 0.7rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); font: 500 1.0625rem/1 var(--code); }
+    .enter input:hover { border-color: var(--ink); }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.35rem; flex-basis: 100%; }
+    .presets button { min-height: 2.5rem; padding: 0 0.7rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 0.875rem; font-weight: 500; }
+    .presets button:hover { border-color: var(--ink); }
+    .presets [aria-pressed='true'] { background: var(--mark); border-color: var(--ink); }
+
+    .reading { --cell: min(2.4rem, (100cqi - 14rem) / var(--n)); --names: 4.5rem; --gap: 0.75rem; position: relative; display: grid; gap: 2px; margin-top: 0.5rem; }
+    .column { position: absolute; left: calc(var(--names) + var(--gap) + var(--cell) * var(--at) - 1px); top: 2.5rem; bottom: -1px; width: var(--cell); border: 2px solid var(--amber); pointer-events: none; }
+    .column[hidden] { display: none; }
+    .country { display: grid; grid-template-columns: var(--names) calc(var(--cell) * var(--n)) minmax(3rem, 1fr) 2.6rem; gap: 0 var(--gap); align-items: center; height: 1.75rem; }
+    .country > p { color: var(--ink); font-size: 0.9375rem; }
+    .country.top > :is(p, b) { font-weight: 700; }
+    .country > b { font-weight: 400; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+    .head { height: auto; margin-bottom: 0.3rem; }
+    .letters { display: flex; min-height: 2.5rem; }
+    .letters > * { display: grid; place-items: center; width: var(--cell); height: 2.5rem; padding: 0; border: 1px solid var(--blue-line); border-right-width: 0; background: var(--blue-fill); color: var(--ink); font: 600 min(1.125rem, var(--cell) * 0.95)/1 var(--code); }
+    .letters > :last-child { border-right-width: 1px; }
+    .letters button:hover:not([aria-pressed='true']) { background: color-mix(in srgb, var(--blue-fill) 60%, #fff); }
+    .letters [aria-pressed='true'] { background: var(--mark); border-color: var(--ink); box-shadow: 1px 0 0 var(--ink); position: relative; }
+    .cells { display: flex; height: 100%; }
+    .cells i { display: grid; place-items: center; width: var(--cell); border-right: 2px solid var(--sheet); background: color-mix(in srgb, var(--green) calc(var(--share) * 80%), #fff); color: transparent; font-size: 0.75rem; font-weight: 600; font-style: normal; font-variant-numeric: tabular-nums; }
+    .cells .best { color: var(--ink); }
+    .narrow .cells .best { color: transparent; }
+    .bar { height: 0.875rem; background: color-mix(in srgb, var(--grey-fill) 60%, transparent); }
+    .bar i { display: block; height: 100%; width: 0; border-radius: 0 2px 2px 0; background: var(--quiet); }
+    .top .bar i { background: var(--green); }
+    .memory { margin-top: 1.1rem; }
+    .memory :is(canvas, img) { display: block; width: 100%; height: 1.5rem; margin-top: 0.35rem; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--amber); }
+    .words { min-height: 3em; margin-top: 1.1rem; color: var(--ink); }
+  }
+  @media (prefers-reduced-motion: no-preference) { [data-demo='torch3:town'] .bar i { transition: width 0.15s; } }
+  @container (max-width: 34rem) {
+    [data-demo='torch3:town'] {
+      .enter { gap: 0.4rem 0.75rem; }
+      .enter input { flex: 1; min-width: 0; width: 8rem; }
+      .reading { --cell: min(1.8rem, (100cqi - 7.6rem) / var(--n)); --names: 4.1rem; --gap: 0.35rem; }
+      .country { grid-template-columns: var(--names) calc(var(--cell) * var(--n)) 1fr; }
+      .country > p { font-size: 0.875rem; }
+      .country > b { font-size: 0.875rem; }
+      .bar { display: none; }
+      .cells i { border-right-width: 1px; }
+      .words { min-height: 4.5em; }
+      /* a long name takes the whole width, and each country stands above its row */
+      .long { --cell: min(1.8rem, (100cqi - 3.2rem) / var(--n)); }
+      .long .country { grid-template-columns: calc(var(--cell) * var(--n)) 1fr; grid-template-rows: 1.35rem 1.4rem; height: auto; }
+      .long .country > p { grid-column: 1 / -1; justify-self: start; position: relative; z-index: 1; padding-right: 0.3rem; background: var(--sheet); }
+      .long .head { grid-template-rows: auto; }
+      .long .column { left: calc(var(--cell) * var(--at) - 1px); top: 4.2rem; }
+    }
+  }
+</style>

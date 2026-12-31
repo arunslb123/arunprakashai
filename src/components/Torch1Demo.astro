@@ -1,0 +1,262 @@
+---
+// The figures that a reader works in "PyTorch from zero, 1": "turn it yourself" (torch1:dial), "how big a step" (torch1:roll) and "who is to blame" (torch1:chain).
+// The post holds a still example of each, and src/scripts/torch1/demo.ts puts the working one in its place.
+---
+<script>
+  import '../scripts/torch1/demo';
+</script>
+
+<style is:global>
+  [data-demo^='torch1'] {
+    .task { color: var(--ink); font: 600 1.1875rem/1.25 var(--display); letter-spacing: -0.012em; text-wrap: balance; }
+    .look { margin-top: 1.1rem; color: var(--ink); }
+    .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .act.plain { border-color: var(--rule-strong); background: var(--paper); color: var(--ink); }
+    .act.plain:disabled { color: var(--ink-soft); opacity: 0.55; }
+    .key i { border-radius: 50%; }
+    .key .blue { background: var(--blue); }
+    .key .green { background: var(--green); }
+    .key .amber { border: 1px solid var(--amber-line); border-radius: 0; background: var(--amber-fill); }
+    .key .coral { background: var(--coral-fill); border: 1.5px solid var(--coral); border-radius: 0; }
+
+    /* a chart made of percentages: the labels keep their size at every width */
+    .graph { position: relative; height: 13rem; margin: 2rem 0.6rem 1.75rem 2.1rem; }
+    .graph > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+    .graph path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    :where(.graph > span) { position: absolute; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .graph.far { margin-left: 3.6rem; }
+    .graph.far .side { left: -3.6rem; }
+    .graph .tick.x { top: calc(100% + 0.5rem); transform: translateX(-50%); }
+    .graph .tick.y { left: -0.5rem; transform: translate(-100%, 50%); }
+    .graph > u { position: absolute; inset-inline: 0; height: 1px; background: var(--rule); }
+    .side { position: absolute; left: -2.1rem; bottom: calc(100% + 0.6rem); color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1; }
+    .side.under { left: -2.1rem; bottom: auto; top: calc(100% + 0.5rem); }
+    .side.under.end { left: auto; right: -0.6rem; }
+    .graph .dot { width: 0.6875rem; height: 0.6875rem; border-radius: 50%; transform: translate(-50%, 50%); }
+    .graph .dot.blue { background: var(--blue); box-shadow: 0 0 0 1.5px var(--sheet); }
+    .graph .dot.green { background: var(--green); box-shadow: 0 0 0 1.5px var(--sheet); }
+    .graph .dot.now { width: 1.1rem; height: 1.1rem; border: 2px solid var(--ink); background: var(--mark); }
+    .graph .dots { stroke-width: 7; }
+    .graph .tried { stroke: var(--coral); }
+  }
+
+  [data-demo='torch1:dial'] {
+    .turn { display: flex; align-items: center; gap: 2.25rem; }
+    .knob { flex: none; width: 5.25rem; height: 5.25rem; margin: 0.9rem 0 0 0.9rem; touch-action: none; cursor: grab; }
+    .knob:active { cursor: grabbing; }
+    .knob svg { width: 100%; height: 100%; }
+    .knob circle { fill: var(--violet-fill); stroke: var(--violet-line); stroke-width: 1.5; }
+    .knob svg { overflow: visible; }
+    .knob text { font: 500 15px var(--text); fill: var(--ink-soft); text-anchor: middle; dominant-baseline: central; }
+    .knob path { fill: none; stroke: var(--violet); stroke-width: 2; stroke-linecap: round; }
+    .knob .hand { stroke: var(--ink); stroke-width: 5; }
+    .turn b { color: var(--violet); font-variant-numeric: tabular-nums; }
+    .turn .small { margin-top: 0.35rem; }
+    .two { margin-top: 1.5rem; }
+    .two :is(.key, .small) { min-height: 1.35rem; margin-top: 0.4rem; }
+    .look { min-height: 3em; }
+    .graph .model { stroke: var(--violet); stroke-width: 2.5; }
+    .graph .off { aspect-ratio: 1; transform: translateX(-100%); border-right: 3px solid var(--coral); background: color-mix(in srgb, var(--coral-fill) 45%, transparent); }
+    .graph .miss { transform: translate(-50%, calc(50% - 1.05rem)); color: var(--coral); font-weight: 600; text-shadow: 0 0 2px var(--sheet), 0 0 2px var(--sheet), 0 0 3px var(--sheet); }
+    .graph .miss.under { transform: translate(-50%, calc(50% + 1.05rem)); }
+    .graph .drop { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .key .green { border: 3px solid var(--green); background: none; }
+    .graph .dot.green { width: 1.0625rem; height: 1.0625rem; border: 3px solid var(--green); background: none; box-shadow: none; } /* a ring, so that both can be seen when the guess is right */
+    .graph .hint { left: 58%; bottom: 62%; width: 9rem; padding: 0.3rem; background: var(--sheet); transform: translate(-50%, 50%); line-height: 1.35; text-align: center; white-space: normal; }
+    .graph .value { transform: translate(0.65rem, -0.4rem); color: var(--ink); font-size: 1rem; font-weight: 600; }
+    .graph .value.old { color: var(--ink-soft); font-size: 0.8125rem; transform: translate(0.6rem, 50%); }
+    .graph .value.old.above { transform: translate(-50%, -0.6rem); }
+    .graph .value.before { transform: translate(calc(-100% - 0.65rem), -0.4rem); }
+
+    /* the slider is the scale of the chart above it: its knob stands under the dot */
+    .graph.bowl { margin-bottom: 0; }
+    .scale { position: relative; margin: 0.3rem 0.6rem 0.4rem 2.1rem; }
+    .scale .side { top: auto; bottom: 0; }
+    .scale input { flex: none; height: 2.5rem; width: calc(100% + 1.1rem); margin-inline: -0.55rem; }
+    .scale output { display: none; }
+    .numbers-under { display: flex; justify-content: space-between; margin-top: -0.35rem; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1; }
+    .scale:not(:has(.slide)) .numbers-under { padding-top: 0.9rem; }
+    .numbers-under span { width: 0; display: flex; justify-content: center; }
+
+    table { table-layout: fixed; margin-top: 1rem; }
+    .panel :is(th, td) { min-width: 0; padding: 0.35rem 0.5rem 0.35rem 0; font-size: 0.875rem; font-variant-numeric: tabular-nums; vertical-align: baseline; }
+    thead th:nth-child(1) { width: 15%; } thead th:nth-child(2) { width: 32%; } thead th:nth-child(3) { width: 18%; } thead th:nth-child(4) { width: 18%; }
+    tbody td { white-space: nowrap; }
+    td span { color: var(--ink-soft); font-weight: 400; }
+    .panel tfoot :is(th, td) { font-weight: 600; color: var(--ink); }
+    .wrong { color: var(--coral); }
+  }
+
+  [data-demo='torch1:roll'] {
+    .settings { margin-block: 1.1rem 1.25rem; }
+    .name span { display: block; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 400; }
+    .rates { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
+    .rates > * { min-height: 3.1rem; padding: 0.3rem 0.4rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); font-size: 0.875rem; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+    .rates button:hover { border-color: var(--ink); }
+    .rates :is([aria-pressed='true'], [aria-current]) { background: var(--mark); border-color: var(--ink); }
+    .rates b { display: block; color: var(--ink); font-weight: 600; }
+    .rates span { color: var(--ink-soft); font-size: 0.8125rem; }
+    .rates .good { color: color-mix(in srgb, var(--green) 65%, var(--ink)); font-weight: 600; }
+    .rates .bad { color: color-mix(in srgb, var(--coral) 75%, var(--ink)); }
+    .look { min-height: 3em; }
+    .board { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; gap: 1.75rem; align-items: start; }
+    .graph { height: 15.5rem; margin-block: 1.6rem 1.75rem; }
+    .graph .curve { stroke: var(--grey-line); stroke-width: 3; }
+    .graph .trail { stroke: var(--coral); stroke-width: 1.25; }
+    .graph .tangent { stroke-width: 2; }
+    .graph .goal { stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .graph .goal-at { left: 50%; bottom: calc(100% + 0.35rem); transform: translateX(-50%); color: color-mix(in srgb, var(--green) 65%, var(--ink)); font-weight: 600; }
+    &.figure ol.after { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: 1.35rem; }
+    .after li { height: 2.15rem; padding: 0.2rem 0.3rem; border: 1px solid transparent; border-radius: 2px; background: color-mix(in srgb, var(--coral-fill) calc(var(--far) * 100%), color-mix(in srgb, var(--green-fill) calc(var(--near) * 100%), var(--paper))); display: flex; justify-content: space-between; align-items: center; line-height: 1; font-variant-numeric: tabular-nums; }
+    .after span { color: var(--ink-soft); font-size: 0.75rem; }
+    .after b { font-size: 0.8125rem; font-weight: 500; }
+    .after .later { background: none; border: 1px dashed var(--rule-strong); }
+    .after .now { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .after .now b { font-weight: 600; }
+  }
+
+  /* a sum with a name under each number */
+  [data-demo^='torch1'] .sum {
+    display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.35rem 0.6rem; margin-top: 1rem; color: var(--ink); font-size: 1.0625rem;
+    > i { align-self: center; font-style: normal; }
+    > span { min-width: 4rem; padding: 0.3rem 0.6rem 0.35rem; border: 1px solid var(--grey-line); border-radius: 3px; background: var(--paper); text-align: center; }
+    b { display: block; font-size: 1.0625rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    span span { display: block; color: var(--ink-soft); font-size: 0.75rem; line-height: 1.25; }
+    .violet { border-color: var(--violet-line); background: color-mix(in srgb, var(--violet-fill) 45%, #fff); }
+    .blue { border-color: var(--blue-line); background: color-mix(in srgb, var(--blue-fill) 45%, #fff); }
+    .green { border-color: var(--green-line); background: color-mix(in srgb, var(--green-fill) 45%, #fff); }
+    .coral { border-color: var(--coral-line); background: color-mix(in srgb, var(--coral-fill) 45%, #fff); }
+    .amber { border-color: var(--amber-line); background: color-mix(in srgb, var(--amber-fill) 55%, #fff); }
+    .later { border-style: dashed; }
+  }
+
+  [data-demo='torch1:chain'] {
+    .key { margin-top: 0.5rem; }
+    .road { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1.15fr) 1.3rem minmax(0, 1fr) 1.3rem) minmax(0, 1.15fr); grid-template-rows: 4.6rem 1.6rem 4.9rem; margin-top: 1.4rem; }
+    .node { grid-column: var(--i); grid-row: 3; position: relative; display: flex; flex-direction: column; border: 1px solid var(--grey-line); border-radius: 3px; background: var(--paper); overflow: hidden; }
+    .node > span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+    .node .front { flex: 1; }
+    .node .back { height: 1.75rem; border-top: 1px solid var(--rule); }
+    .node small { color: var(--ink-soft); font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
+    .node b { color: var(--ink); font-size: 1.125rem; line-height: 1.25; min-height: 1.25em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .node .back b { font-size: 0.9375rem; }
+    .node .back .tight { font-size: 0.8125rem; }
+    .node .sign { font-size: 1.375rem; line-height: 1; }
+    .square .sign { font-size: 1.125rem; line-height: 1.375rem; }
+    .aside { grid-row: 1; justify-self: center; width: 5.25rem; }
+    :is(.data, .clock) .back { display: none; }
+    .data { border-color: var(--blue-line); background: color-mix(in srgb, var(--blue-fill) 45%, #fff); }
+    .weight { border-color: var(--violet-line); }
+    .weight .front { background: color-mix(in srgb, var(--violet-fill) 50%, #fff); }
+    .made.there { border-color: var(--green-line); }
+    .made.there .front { background: color-mix(in srgb, var(--green-fill) 50%, #fff); }
+    .wrong.there { border-color: var(--coral-line); }
+    .wrong.there .front { background: color-mix(in srgb, var(--coral-fill) 50%, #fff); }
+    .step { border-color: var(--rule-strong); background: var(--grey-fill); }
+    .node.back .back { background: color-mix(in srgb, var(--coral-fill) 60%, #fff); }
+    .step.back .back { background: color-mix(in srgb, var(--amber-fill) 60%, #fff); }
+    .node.now { box-shadow: 0 0 0 2px var(--ink); border-color: var(--ink); z-index: 1; }
+    .step.now .front { background: var(--mark); }
+    .wires { grid-column: var(--i); display: flex; align-items: center; justify-content: center; }
+    .along { grid-row: 3; flex-direction: column; }
+    .along .front { flex: 1; } .along .back { height: 1.75rem; }
+    .wires i { display: grid; place-items: center; opacity: 0.25; transition: opacity 0.2s; }
+    .wires i.on { opacity: 1; }
+    .wires svg { width: 1rem; height: 0.5rem; }
+    .wires path { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wires .back path { stroke: var(--coral); }
+    .along .back { transform: scaleX(-1); }
+    .across { grid-row: 2; gap: 0.25rem; }
+    .across .front { transform: rotate(90deg); } .across .back { transform: rotate(-90deg); }
+    .fly { position: absolute; z-index: 3; left: 0; top: 0; padding: 0.15rem 0.45rem; border: 1px solid var(--green-line); border-radius: 3px; background: var(--green-fill); color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+    .fly.blue { border-color: var(--blue-line); background: var(--blue-fill); }
+    .fly.violet { border-color: var(--violet-line); background: var(--violet-fill); }
+    .fly.white { border-color: var(--grey-line); background: var(--paper); }
+    .fly.coral { border-color: var(--coral-line); background: var(--coral-fill); }
+    .look { min-height: 4.5em; }
+    .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1rem 2rem; margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .four .slide > span { flex: none; width: 5.1rem; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+    .four b { flex: none; width: 2.8rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  }
+
+  /* until the script has put its buttons and sliders into the still example, their room is kept free */
+  @media (scripting: enabled) {
+    [data-demo='torch1:dial'] .scale:not(:has(.slide)) .numbers-under { padding-top: 2.5rem; }
+    [data-demo='torch1:roll'] .sum + .look { padding-top: 3.75rem; box-sizing: content-box; }
+    [data-demo='torch1:chain'] .road + .sum { margin-top: 4.65rem; }
+    [data-demo='torch1:chain'] .look:last-child { margin-bottom: 7.25rem; }
+    @container (max-width: 34rem) { [data-demo='torch1:chain'] .look:last-child { margin-bottom: 10.4rem; } }
+  }
+  @media print { [data-demo^='torch1'] :is(.acts, .four, .hint) { display: none; } }
+  @container (max-width: 34rem) {
+    [data-demo^='torch1'] {
+      .task { min-height: 2.5em; font-size: 1.125rem; }
+      .graph { height: 9.25rem; margin-block: 1.75rem 1.7rem; }
+      .acts { gap: 0.4rem; }
+      .act { padding-inline: 0.65rem; }
+      .sum { flex-wrap: nowrap; gap: 0.25rem; min-height: 4.1rem; font-size: 0.9375rem; }
+      .sum > span { flex: 0 1 auto; min-width: 0; padding-inline: 0.35rem; }
+      .sum b { font-size: 0.9375rem; white-space: nowrap; }
+    }
+    [data-demo='torch1:dial'] {
+      .turn { gap: 1rem; min-height: 6rem; }
+      .turn .task { min-height: 0; }
+      .knob { width: 4.5rem; height: 4.5rem; margin: 1rem 0.2rem 0.3rem 0.9rem; }
+      .knob text { font-size: 17px; }
+      .two { gap: 1.1rem; margin-top: 1.1rem; }
+      .look { min-height: 4.5em; }
+      .panel :is(th, td) { padding-right: 0.2rem; font-size: 0.8125rem; }
+      thead th:nth-child(1) { width: 14%; } thead th:nth-child(2) { width: 29%; } thead th:nth-child(3) { width: 24%; } thead th:nth-child(4) { width: 15%; }
+      tfoot tr { height: 3.4rem; }
+    }
+    [data-demo='torch1:roll'] {
+      .sum > span { flex: 1 1 auto; }
+      .sum > .amber { flex: 0 0 4.1rem; }
+      .look { min-height: 6em; }
+      .board { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .rates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      &.figure ol.after { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: 0; }
+      .after li { flex-direction: column; justify-content: center; gap: 0.15rem; height: 2.4rem; padding: 0; }
+      .after b { font-size: 0.75rem; }
+    }
+  }
+  /* the chain stands upright a little earlier: its boxes need more room */
+  @container (max-width: 40rem) {
+    [data-demo='torch1:chain'] {
+      .road { --back: 3.6rem; grid-template: repeat(4, 2.4rem 0.85rem 1.9rem 0.85rem) 2.4rem / minmax(0, 1fr) 2.2rem minmax(0, 1fr); margin-top: 1rem; }
+      .node { grid-area: var(--i) / 1; flex-direction: row; }
+      .node b { font-size: 1.0625rem; line-height: 1.15; }
+      .node small { line-height: 1.05; }
+      .node .back { flex: none; width: var(--back); height: auto; border: 0; border-left: 1px solid var(--rule); }
+      .step .front { flex-direction: row; gap: 0.5rem; }
+      .node .sign { font-size: 1.25rem; }
+      .square .sign { font-size: 1rem; }
+      .x { margin-right: var(--back); }
+      .aside { grid-column: 3; width: auto; height: 2.4rem; align-self: center; justify-self: stretch; }
+      .wires { grid-area: var(--i) / 1; flex-direction: row; }
+      .along .front { flex: 1; transform: rotate(90deg); } .along .back { width: var(--back); height: auto; transform: rotate(-90deg); }
+      .along .front:only-child { margin-right: var(--back); }
+      .across { grid-column: 2; flex-direction: column; gap: 0.35rem; }
+      .across .front { transform: scaleX(-1); } .across .back { transform: none; }
+      .look { min-height: 7.5em; }
+      .four { gap: 0.5rem 1.25rem; }
+      .four .slide { flex-wrap: wrap; gap: 0 0.5rem; }
+      .four .slide > span { width: auto; order: -2; }
+      .four b { width: auto; order: -1; }
+      .four input { flex: 1 0 100%; height: 2.5rem; }
+    }
+  }
+  @container (max-width: 24rem) {
+    [data-demo='torch1:chain'] .look { min-height: 9em; }
+  }
+  @container (max-width: 19rem) {
+    [data-demo^='torch1'] .act { padding-inline: 0.45rem; font-size: 0.8125rem; }
+    [data-demo='torch1:dial'] {
+      .guess span { display: none; }
+      thead th:nth-child(1) { width: 17%; } thead th:nth-child(2) { width: 19%; } thead th:nth-child(3) { width: 26%; } thead th:nth-child(4) { width: 17%; }
+    }
+    [data-demo='torch1:chain'] .look { min-height: 10.5em; }
+    [data-demo='torch1:chain'] .road { grid-template-columns: minmax(0, 1.1fr) 1.9rem minmax(0, 1fr); }
+    [data-demo='torch1:chain'] .step { .front { gap: 0.2rem; } small { font-size: 0.6875rem; } }
+  }
+</style>

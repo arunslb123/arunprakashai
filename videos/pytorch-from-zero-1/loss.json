@@ -1,0 +1,32 @@
+{
+ "title": "The loss: how wrong is the model?",
+ "alt": "Three elevator rides of 1, 2 and 4 floors. With its dial at 2, the model guesses 2, 4 and 8 seconds. The stopwatch says 3, 6 and 12. The errors are minus 1, minus 2 and minus 4. Each becomes a square of 1, 4 and 16 small squares. The 21 small squares are shared out into three piles of 7, and 7 is the loss.",
+ "seconds": 59,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Three rides",
+   "text": "Three elevator rides: one floor, two floors and four floors. A model guesses how many seconds each one takes. How wrong is it? We want one number for the answer."
+  },
+  {
+   "at": 11.3,
+   "name": "The guess",
+   "text": "The dial of this model stands at 2. So it adds 2 seconds for every floor. It guesses 2, 4 and 8 seconds."
+  },
+  {
+   "at": 19,
+   "name": "The error",
+   "text": "The stopwatch says something else: 3, 6 and 12 seconds. Guess minus stopwatch is the error: −1, −2, −4."
+  },
+  {
+   "at": 28.7,
+   "name": "The square",
+   "text": "Now multiply every error by itself. Each error becomes a square: 1, 4 and 16. The minus is gone. And one big miss counts more than two small ones."
+  },
+  {
+   "at": 40.4,
+   "name": "The mean",
+   "text": "Last, the mean. All together there are 21 small squares. Share them out over the three rides, and each ride gets 7. That one number is the loss. The program prints all three. The smaller the loss, the better the model. 0 would mean: every guess is right."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "title": "Gradient descent: five small steps downhill",
+ "alt": "A ball stands on a bowl. The bowl is the loss for every setting of the dial, and its lowest place is at 3. The ball starts at 2, where the slope is minus 14. Five times the program works out the slope under the ball and turns the dial by 0.05 times the slope. The dial goes from 2 to 2.7, 2.91, 2.973, 2.9919 and 2.9976, and the loss from 7 to nearly 0.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The start",
+   "text": "The dial starts at 2. This bowl shows the loss at every setting. The lowest place is at 3. The program can’t see that. It only knows where it stands."
+  },
+  {
+   "at": 10.6,
+   "name": "Round one",
+   "text": "Round one: it guesses 2, 4 and 8. Each guess is too low, and the loss is 7. The slope here is −14: it goes down to the right. Take a small part of it: 0.05, the learning rate. The slope is minus, so the dial goes up, to 2.7. Print it."
+  },
+  {
+   "at": 30,
+   "name": "Round two",
+   "text": "Round two starts at 2.7. The bowl is flatter here: the slope is −4.2. So this step is smaller. It ends at 2.91."
+  },
+  {
+   "at": 40.3,
+   "name": "Rounds three to five",
+   "text": "Look closer. It is nearly flat now, so round three is a tiny step. Flatter still: round four. And round five ends at 2.9976."
+  },
+  {
+   "at": 50.7,
+   "name": "What happened",
+   "text": "Nobody told the program about the 3. It felt the slope and took a small step, five times. That is gradient descent."
+  }
+ ]
+}

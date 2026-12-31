@@ -1,0 +1,37 @@
+{
+ "title": "How a network reads a 7",
+ "alt": "A handwritten 7 is a picture of 28 rows of 28 numbers. The rows are laid end to end into a list of 784 numbers. 32 neurons read the list, each with its own 784 weights, which are drawn as pictures. In one, the ink of the 7 lies mostly on weights above 0, and the sum is 4.4. In another it lies on weights below 0, and the sum is minus 4.6. ReLU turns the sums below 0 into 0. Ten more neurons weigh the 32 numbers, and the one for the 7 gets the highest score, 7.2. As shares, that is 99 percent for the 7, and the picture is a 7.",
+ "seconds": 59,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The picture",
+   "text": "How does a network read this? It has never seen this picture. For the computer it is 28 rows of 28 numbers: 0 is empty, 1 is full ink."
+  },
+  {
+   "at": 10.2,
+   "name": "One long list",
+   "text": "The trained model gets the picture. First, the rows are laid end to end: one list of 784 numbers."
+  },
+  {
+   "at": 18,
+   "name": "32 neurons",
+   "text": "Then 32 neurons read the list. Each has its own weight for every square. Here are the weights of one: violet above 0, red below. Ink on violet adds, ink on red takes away. The sum is 4.4. In this one the 7 lies mostly on red: minus 4.6."
+  },
+  {
+   "at": 37.1,
+   "name": "The bend",
+   "text": "Now all 32 have a number, and ReLU turns those below 0 into 0."
+  },
+  {
+   "at": 42.2,
+   "name": "Ten scores",
+   "text": "Ten more neurons weigh the 32 numbers, one for each digit. The 7 gets the highest score. As a share: 99 percent."
+  },
+  {
+   "at": 51.1,
+   "name": "The answer",
+   "text": "So it says 7, and that is right. Nobody told it what a 7 looks like. Training found the weights."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "title": "Learning to spell mississippi",
+ "alt": "The first ten letters of mississippi go into a small RNN, and after each one it should name the next letter. Each letter takes three numbers from a table, the RNN writes a note of eight numbers and hands it on, and each note gives a share to m, i, s and p. Before training it says i ten times, and four are right by luck, with a loss of 1.28. The blame goes back along the notes and the weights are nudged. After 10 steps it says iss again and again, after 30 steps a p appears, after 40 steps all ten letters are right, and after 60 the loss is 0.04. The two s in a row have the same three numbers but different notes, so the first one says s and the second one says i.",
+ "seconds": 62,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The game",
+   "text": "Can a model learn to spell mississippi? It reads ten letters. After each one, it has to name the next."
+  },
+  {
+   "at": 7.1,
+   "name": "Inside the model",
+   "text": "Each letter takes three numbers from a table. The RNN writes a note, and hands it on to the next letter. The last layer makes four scores from each note, drawn as shares. The highest wins. Untrained, that is always i."
+  },
+  {
+   "at": 21.9,
+   "name": "How wrong it is",
+   "text": "Four are right, by luck. The smaller the share of the right letter, the taller its red bar. Their mean is the loss."
+  },
+  {
+   "at": 28.8,
+   "name": "One step",
+   "text": "The blame goes back, from note to note, to the weights. Each weight gets a small nudge. That is one step."
+  },
+  {
+   "at": 35.3,
+   "name": "Sixty steps",
+   "text": "And again, and again. After 10 steps it has found a pattern: i, s, s, over and over. After 30, it has noticed the p. After 40, it spells the word."
+  },
+  {
+   "at": 47.9,
+   "name": "Why it works",
+   "text": "Look at the double s. The same letter takes the same three numbers. But the note is another one, so the first s says s, and the second says i. The letter tells it what is here. The note tells it what came before."
+  }
+ ]
+}

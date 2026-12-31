@@ -156,6 +156,8 @@
 .player input { flex: 1; min-width: 0; height: 1.75rem; margin: 0; appearance: none; background: linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 1px no-repeat; cursor: pointer; }
 .player input::-webkit-slider-thumb { appearance: none; width: 0.6rem; height: 0.6rem; border: 0; border-radius: 50%; background: var(--ink); }
 .player input::-moz-range-thumb { box-sizing: border-box; width: 0.6rem; height: 0.6rem; border: 0; border-radius: 50%; background: var(--ink); }
+/* a finger needs more room than a mouse: 44 pixels to hit, and nothing moves */
+@media (max-width: 40rem), (pointer: coarse) { .player button { min-height: 2.75rem; margin-block: -0.5rem; } .player input { height: 2.75rem; margin-block: -0.5rem; } }
 @media (scripting: none) { .player { display: none; } }
 @container (max-width: 41.5rem) { .drawing .wide { width: 100%; height: auto; } }
 @container (max-width: 37rem) {
@@ -353,6 +355,8 @@
 .output-body > * + *, .prose .output-body > * + pre { margin-top: 0.85rem; }
 .output-body pre, .output-body .astro-code { font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0; background: none !important; color: var(--ink) !important; }
 .output-body .astro-code span { color: inherit !important; }
+/* on a phone, printed tables of numbers keep one row on one line */
+@media (max-width: 30rem) { .prose .cell pre.printed { font-size: min(0.8125rem, 2.85vw); } }
 /* plain colour names some notebooks print with, darkened so they can be read here */
 .output-body [style*='color: red'] { color: #b3131f !important; }
 .output-body [style*='color: green'] { color: #0a6638 !important; }

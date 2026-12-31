@@ -272,4 +272,32 @@ const program: Motif = ({ line, tint }) => {
   return { art: box(x, y, w, h, WHITE) + box(x - 22, lit - 24, w + 44, 48, YELLOW) + codes + poly([[x + w + 30, lit], [fx - 10, lit]], line, 6) + film, lead: [[x + 180, lit + 6]], edge: y + h };
 };
 
-export const models = { program, versus, lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+/** A ball goes down into a valley in ever smaller steps. The yellow one has arrived. */
+const valley: Motif = ({ line, tint }) => {
+  const cx = 600, low = 418, reach = 430, high = 330, at = (u: number): [number, number] => [cx + u * reach, low - u * u * high], r = 26;
+  const curve = range(61).map(i => at(-1 + i / 30));
+  const stops = [-0.93, -0.6, -0.36, -0.19], balls = stops.map(u => { const [x, y] = at(u), tilt = Math.atan2(2 * u * high, reach); return [x - Math.sin(tilt) * r, y - Math.cos(tilt) * r] as [number, number]; });
+  const hops = balls.slice(1).map(([x, y], i) => { const [a, b] = balls[i], out = 0.71 * (r + 9), top = y - r - 11; return path(`M${n(a + out)} ${n(b - out)}Q${n(x - (x - a) * 0.12)} ${n(b - r - 14)} ${n(x)} ${n(top)}`, line, 6); }).join('');
+  return { art: path('M' + curve.map(point => point.map(n).join(' ')).join('L'), INK, 9) + hops + balls.map(([x, y], i) => dot(x, y, r, i % 2 ? WHITE : tint)).join('') + dot(cx, low - 40, 34, YELLOW, INK, 5), lead: [[cx, low - 22]], edge: low + 6 };
+};
+
+/** Neurons side by side in layers, each joined to all of the next. One of the answers is picked. */
+const network: Motif = ({ line, tint, rand }) => {
+  const layers = [4, 6, 6, 3], y0 = 72, h = 372, r = 25, picked = 1;
+  const at = (col: number, row: number): [number, number] => [215 + col * 256, y0 + (h / layers[col]) * (row + 0.5)];
+  const wires = layers.slice(1).map((count, col) => range(layers[col]).map(a => range(count).map(b => poly([at(col, a), at(col + 1, b)], rand() < 0.16 || (col === 2 && b === picked) ? INK : line, rand() < 0.2 ? 5 : 2.5)).join('')).join('')).join('');
+  const nodes = layers.map((count, col) => range(count).map(row => { const [x, y] = at(col, row), last = col === 3; return last ? box(x - 40, y - 40, 80, 80, row === picked ? YELLOW : WHITE, INK, row === picked ? 5 : 4) : dot(x, y, r, rand() < 0.45 ? tint : WHITE); }).join('')).join('');
+  const [x, y] = at(3, picked);
+  return { art: wires + nodes, lead: [[x + 24, y], [x + 68, y]], edge: undefined };
+};
+
+/** A small window slides over the squares of a seven, and writes down what it finds. */
+const filter: Motif = ({ line, tint }) => {
+  const seven = ['1111111', '0000011', '0000110', '0001100', '0001100', '0011000', '0011000'], c = 52, x0 = 205, y0 = 76, m = 58, mx = 748, my = 120;
+  const squares = seven.flatMap((row, j) => [...row].map((v, i) => box(x0 + i * c, y0 + j * c, c, c, v === '1' ? tint : WHITE, INK, 2.5))).join('');
+  const wx = x0 + 3 * c, wy = y0 + 1 * c, pane = box(wx, wy, 3 * c, 3 * c, YELLOW, INK, 7) + range(9).map(i => { const a = 3 + (i % 3), b = 1 + Math.floor(i / 3); return bar(x0 + a * c + 18, y0 + b * c + 18, c - 36, c - 36, seven[b][a] === '1' ? INK : line); }).join('');
+  const map = range(25).map(i => { const a = i % 5, b = Math.floor(i / 5), here = a === 3 && b === 1; return box(mx + a * m, my + b * m, m, m, here ? INK : b < 1 || a + b === 5 ? tint : WHITE, INK, 2.5); }).join('');
+  return { art: squares + map + poly([[wx + 3 * c + 4, wy + 1.5 * c], [mx + 3 * m - 6, my + 1.5 * m]], INK, 5) + pane, lead: [[wx + 1.5 * c, wy + 2.7 * c]], edge: y0 + 7 * c };
+};
+
+export const models = { filter, network, valley, program, versus, lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;

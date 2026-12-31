@@ -1,0 +1,7351 @@
+{
+ "browser/digits": {
+  "what": "test digits wrong, of 10,000, with all bits and with 8 bits for each weight",
+  "examples": 10000,
+  "seeds": 1,
+  "result": {
+   "digits-cnn": {
+    "32 bits, moved by 0": {
+     "mean": 107.0,
+     "low": 107.0,
+     "high": 107.0,
+     "each": [
+      107.0
+     ]
+    },
+    "32 bits, moved by 2": {
+     "mean": 369.0,
+     "low": 369.0,
+     "high": 369.0,
+     "each": [
+      369.0
+     ]
+    },
+    "32 bits, moved by 4": {
+     "mean": 2973.0,
+     "low": 2973.0,
+     "high": 2973.0,
+     "each": [
+      2973.0
+     ]
+    },
+    "32 bits, moved by 6": {
+     "mean": 6978.0,
+     "low": 6978.0,
+     "high": 6978.0,
+     "each": [
+      6978.0
+     ]
+    },
+    "32 bits, moved by 8": {
+     "mean": 8490.0,
+     "low": 8490.0,
+     "high": 8490.0,
+     "each": [
+      8490.0
+     ]
+    },
+    "8 bits, moved by 0": {
+     "mean": 106.0,
+     "low": 106.0,
+     "high": 106.0,
+     "each": [
+      106.0
+     ]
+    },
+    "8 bits, moved by 2": {
+     "mean": 371.0,
+     "low": 371.0,
+     "high": 371.0,
+     "each": [
+      371.0
+     ]
+    },
+    "8 bits, moved by 4": {
+     "mean": 2988.0,
+     "low": 2988.0,
+     "high": 2988.0,
+     "each": [
+      2988.0
+     ]
+    },
+    "8 bits, moved by 6": {
+     "mean": 6977.0,
+     "low": 6977.0,
+     "high": 6977.0,
+     "each": [
+      6977.0
+     ]
+    },
+    "8 bits, moved by 8": {
+     "mean": 8486.0,
+     "low": 8486.0,
+     "high": 8486.0,
+     "each": [
+      8486.0
+     ]
+    }
+   },
+   "digits-plain26": {
+    "32 bits, moved by 0": {
+     "mean": 492.0,
+     "low": 492.0,
+     "high": 492.0,
+     "each": [
+      492.0
+     ]
+    },
+    "32 bits, moved by 2": {
+     "mean": 3157.0,
+     "low": 3157.0,
+     "high": 3157.0,
+     "each": [
+      3157.0
+     ]
+    },
+    "32 bits, moved by 4": {
+     "mean": 7476.0,
+     "low": 7476.0,
+     "high": 7476.0,
+     "each": [
+      7476.0
+     ]
+    },
+    "32 bits, moved by 6": {
+     "mean": 8910.0,
+     "low": 8910.0,
+     "high": 8910.0,
+     "each": [
+      8910.0
+     ]
+    },
+    "32 bits, moved by 8": {
+     "mean": 9300.0,
+     "low": 9300.0,
+     "high": 9300.0,
+     "each": [
+      9300.0
+     ]
+    },
+    "8 bits, moved by 0": {
+     "mean": 483.0,
+     "low": 483.0,
+     "high": 483.0,
+     "each": [
+      483.0
+     ]
+    },
+    "8 bits, moved by 2": {
+     "mean": 3155.0,
+     "low": 3155.0,
+     "high": 3155.0,
+     "each": [
+      3155.0
+     ]
+    },
+    "8 bits, moved by 4": {
+     "mean": 7482.0,
+     "low": 7482.0,
+     "high": 7482.0,
+     "each": [
+      7482.0
+     ]
+    },
+    "8 bits, moved by 6": {
+     "mean": 8912.0,
+     "low": 8912.0,
+     "high": 8912.0,
+     "each": [
+      8912.0
+     ]
+    },
+    "8 bits, moved by 8": {
+     "mean": 9298.0,
+     "low": 9298.0,
+     "high": 9298.0,
+     "each": [
+      9298.0
+     ]
+    }
+   }
+  }
+ },
+ "browser/towns": {
+  "what": "new names right, in percent, with all bits and with 8 bits for each weight",
+  "examples": 1900,
+  "seeds": 1,
+  "result": {
+   "32 bits, test": {
+    "mean": 74.1579,
+    "low": 74.15789,
+    "high": 74.15789,
+    "each": [
+     74.15789
+    ]
+   },
+   "8 bits, test": {
+    "mean": 74.0,
+    "low": 74.0,
+    "high": 74.0,
+    "each": [
+     74.0
+    ]
+   },
+   "32 bits, for choosing": {
+    "mean": 75.3684,
+    "low": 75.36842,
+    "high": 75.36842,
+    "each": [
+     75.36842
+    ]
+   },
+   "8 bits, for choosing": {
+    "mean": 74.8947,
+    "low": 74.89474,
+    "high": 74.89474,
+    "each": [
+     74.89474
+    ]
+   }
+  }
+ },
+ "deep/check": {
+  "what": "loss on training digits, 32 layers with batch norm, other learning rates and longer training",
+  "examples": 10000,
+  "seeds": 1,
+  "result": {
+   "without, rate 0.0003": {
+    "mean": 0.5095,
+    "low": 0.50949,
+    "high": 0.50949,
+    "each": [
+     0.50949
+    ]
+   },
+   "without, rate 0.001": {
+    "mean": 0.2062,
+    "low": 0.20616,
+    "high": 0.20616,
+    "each": [
+     0.20616
+    ]
+   },
+   "without, rate 0.003": {
+    "mean": 0.1515,
+    "low": 0.15146,
+    "high": 0.15146,
+    "each": [
+     0.15146
+    ]
+   },
+   "without, rate 0.001, 4 epochs": {
+    "mean": 0.0788,
+    "low": 0.07882,
+    "high": 0.07882,
+    "each": [
+     0.07882
+    ]
+   },
+   "with, rate 0.0003": {
+    "mean": 0.0756,
+    "low": 0.07555,
+    "high": 0.07555,
+    "each": [
+     0.07555
+    ]
+   },
+   "with, rate 0.001": {
+    "mean": 0.0619,
+    "low": 0.06194,
+    "high": 0.06194,
+    "each": [
+     0.06194
+    ]
+   },
+   "with, rate 0.003": {
+    "mean": 0.0663,
+    "low": 0.06634,
+    "high": 0.06634,
+    "each": [
+     0.06634
+    ]
+   },
+   "with, rate 0.001, 4 epochs": {
+    "mean": 0.0335,
+    "low": 0.0335,
+    "high": 0.0335,
+    "each": [
+     0.0335
+    ]
+   }
+  }
+ },
+ "deep/likeness/with shortcuts": {
+  "what": "likeness of the maps after a layer to those two layers later (1: the same, 0: nothing in common)",
+  "examples": 256,
+  "seeds": 3,
+  "layers": 32,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "batch_norm": true,
+  "result": {
+   "1 to 3": {
+    "mean": 0.5642,
+    "low": 0.54896,
+    "high": 0.58941,
+    "each": [
+     0.5541,
+     0.58941,
+     0.54896
+    ]
+   },
+   "3 to 5": {
+    "mean": 0.8341,
+    "low": 0.8234,
+    "high": 0.84255,
+    "each": [
+     0.84255,
+     0.8234,
+     0.83623
+    ]
+   },
+   "5 to 7": {
+    "mean": 0.9055,
+    "low": 0.89003,
+    "high": 0.92072,
+    "each": [
+     0.92072,
+     0.90566,
+     0.89003
+    ]
+   },
+   "7 to 9": {
+    "mean": 0.9398,
+    "low": 0.93123,
+    "high": 0.9463,
+    "each": [
+     0.9463,
+     0.94175,
+     0.93123
+    ]
+   },
+   "9 to 11": {
+    "mean": 0.9535,
+    "low": 0.94797,
+    "high": 0.95945,
+    "each": [
+     0.95317,
+     0.95945,
+     0.94797
+    ]
+   },
+   "11 to 13": {
+    "mean": 0.9638,
+    "low": 0.9619,
+    "high": 0.96548,
+    "each": [
+     0.96401,
+     0.9619,
+     0.96548
+    ]
+   },
+   "13 to 15": {
+    "mean": 0.9697,
+    "low": 0.96828,
+    "high": 0.97095,
+    "each": [
+     0.96828,
+     0.97001,
+     0.97095
+    ]
+   },
+   "15 to 17": {
+    "mean": 0.9756,
+    "low": 0.97231,
+    "high": 0.97874,
+    "each": [
+     0.97561,
+     0.97231,
+     0.97874
+    ]
+   },
+   "17 to 19": {
+    "mean": 0.9802,
+    "low": 0.97922,
+    "high": 0.9813,
+    "each": [
+     0.97922,
+     0.9813,
+     0.98002
+    ]
+   },
+   "19 to 21": {
+    "mean": 0.9826,
+    "low": 0.98116,
+    "high": 0.98438,
+    "each": [
+     0.98215,
+     0.98438,
+     0.98116
+    ]
+   },
+   "21 to 23": {
+    "mean": 0.986,
+    "low": 0.98339,
+    "high": 0.98757,
+    "each": [
+     0.98757,
+     0.9871,
+     0.98339
+    ]
+   },
+   "23 to 25": {
+    "mean": 0.9873,
+    "low": 0.98658,
+    "high": 0.98792,
+    "each": [
+     0.98792,
+     0.98658,
+     0.98731
+    ]
+   },
+   "25 to 27": {
+    "mean": 0.9891,
+    "low": 0.98841,
+    "high": 0.99005,
+    "each": [
+     0.99005,
+     0.98889,
+     0.98841
+    ]
+   },
+   "27 to 29": {
+    "mean": 0.9906,
+    "low": 0.98906,
+    "high": 0.99142,
+    "each": [
+     0.99128,
+     0.99142,
+     0.98906
+    ]
+   },
+   "29 to 31": {
+    "mean": 0.9915,
+    "low": 0.99007,
+    "high": 0.99239,
+    "each": [
+     0.99007,
+     0.99239,
+     0.99193
+    ]
+   }
+  }
+ },
+ "deep/likeness/without shortcuts": {
+  "what": "likeness of the maps after a layer to those two layers later (1: the same, 0: nothing in common)",
+  "examples": 256,
+  "seeds": 3,
+  "layers": 32,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "batch_norm": true,
+  "result": {
+   "1 to 3": {
+    "mean": -0.0369,
+    "low": -0.07642,
+    "high": -0.00268,
+    "each": [
+     -0.00268,
+     -0.07642,
+     -0.03168
+    ]
+   },
+   "3 to 5": {
+    "mean": 0.0194,
+    "low": -0.02281,
+    "high": 0.07808,
+    "each": [
+     -0.02281,
+     0.07808,
+     0.00288
+    ]
+   },
+   "5 to 7": {
+    "mean": -0.0249,
+    "low": -0.08818,
+    "high": 0.03601,
+    "each": [
+     -0.02267,
+     0.03601,
+     -0.08818
+    ]
+   },
+   "7 to 9": {
+    "mean": 0.0403,
+    "low": -0.05574,
+    "high": 0.10381,
+    "each": [
+     -0.05574,
+     0.10381,
+     0.07289
+    ]
+   },
+   "9 to 11": {
+    "mean": 0.0077,
+    "low": -0.05144,
+    "high": 0.03819,
+    "each": [
+     -0.05144,
+     0.03644,
+     0.03819
+    ]
+   },
+   "11 to 13": {
+    "mean": 0.0331,
+    "low": -0.01231,
+    "high": 0.0778,
+    "each": [
+     -0.01231,
+     0.03369,
+     0.0778
+    ]
+   },
+   "13 to 15": {
+    "mean": 0.001,
+    "low": -0.02257,
+    "high": 0.03673,
+    "each": [
+     -0.01116,
+     -0.02257,
+     0.03673
+    ]
+   },
+   "15 to 17": {
+    "mean": 0.009,
+    "low": -0.06393,
+    "high": 0.12141,
+    "each": [
+     -0.06393,
+     0.12141,
+     -0.03037
+    ]
+   },
+   "17 to 19": {
+    "mean": 0.0485,
+    "low": 0.00726,
+    "high": 0.09007,
+    "each": [
+     0.04816,
+     0.09007,
+     0.00726
+    ]
+   },
+   "19 to 21": {
+    "mean": -0.0271,
+    "low": -0.05603,
+    "high": 0.01322,
+    "each": [
+     0.01322,
+     -0.03859,
+     -0.05603
+    ]
+   },
+   "21 to 23": {
+    "mean": -0.0183,
+    "low": -0.11613,
+    "high": 0.04967,
+    "each": [
+     0.01168,
+     0.04967,
+     -0.11613
+    ]
+   },
+   "23 to 25": {
+    "mean": -0.0262,
+    "low": -0.10304,
+    "high": 0.03767,
+    "each": [
+     -0.01333,
+     0.03767,
+     -0.10304
+    ]
+   },
+   "25 to 27": {
+    "mean": -0.0684,
+    "low": -0.13098,
+    "high": 0.04737,
+    "each": [
+     -0.12146,
+     0.04737,
+     -0.13098
+    ]
+   },
+   "27 to 29": {
+    "mean": -0.0692,
+    "low": -0.15842,
+    "high": 0.04735,
+    "each": [
+     -0.15842,
+     0.04735,
+     -0.09651
+    ]
+   },
+   "29 to 31": {
+    "mean": -0.0282,
+    "low": -0.04111,
+    "high": -0.00481,
+    "each": [
+     -0.00481,
+     -0.03879,
+     -0.04111
+    ]
+   }
+  }
+ },
+ "deep/longer/44 with/test_wrong": {
+  "what": "test digits wrong, of 10,000, after each of 6 epochs",
+  "examples": 10000,
+  "seeds": 3,
+  "steps_per_epoch": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "result": {
+   "1": {
+    "mean": 252.3333,
+    "low": 222.0,
+    "high": 273.0,
+    "each": [
+     222.0,
+     273.0,
+     262.0
+    ]
+   },
+   "2": {
+    "mean": 247.6667,
+    "low": 210.0,
+    "high": 307.0,
+    "each": [
+     210.0,
+     307.0,
+     226.0
+    ]
+   },
+   "3": {
+    "mean": 174.0,
+    "low": 150.0,
+    "high": 195.0,
+    "each": [
+     177.0,
+     195.0,
+     150.0
+    ]
+   },
+   "4": {
+    "mean": 167.3333,
+    "low": 154.0,
+    "high": 193.0,
+    "each": [
+     193.0,
+     154.0,
+     155.0
+    ]
+   },
+   "5": {
+    "mean": 150.6667,
+    "low": 141.0,
+    "high": 159.0,
+    "each": [
+     159.0,
+     152.0,
+     141.0
+    ]
+   },
+   "6": {
+    "mean": 142.0,
+    "low": 131.0,
+    "high": 159.0,
+    "each": [
+     136.0,
+     131.0,
+     159.0
+    ]
+   }
+  }
+ },
+ "deep/longer/44 with/train_wrong": {
+  "what": "training digits wrong, of 10,000, after each of 6 epochs",
+  "examples": 10000,
+  "seeds": 3,
+  "steps_per_epoch": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "result": {
+   "1": {
+    "mean": 219.6667,
+    "low": 205.0,
+    "high": 242.0,
+    "each": [
+     205.0,
+     242.0,
+     212.0
+    ]
+   },
+   "2": {
+    "mean": 217.6667,
+    "low": 158.0,
+    "high": 286.0,
+    "each": [
+     158.0,
+     286.0,
+     209.0
+    ]
+   },
+   "3": {
+    "mean": 118.6667,
+    "low": 106.0,
+    "high": 126.0,
+    "each": [
+     106.0,
+     124.0,
+     126.0
+    ]
+   },
+   "4": {
+    "mean": 117.0,
+    "low": 98.0,
+    "high": 148.0,
+    "each": [
+     148.0,
+     98.0,
+     105.0
+    ]
+   },
+   "5": {
+    "mean": 78.0,
+    "low": 70.0,
+    "high": 90.0,
+    "each": [
+     74.0,
+     90.0,
+     70.0
+    ]
+   },
+   "6": {
+    "mean": 71.0,
+    "low": 61.0,
+    "high": 90.0,
+    "each": [
+     62.0,
+     61.0,
+     90.0
+    ]
+   }
+  }
+ },
+ "deep/longer/44 without/test_wrong": {
+  "what": "test digits wrong, of 10,000, after each of 6 epochs",
+  "examples": 10000,
+  "seeds": 3,
+  "steps_per_epoch": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "result": {
+   "1": {
+    "mean": 1079.3333,
+    "low": 994.0,
+    "high": 1177.0,
+    "each": [
+     1177.0,
+     1067.0,
+     994.0
+    ]
+   },
+   "2": {
+    "mean": 596.6667,
+    "low": 544.0,
+    "high": 692.0,
+    "each": [
+     544.0,
+     692.0,
+     554.0
+    ]
+   },
+   "3": {
+    "mean": 482.0,
+    "low": 361.0,
+    "high": 562.0,
+    "each": [
+     361.0,
+     562.0,
+     523.0
+    ]
+   },
+   "4": {
+    "mean": 306.6667,
+    "low": 253.0,
+    "high": 359.0,
+    "each": [
+     359.0,
+     308.0,
+     253.0
+    ]
+   },
+   "5": {
+    "mean": 272.0,
+    "low": 229.0,
+    "high": 305.0,
+    "each": [
+     229.0,
+     282.0,
+     305.0
+    ]
+   },
+   "6": {
+    "mean": 260.0,
+    "low": 201.0,
+    "high": 295.0,
+    "each": [
+     201.0,
+     284.0,
+     295.0
+    ]
+   }
+  }
+ },
+ "deep/longer/44 without/train_wrong": {
+  "what": "training digits wrong, of 10,000, after each of 6 epochs",
+  "examples": 10000,
+  "seeds": 3,
+  "steps_per_epoch": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "result": {
+   "1": {
+    "mean": 1060.0,
+    "low": 939.0,
+    "high": 1170.0,
+    "each": [
+     1170.0,
+     1071.0,
+     939.0
+    ]
+   },
+   "2": {
+    "mean": 563.0,
+    "low": 491.0,
+    "high": 679.0,
+    "each": [
+     519.0,
+     679.0,
+     491.0
+    ]
+   },
+   "3": {
+    "mean": 462.6667,
+    "low": 314.0,
+    "high": 559.0,
+    "each": [
+     314.0,
+     559.0,
+     515.0
+    ]
+   },
+   "4": {
+    "mean": 283.6667,
+    "low": 222.0,
+    "high": 319.0,
+    "each": [
+     319.0,
+     310.0,
+     222.0
+    ]
+   },
+   "5": {
+    "mean": 238.0,
+    "low": 194.0,
+    "high": 275.0,
+    "each": [
+     194.0,
+     275.0,
+     245.0
+    ]
+   },
+   "6": {
+    "mean": 224.0,
+    "low": 159.0,
+    "high": 263.0,
+    "each": [
+     159.0,
+     250.0,
+     263.0
+    ]
+   }
+  }
+ },
+ "deep/longer/8 without/test_wrong": {
+  "what": "test digits wrong, of 10,000, after each of 6 epochs",
+  "examples": 10000,
+  "seeds": 3,
+  "steps_per_epoch": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "result": {
+   "1": {
+    "mean": 215.0,
+    "low": 208.0,
+    "high": 225.0,
+    "each": [
+     208.0,
+     225.0,
+     212.0
+    ]
+   },
+   "2": {
+    "mean": 203.6667,
+    "low": 190.0,
+    "high": 220.0,
+    "each": [
+     220.0,
+     201.0,
+     190.0
+    ]
+   },
+   "3": {
+    "mean": 166.3333,
+    "low": 161.0,
+    "high": 171.0,
+    "each": [
+     171.0,
+     167.0,
+     161.0
+    ]
+   },
+   "4": {
+    "mean": 188.6667,
+    "low": 175.0,
+    "high": 212.0,
+    "each": [
+     212.0,
+     175.0,
+     179.0
+    ]
+   },
+   "5": {
+    "mean": 134.0,
+    "low": 123.0,
+    "high": 142.0,
+    "each": [
+     123.0,
+     137.0,
+     142.0
+    ]
+   },
+   "6": {
+    "mean": 140.3333,
+    "low": 125.0,
+    "high": 159.0,
+    "each": [
+     137.0,
+     125.0,
+     159.0
+    ]
+   }
+  }
+ },
+ "deep/longer/8 without/train_wrong": {
+  "what": "training digits wrong, of 10,000, after each of 6 epochs",
+  "examples": 10000,
+  "seeds": 3,
+  "steps_per_epoch": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "result": {
+   "1": {
+    "mean": 204.3333,
+    "low": 184.0,
+    "high": 229.0,
+    "each": [
+     229.0,
+     184.0,
+     200.0
+    ]
+   },
+   "2": {
+    "mean": 182.6667,
+    "low": 169.0,
+    "high": 206.0,
+    "each": [
+     206.0,
+     169.0,
+     173.0
+    ]
+   },
+   "3": {
+    "mean": 107.0,
+    "low": 97.0,
+    "high": 113.0,
+    "each": [
+     113.0,
+     97.0,
+     111.0
+    ]
+   },
+   "4": {
+    "mean": 131.0,
+    "low": 109.0,
+    "high": 149.0,
+    "each": [
+     135.0,
+     109.0,
+     149.0
+    ]
+   },
+   "5": {
+    "mean": 78.6667,
+    "low": 66.0,
+    "high": 86.0,
+    "each": [
+     66.0,
+     86.0,
+     84.0
+    ]
+   },
+   "6": {
+    "mean": 75.6667,
+    "low": 64.0,
+    "high": 99.0,
+    "each": [
+     64.0,
+     64.0,
+     99.0
+    ]
+   }
+  }
+ },
+ "deep/no_norm/blame_first_log10": {
+  "what": "power of ten of the mean size of a slope in the first layer, before training",
+  "examples": 256,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "weights": {
+   "8 without": 22042,
+   "8 with": 22042,
+   "20 without": 49882,
+   "20 with": 49882,
+   "32 without": 77722,
+   "32 with": 77722,
+   "44 without": 105562,
+   "44 with": 105562
+  },
+  "result": {
+   "8 without": {
+    "mean": -5.0015,
+    "low": -5.17764,
+    "high": -4.87263,
+    "each": [
+     -5.17764,
+     -4.87263,
+     -4.95437
+    ]
+   },
+   "8 with": {
+    "mean": -2.427,
+    "low": -2.46692,
+    "high": -2.35487,
+    "each": [
+     -2.35487,
+     -2.45907,
+     -2.46692
+    ]
+   },
+   "20 without": {
+    "mean": -9.8741,
+    "low": -9.94812,
+    "high": -9.79074,
+    "each": [
+     -9.88341,
+     -9.94812,
+     -9.79074
+    ]
+   },
+   "20 with": {
+    "mean": -2.4173,
+    "low": -2.48263,
+    "high": -2.3649,
+    "each": [
+     -2.3649,
+     -2.48263,
+     -2.40444
+    ]
+   },
+   "32 without": {
+    "mean": -14.9267,
+    "low": -15.38175,
+    "high": -14.67002,
+    "each": [
+     -15.38175,
+     -14.72821,
+     -14.67002
+    ]
+   },
+   "32 with": {
+    "mean": -2.4043,
+    "low": -2.472,
+    "high": -2.36366,
+    "each": [
+     -2.472,
+     -2.36366,
+     -2.37722
+    ]
+   },
+   "44 without": {
+    "mean": -19.9129,
+    "low": -20.05513,
+    "high": -19.79348,
+    "each": [
+     -20.05513,
+     -19.89002,
+     -19.79348
+    ]
+   },
+   "44 with": {
+    "mean": -2.358,
+    "low": -2.44182,
+    "high": -2.28281,
+    "each": [
+     -2.28281,
+     -2.34942,
+     -2.44182
+    ]
+   }
+  }
+ },
+ "deep/no_norm/test_wrong": {
+  "what": "test digits wrong, of 10,000",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "weights": {
+   "8 without": 22042,
+   "8 with": 22042,
+   "20 without": 49882,
+   "20 with": 49882,
+   "32 without": 77722,
+   "32 with": 77722,
+   "44 without": 105562,
+   "44 with": 105562
+  },
+  "result": {
+   "8 without": {
+    "mean": 350.6667,
+    "low": 284.0,
+    "high": 406.0,
+    "each": [
+     362.0,
+     284.0,
+     406.0
+    ]
+   },
+   "8 with": {
+    "mean": 269.3333,
+    "low": 263.0,
+    "high": 279.0,
+    "each": [
+     279.0,
+     266.0,
+     263.0
+    ]
+   },
+   "20 without": {
+    "mean": 7032.0,
+    "low": 3366.0,
+    "high": 8865.0,
+    "each": [
+     8865.0,
+     8865.0,
+     3366.0
+    ]
+   },
+   "20 with": {
+    "mean": 213.3333,
+    "low": 206.0,
+    "high": 219.0,
+    "each": [
+     219.0,
+     206.0,
+     215.0
+    ]
+   },
+   "32 without": {
+    "mean": 8865.0,
+    "low": 8865.0,
+    "high": 8865.0,
+    "each": [
+     8865.0,
+     8865.0,
+     8865.0
+    ]
+   },
+   "32 with": {
+    "mean": 211.3333,
+    "low": 209.0,
+    "high": 215.0,
+    "each": [
+     209.0,
+     215.0,
+     210.0
+    ]
+   },
+   "44 without": {
+    "mean": 8865.0,
+    "low": 8865.0,
+    "high": 8865.0,
+    "each": [
+     8865.0,
+     8865.0,
+     8865.0
+    ]
+   },
+   "44 with": {
+    "mean": 220.6667,
+    "low": 210.0,
+    "high": 231.0,
+    "each": [
+     221.0,
+     231.0,
+     210.0
+    ]
+   }
+  }
+ },
+ "deep/no_norm/train_loss": {
+  "what": "loss on training digits after 938 steps (guessing: 2.30)",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "weights": {
+   "8 without": 22042,
+   "8 with": 22042,
+   "20 without": 49882,
+   "20 with": 49882,
+   "32 without": 77722,
+   "32 with": 77722,
+   "44 without": 105562,
+   "44 with": 105562
+  },
+  "result": {
+   "8 without": {
+    "mean": 0.1079,
+    "low": 0.09214,
+    "high": 0.11692,
+    "each": [
+     0.11692,
+     0.09214,
+     0.11472
+    ]
+   },
+   "8 with": {
+    "mean": 0.0911,
+    "low": 0.08818,
+    "high": 0.09612,
+    "each": [
+     0.08818,
+     0.09612,
+     0.0889
+    ]
+   },
+   "20 without": {
+    "mean": 1.8596,
+    "low": 0.97736,
+    "high": 2.30086,
+    "each": [
+     2.30086,
+     2.30054,
+     0.97736
+    ]
+   },
+   "20 with": {
+    "mean": 0.0727,
+    "low": 0.07119,
+    "high": 0.07491,
+    "each": [
+     0.07491,
+     0.0721,
+     0.07119
+    ]
+   },
+   "32 without": {
+    "mean": 2.3008,
+    "low": 2.30053,
+    "high": 2.30133,
+    "each": [
+     2.30133,
+     2.30053,
+     2.30067
+    ]
+   },
+   "32 with": {
+    "mean": 0.0652,
+    "low": 0.0639,
+    "high": 0.06784,
+    "each": [
+     0.0639,
+     0.06393,
+     0.06784
+    ]
+   },
+   "44 without": {
+    "mean": 2.3009,
+    "low": 2.30052,
+    "high": 2.30115,
+    "each": [
+     2.30115,
+     2.30052,
+     2.30102
+    ]
+   },
+   "44 with": {
+    "mean": 0.0671,
+    "low": 0.06611,
+    "high": 0.06794,
+    "each": [
+     0.06736,
+     0.06611,
+     0.06794
+    ]
+   }
+  }
+ },
+ "deep/no_norm/train_wrong": {
+  "what": "training digits wrong, of 10,000",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "weights": {
+   "8 without": 22042,
+   "8 with": 22042,
+   "20 without": 49882,
+   "20 with": 49882,
+   "32 without": 77722,
+   "32 with": 77722,
+   "44 without": 105562,
+   "44 with": 105562
+  },
+  "result": {
+   "8 without": {
+    "mean": 333.6667,
+    "low": 284.0,
+    "high": 366.0,
+    "each": [
+     366.0,
+     284.0,
+     351.0
+    ]
+   },
+   "8 with": {
+    "mean": 271.6667,
+    "low": 265.0,
+    "high": 282.0,
+    "each": [
+     268.0,
+     282.0,
+     265.0
+    ]
+   },
+   "20 without": {
+    "mean": 7042.0,
+    "low": 3380.0,
+    "high": 8873.0,
+    "each": [
+     8873.0,
+     8873.0,
+     3380.0
+    ]
+   },
+   "20 with": {
+    "mean": 213.3333,
+    "low": 197.0,
+    "high": 230.0,
+    "each": [
+     230.0,
+     213.0,
+     197.0
+    ]
+   },
+   "32 without": {
+    "mean": 8873.0,
+    "low": 8873.0,
+    "high": 8873.0,
+    "each": [
+     8873.0,
+     8873.0,
+     8873.0
+    ]
+   },
+   "32 with": {
+    "mean": 202.3333,
+    "low": 198.0,
+    "high": 205.0,
+    "each": [
+     198.0,
+     205.0,
+     204.0
+    ]
+   },
+   "44 without": {
+    "mean": 8873.0,
+    "low": 8873.0,
+    "high": 8873.0,
+    "each": [
+     8873.0,
+     8873.0,
+     8873.0
+    ]
+   },
+   "44 with": {
+    "mean": 203.6667,
+    "low": 199.0,
+    "high": 206.0,
+    "each": [
+     206.0,
+     206.0,
+     199.0
+    ]
+   }
+  }
+ },
+ "deep/no_norm_relu_start/blame_first_log10": {
+  "what": "power of ten of the mean size of a slope in the first layer, before training",
+  "examples": 256,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "start": "kaiming_normal_, nonlinearity relu, bias 0",
+  "result": {
+   "8 without": {
+    "mean": -2.741,
+    "low": -2.85771,
+    "high": -2.63749,
+    "each": [
+     -2.85771,
+     -2.72794,
+     -2.63749
+    ]
+   },
+   "8 with": {
+    "mean": -1.948,
+    "low": -2.06958,
+    "high": -1.71496,
+    "each": [
+     -2.0596,
+     -2.06958,
+     -1.71496
+    ]
+   },
+   "20 without": {
+    "mean": -3.2,
+    "low": -3.48592,
+    "high": -2.9343,
+    "each": [
+     -3.48592,
+     -2.9343,
+     -3.1799
+    ]
+   },
+   "20 with": {
+    "mean": -1.1378,
+    "low": -1.60738,
+    "high": -0.68793,
+    "each": [
+     -1.60738,
+     -0.68793,
+     -1.11809
+    ]
+   },
+   "32 without": {
+    "mean": -3.365,
+    "low": -3.54481,
+    "high": -3.20785,
+    "each": [
+     -3.20785,
+     -3.54481,
+     -3.34231
+    ]
+   },
+   "32 with": {
+    "mean": 0.191,
+    "low": -0.30798,
+    "high": 0.7094,
+    "each": [
+     0.1716,
+     -0.30798,
+     0.7094
+    ]
+   },
+   "44 without": {
+    "mean": -3.7279,
+    "low": -4.21869,
+    "high": -3.17985,
+    "each": [
+     -3.17985,
+     -4.21869,
+     -3.7852
+    ]
+   },
+   "44 with": {
+    "mean": 0.7984,
+    "low": 0.5086,
+    "high": 1.09762,
+    "each": [
+     1.09762,
+     0.789,
+     0.5086
+    ]
+   }
+  }
+ },
+ "deep/no_norm_relu_start/test_wrong": {
+  "what": "test digits wrong, of 10,000",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "start": "kaiming_normal_, nonlinearity relu, bias 0",
+  "result": {
+   "8 without": {
+    "mean": 295.0,
+    "low": 281.0,
+    "high": 321.0,
+    "each": [
+     283.0,
+     281.0,
+     321.0
+    ]
+   },
+   "20 without": {
+    "mean": 458.0,
+    "low": 431.0,
+    "high": 480.0,
+    "each": [
+     463.0,
+     480.0,
+     431.0
+    ]
+   },
+   "32 without": {
+    "mean": 522.0,
+    "low": 500.0,
+    "high": 538.0,
+    "each": [
+     538.0,
+     528.0,
+     500.0
+    ]
+   },
+   "44 without": {
+    "mean": 6081.0,
+    "low": 513.0,
+    "high": 8865.0,
+    "each": [
+     8865.0,
+     8865.0,
+     513.0
+    ]
+   }
+  }
+ },
+ "deep/no_norm_relu_start/train_loss": {
+  "what": "loss on training digits after 938 steps (guessing: 2.30)",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": false,
+  "start": "kaiming_normal_, nonlinearity relu, bias 0",
+  "result": {
+   "8 without": {
+    "mean": 0.0929,
+    "low": 0.0872,
+    "high": 0.10326,
+    "each": [
+     0.0872,
+     0.08831,
+     0.10326
+    ]
+   },
+   "20 without": {
+    "mean": 0.141,
+    "low": 0.136,
+    "high": 0.1454,
+    "each": [
+     0.136,
+     0.14163,
+     0.1454
+    ]
+   },
+   "32 without": {
+    "mean": 0.1771,
+    "low": 0.16579,
+    "high": 0.19586,
+    "each": [
+     0.16979,
+     0.19586,
+     0.16579
+    ]
+   },
+   "44 without": {
+    "mean": 1.5899,
+    "low": 0.16842,
+    "high": 2.30082,
+    "each": [
+     2.30082,
+     2.30052,
+     0.16842
+    ]
+   }
+  }
+ },
+ "deep/norm/blame_first_log10": {
+  "what": "power of ten of the mean size of a slope in the first layer, before training",
+  "examples": 256,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "weights": {
+   "8 without": 22234,
+   "8 with": 22234,
+   "20 without": 50458,
+   "20 with": 50458,
+   "32 without": 78682,
+   "32 with": 78682,
+   "44 without": 106906,
+   "44 with": 106906
+  },
+  "result": {
+   "8 without": {
+    "mean": -1.9893,
+    "low": -2.07201,
+    "high": -1.91971,
+    "each": [
+     -1.91971,
+     -1.97607,
+     -2.07201
+    ]
+   },
+   "8 with": {
+    "mean": -1.786,
+    "low": -1.8394,
+    "high": -1.75419,
+    "each": [
+     -1.75419,
+     -1.76438,
+     -1.8394
+    ]
+   },
+   "20 without": {
+    "mean": -1.3495,
+    "low": -1.37856,
+    "high": -1.33318,
+    "each": [
+     -1.33318,
+     -1.33688,
+     -1.37856
+    ]
+   },
+   "20 with": {
+    "mean": -1.5853,
+    "low": -1.67013,
+    "high": -1.52913,
+    "each": [
+     -1.55652,
+     -1.67013,
+     -1.52913
+    ]
+   },
+   "32 without": {
+    "mean": -0.475,
+    "low": -0.53146,
+    "high": -0.39386,
+    "each": [
+     -0.53146,
+     -0.49976,
+     -0.39386
+    ]
+   },
+   "32 with": {
+    "mean": -1.4918,
+    "low": -1.54964,
+    "high": -1.43089,
+    "each": [
+     -1.54964,
+     -1.49475,
+     -1.43089
+    ]
+   },
+   "44 without": {
+    "mean": 0.4391,
+    "low": 0.41946,
+    "high": 0.46554,
+    "each": [
+     0.43223,
+     0.46554,
+     0.41946
+    ]
+   },
+   "44 with": {
+    "mean": -1.2407,
+    "low": -1.31414,
+    "high": -1.16901,
+    "each": [
+     -1.16901,
+     -1.31414,
+     -1.23894
+    ]
+   }
+  }
+ },
+ "deep/norm/test_wrong": {
+  "what": "test digits wrong, of 10,000",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "weights": {
+   "8 without": 22234,
+   "8 with": 22234,
+   "20 without": 50458,
+   "20 with": 50458,
+   "32 without": 78682,
+   "32 with": 78682,
+   "44 without": 106906,
+   "44 with": 106906
+  },
+  "result": {
+   "8 without": {
+    "mean": 215.0,
+    "low": 208.0,
+    "high": 225.0,
+    "each": [
+     208.0,
+     225.0,
+     212.0
+    ]
+   },
+   "8 with": {
+    "mean": 195.6667,
+    "low": 192.0,
+    "high": 198.0,
+    "each": [
+     192.0,
+     197.0,
+     198.0
+    ]
+   },
+   "20 without": {
+    "mean": 366.0,
+    "low": 310.0,
+    "high": 412.0,
+    "each": [
+     310.0,
+     412.0,
+     376.0
+    ]
+   },
+   "20 with": {
+    "mean": 219.6667,
+    "low": 185.0,
+    "high": 241.0,
+    "each": [
+     233.0,
+     185.0,
+     241.0
+    ]
+   },
+   "32 without": {
+    "mean": 546.3333,
+    "low": 488.0,
+    "high": 647.0,
+    "each": [
+     647.0,
+     504.0,
+     488.0
+    ]
+   },
+   "32 with": {
+    "mean": 231.3333,
+    "low": 214.0,
+    "high": 252.0,
+    "each": [
+     214.0,
+     252.0,
+     228.0
+    ]
+   },
+   "44 without": {
+    "mean": 1079.3333,
+    "low": 994.0,
+    "high": 1177.0,
+    "each": [
+     1177.0,
+     1067.0,
+     994.0
+    ]
+   },
+   "44 with": {
+    "mean": 252.3333,
+    "low": 222.0,
+    "high": 273.0,
+    "each": [
+     222.0,
+     273.0,
+     262.0
+    ]
+   }
+  }
+ },
+ "deep/norm/train_loss": {
+  "what": "loss on training digits after 938 steps (guessing: 2.30)",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "weights": {
+   "8 without": 22234,
+   "8 with": 22234,
+   "20 without": 50458,
+   "20 with": 50458,
+   "32 without": 78682,
+   "32 with": 78682,
+   "44 without": 106906,
+   "44 with": 106906
+  },
+  "result": {
+   "8 without": {
+    "mean": 0.0659,
+    "low": 0.06351,
+    "high": 0.0673,
+    "each": [
+     0.0673,
+     0.06351,
+     0.06697
+    ]
+   },
+   "8 with": {
+    "mean": 0.0618,
+    "low": 0.05706,
+    "high": 0.06573,
+    "each": [
+     0.05706,
+     0.06573,
+     0.06272
+    ]
+   },
+   "20 without": {
+    "mean": 0.1113,
+    "low": 0.10309,
+    "high": 0.12581,
+    "each": [
+     0.10309,
+     0.12581,
+     0.10513
+    ]
+   },
+   "20 with": {
+    "mean": 0.067,
+    "low": 0.05903,
+    "high": 0.07352,
+    "each": [
+     0.06845,
+     0.05903,
+     0.07352
+    ]
+   },
+   "32 without": {
+    "mean": 0.19,
+    "low": 0.17501,
+    "high": 0.20616,
+    "each": [
+     0.20616,
+     0.18871,
+     0.17501
+    ]
+   },
+   "32 with": {
+    "mean": 0.0664,
+    "low": 0.06194,
+    "high": 0.07426,
+    "each": [
+     0.06194,
+     0.07426,
+     0.063
+    ]
+   },
+   "44 without": {
+    "mean": 0.3918,
+    "low": 0.33994,
+    "high": 0.44989,
+    "each": [
+     0.44989,
+     0.38561,
+     0.33994
+    ]
+   },
+   "44 with": {
+    "mean": 0.0708,
+    "low": 0.06598,
+    "high": 0.07681,
+    "each": [
+     0.06598,
+     0.07681,
+     0.06959
+    ]
+   }
+  }
+ },
+ "deep/norm/train_wrong": {
+  "what": "training digits wrong, of 10,000",
+  "examples": 10000,
+  "seeds": 3,
+  "steps": 938,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "width": 16,
+  "batch_norm": true,
+  "weights": {
+   "8 without": 22234,
+   "8 with": 22234,
+   "20 without": 50458,
+   "20 with": 50458,
+   "32 without": 78682,
+   "32 with": 78682,
+   "44 without": 106906,
+   "44 with": 106906
+  },
+  "result": {
+   "8 without": {
+    "mean": 204.3333,
+    "low": 184.0,
+    "high": 229.0,
+    "each": [
+     229.0,
+     184.0,
+     200.0
+    ]
+   },
+   "8 with": {
+    "mean": 178.6667,
+    "low": 164.0,
+    "high": 188.0,
+    "each": [
+     164.0,
+     188.0,
+     184.0
+    ]
+   },
+   "20 without": {
+    "mean": 328.0,
+    "low": 305.0,
+    "high": 360.0,
+    "each": [
+     305.0,
+     360.0,
+     319.0
+    ]
+   },
+   "20 with": {
+    "mean": 204.0,
+    "low": 179.0,
+    "high": 226.0,
+    "each": [
+     207.0,
+     179.0,
+     226.0
+    ]
+   },
+   "32 without": {
+    "mean": 533.6667,
+    "low": 484.0,
+    "high": 619.0,
+    "each": [
+     619.0,
+     498.0,
+     484.0
+    ]
+   },
+   "32 with": {
+    "mean": 208.3333,
+    "low": 190.0,
+    "high": 239.0,
+    "each": [
+     196.0,
+     239.0,
+     190.0
+    ]
+   },
+   "44 without": {
+    "mean": 1060.0,
+    "low": 939.0,
+    "high": 1170.0,
+    "each": [
+     1170.0,
+     1071.0,
+     939.0
+    ]
+   },
+   "44 with": {
+    "mean": 219.6667,
+    "low": 205.0,
+    "high": 242.0,
+    "each": [
+     205.0,
+     242.0,
+     212.0
+    ]
+   }
+  }
+ },
+ "deep/post_code/test_wrong": {
+  "what": "the code of the post: wrong answers for new digits, after one round",
+  "examples": 10000,
+  "seeds": 4,
+  "starts": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "layers": 32,
+  "digits": 10000,
+  "steps": 157,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 78682,
+  "result": {
+   "without shortcuts": {
+    "mean": 4299.5,
+    "low": 2723.0,
+    "high": 6263.0,
+    "each": [
+     5451.0,
+     2723.0,
+     6263.0,
+     2761.0
+    ]
+   },
+   "with shortcuts": {
+    "mean": 595.75,
+    "low": 569.0,
+    "high": 617.0,
+    "each": [
+     569.0,
+     593.0,
+     617.0,
+     604.0
+    ]
+   }
+  }
+ },
+ "deep/post_code/train_wrong": {
+  "what": "the code of the post: wrong answers for the 10,000 training digits, after one round",
+  "examples": 10000,
+  "seeds": 4,
+  "starts": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "layers": 32,
+  "digits": 10000,
+  "steps": 157,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 78682,
+  "result": {
+   "without shortcuts": {
+    "mean": 4233.5,
+    "low": 2688.0,
+    "high": 6143.0,
+    "each": [
+     5388.0,
+     2715.0,
+     6143.0,
+     2688.0
+    ]
+   },
+   "with shortcuts": {
+    "mean": 418.5,
+    "low": 383.0,
+    "high": 464.0,
+    "each": [
+     404.0,
+     464.0,
+     423.0,
+     383.0
+    ]
+   }
+  }
+ },
+ "digits/cnn/moved": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20490,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.2502,
+   0.241,
+   0.251
+  ],
+  "result": {
+   "0": {
+    "mean": 538.0,
+    "low": 468.0,
+    "high": 644.0,
+    "each": [
+     644.0,
+     502.0,
+     468.0
+    ]
+   },
+   "2": {
+    "mean": 519.0,
+    "low": 458.0,
+    "high": 637.0,
+    "each": [
+     637.0,
+     462.0,
+     458.0
+    ]
+   },
+   "4": {
+    "mean": 505.0,
+    "low": 456.0,
+    "high": 585.0,
+    "each": [
+     585.0,
+     456.0,
+     474.0
+    ]
+   },
+   "6": {
+    "mean": 504.6667,
+    "low": 460.0,
+    "high": 543.0,
+    "each": [
+     543.0,
+     460.0,
+     511.0
+    ]
+   },
+   "8": {
+    "mean": 894.3333,
+    "low": 811.0,
+    "high": 1006.0,
+    "each": [
+     866.0,
+     811.0,
+     1006.0
+    ]
+   }
+  }
+ },
+ "digits/cnn/moved/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.003",
+  "weights": 20490,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.2118,
+   0.2012,
+   0.1938
+  ],
+  "result": {
+   "0": {
+    "mean": 406.0,
+    "low": 359.0,
+    "high": 460.0,
+    "each": [
+     460.0,
+     399.0,
+     359.0
+    ]
+   },
+   "2": {
+    "mean": 402.3333,
+    "low": 365.0,
+    "high": 466.0,
+    "each": [
+     466.0,
+     376.0,
+     365.0
+    ]
+   },
+   "4": {
+    "mean": 373.6667,
+    "low": 338.0,
+    "high": 437.0,
+    "each": [
+     437.0,
+     338.0,
+     346.0
+    ]
+   },
+   "6": {
+    "mean": 403.0,
+    "low": 387.0,
+    "high": 425.0,
+    "each": [
+     425.0,
+     397.0,
+     387.0
+    ]
+   },
+   "8": {
+    "mean": 685.0,
+    "low": 664.0,
+    "high": 720.0,
+    "each": [
+     664.0,
+     671.0,
+     720.0
+    ]
+   }
+  }
+ },
+ "digits/cnn/normal": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20490,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.0345,
+   0.0388,
+   0.0326
+  ],
+  "result": {
+   "0": {
+    "mean": 118.0,
+    "low": 107.0,
+    "high": 128.0,
+    "each": [
+     107.0,
+     128.0,
+     119.0
+    ]
+   },
+   "2": {
+    "mean": 414.3333,
+    "low": 369.0,
+    "high": 437.0,
+    "each": [
+     369.0,
+     437.0,
+     437.0
+    ]
+   },
+   "4": {
+    "mean": 3051.6667,
+    "low": 2973.0,
+    "high": 3167.0,
+    "each": [
+     2973.0,
+     3015.0,
+     3167.0
+    ]
+   },
+   "6": {
+    "mean": 7086.0,
+    "low": 6978.0,
+    "high": 7185.0,
+    "each": [
+     6978.0,
+     7185.0,
+     7095.0
+    ]
+   },
+   "8": {
+    "mean": 8611.6667,
+    "low": 8490.0,
+    "high": 8695.0,
+    "each": [
+     8490.0,
+     8695.0,
+     8650.0
+    ]
+   }
+  }
+ },
+ "digits/cnn/normal/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.003",
+  "weights": 20490,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.0236,
+   0.0286,
+   0.0252
+  ],
+  "result": {
+   "0": {
+    "mean": 133.0,
+    "low": 119.0,
+    "high": 147.0,
+    "each": [
+     133.0,
+     147.0,
+     119.0
+    ]
+   },
+   "2": {
+    "mean": 421.0,
+    "low": 348.0,
+    "high": 521.0,
+    "each": [
+     394.0,
+     521.0,
+     348.0
+    ]
+   },
+   "4": {
+    "mean": 2939.6667,
+    "low": 2812.0,
+    "high": 3134.0,
+    "each": [
+     3134.0,
+     2873.0,
+     2812.0
+    ]
+   },
+   "6": {
+    "mean": 7015.3333,
+    "low": 6654.0,
+    "high": 7341.0,
+    "each": [
+     7341.0,
+     6654.0,
+     7051.0
+    ]
+   },
+   "8": {
+    "mean": 8670.6667,
+    "low": 8353.0,
+    "high": 8891.0,
+    "each": [
+     8891.0,
+     8353.0,
+     8768.0
+    ]
+   }
+  }
+ },
+ "digits/cnn/shuffled": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20490,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1087,
+   0.111,
+   0.1072
+  ],
+  "result": {
+   "0": {
+    "mean": 443.6667,
+    "low": 415.0,
+    "high": 483.0,
+    "each": [
+     415.0,
+     483.0,
+     433.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean/moved": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20475,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.5405,
+   0.5906,
+   0.5635
+  ],
+  "result": {
+   "0": {
+    "mean": 1197.6667,
+    "low": 1167.0,
+    "high": 1239.0,
+    "each": [
+     1187.0,
+     1239.0,
+     1167.0
+    ]
+   },
+   "2": {
+    "mean": 1190.0,
+    "low": 1161.0,
+    "high": 1220.0,
+    "each": [
+     1189.0,
+     1220.0,
+     1161.0
+    ]
+   },
+   "4": {
+    "mean": 1212.6667,
+    "low": 1190.0,
+    "high": 1242.0,
+    "each": [
+     1242.0,
+     1206.0,
+     1190.0
+    ]
+   },
+   "6": {
+    "mean": 1292.6667,
+    "low": 1278.0,
+    "high": 1317.0,
+    "each": [
+     1317.0,
+     1278.0,
+     1283.0
+    ]
+   },
+   "8": {
+    "mean": 1600.3333,
+    "low": 1586.0,
+    "high": 1620.0,
+    "each": [
+     1586.0,
+     1595.0,
+     1620.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean/normal": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20475,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.412,
+   0.4898,
+   0.4291
+  ],
+  "result": {
+   "0": {
+    "mean": 1029.3333,
+    "low": 982.0,
+    "high": 1109.0,
+    "each": [
+     982.0,
+     1109.0,
+     997.0
+    ]
+   },
+   "2": {
+    "mean": 1043.0,
+    "low": 986.0,
+    "high": 1144.0,
+    "each": [
+     986.0,
+     1144.0,
+     999.0
+    ]
+   },
+   "4": {
+    "mean": 1207.6667,
+    "low": 1074.0,
+    "high": 1361.0,
+    "each": [
+     1074.0,
+     1361.0,
+     1188.0
+    ]
+   },
+   "6": {
+    "mean": 1873.6667,
+    "low": 1572.0,
+    "high": 2089.0,
+    "each": [
+     1572.0,
+     2089.0,
+     1960.0
+    ]
+   },
+   "8": {
+    "mean": 3210.3333,
+    "low": 3089.0,
+    "high": 3332.0,
+    "each": [
+     3089.0,
+     3332.0,
+     3210.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean/normal/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.01",
+  "weights": 20475,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1082,
+   0.1472,
+   0.1277
+  ],
+  "result": {
+   "0": {
+    "mean": 366.0,
+    "low": 302.0,
+    "high": 408.0,
+    "each": [
+     302.0,
+     388.0,
+     408.0
+    ]
+   },
+   "2": {
+    "mean": 376.0,
+    "low": 306.0,
+    "high": 418.0,
+    "each": [
+     306.0,
+     404.0,
+     418.0
+    ]
+   },
+   "4": {
+    "mean": 379.3333,
+    "low": 318.0,
+    "high": 411.0,
+    "each": [
+     318.0,
+     411.0,
+     409.0
+    ]
+   },
+   "6": {
+    "mean": 460.0,
+    "low": 398.0,
+    "high": 514.0,
+    "each": [
+     398.0,
+     514.0,
+     468.0
+    ]
+   },
+   "8": {
+    "mean": 803.3333,
+    "low": 681.0,
+    "high": 895.0,
+    "each": [
+     681.0,
+     895.0,
+     834.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean3/moved": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20358,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.2164,
+   0.2052,
+   0.2048
+  ],
+  "result": {
+   "0": {
+    "mean": 339.3333,
+    "low": 322.0,
+    "high": 357.0,
+    "each": [
+     357.0,
+     322.0,
+     339.0
+    ]
+   },
+   "2": {
+    "mean": 336.6667,
+    "low": 297.0,
+    "high": 361.0,
+    "each": [
+     361.0,
+     297.0,
+     352.0
+    ]
+   },
+   "4": {
+    "mean": 342.3333,
+    "low": 322.0,
+    "high": 357.0,
+    "each": [
+     357.0,
+     322.0,
+     348.0
+    ]
+   },
+   "6": {
+    "mean": 387.3333,
+    "low": 360.0,
+    "high": 406.0,
+    "each": [
+     406.0,
+     360.0,
+     396.0
+    ]
+   },
+   "8": {
+    "mean": 626.0,
+    "low": 602.0,
+    "high": 639.0,
+    "each": [
+     637.0,
+     639.0,
+     602.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean3/moved/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.003",
+  "weights": 20358,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1423,
+   0.1441,
+   0.1282
+  ],
+  "result": {
+   "0": {
+    "mean": 260.3333,
+    "low": 236.0,
+    "high": 276.0,
+    "each": [
+     269.0,
+     236.0,
+     276.0
+    ]
+   },
+   "2": {
+    "mean": 259.0,
+    "low": 235.0,
+    "high": 279.0,
+    "each": [
+     263.0,
+     235.0,
+     279.0
+    ]
+   },
+   "4": {
+    "mean": 265.3333,
+    "low": 229.0,
+    "high": 284.0,
+    "each": [
+     284.0,
+     229.0,
+     283.0
+    ]
+   },
+   "6": {
+    "mean": 288.0,
+    "low": 249.0,
+    "high": 317.0,
+    "each": [
+     298.0,
+     249.0,
+     317.0
+    ]
+   },
+   "8": {
+    "mean": 420.3333,
+    "low": 401.0,
+    "high": 438.0,
+    "each": [
+     401.0,
+     422.0,
+     438.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean3/normal": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20358,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1308,
+   0.1357,
+   0.1371
+  ],
+  "result": {
+   "0": {
+    "mean": 367.6667,
+    "low": 289.0,
+    "high": 503.0,
+    "each": [
+     289.0,
+     311.0,
+     503.0
+    ]
+   },
+   "2": {
+    "mean": 393.3333,
+    "low": 354.0,
+    "high": 462.0,
+    "each": [
+     354.0,
+     364.0,
+     462.0
+    ]
+   },
+   "4": {
+    "mean": 501.0,
+    "low": 451.0,
+    "high": 573.0,
+    "each": [
+     451.0,
+     573.0,
+     479.0
+    ]
+   },
+   "6": {
+    "mean": 931.6667,
+    "low": 748.0,
+    "high": 1284.0,
+    "each": [
+     748.0,
+     1284.0,
+     763.0
+    ]
+   },
+   "8": {
+    "mean": 1964.6667,
+    "low": 1494.0,
+    "high": 2778.0,
+    "each": [
+     1494.0,
+     2778.0,
+     1622.0
+    ]
+   }
+  }
+ },
+ "digits/cnn_mean3/normal/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.003",
+  "weights": 20358,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.0838,
+   0.0881,
+   0.0837
+  ],
+  "result": {
+   "0": {
+    "mean": 233.3333,
+    "low": 207.0,
+    "high": 266.0,
+    "each": [
+     207.0,
+     266.0,
+     227.0
+    ]
+   },
+   "2": {
+    "mean": 241.0,
+    "low": 222.0,
+    "high": 276.0,
+    "each": [
+     225.0,
+     276.0,
+     222.0
+    ]
+   },
+   "4": {
+    "mean": 286.0,
+    "low": 260.0,
+    "high": 302.0,
+    "each": [
+     302.0,
+     296.0,
+     260.0
+    ]
+   },
+   "6": {
+    "mean": 464.0,
+    "low": 368.0,
+    "high": 613.0,
+    "each": [
+     613.0,
+     368.0,
+     411.0
+    ]
+   },
+   "8": {
+    "mean": 1176.3333,
+    "low": 912.0,
+    "high": 1576.0,
+    "each": [
+     1576.0,
+     912.0,
+     1041.0
+    ]
+   }
+  }
+ },
+ "digits/filters": {
+  "what": "how alike a filter of the first layer is to 1 1 1 / 0 0 0 / -1 -1 -1",
+  "examples": 16,
+  "seeds": 3,
+  "best_of_16_random_filters": {
+   "mean": 0.6,
+   "share_of_draws_with_093_or_more": 0.004399999976158142
+  },
+  "result": {
+   "most alike of 16, after training": {
+    "mean": 0.884,
+    "low": 0.81086,
+    "high": 0.92996,
+    "each": [
+     0.92996,
+     0.91114,
+     0.81086
+    ]
+   },
+   "the same filter, before training": {
+    "mean": 0.4371,
+    "low": 0.26875,
+    "high": 0.56461,
+    "each": [
+     0.56461,
+     0.47803,
+     0.26875
+    ]
+   },
+   "most opposite of 16, after training": {
+    "mean": -0.8627,
+    "low": -0.93258,
+    "high": -0.74891,
+    "each": [
+     -0.90675,
+     -0.74891,
+     -0.93258
+    ]
+   },
+   "that filter, before training": {
+    "mean": -0.4585,
+    "low": -0.53514,
+    "high": -0.35936,
+    "each": [
+     -0.35936,
+     -0.48089,
+     -0.53514
+    ]
+   }
+  }
+ },
+ "digits/ink_lost": {
+  "what": "share of the ink (sum of the grey values) that leaves the picture, in percent",
+  "examples": 10000,
+  "seeds": 1,
+  "result": {
+   "0": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "each": [
+     0.0
+    ]
+   },
+   "2": {
+    "mean": 0.0185,
+    "low": 0.01851,
+    "high": 0.01851,
+    "each": [
+     0.01851
+    ]
+   },
+   "4": {
+    "mean": 0.3982,
+    "low": 0.39823,
+    "high": 0.39823,
+    "each": [
+     0.39823
+    ]
+   },
+   "6": {
+    "mean": 2.6366,
+    "low": 2.63662,
+    "high": 2.63662,
+    "each": [
+     2.63662
+    ]
+   },
+   "8": {
+    "mean": 8.9708,
+    "low": 8.97075,
+    "high": 8.97075,
+    "each": [
+     8.97075
+    ]
+   }
+  }
+ },
+ "digits/plain/moved": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20680,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.8372,
+   0.8414,
+   0.8832
+  ],
+  "result": {
+   "0": {
+    "mean": 2670.0,
+    "low": 2512.0,
+    "high": 2895.0,
+    "each": [
+     2512.0,
+     2895.0,
+     2603.0
+    ]
+   },
+   "2": {
+    "mean": 2708.0,
+    "low": 2583.0,
+    "high": 2798.0,
+    "each": [
+     2583.0,
+     2743.0,
+     2798.0
+    ]
+   },
+   "4": {
+    "mean": 2427.0,
+    "low": 2266.0,
+    "high": 2735.0,
+    "each": [
+     2280.0,
+     2266.0,
+     2735.0
+    ]
+   },
+   "6": {
+    "mean": 2406.6667,
+    "low": 2236.0,
+    "high": 2725.0,
+    "each": [
+     2259.0,
+     2236.0,
+     2725.0
+    ]
+   },
+   "8": {
+    "mean": 2988.6667,
+    "low": 2865.0,
+    "high": 3112.0,
+    "each": [
+     2865.0,
+     2989.0,
+     3112.0
+    ]
+   }
+  }
+ },
+ "digits/plain/moved/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.003",
+  "weights": 20680,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.7449,
+   0.8323,
+   0.7704
+  ],
+  "result": {
+   "0": {
+    "mean": 2318.6667,
+    "low": 2141.0,
+    "high": 2627.0,
+    "each": [
+     2188.0,
+     2627.0,
+     2141.0
+    ]
+   },
+   "2": {
+    "mean": 2383.0,
+    "low": 2096.0,
+    "high": 2835.0,
+    "each": [
+     2096.0,
+     2835.0,
+     2218.0
+    ]
+   },
+   "4": {
+    "mean": 2310.0,
+    "low": 1861.0,
+    "high": 2638.0,
+    "each": [
+     1861.0,
+     2638.0,
+     2431.0
+    ]
+   },
+   "6": {
+    "mean": 2308.6667,
+    "low": 1897.0,
+    "high": 2560.0,
+    "each": [
+     1897.0,
+     2560.0,
+     2469.0
+    ]
+   },
+   "8": {
+    "mean": 2832.6667,
+    "low": 2659.0,
+    "high": 3004.0,
+    "each": [
+     2659.0,
+     2835.0,
+     3004.0
+    ]
+   }
+  }
+ },
+ "digits/plain/normal": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20680,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1679,
+   0.1536,
+   0.1724
+  ],
+  "result": {
+   "0": {
+    "mean": 483.6667,
+    "low": 450.0,
+    "high": 509.0,
+    "each": [
+     492.0,
+     450.0,
+     509.0
+    ]
+   },
+   "2": {
+    "mean": 2929.6667,
+    "low": 2743.0,
+    "high": 3157.0,
+    "each": [
+     3157.0,
+     2743.0,
+     2889.0
+    ]
+   },
+   "4": {
+    "mean": 7197.3333,
+    "low": 6989.0,
+    "high": 7476.0,
+    "each": [
+     7476.0,
+     7127.0,
+     6989.0
+    ]
+   },
+   "6": {
+    "mean": 8840.0,
+    "low": 8747.0,
+    "high": 8910.0,
+    "each": [
+     8910.0,
+     8863.0,
+     8747.0
+    ]
+   },
+   "8": {
+    "mean": 9186.6667,
+    "low": 9108.0,
+    "high": 9300.0,
+    "each": [
+     9300.0,
+     9108.0,
+     9152.0
+    ]
+   }
+  }
+ },
+ "digits/plain/normal/best_rate": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.003",
+  "weights": 20680,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1167,
+   0.1108,
+   0.1242
+  ],
+  "result": {
+   "0": {
+    "mean": 395.6667,
+    "low": 376.0,
+    "high": 414.0,
+    "each": [
+     376.0,
+     397.0,
+     414.0
+    ]
+   },
+   "2": {
+    "mean": 2618.3333,
+    "low": 2457.0,
+    "high": 2837.0,
+    "each": [
+     2837.0,
+     2561.0,
+     2457.0
+    ]
+   },
+   "4": {
+    "mean": 6756.0,
+    "low": 6477.0,
+    "high": 7060.0,
+    "each": [
+     7060.0,
+     6477.0,
+     6731.0
+    ]
+   },
+   "6": {
+    "mean": 8679.6667,
+    "low": 8637.0,
+    "high": 8756.0,
+    "each": [
+     8756.0,
+     8646.0,
+     8637.0
+    ]
+   },
+   "8": {
+    "mean": 9131.6667,
+    "low": 9055.0,
+    "high": 9202.0,
+    "each": [
+     9055.0,
+     9138.0,
+     9202.0
+    ]
+   }
+  }
+ },
+ "digits/plain/shuffled": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 20680,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.16,
+   0.1507,
+   0.1581
+  ],
+  "result": {
+   "0": {
+    "mean": 451.3333,
+    "low": 436.0,
+    "high": 478.0,
+    "each": [
+     440.0,
+     436.0,
+     478.0
+    ]
+   }
+  }
+ },
+ "digits/plain32/moved": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 25450,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.7805,
+   0.7702,
+   0.7407
+  ],
+  "result": {
+   "0": {
+    "mean": 2390.3333,
+    "low": 2208.0,
+    "high": 2638.0,
+    "each": [
+     2638.0,
+     2325.0,
+     2208.0
+    ]
+   },
+   "2": {
+    "mean": 2366.0,
+    "low": 2063.0,
+    "high": 2673.0,
+    "each": [
+     2673.0,
+     2362.0,
+     2063.0
+    ]
+   },
+   "4": {
+    "mean": 2143.6667,
+    "low": 1986.0,
+    "high": 2231.0,
+    "each": [
+     2214.0,
+     2231.0,
+     1986.0
+    ]
+   },
+   "6": {
+    "mean": 2007.0,
+    "low": 1910.0,
+    "high": 2093.0,
+    "each": [
+     2018.0,
+     2093.0,
+     1910.0
+    ]
+   },
+   "8": {
+    "mean": 2731.3333,
+    "low": 2580.0,
+    "high": 2889.0,
+    "each": [
+     2725.0,
+     2889.0,
+     2580.0
+    ]
+   }
+  }
+ },
+ "digits/plain32/normal": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 25450,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1452,
+   0.1311,
+   0.1388
+  ],
+  "result": {
+   "0": {
+    "mean": 417.6667,
+    "low": 394.0,
+    "high": 436.0,
+    "each": [
+     436.0,
+     394.0,
+     423.0
+    ]
+   },
+   "2": {
+    "mean": 2815.0,
+    "low": 2665.0,
+    "high": 2934.0,
+    "each": [
+     2934.0,
+     2665.0,
+     2846.0
+    ]
+   },
+   "4": {
+    "mean": 7121.6667,
+    "low": 6980.0,
+    "high": 7242.0,
+    "each": [
+     7242.0,
+     6980.0,
+     7143.0
+    ]
+   },
+   "6": {
+    "mean": 8889.3333,
+    "low": 8818.0,
+    "high": 8985.0,
+    "each": [
+     8865.0,
+     8818.0,
+     8985.0
+    ]
+   },
+   "8": {
+    "mean": 9288.3333,
+    "low": 9209.0,
+    "high": 9374.0,
+    "each": [
+     9282.0,
+     9209.0,
+     9374.0
+    ]
+   }
+  }
+ },
+ "digits/plain32/shuffled": {
+  "what": "test digits wrong, of 10,000, by how many pixels they were moved to the right",
+  "examples": 10000,
+  "seeds": 3,
+  "epochs": 5,
+  "batch": 64,
+  "optimizer": "Adam, 0.001",
+  "weights": 25450,
+  "training_digits": 60000,
+  "last_epoch_loss": [
+   0.1399,
+   0.1361,
+   0.1443
+  ],
+  "result": {
+   "0": {
+    "mean": 425.0,
+    "low": 416.0,
+    "high": 436.0,
+    "each": [
+     423.0,
+     416.0,
+     436.0
+    ]
+   }
+  }
+ },
+ "digits/rates/cnn/moved": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.003,
+  "weights": 20490,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 694.0,
+    "low": 694.0,
+    "high": 694.0,
+    "each": [
+     694.0
+    ]
+   },
+   "0.003": {
+    "mean": 546.0,
+    "low": 546.0,
+    "high": 546.0,
+    "each": [
+     546.0
+    ]
+   },
+   "0.01": {
+    "mean": 951.0,
+    "low": 951.0,
+    "high": 951.0,
+    "each": [
+     951.0
+    ]
+   }
+  }
+ },
+ "digits/rates/cnn/normal": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.003,
+  "weights": 20490,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 129.0,
+    "low": 129.0,
+    "high": 129.0,
+    "each": [
+     129.0
+    ]
+   },
+   "0.003": {
+    "mean": 125.0,
+    "low": 125.0,
+    "high": 125.0,
+    "each": [
+     125.0
+    ]
+   },
+   "0.01": {
+    "mean": 145.0,
+    "low": 145.0,
+    "high": 145.0,
+    "each": [
+     145.0
+    ]
+   }
+  }
+ },
+ "digits/rates/cnn_mean/normal": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.01,
+  "weights": 20475,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 1420.0,
+    "low": 1420.0,
+    "high": 1420.0,
+    "each": [
+     1420.0
+    ]
+   },
+   "0.003": {
+    "mean": 718.0,
+    "low": 718.0,
+    "high": 718.0,
+    "each": [
+     718.0
+    ]
+   },
+   "0.01": {
+    "mean": 524.0,
+    "low": 524.0,
+    "high": 524.0,
+    "each": [
+     524.0
+    ]
+   }
+  }
+ },
+ "digits/rates/cnn_mean3/moved": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.003,
+  "weights": 20358,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 609.0,
+    "low": 609.0,
+    "high": 609.0,
+    "each": [
+     609.0
+    ]
+   },
+   "0.003": {
+    "mean": 436.0,
+    "low": 436.0,
+    "high": 436.0,
+    "each": [
+     436.0
+    ]
+   },
+   "0.01": {
+    "mean": 471.0,
+    "low": 471.0,
+    "high": 471.0,
+    "each": [
+     471.0
+    ]
+   }
+  }
+ },
+ "digits/rates/cnn_mean3/normal": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.01,
+  "weights": 20358,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 428.0,
+    "low": 428.0,
+    "high": 428.0,
+    "each": [
+     428.0
+    ]
+   },
+   "0.003": {
+    "mean": 236.0,
+    "low": 236.0,
+    "high": 236.0,
+    "each": [
+     236.0
+    ]
+   },
+   "0.01": {
+    "mean": 234.0,
+    "low": 234.0,
+    "high": 234.0,
+    "each": [
+     234.0
+    ]
+   }
+  }
+ },
+ "digits/rates/plain/moved": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.003,
+  "weights": 20680,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 2598.0,
+    "low": 2598.0,
+    "high": 2598.0,
+    "each": [
+     2598.0
+    ]
+   },
+   "0.003": {
+    "mean": 2266.0,
+    "low": 2266.0,
+    "high": 2266.0,
+    "each": [
+     2266.0
+    ]
+   },
+   "0.01": {
+    "mean": 2688.0,
+    "low": 2688.0,
+    "high": 2688.0,
+    "each": [
+     2688.0
+    ]
+   }
+  }
+ },
+ "digits/rates/plain/normal": {
+  "what": "digits for choosing wrong, of 10,000, by learning rate",
+  "examples": 10000,
+  "seeds": 1,
+  "best": 0.003,
+  "weights": 20680,
+  "epochs": 5,
+  "training_digits": 50000,
+  "result": {
+   "0.001": {
+    "mean": 510.0,
+    "low": 510.0,
+    "high": 510.0,
+    "each": [
+     510.0
+    ]
+   },
+   "0.003": {
+    "mean": 437.0,
+    "low": 437.0,
+    "high": 437.0,
+    "each": [
+     437.0
+    ]
+   },
+   "0.01": {
+    "mean": 471.0,
+    "low": 471.0,
+    "high": 471.0,
+    "each": [
+     471.0
+    ]
+   }
+  }
+ },
+ "speed/compile/1 threads/training": {
+  "what": "milliseconds for one training step with 64 digits, median of each round",
+  "examples": 64,
+  "first_hand": 1405,
+  "seeds": 5,
+  "threads": 1,
+  "network": "cnn, 20,490 weights",
+  "hands_in_each_round": 100,
+  "result": {
+   "as it is": {
+    "mean": 12.3877,
+    "low": 11.94062,
+    "high": 12.69616,
+    "each": [
+     12.45189,
+     12.69616,
+     12.54343,
+     12.30639,
+     11.94062
+    ]
+   },
+   "compiled": {
+    "mean": 26.946,
+    "low": 26.22361,
+    "high": 27.68501,
+    "each": [
+     26.31973,
+     27.34182,
+     27.68501,
+     27.16003,
+     26.22361
+    ]
+   }
+  }
+ },
+ "speed/compile/1 threads/use": {
+  "what": "milliseconds for the scores of 64 digits, median of each round",
+  "examples": 64,
+  "seeds": 5,
+  "threads": 1,
+  "network": "cnn, 20,490 weights",
+  "hands_in_each_round": 100,
+  "result": {
+   "as it is": {
+    "mean": 6.6368,
+    "low": 6.6142,
+    "high": 6.66232,
+    "each": [
+     6.62356,
+     6.6142,
+     6.66232,
+     6.64144,
+     6.64242
+    ]
+   },
+   "compiled": {
+    "mean": 3.0265,
+    "low": 2.99636,
+    "high": 3.04779,
+    "each": [
+     3.04779,
+     3.01938,
+     3.04686,
+     2.99636,
+     3.02197
+    ]
+   }
+  }
+ },
+ "speed/compile/2 threads/training": {
+  "what": "milliseconds for one training step with 64 digits, median of each round",
+  "examples": 64,
+  "first_hand": 1394,
+  "seeds": 5,
+  "threads": 2,
+  "network": "cnn, 20,490 weights",
+  "hands_in_each_round": 100,
+  "result": {
+   "as it is": {
+    "mean": 8.2775,
+    "low": 7.66185,
+    "high": 8.86255,
+    "each": [
+     7.66185,
+     8.86255,
+     8.33855,
+     8.17118,
+     8.35319
+    ]
+   },
+   "compiled": {
+    "mean": 16.2196,
+    "low": 13.91503,
+    "high": 18.9721,
+    "each": [
+     15.26376,
+     18.16449,
+     13.91503,
+     14.78251,
+     18.9721
+    ]
+   }
+  }
+ },
+ "speed/compile/2 threads/use": {
+  "what": "milliseconds for the scores of 64 digits, median of each round",
+  "examples": 64,
+  "seeds": 5,
+  "threads": 2,
+  "network": "cnn, 20,490 weights",
+  "hands_in_each_round": 100,
+  "result": {
+   "as it is": {
+    "mean": 5.5386,
+    "low": 4.52299,
+    "high": 6.67916,
+    "each": [
+     5.10069,
+     6.67916,
+     6.65794,
+     4.73204,
+     4.52299
+    ]
+   },
+   "compiled": {
+    "mean": 2.0334,
+    "low": 1.77237,
+    "high": 2.41908,
+    "each": [
+     1.77237,
+     2.41908,
+     2.40444,
+     1.78173,
+     1.78916
+    ]
+   }
+  }
+ },
+ "spell/count": {
+  "what": "for each letter: how often its most common next letter comes. Together: the best without memory, of 10",
+  "examples": 10,
+  "seeds": 1,
+  "result": {
+   "m": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "each": [
+     1.0
+    ]
+   },
+   "i": {
+    "mean": 2.0,
+    "low": 2.0,
+    "high": 2.0,
+    "each": [
+     2.0
+    ]
+   },
+   "s": {
+    "mean": 2.0,
+    "low": 2.0,
+    "high": 2.0,
+    "each": [
+     2.0
+    ]
+   },
+   "p": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "each": [
+     1.0
+    ]
+   },
+   "together": {
+    "mean": 6.0,
+    "low": 6.0,
+    "high": 6.0,
+    "each": [
+     6.0
+    ]
+   }
+  }
+ },
+ "spell/first_perfect_step": {
+  "what": "the first step at which it says ississippi (-1: never in 300 steps)",
+  "examples": 20,
+  "seeds": 20,
+  "weights": {
+   "with_note": 152,
+   "without": 176
+  },
+  "result": {
+   "with": {
+    "mean": 38.4,
+    "low": 14.0,
+    "high": 115.0,
+    "each": [
+     43.0,
+     18.0,
+     16.0,
+     23.0,
+     53.0,
+     38.0,
+     44.0,
+     20.0,
+     22.0,
+     45.0,
+     39.0,
+     33.0,
+     29.0,
+     115.0,
+     31.0,
+     22.0,
+     50.0,
+     14.0,
+     62.0,
+     51.0
+    ]
+   },
+   "without": {
+    "mean": -1.0,
+    "low": -1.0,
+    "high": -1.0,
+    "each": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   }
+  }
+ },
+ "spell/perfect_after_100": {
+  "what": "how many of 20 starts got all 10 right after 100 steps",
+  "examples": 20,
+  "seeds": 20,
+  "result": {
+   "note of 1": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "each": [
+     0.0
+    ]
+   },
+   "note of 2": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "each": [
+     1.0
+    ]
+   },
+   "note of 3": {
+    "mean": 5.0,
+    "low": 5.0,
+    "high": 5.0,
+    "each": [
+     5.0
+    ]
+   },
+   "note of 4": {
+    "mean": 12.0,
+    "low": 12.0,
+    "high": 12.0,
+    "each": [
+     12.0
+    ]
+   },
+   "note of 6": {
+    "mean": 18.0,
+    "low": 18.0,
+    "high": 18.0,
+    "each": [
+     18.0
+    ]
+   },
+   "note of 8": {
+    "mean": 19.0,
+    "low": 19.0,
+    "high": 19.0,
+    "each": [
+     19.0
+    ]
+   },
+   "note of 12": {
+    "mean": 20.0,
+    "low": 20.0,
+    "high": 20.0,
+    "each": [
+     20.0
+    ]
+   },
+   "note of 16": {
+    "mean": 20.0,
+    "low": 20.0,
+    "high": 20.0,
+    "each": [
+     20.0
+    ]
+   },
+   "no note": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "each": [
+     0.0
+    ]
+   }
+  }
+ },
+ "spell/perfect_after_300": {
+  "what": "how many of 20 starts got all 10 right after 300 steps",
+  "examples": 20,
+  "seeds": 20,
+  "result": {
+   "note of 1": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "each": [
+     0.0
+    ]
+   },
+   "note of 2": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0
+    ]
+   },
+   "note of 3": {
+    "mean": 13.0,
+    "low": 13.0,
+    "high": 13.0,
+    "each": [
+     13.0
+    ]
+   },
+   "note of 4": {
+    "mean": 17.0,
+    "low": 17.0,
+    "high": 17.0,
+    "each": [
+     17.0
+    ]
+   },
+   "note of 6": {
+    "mean": 20.0,
+    "low": 20.0,
+    "high": 20.0,
+    "each": [
+     20.0
+    ]
+   },
+   "note of 8": {
+    "mean": 20.0,
+    "low": 20.0,
+    "high": 20.0,
+    "each": [
+     20.0
+    ]
+   },
+   "note of 12": {
+    "mean": 20.0,
+    "low": 20.0,
+    "high": 20.0,
+    "each": [
+     20.0
+    ]
+   },
+   "note of 16": {
+    "mean": 20.0,
+    "low": 20.0,
+    "high": 20.0,
+    "each": [
+     20.0
+    ]
+   },
+   "no note": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "each": [
+     0.0
+    ]
+   }
+  }
+ },
+ "spell/right_after_100": {
+  "what": "next letters right, of 10, after 100 steps",
+  "examples": 10,
+  "seeds": 20,
+  "lr": 0.02,
+  "result": {
+   "note of 1": {
+    "mean": 6.65,
+    "low": 4.0,
+    "high": 8.0,
+    "each": [
+     6.0,
+     8.0,
+     4.0,
+     8.0,
+     6.0,
+     7.0,
+     8.0,
+     8.0,
+     5.0,
+     7.0,
+     7.0,
+     6.0,
+     8.0,
+     8.0,
+     4.0,
+     7.0,
+     7.0,
+     6.0,
+     8.0,
+     5.0
+    ]
+   },
+   "note of 2": {
+    "mean": 8.15,
+    "low": 6.0,
+    "high": 10.0,
+    "each": [
+     8.0,
+     9.0,
+     9.0,
+     7.0,
+     6.0,
+     9.0,
+     7.0,
+     6.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     10.0,
+     6.0,
+     8.0,
+     6.0
+    ]
+   },
+   "note of 3": {
+    "mean": 9.2,
+    "low": 8.0,
+    "high": 10.0,
+    "each": [
+     9.0,
+     9.0,
+     10.0,
+     9.0,
+     10.0,
+     9.0,
+     9.0,
+     8.0,
+     9.0,
+     10.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     10.0,
+     9.0,
+     10.0,
+     9.0,
+     9.0,
+     9.0
+    ]
+   },
+   "note of 4": {
+    "mean": 9.4,
+    "low": 6.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     9.0,
+     10.0,
+     9.0,
+     9.0,
+     9.0,
+     10.0,
+     9.0,
+     6.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     8.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0
+    ]
+   },
+   "note of 6": {
+    "mean": 9.9,
+    "low": 9.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 8": {
+    "mean": 9.95,
+    "low": 9.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 12": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 16": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "no note": {
+    "mean": 6.0,
+    "low": 6.0,
+    "high": 6.0,
+    "each": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0
+    ]
+   }
+  }
+ },
+ "spell/right_after_300": {
+  "what": "next letters right, of 10, after 300 steps",
+  "examples": 10,
+  "seeds": 20,
+  "lr": 0.02,
+  "result": {
+   "note of 1": {
+    "mean": 7.5,
+    "low": 6.0,
+    "high": 9.0,
+    "each": [
+     6.0,
+     8.0,
+     8.0,
+     8.0,
+     9.0,
+     7.0,
+     8.0,
+     8.0,
+     6.0,
+     7.0,
+     7.0,
+     8.0,
+     8.0,
+     8.0,
+     7.0,
+     7.0,
+     7.0,
+     8.0,
+     8.0,
+     7.0
+    ]
+   },
+   "note of 2": {
+    "mean": 9.05,
+    "low": 7.0,
+    "high": 10.0,
+    "each": [
+     8.0,
+     10.0,
+     10.0,
+     7.0,
+     7.0,
+     9.0,
+     9.0,
+     8.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     7.0,
+     8.0,
+     9.0
+    ]
+   },
+   "note of 3": {
+    "mean": 9.65,
+    "low": 9.0,
+    "high": 10.0,
+    "each": [
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     9.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     9.0
+    ]
+   },
+   "note of 4": {
+    "mean": 9.85,
+    "low": 9.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     9.0,
+     10.0,
+     9.0,
+     10.0,
+     9.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 6": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 8": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 12": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "note of 16": {
+    "mean": 10.0,
+    "low": 10.0,
+    "high": 10.0,
+    "each": [
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ]
+   },
+   "no note": {
+    "mean": 6.0,
+    "low": 6.0,
+    "high": 6.0,
+    "each": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0
+    ]
+   }
+  }
+ },
+ "towns/by_country": {
+  "what": "new names right, in percent, by country (190 names each)",
+  "examples": 190,
+  "seeds": 3,
+  "result": {
+   "pairs": {
+    "Brazil": {
+     "mean": 68.0702,
+     "low": 67.36842,
+     "high": 68.94737,
+     "each": [
+      67.36842,
+      67.89474,
+      68.94737
+     ]
+    },
+    "Britain": {
+     "mean": 75.2632,
+     "low": 74.73684,
+     "high": 75.78948,
+     "each": [
+      75.78948,
+      75.26316,
+      74.73684
+     ]
+    },
+    "France": {
+     "mean": 76.4912,
+     "low": 76.31579,
+     "high": 76.84211,
+     "each": [
+      76.84211,
+      76.31579,
+      76.31579
+     ]
+    },
+    "Germany": {
+     "mean": 79.6491,
+     "low": 79.47369,
+     "high": 80.0,
+     "each": [
+      80.0,
+      79.47369,
+      79.47369
+     ]
+    },
+    "India": {
+     "mean": 79.2983,
+     "low": 78.94737,
+     "high": 79.47369,
+     "each": [
+      79.47369,
+      78.94737,
+      79.47369
+     ]
+    },
+    "Italy": {
+     "mean": 70.7018,
+     "low": 70.0,
+     "high": 71.57895,
+     "each": [
+      71.57895,
+      70.52631,
+      70.0
+     ]
+    },
+    "Japan": {
+     "mean": 91.4035,
+     "low": 91.05263,
+     "high": 92.10526,
+     "each": [
+      92.10526,
+      91.05263,
+      91.05263
+     ]
+    },
+    "Poland": {
+     "mean": 90.7018,
+     "low": 90.0,
+     "high": 91.57895,
+     "each": [
+      90.52632,
+      91.57895,
+      90.0
+     ]
+    },
+    "Spain": {
+     "mean": 66.3158,
+     "low": 65.78947,
+     "high": 66.8421,
+     "each": [
+      66.8421,
+      65.78947,
+      66.31579
+     ]
+    },
+    "Turkey": {
+     "mean": 79.4737,
+     "low": 78.94737,
+     "high": 80.0,
+     "each": [
+      80.0,
+      78.94737,
+      79.47369
+     ]
+    }
+   },
+   "GRU": {
+    "Brazil": {
+     "mean": 67.7193,
+     "low": 63.15789,
+     "high": 74.73684,
+     "each": [
+      63.15789,
+      74.73684,
+      65.26316
+     ]
+    },
+    "Britain": {
+     "mean": 74.7368,
+     "low": 74.21052,
+     "high": 75.78948,
+     "each": [
+      74.21052,
+      74.21052,
+      75.78948
+     ]
+    },
+    "France": {
+     "mean": 74.0351,
+     "low": 71.57895,
+     "high": 77.89474,
+     "each": [
+      71.57895,
+      72.63158,
+      77.89474
+     ]
+    },
+    "Germany": {
+     "mean": 80.1754,
+     "low": 77.36842,
+     "high": 82.63158,
+     "each": [
+      80.52632,
+      77.36842,
+      82.63158
+     ]
+    },
+    "India": {
+     "mean": 72.1053,
+     "low": 69.47368,
+     "high": 74.21052,
+     "each": [
+      72.63158,
+      69.47368,
+      74.21052
+     ]
+    },
+    "Italy": {
+     "mean": 66.8421,
+     "low": 64.21053,
+     "high": 68.42105,
+     "each": [
+      68.42105,
+      64.21053,
+      67.89474
+     ]
+    },
+    "Japan": {
+     "mean": 87.7193,
+     "low": 85.78947,
+     "high": 88.94737,
+     "each": [
+      88.94737,
+      88.42105,
+      85.78947
+     ]
+    },
+    "Poland": {
+     "mean": 88.2456,
+     "low": 85.26316,
+     "high": 90.52632,
+     "each": [
+      85.26316,
+      90.52632,
+      88.94737
+     ]
+    },
+    "Spain": {
+     "mean": 61.9298,
+     "low": 58.94737,
+     "high": 64.21053,
+     "each": [
+      62.63158,
+      58.94737,
+      64.21053
+     ]
+    },
+    "Turkey": {
+     "mean": 71.0526,
+     "low": 68.42105,
+     "high": 74.21052,
+     "each": [
+      74.21052,
+      70.52631,
+      68.42105
+     ]
+    }
+   }
+  }
+ },
+ "towns/by_length": {
+  "what": "new names right, in percent, by the number of letters",
+  "examples": {
+   "3 to 5": 215,
+   "6 to 8": 751,
+   "9 to 12": 596,
+   "13 to 20": 338,
+   "all": 1900
+  },
+  "seeds": 3,
+  "result": {
+   "letters, 3 to 5": {
+    "mean": 32.5581,
+    "low": 32.09302,
+    "high": 33.48837,
+    "each": [
+     33.48837,
+     32.09302,
+     32.09302
+    ]
+   },
+   "letters, 6 to 8": {
+    "mean": 46.6489,
+    "low": 46.33822,
+    "high": 46.87084,
+    "each": [
+     46.73768,
+     46.33822,
+     46.87084
+    ]
+   },
+   "letters, 9 to 12": {
+    "mean": 58.8367,
+    "low": 57.8859,
+    "high": 59.73154,
+    "each": [
+     57.8859,
+     58.89262,
+     59.73154
+    ]
+   },
+   "letters, 13 to 20": {
+    "mean": 72.288,
+    "low": 70.71006,
+    "high": 73.96449,
+    "each": [
+     72.18935,
+     70.71006,
+     73.96449
+    ]
+   },
+   "letters, all": {
+    "mean": 53.4386,
+    "low": 53.0,
+    "high": 54.05263,
+    "each": [
+     53.26316,
+     53.0,
+     54.05263
+    ]
+   },
+   "pairs, 3 to 5": {
+    "mean": 57.6744,
+    "low": 57.2093,
+    "high": 58.13953,
+    "each": [
+     57.2093,
+     58.13953,
+     57.67442
+    ]
+   },
+   "pairs, 6 to 8": {
+    "mean": 72.348,
+    "low": 71.90413,
+    "high": 73.10253,
+    "each": [
+     73.10253,
+     71.90413,
+     72.03729
+    ]
+   },
+   "pairs, 9 to 12": {
+    "mean": 84.4519,
+    "low": 84.22819,
+    "high": 84.73154,
+    "each": [
+     84.73154,
+     84.39597,
+     84.22819
+    ]
+   },
+   "pairs, 13 to 20": {
+    "mean": 90.6312,
+    "low": 90.53255,
+    "high": 90.8284,
+    "each": [
+     90.53255,
+     90.53255,
+     90.8284
+    ]
+   },
+   "pairs, all": {
+    "mean": 77.7368,
+    "low": 77.57895,
+    "high": 78.05263,
+    "each": [
+     78.05263,
+     77.57895,
+     77.57895
+    ]
+   },
+   "RNN, 3 to 5": {
+    "mean": 50.5426,
+    "low": 48.37209,
+    "high": 51.6279,
+    "each": [
+     48.37209,
+     51.6279,
+     51.6279
+    ]
+   },
+   "RNN, 6 to 8": {
+    "mean": 67.3324,
+    "low": 66.44474,
+    "high": 68.57523,
+    "each": [
+     66.44474,
+     66.97736,
+     68.57523
+    ]
+   },
+   "RNN, 9 to 12": {
+    "mean": 79.7539,
+    "low": 78.35571,
+    "high": 81.87919,
+    "each": [
+     79.02685,
+     81.87919,
+     78.35571
+    ]
+   },
+   "RNN, 13 to 20": {
+    "mean": 83.5306,
+    "low": 82.54438,
+    "high": 84.61539,
+    "each": [
+     82.54438,
+     84.61539,
+     83.43195
+    ]
+   },
+   "RNN, all": {
+    "mean": 72.2105,
+    "low": 71.21053,
+    "high": 73.05263,
+    "each": [
+     71.21053,
+     73.05263,
+     72.36842
+    ]
+   },
+   "GRU, 3 to 5": {
+    "mean": 53.4884,
+    "low": 53.02325,
+    "high": 53.95349,
+    "each": [
+     53.48837,
+     53.02325,
+     53.95349
+    ]
+   },
+   "GRU, 6 to 8": {
+    "mean": 69.1966,
+    "low": 68.57523,
+    "high": 70.03995,
+    "each": [
+     68.9747,
+     68.57523,
+     70.03995
+    ]
+   },
+   "GRU, 9 to 12": {
+    "mean": 81.4877,
+    "low": 81.04027,
+    "high": 81.87919,
+    "each": [
+     81.87919,
+     81.04027,
+     81.54362
+    ]
+   },
+   "GRU, 13 to 20": {
+    "mean": 87.0809,
+    "low": 85.2071,
+    "high": 88.46154,
+    "each": [
+     85.2071,
+     87.57396,
+     88.46154
+    ]
+   },
+   "GRU, all": {
+    "mean": 74.4561,
+    "low": 74.10526,
+    "high": 75.10526,
+    "each": [
+     74.15789,
+     74.10526,
+     75.10526
+    ]
+   }
+  }
+ },
+ "towns/compare/GRU": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16874,
+  "epochs": 15,
+  "chosen_epoch": [
+   10,
+   8,
+   7
+  ],
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   88.7,
+   86.5,
+   85.3
+  ],
+  "right_of_names_for_choosing": [
+   75.4,
+   74.7,
+   76.5
+  ],
+  "result": {
+   "mean": 74.4561,
+   "low": 74.10526,
+   "high": 75.10526,
+   "each": [
+    74.15789,
+    74.10526,
+    75.10526
+   ]
+  }
+ },
+ "towns/compare/GRU, both directions": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 17088,
+  "epochs": 15,
+  "chosen_epoch": [
+   8,
+   15,
+   9
+  ],
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   86.7,
+   93.9,
+   88.2
+  ],
+  "right_of_names_for_choosing": [
+   76.0,
+   76.6,
+   75.7
+  ],
+  "result": {
+   "mean": 74.9649,
+   "low": 74.78948,
+   "high": 75.21052,
+   "each": [
+    74.78948,
+    74.89474,
+    75.21052
+   ]
+  }
+ },
+ "towns/compare/GRU, two layers": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16909,
+  "epochs": 15,
+  "chosen_epoch": [
+   15,
+   13,
+   12
+  ],
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   91.1,
+   90.4,
+   89.1
+  ],
+  "right_of_names_for_choosing": [
+   75.9,
+   74.8,
+   76.1
+  ],
+  "result": {
+   "mean": 75.1404,
+   "low": 73.47369,
+   "high": 76.31579,
+   "each": [
+    75.63158,
+    73.47369,
+    76.31579
+   ]
+  }
+ },
+ "towns/compare/RNN": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16935,
+  "epochs": 15,
+  "chosen_epoch": [
+   15,
+   15,
+   15
+  ],
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   82.4,
+   82.9,
+   81.9
+  ],
+  "right_of_names_for_choosing": [
+   72.9,
+   73.2,
+   73.2
+  ],
+  "result": {
+   "mean": 72.2105,
+   "low": 71.21053,
+   "high": 73.05263,
+   "each": [
+    71.21053,
+    73.05263,
+    72.36842
+   ]
+  }
+ },
+ "towns/compare/big GRU": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 277952,
+  "epochs": 15,
+  "chosen_epoch": [
+   12,
+   14,
+   7
+  ],
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   97.8,
+   99.0,
+   90.4
+  ],
+  "right_of_names_for_choosing": [
+   79.4,
+   79.1,
+   79.6
+  ],
+  "result": {
+   "mean": 78.3158,
+   "low": 77.31579,
+   "high": 78.94737,
+   "each": [
+    78.94737,
+    77.31579,
+    78.68421
+   ]
+  }
+ },
+ "towns/compare/filters": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16846,
+  "epochs": 15,
+  "chosen_epoch": [
+   11,
+   10,
+   9
+  ],
+  "learning_rate": 0.01,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   86.3,
+   86.3,
+   86.1
+  ],
+  "right_of_names_for_choosing": [
+   76.7,
+   77.8,
+   76.7
+  ],
+  "result": {
+   "mean": 77.3509,
+   "low": 76.47368,
+   "high": 77.94737,
+   "each": [
+    76.47368,
+    77.63158,
+    77.94737
+   ]
+  }
+ },
+ "towns/compare/letters": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 310,
+  "epochs": 15,
+  "chosen_epoch": [
+   14,
+   12,
+   12
+  ],
+  "learning_rate": 0.01,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   56.0,
+   55.7,
+   55.7
+  ],
+  "right_of_names_for_choosing": [
+   54.9,
+   55.1,
+   54.7
+  ],
+  "result": {
+   "mean": 53.4386,
+   "low": 53.0,
+   "high": 54.05263,
+   "each": [
+    53.26316,
+    53.0,
+    54.05263
+   ]
+  }
+ },
+ "towns/compare/pairs": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 9000,
+  "epochs": 15,
+  "chosen_epoch": [
+   15,
+   13,
+   12
+  ],
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_training_names": [
+   84.2,
+   84.0,
+   83.9
+  ],
+  "right_of_names_for_choosing": [
+   77.3,
+   77.1,
+   77.2
+  ],
+  "result": {
+   "mean": 77.7368,
+   "low": 77.57895,
+   "high": 78.05263,
+   "each": [
+    78.05263,
+    77.57895,
+    77.57895
+   ]
+  }
+ },
+ "towns/compare/pairs+triples": {
+  "what": "new names right, in percent (always the same country: 10)",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 279000,
+  "epochs": 15,
+  "chosen_epoch": [
+   13,
+   13,
+   5
+  ],
+  "learning_rate": 0.01,
+  "weight_decay": 0.3,
+  "training_names": 15200,
+  "right_of_training_names": [
+   93.5,
+   93.4,
+   93.2
+  ],
+  "right_of_names_for_choosing": [
+   81.6,
+   81.6,
+   81.6
+  ],
+  "result": {
+   "mean": 81.7018,
+   "low": 81.47368,
+   "high": 81.89474,
+   "each": [
+    81.89474,
+    81.47368,
+    81.73684
+   ]
+  }
+ },
+ "towns/dropout/GRU, 30 epochs": {
+  "what": "new names right, in percent, with dropout",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16874,
+  "epochs": 30,
+  "chosen_epoch": [
+   30,
+   28,
+   27
+  ],
+  "dropout": 0.2,
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_names_for_choosing": [
+   77.6,
+   77.5,
+   77.9
+  ],
+  "result": {
+   "mean": 76.5614,
+   "low": 76.36842,
+   "high": 76.73684,
+   "each": [
+    76.57894,
+    76.36842,
+    76.73684
+   ]
+  }
+ },
+ "towns/dropout/GRU, 60 epochs": {
+  "what": "new names right, in percent, with dropout",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16874,
+  "epochs": 60,
+  "chosen_epoch": [
+   52,
+   47,
+   35
+  ],
+  "dropout": 0.2,
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_names_for_choosing": [
+   78.1,
+   77.8,
+   78.9
+  ],
+  "result": {
+   "mean": 77.1579,
+   "low": 76.63158,
+   "high": 77.52631,
+   "each": [
+    77.31579,
+    76.63158,
+    77.52631
+   ]
+  }
+ },
+ "towns/dropout/big GRU, 30 epochs": {
+  "what": "new names right, in percent, with dropout",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 277952,
+  "epochs": 30,
+  "chosen_epoch": [
+   20,
+   17,
+   19
+  ],
+  "dropout": 0.4,
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_names_for_choosing": [
+   80.3,
+   79.7,
+   80.3
+  ],
+  "result": {
+   "mean": 79.1754,
+   "low": 78.94737,
+   "high": 79.47369,
+   "each": [
+    78.94737,
+    79.47369,
+    79.10526
+   ]
+  }
+ },
+ "towns/dropout/pairs+triples, 30 epochs": {
+  "what": "new names right, in percent, with dropout",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 279000,
+  "epochs": 30,
+  "chosen_epoch": [
+   19,
+   26,
+   23
+  ],
+  "dropout": 0.4,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_names_for_choosing": [
+   81.8,
+   81.9,
+   82.0
+  ],
+  "result": {
+   "mean": 82.5263,
+   "low": 82.36842,
+   "high": 82.63158,
+   "each": [
+    82.36842,
+    82.63158,
+    82.57895
+   ]
+  }
+ },
+ "towns/dropout/pairs, 30 epochs": {
+  "what": "new names right, in percent, with dropout",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 9000,
+  "epochs": 30,
+  "chosen_epoch": [
+   3,
+   5,
+   25
+  ],
+  "dropout": 0.2,
+  "learning_rate": 0.01,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_names_for_choosing": [
+   77.5,
+   77.3,
+   77.7
+  ],
+  "result": {
+   "mean": 77.5614,
+   "low": 77.52631,
+   "high": 77.63158,
+   "each": [
+    77.52631,
+    77.63158,
+    77.52631
+   ]
+  }
+ },
+ "towns/dropout/pairs, 60 epochs": {
+  "what": "new names right, in percent, with dropout",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 9000,
+  "epochs": 60,
+  "chosen_epoch": [
+   3,
+   51,
+   25
+  ],
+  "dropout": 0.2,
+  "learning_rate": 0.01,
+  "weight_decay": 0.01,
+  "training_names": 15200,
+  "right_of_names_for_choosing": [
+   77.5,
+   77.5,
+   77.7
+  ],
+  "result": {
+   "mean": 77.4035,
+   "low": 77.1579,
+   "high": 77.52631,
+   "each": [
+    77.52631,
+    77.1579,
+    77.52631
+   ]
+  }
+ },
+ "towns/dropout_tune/GRU": {
+  "what": "share right of the 1,900 names for choosing, by dropout, learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.2 0.003 0.01",
+  "epochs": 30,
+  "result": {
+   "0.2 0.001 0.01": {
+    "mean": 0.7653,
+    "low": 0.76526,
+    "high": 0.76526,
+    "each": [
+     0.76526
+    ]
+   },
+   "0.2 0.001 0.3": {
+    "mean": 0.7179,
+    "low": 0.71789,
+    "high": 0.71789,
+    "each": [
+     0.71789
+    ]
+   },
+   "0.2 0.003 0.01": {
+    "mean": 0.7795,
+    "low": 0.77947,
+    "high": 0.77947,
+    "each": [
+     0.77947
+    ]
+   },
+   "0.2 0.003 0.3": {
+    "mean": 0.7432,
+    "low": 0.74316,
+    "high": 0.74316,
+    "each": [
+     0.74316
+    ]
+   },
+   "0.2 0.01 0.01": {
+    "mean": 0.77,
+    "low": 0.77,
+    "high": 0.77,
+    "each": [
+     0.77
+    ]
+   },
+   "0.2 0.01 0.3": {
+    "mean": 0.7232,
+    "low": 0.72316,
+    "high": 0.72316,
+    "each": [
+     0.72316
+    ]
+   },
+   "0.4 0.001 0.01": {
+    "mean": 0.7453,
+    "low": 0.74526,
+    "high": 0.74526,
+    "each": [
+     0.74526
+    ]
+   },
+   "0.4 0.001 0.3": {
+    "mean": 0.6832,
+    "low": 0.68316,
+    "high": 0.68316,
+    "each": [
+     0.68316
+    ]
+   },
+   "0.4 0.003 0.01": {
+    "mean": 0.7674,
+    "low": 0.76737,
+    "high": 0.76737,
+    "each": [
+     0.76737
+    ]
+   },
+   "0.4 0.003 0.3": {
+    "mean": 0.6958,
+    "low": 0.69579,
+    "high": 0.69579,
+    "each": [
+     0.69579
+    ]
+   },
+   "0.4 0.01 0.01": {
+    "mean": 0.741,
+    "low": 0.74105,
+    "high": 0.74105,
+    "each": [
+     0.74105
+    ]
+   },
+   "0.4 0.01 0.3": {
+    "mean": 0.6805,
+    "low": 0.68053,
+    "high": 0.68053,
+    "each": [
+     0.68053
+    ]
+   }
+  }
+ },
+ "towns/dropout_tune/big GRU": {
+  "what": "share right of the 1,900 names for choosing, by dropout, learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.4 0.003 0.01",
+  "epochs": 30,
+  "result": {
+   "0.2 0.001 0.01": {
+    "mean": 0.7953,
+    "low": 0.79526,
+    "high": 0.79526,
+    "each": [
+     0.79526
+    ]
+   },
+   "0.2 0.003 0.01": {
+    "mean": 0.7879,
+    "low": 0.78789,
+    "high": 0.78789,
+    "each": [
+     0.78789
+    ]
+   },
+   "0.2 0.01 0.01": {
+    "mean": 0.7084,
+    "low": 0.70842,
+    "high": 0.70842,
+    "each": [
+     0.70842
+    ]
+   },
+   "0.4 0.001 0.01": {
+    "mean": 0.8005,
+    "low": 0.80053,
+    "high": 0.80053,
+    "each": [
+     0.80053
+    ]
+   },
+   "0.4 0.003 0.01": {
+    "mean": 0.8053,
+    "low": 0.80526,
+    "high": 0.80526,
+    "each": [
+     0.80526
+    ]
+   },
+   "0.4 0.01 0.01": {
+    "mean": 0.6774,
+    "low": 0.67737,
+    "high": 0.67737,
+    "each": [
+     0.67737
+    ]
+   }
+  }
+ },
+ "towns/dropout_tune/pairs": {
+  "what": "share right of the 1,900 names for choosing, by dropout, learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.2 0.01 0.01",
+  "epochs": 30,
+  "result": {
+   "0.2 0.001 0.01": {
+    "mean": 0.7747,
+    "low": 0.77474,
+    "high": 0.77474,
+    "each": [
+     0.77474
+    ]
+   },
+   "0.2 0.001 0.3": {
+    "mean": 0.7621,
+    "low": 0.76211,
+    "high": 0.76211,
+    "each": [
+     0.76211
+    ]
+   },
+   "0.2 0.003 0.01": {
+    "mean": 0.7758,
+    "low": 0.77579,
+    "high": 0.77579,
+    "each": [
+     0.77579
+    ]
+   },
+   "0.2 0.003 0.3": {
+    "mean": 0.7642,
+    "low": 0.76421,
+    "high": 0.76421,
+    "each": [
+     0.76421
+    ]
+   },
+   "0.2 0.01 0.01": {
+    "mean": 0.7768,
+    "low": 0.77684,
+    "high": 0.77684,
+    "each": [
+     0.77684
+    ]
+   },
+   "0.2 0.01 0.3": {
+    "mean": 0.7626,
+    "low": 0.76263,
+    "high": 0.76263,
+    "each": [
+     0.76263
+    ]
+   },
+   "0.4 0.001 0.01": {
+    "mean": 0.769,
+    "low": 0.76895,
+    "high": 0.76895,
+    "each": [
+     0.76895
+    ]
+   },
+   "0.4 0.001 0.3": {
+    "mean": 0.7626,
+    "low": 0.76263,
+    "high": 0.76263,
+    "each": [
+     0.76263
+    ]
+   },
+   "0.4 0.003 0.01": {
+    "mean": 0.7742,
+    "low": 0.77421,
+    "high": 0.77421,
+    "each": [
+     0.77421
+    ]
+   },
+   "0.4 0.003 0.3": {
+    "mean": 0.7642,
+    "low": 0.76421,
+    "high": 0.76421,
+    "each": [
+     0.76421
+    ]
+   },
+   "0.4 0.01 0.01": {
+    "mean": 0.7716,
+    "low": 0.77158,
+    "high": 0.77158,
+    "each": [
+     0.77158
+    ]
+   },
+   "0.4 0.01 0.3": {
+    "mean": 0.7574,
+    "low": 0.75737,
+    "high": 0.75737,
+    "each": [
+     0.75737
+    ]
+   }
+  }
+ },
+ "towns/dropout_tune/pairs+triples": {
+  "what": "share right of the 1,900 names for choosing, by dropout, learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.4 0.001 0.01",
+  "epochs": 30,
+  "result": {
+   "0.2 0.001 0.01": {
+    "mean": 0.8163,
+    "low": 0.81632,
+    "high": 0.81632,
+    "each": [
+     0.81632
+    ]
+   },
+   "0.2 0.001 0.3": {
+    "mean": 0.8168,
+    "low": 0.81684,
+    "high": 0.81684,
+    "each": [
+     0.81684
+    ]
+   },
+   "0.2 0.003 0.01": {
+    "mean": 0.8142,
+    "low": 0.81421,
+    "high": 0.81421,
+    "each": [
+     0.81421
+    ]
+   },
+   "0.2 0.003 0.3": {
+    "mean": 0.8179,
+    "low": 0.81789,
+    "high": 0.81789,
+    "each": [
+     0.81789
+    ]
+   },
+   "0.2 0.01 0.01": {
+    "mean": 0.8163,
+    "low": 0.81632,
+    "high": 0.81632,
+    "each": [
+     0.81632
+    ]
+   },
+   "0.2 0.01 0.3": {
+    "mean": 0.8163,
+    "low": 0.81632,
+    "high": 0.81632,
+    "each": [
+     0.81632
+    ]
+   },
+   "0.4 0.001 0.01": {
+    "mean": 0.8195,
+    "low": 0.81947,
+    "high": 0.81947,
+    "each": [
+     0.81947
+    ]
+   },
+   "0.4 0.001 0.3": {
+    "mean": 0.8179,
+    "low": 0.81789,
+    "high": 0.81789,
+    "each": [
+     0.81789
+    ]
+   },
+   "0.4 0.003 0.01": {
+    "mean": 0.8179,
+    "low": 0.81789,
+    "high": 0.81789,
+    "each": [
+     0.81789
+    ]
+   },
+   "0.4 0.003 0.3": {
+    "mean": 0.8195,
+    "low": 0.81947,
+    "high": 0.81947,
+    "each": [
+     0.81947
+    ]
+   },
+   "0.4 0.01 0.01": {
+    "mean": 0.8147,
+    "low": 0.81474,
+    "high": 0.81474,
+    "each": [
+     0.81474
+    ]
+   },
+   "0.4 0.01 0.3": {
+    "mean": 0.8174,
+    "low": 0.81737,
+    "high": 0.81737,
+    "each": [
+     0.81737
+    ]
+   }
+  }
+ },
+ "towns/longer/GRU": {
+  "what": "new names right, in percent, after up to 45 instead of 15 epochs",
+  "examples": 1900,
+  "seeds": 3,
+  "epochs": 45,
+  "chosen_epoch": [
+   10,
+   8,
+   7
+  ],
+  "result": {
+   "mean": 74.4561,
+   "low": 74.10526,
+   "high": 75.10526,
+   "each": [
+    74.15789,
+    74.10526,
+    75.10526
+   ]
+  }
+ },
+ "towns/longer/RNN": {
+  "what": "new names right, in percent, after up to 45 instead of 15 epochs",
+  "examples": 1900,
+  "seeds": 3,
+  "epochs": 45,
+  "chosen_epoch": [
+   30,
+   27,
+   23
+  ],
+  "result": {
+   "mean": 72.8596,
+   "low": 71.73684,
+   "high": 73.78947,
+   "each": [
+    71.73684,
+    73.05263,
+    73.78947
+   ]
+  }
+ },
+ "towns/longer/pairs": {
+  "what": "new names right, in percent, after up to 45 instead of 15 epochs",
+  "examples": 1900,
+  "seeds": 3,
+  "epochs": 45,
+  "chosen_epoch": [
+   15,
+   13,
+   17
+  ],
+  "result": {
+   "mean": 77.8597,
+   "low": 77.57895,
+   "high": 78.05263,
+   "each": [
+    78.05263,
+    77.57895,
+    77.94737
+   ]
+  }
+ },
+ "towns/mixed_letters": {
+  "what": "new names right, in percent, by a GRU that learned and is tested on names with their letters in random order",
+  "examples": 1900,
+  "seeds": 3,
+  "weights": 16874,
+  "epochs": 15,
+  "result": {
+   "mean": 52.807,
+   "low": 51.57894,
+   "high": 53.8421,
+   "each": [
+    51.57894,
+    53.0,
+    53.8421
+   ]
+  }
+ },
+ "towns/more_names/GRU": {
+  "what": "new names right, in percent, by the number of training names (all ten countries together)",
+  "examples": 1900,
+  "seeds": 3,
+  "steps": 3562,
+  "chosen": "the epoch that was best on the 1,900 names for choosing",
+  "result": {
+   "1900": {
+    "mean": 61.4737,
+    "low": 60.47369,
+    "high": 62.21052,
+    "each": [
+     60.47369,
+     61.73684,
+     62.21052
+    ]
+   },
+   "3800": {
+    "mean": 66.8421,
+    "low": 65.42105,
+    "high": 67.89474,
+    "each": [
+     65.42105,
+     67.89474,
+     67.21053
+    ]
+   },
+   "7600": {
+    "mean": 72.0,
+    "low": 70.73684,
+    "high": 73.94737,
+    "each": [
+     70.73684,
+     71.31579,
+     73.94737
+    ]
+   },
+   "15200": {
+    "mean": 74.4561,
+    "low": 74.10526,
+    "high": 75.10526,
+    "each": [
+     74.15789,
+     74.10526,
+     75.10526
+    ]
+   }
+  }
+ },
+ "towns/more_names/pairs": {
+  "what": "new names right, in percent, by the number of training names (all ten countries together)",
+  "examples": 1900,
+  "seeds": 3,
+  "steps": 3562,
+  "chosen": "the epoch that was best on the 1,900 names for choosing",
+  "result": {
+   "1900": {
+    "mean": 70.2456,
+    "low": 70.1579,
+    "high": 70.31579,
+    "each": [
+     70.26316,
+     70.31579,
+     70.1579
+    ]
+   },
+   "3800": {
+    "mean": 74.2982,
+    "low": 74.0,
+    "high": 74.63158,
+    "each": [
+     74.0,
+     74.63158,
+     74.26316
+    ]
+   },
+   "7600": {
+    "mean": 76.5263,
+    "low": 76.26316,
+    "high": 76.84211,
+    "each": [
+     76.26316,
+     76.84211,
+     76.47368
+    ]
+   },
+   "15200": {
+    "mean": 77.7368,
+    "low": 77.57895,
+    "high": 78.05263,
+    "each": [
+     78.05263,
+     77.57895,
+     77.57895
+    ]
+   }
+  }
+ },
+ "towns/overlap": {
+  "what": "names of the test: who is right, the GRU of one start against the pairs of the same start",
+  "examples": 1900,
+  "seeds": 3,
+  "result": {
+   "both right": {
+    "mean": 1287.0,
+    "low": 1284.0,
+    "high": 1293.0,
+    "each": [
+     1284.0,
+     1284.0,
+     1293.0
+    ]
+   },
+   "only the GRU": {
+    "mean": 127.6667,
+    "low": 124.0,
+    "high": 134.0,
+    "each": [
+     125.0,
+     124.0,
+     134.0
+    ]
+   },
+   "only the pairs": {
+    "mean": 190.0,
+    "low": 181.0,
+    "high": 199.0,
+    "each": [
+     199.0,
+     190.0,
+     181.0
+    ]
+   },
+   "neither": {
+    "mean": 295.3333,
+    "low": 292.0,
+    "high": 302.0,
+    "each": [
+     292.0,
+     302.0,
+     292.0
+    ]
+   }
+  }
+ },
+ "towns/padding/GRU": {
+  "what": "new names right, in percent, by the length of the name",
+  "examples": {
+   "3 to 5": 215,
+   "6 to 8": 751,
+   "9 to 12": 596,
+   "13 to 20": 338,
+   "all": 1900
+  },
+  "seeds": 3,
+  "epochs": 10,
+  "table": "every name stands in a table of 20 columns, with empty places at the end",
+  "result": {
+   "last column, 3 to 5": {
+    "mean": 50.3876,
+    "low": 46.51163,
+    "high": 54.41861,
+    "each": [
+     54.41861,
+     46.51163,
+     50.23256
+    ]
+   },
+   "last column, 6 to 8": {
+    "mean": 70.4838,
+    "low": 69.77363,
+    "high": 71.3715,
+    "each": [
+     70.30626,
+     69.77363,
+     71.3715
+    ]
+   },
+   "last column, 9 to 12": {
+    "mean": 79.7539,
+    "low": 79.69798,
+    "high": 79.86577,
+    "each": [
+     79.86577,
+     79.69798,
+     79.69798
+    ]
+   },
+   "last column, 13 to 20": {
+    "mean": 87.0809,
+    "low": 86.09468,
+    "high": 88.16568,
+    "each": [
+     86.09468,
+     86.98225,
+     88.16568
+    ]
+   },
+   "last column, all": {
+    "mean": 74.0702,
+    "low": 73.31579,
+    "high": 74.57895,
+    "each": [
+     74.31579,
+     73.31579,
+     74.57895
+    ]
+   },
+   "trained on the last column, read at the last letter, 3 to 5": {
+    "mean": 37.6744,
+    "low": 33.48837,
+    "high": 40.46512,
+    "each": [
+     33.48837,
+     39.06977,
+     40.46512
+    ]
+   },
+   "trained on the last column, read at the last letter, 6 to 8": {
+    "mean": 55.526,
+    "low": 51.26498,
+    "high": 60.98535,
+    "each": [
+     51.26498,
+     54.32757,
+     60.98535
+    ]
+   },
+   "trained on the last column, read at the last letter, 9 to 12": {
+    "mean": 70.3579,
+    "low": 65.26846,
+    "high": 73.65772,
+    "each": [
+     65.26846,
+     72.14765,
+     73.65772
+    ]
+   },
+   "trained on the last column, read at the last letter, 13 to 20": {
+    "mean": 84.6154,
+    "low": 84.02367,
+    "high": 85.2071,
+    "each": [
+     85.2071,
+     84.02367,
+     84.61539
+    ]
+   },
+   "trained on the last column, read at the last letter, all": {
+    "mean": 63.3333,
+    "low": 59.68421,
+    "high": 66.8421,
+    "each": [
+     59.68421,
+     63.47368,
+     66.8421
+    ]
+   },
+   "last letter, 3 to 5": {
+    "mean": 53.4884,
+    "low": 53.02325,
+    "high": 53.95349,
+    "each": [
+     53.48837,
+     53.02325,
+     53.95349
+    ]
+   },
+   "last letter, 6 to 8": {
+    "mean": 69.1966,
+    "low": 68.57523,
+    "high": 70.03995,
+    "each": [
+     68.9747,
+     68.57523,
+     70.03995
+    ]
+   },
+   "last letter, 9 to 12": {
+    "mean": 81.4877,
+    "low": 81.04027,
+    "high": 81.87919,
+    "each": [
+     81.87919,
+     81.04027,
+     81.54362
+    ]
+   },
+   "last letter, 13 to 20": {
+    "mean": 87.0809,
+    "low": 85.2071,
+    "high": 88.46154,
+    "each": [
+     85.2071,
+     87.57396,
+     88.46154
+    ]
+   },
+   "last letter, all": {
+    "mean": 74.4561,
+    "low": 74.10526,
+    "high": 75.10526,
+    "each": [
+     74.15789,
+     74.10526,
+     75.10526
+    ]
+   },
+   "trained on the last letter, read at the last column, 3 to 5": {
+    "mean": 7.2868,
+    "low": 6.51163,
+    "high": 7.90698,
+    "each": [
+     7.44186,
+     7.90698,
+     6.51163
+    ]
+   },
+   "trained on the last letter, read at the last column, 6 to 8": {
+    "mean": 13.4931,
+    "low": 12.11718,
+    "high": 14.24767,
+    "each": [
+     14.24767,
+     14.11451,
+     12.11718
+    ]
+   },
+   "trained on the last letter, read at the last column, 9 to 12": {
+    "mean": 20.2461,
+    "low": 18.79195,
+    "high": 21.14094,
+    "each": [
+     18.79195,
+     20.80537,
+     21.14094
+    ]
+   },
+   "trained on the last letter, read at the last column, 13 to 20": {
+    "mean": 54.931,
+    "low": 45.85799,
+    "high": 65.68047,
+    "each": [
+     45.85799,
+     53.25444,
+     65.68047
+    ]
+   },
+   "trained on the last letter, read at the last column, all": {
+    "mean": 22.2807,
+    "low": 20.52632,
+    "high": 23.84211,
+    "each": [
+     20.52632,
+     22.47368,
+     23.84211
+    ]
+   }
+  }
+ },
+ "towns/padding/RNN": {
+  "what": "new names right, in percent, by the length of the name",
+  "examples": {
+   "3 to 5": 215,
+   "6 to 8": 751,
+   "9 to 12": 596,
+   "13 to 20": 338,
+   "all": 1900
+  },
+  "seeds": 3,
+  "epochs": 10,
+  "table": "every name stands in a table of 20 columns, with empty places at the end",
+  "result": {
+   "last column, 3 to 5": {
+    "mean": 35.0388,
+    "low": 25.5814,
+    "high": 40.46512,
+    "each": [
+     39.06977,
+     40.46512,
+     25.5814
+    ]
+   },
+   "last column, 6 to 8": {
+    "mean": 48.2024,
+    "low": 46.60453,
+    "high": 50.46604,
+    "each": [
+     50.46604,
+     47.53662,
+     46.60453
+    ]
+   },
+   "last column, 9 to 12": {
+    "mean": 55.6488,
+    "low": 53.52349,
+    "high": 57.21477,
+    "each": [
+     57.21477,
+     53.52349,
+     56.20806
+    ]
+   },
+   "last column, 13 to 20": {
+    "mean": 56.0158,
+    "low": 54.14201,
+    "high": 57.39645,
+    "each": [
+     57.39645,
+     56.50887,
+     54.14201
+    ]
+   },
+   "last column, all": {
+    "mean": 50.4386,
+    "low": 48.57895,
+    "high": 52.52631,
+    "each": [
+     52.52631,
+     50.21052,
+     48.57895
+    ]
+   },
+   "trained on the last column, read at the last letter, 3 to 5": {
+    "mean": 24.8062,
+    "low": 17.2093,
+    "high": 28.83721,
+    "each": [
+     28.83721,
+     28.37209,
+     17.2093
+    ]
+   },
+   "trained on the last column, read at the last letter, 6 to 8": {
+    "mean": 28.5841,
+    "low": 23.96804,
+    "high": 31.95739,
+    "each": [
+     31.95739,
+     29.8269,
+     23.96804
+    ]
+   },
+   "trained on the last column, read at the last letter, 9 to 12": {
+    "mean": 31.3199,
+    "low": 29.02685,
+    "high": 33.05369,
+    "each": [
+     29.02685,
+     31.8792,
+     33.05369
+    ]
+   },
+   "trained on the last column, read at the last letter, 13 to 20": {
+    "mean": 48.718,
+    "low": 47.33728,
+    "high": 51.18343,
+    "each": [
+     47.33728,
+     51.18343,
+     47.63314
+    ]
+   },
+   "trained on the last column, read at the last letter, all": {
+    "mean": 32.5965,
+    "low": 30.26316,
+    "high": 34.10526,
+    "each": [
+     33.42105,
+     34.10526,
+     30.26316
+    ]
+   },
+   "last letter, 3 to 5": {
+    "mean": 46.2016,
+    "low": 45.11628,
+    "high": 46.97675,
+    "each": [
+     45.11628,
+     46.97675,
+     46.51163
+    ]
+   },
+   "last letter, 6 to 8": {
+    "mean": 65.6902,
+    "low": 64.18109,
+    "high": 67.11052,
+    "each": [
+     65.77896,
+     64.18109,
+     67.11052
+    ]
+   },
+   "last letter, 9 to 12": {
+    "mean": 78.0201,
+    "low": 77.18121,
+    "high": 79.5302,
+    "each": [
+     77.18121,
+     79.5302,
+     77.349
+    ]
+   },
+   "last letter, 13 to 20": {
+    "mean": 82.643,
+    "low": 81.65681,
+    "high": 83.72781,
+    "each": [
+     83.72781,
+     82.54438,
+     81.65681
+    ]
+   },
+   "last letter, all": {
+    "mean": 70.3684,
+    "low": 70.21053,
+    "high": 70.57894,
+    "each": [
+     70.21053,
+     70.31579,
+     70.57894
+    ]
+   },
+   "trained on the last letter, read at the last column, 3 to 5": {
+    "mean": 8.5271,
+    "low": 6.51163,
+    "high": 11.62791,
+    "each": [
+     6.51163,
+     11.62791,
+     7.44186
+    ]
+   },
+   "trained on the last letter, read at the last column, 6 to 8": {
+    "mean": 12.3835,
+    "low": 10.38615,
+    "high": 15.84554,
+    "each": [
+     10.38615,
+     10.91878,
+     15.84554
+    ]
+   },
+   "trained on the last letter, read at the last column, 9 to 12": {
+    "mean": 17.6734,
+    "low": 15.26846,
+    "high": 21.6443,
+    "each": [
+     15.26846,
+     16.10738,
+     21.6443
+    ]
+   },
+   "trained on the last letter, read at the last column, 13 to 20": {
+    "mean": 43.2939,
+    "low": 29.5858,
+    "high": 51.47929,
+    "each": [
+     29.5858,
+     48.81657,
+     51.47929
+    ]
+   },
+   "trained on the last letter, read at the last column, all": {
+    "mean": 19.1053,
+    "low": 14.89474,
+    "high": 23.05263,
+    "each": [
+     14.89474,
+     19.36842,
+     23.05263
+    ]
+   }
+  }
+ },
+ "towns/padding_check": {
+  "what": "names for choosing right, in percent, note read after the empty places",
+  "examples": 1900,
+  "seeds": 1,
+  "result": {
+   "RNN, rate 0.0003, 10 epochs": {
+    "mean": 39.1053,
+    "low": 39.10526,
+    "high": 39.10526,
+    "each": [
+     39.10526
+    ]
+   },
+   "RNN, rate 0.001, 10 epochs": {
+    "mean": 51.7368,
+    "low": 51.73684,
+    "high": 51.73684,
+    "each": [
+     51.73684
+    ]
+   },
+   "RNN, rate 0.003, 10 epochs": {
+    "mean": 32.1579,
+    "low": 32.15789,
+    "high": 32.15789,
+    "each": [
+     32.15789
+    ]
+   },
+   "RNN, rate 0.001, 30 epochs": {
+    "mean": 66.4737,
+    "low": 66.47369,
+    "high": 66.47369,
+    "each": [
+     66.47369
+    ]
+   },
+   "GRU, rate 0.0003, 10 epochs": {
+    "mean": 52.2105,
+    "low": 52.21053,
+    "high": 52.21053,
+    "each": [
+     52.21053
+    ]
+   },
+   "GRU, rate 0.001, 10 epochs": {
+    "mean": 67.8421,
+    "low": 67.84211,
+    "high": 67.84211,
+    "each": [
+     67.84211
+    ]
+   },
+   "GRU, rate 0.003, 10 epochs": {
+    "mean": 73.4737,
+    "low": 73.47369,
+    "high": 73.47369,
+    "each": [
+     73.47369
+    ]
+   },
+   "GRU, rate 0.001, 30 epochs": {
+    "mean": 74.7895,
+    "low": 74.78948,
+    "high": 74.78948,
+    "each": [
+     74.78948
+    ]
+   }
+  }
+ },
+ "towns/seven_countries/GRU": {
+  "what": "new names right, in percent (always the same country: 14.3), by the number of training names for each country, about",
+  "examples": 2800,
+  "seeds": 3,
+  "countries": [
+   "Brazil",
+   "Germany",
+   "Spain",
+   "France",
+   "Britain",
+   "India",
+   "Italy"
+  ],
+  "steps": 6890,
+  "result": {
+   "1050": {
+    "mean": 74.6667,
+    "low": 73.67857,
+    "high": 75.53571,
+    "each": [
+     73.67857,
+     74.78572,
+     75.53571
+    ]
+   },
+   "2100": {
+    "mean": 77.7381,
+    "low": 77.07143,
+    "high": 78.42857,
+    "each": [
+     77.07143,
+     78.42857,
+     77.71429
+    ]
+   },
+   "4200": {
+    "mean": 79.4524,
+    "low": 79.10714,
+    "high": 80.0,
+    "each": [
+     79.10714,
+     79.25,
+     80.0
+    ]
+   }
+  }
+ },
+ "towns/seven_countries/pairs": {
+  "what": "new names right, in percent (always the same country: 14.3), by the number of training names for each country, about",
+  "examples": 2800,
+  "seeds": 3,
+  "countries": [
+   "Brazil",
+   "Germany",
+   "Spain",
+   "France",
+   "Britain",
+   "India",
+   "Italy"
+  ],
+  "steps": 6890,
+  "result": {
+   "1050": {
+    "mean": 77.5,
+    "low": 77.25,
+    "high": 77.78571,
+    "each": [
+     77.78571,
+     77.46429,
+     77.25
+    ]
+   },
+   "2100": {
+    "mean": 77.9405,
+    "low": 77.82143,
+    "high": 78.10714,
+    "each": [
+     77.82143,
+     77.89286,
+     78.10714
+    ]
+   },
+   "4200": {
+    "mean": 79.3452,
+    "low": 79.14286,
+    "high": 79.53572,
+    "each": [
+     79.35714,
+     79.14286,
+     79.53572
+    ]
+   }
+  }
+ },
+ "towns/seven_countries_dropout/GRU": {
+  "what": "new names right, in percent (always the same country: 14.3), by the number of training names for each country, about",
+  "examples": 2800,
+  "seeds": 3,
+  "countries": [
+   "Brazil",
+   "Germany",
+   "Spain",
+   "France",
+   "Britain",
+   "India",
+   "Italy"
+  ],
+  "steps": 13781,
+  "dropout": 0.2,
+  "result": {
+   "4200": {
+    "mean": 80.7143,
+    "low": 80.53572,
+    "high": 80.85715,
+    "each": [
+     80.75,
+     80.53572,
+     80.85715
+    ]
+   }
+  }
+ },
+ "towns/seven_countries_dropout/pairs": {
+  "what": "new names right, in percent (always the same country: 14.3), by the number of training names for each country, about",
+  "examples": 2800,
+  "seeds": 3,
+  "countries": [
+   "Brazil",
+   "Germany",
+   "Spain",
+   "France",
+   "Britain",
+   "India",
+   "Italy"
+  ],
+  "steps": 13781,
+  "dropout": 0.2,
+  "result": {
+   "4200": {
+    "mean": 79.0476,
+    "low": 78.89286,
+    "high": 79.28572,
+    "each": [
+     78.89286,
+     79.28572,
+     78.96429
+    ]
+   }
+  }
+ },
+ "towns/together": {
+  "what": "new names right, in percent, when two models add up their shares (each from another start)",
+  "examples": 1900,
+  "seeds": 3,
+  "result": {
+   "GRU and pairs": {
+    "mean": 79.0877,
+    "low": 78.05263,
+    "high": 79.78947,
+    "each": [
+     79.78947,
+     78.05263,
+     79.42106
+    ]
+   },
+   "GRU and GRU": {
+    "mean": 77.614,
+    "low": 77.42105,
+    "high": 77.73684,
+    "each": [
+     77.68421,
+     77.42105,
+     77.73684
+    ]
+   },
+   "pairs and pairs": {
+    "mean": 77.8947,
+    "low": 77.63158,
+    "high": 78.05263,
+    "each": [
+     78.05263,
+     77.63158,
+     78.0
+    ]
+   },
+   "big GRU and pairs+triples": {
+    "mean": 80.7895,
+    "low": 79.57895,
+    "high": 81.68421,
+    "each": [
+     81.68421,
+     79.57895,
+     81.10526
+    ]
+   }
+  }
+ },
+ "towns/tune/GRU": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.003 0.01",
+  "weights": 16874,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.7505,
+    "low": 0.75053,
+    "high": 0.75053,
+    "each": [
+     0.75053
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.7058,
+    "low": 0.70579,
+    "high": 0.70579,
+    "each": [
+     0.70579
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.7542,
+    "low": 0.75421,
+    "high": 0.75421,
+    "each": [
+     0.75421
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7479,
+    "low": 0.74789,
+    "high": 0.74789,
+    "each": [
+     0.74789
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.7416,
+    "low": 0.74158,
+    "high": 0.74158,
+    "each": [
+     0.74158
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.7358,
+    "low": 0.73579,
+    "high": 0.73579,
+    "each": [
+     0.73579
+    ]
+   }
+  }
+ },
+ "towns/tune/GRU, both directions": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.003 0.01",
+  "weights": 17088,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.7553,
+    "low": 0.75526,
+    "high": 0.75526,
+    "each": [
+     0.75526
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.7232,
+    "low": 0.72316,
+    "high": 0.72316,
+    "each": [
+     0.72316
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.759,
+    "low": 0.75895,
+    "high": 0.75895,
+    "each": [
+     0.75895
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7584,
+    "low": 0.75842,
+    "high": 0.75842,
+    "each": [
+     0.75842
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.7537,
+    "low": 0.75368,
+    "high": 0.75368,
+    "each": [
+     0.75368
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.7579,
+    "low": 0.75789,
+    "high": 0.75789,
+    "each": [
+     0.75789
+    ]
+   }
+  }
+ },
+ "towns/tune/GRU, two layers": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.003 0.01",
+  "weights": 16909,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.7353,
+    "low": 0.73526,
+    "high": 0.73526,
+    "each": [
+     0.73526
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.6947,
+    "low": 0.69474,
+    "high": 0.69474,
+    "each": [
+     0.69474
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.7558,
+    "low": 0.75579,
+    "high": 0.75579,
+    "each": [
+     0.75579
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7321,
+    "low": 0.73211,
+    "high": 0.73211,
+    "each": [
+     0.73211
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.7447,
+    "low": 0.74474,
+    "high": 0.74474,
+    "each": [
+     0.74474
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.7316,
+    "low": 0.73158,
+    "high": 0.73158,
+    "each": [
+     0.73158
+    ]
+   }
+  }
+ },
+ "towns/tune/RNN": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.001 0.01",
+  "weights": 16935,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.731,
+    "low": 0.73105,
+    "high": 0.73105,
+    "each": [
+     0.73105
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.6911,
+    "low": 0.69105,
+    "high": 0.69105,
+    "each": [
+     0.69105
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.7279,
+    "low": 0.72789,
+    "high": 0.72789,
+    "each": [
+     0.72789
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7084,
+    "low": 0.70842,
+    "high": 0.70842,
+    "each": [
+     0.70842
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.6195,
+    "low": 0.61947,
+    "high": 0.61947,
+    "each": [
+     0.61947
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.6268,
+    "low": 0.62684,
+    "high": 0.62684,
+    "each": [
+     0.62684
+    ]
+   }
+  }
+ },
+ "towns/tune/big GRU": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.001 0.01",
+  "weights": 277952,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.7905,
+    "low": 0.79053,
+    "high": 0.79053,
+    "each": [
+     0.79053
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.7753,
+    "low": 0.77526,
+    "high": 0.77526,
+    "each": [
+     0.77526
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.7858,
+    "low": 0.78579,
+    "high": 0.78579,
+    "each": [
+     0.78579
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7742,
+    "low": 0.77421,
+    "high": 0.77421,
+    "each": [
+     0.77421
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.7153,
+    "low": 0.71526,
+    "high": 0.71526,
+    "each": [
+     0.71526
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.7532,
+    "low": 0.75316,
+    "high": 0.75316,
+    "each": [
+     0.75316
+    ]
+   }
+  }
+ },
+ "towns/tune/filters": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.01 0.01",
+  "weights": 16846,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.76,
+    "low": 0.76,
+    "high": 0.76,
+    "each": [
+     0.76
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.7595,
+    "low": 0.75947,
+    "high": 0.75947,
+    "each": [
+     0.75947
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.7758,
+    "low": 0.77579,
+    "high": 0.77579,
+    "each": [
+     0.77579
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7668,
+    "low": 0.76684,
+    "high": 0.76684,
+    "each": [
+     0.76684
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.7779,
+    "low": 0.77789,
+    "high": 0.77789,
+    "each": [
+     0.77789
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.7563,
+    "low": 0.75632,
+    "high": 0.75632,
+    "each": [
+     0.75632
+    ]
+   }
+  }
+ },
+ "towns/tune/letters": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.01 0.01",
+  "weights": 310,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.5268,
+    "low": 0.52684,
+    "high": 0.52684,
+    "each": [
+     0.52684
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.5179,
+    "low": 0.51789,
+    "high": 0.51789,
+    "each": [
+     0.51789
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.5432,
+    "low": 0.54316,
+    "high": 0.54316,
+    "each": [
+     0.54316
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.5311,
+    "low": 0.53105,
+    "high": 0.53105,
+    "each": [
+     0.53105
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.5516,
+    "low": 0.55158,
+    "high": 0.55158,
+    "each": [
+     0.55158
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.529,
+    "low": 0.52895,
+    "high": 0.52895,
+    "each": [
+     0.52895
+    ]
+   }
+  }
+ },
+ "towns/tune/pairs": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.003 0.01",
+  "weights": 9000,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.7621,
+    "low": 0.76211,
+    "high": 0.76211,
+    "each": [
+     0.76211
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.7558,
+    "low": 0.75579,
+    "high": 0.75579,
+    "each": [
+     0.75579
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.7732,
+    "low": 0.77316,
+    "high": 0.77316,
+    "each": [
+     0.77316
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.7626,
+    "low": 0.76263,
+    "high": 0.76263,
+    "each": [
+     0.76263
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.7705,
+    "low": 0.77053,
+    "high": 0.77053,
+    "each": [
+     0.77053
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.7632,
+    "low": 0.76316,
+    "high": 0.76316,
+    "each": [
+     0.76316
+    ]
+   }
+  }
+ },
+ "towns/tune/pairs+triples": {
+  "what": "share right of the 1,900 names for choosing, by learning rate and weight decay",
+  "examples": 1900,
+  "seeds": 1,
+  "best": "0.01 0.3",
+  "weights": 279000,
+  "epochs": 15,
+  "result": {
+   "0.001 0.01": {
+    "mean": 0.8158,
+    "low": 0.81579,
+    "high": 0.81579,
+    "each": [
+     0.81579
+    ]
+   },
+   "0.001 0.3": {
+    "mean": 0.8142,
+    "low": 0.81421,
+    "high": 0.81421,
+    "each": [
+     0.81421
+    ]
+   },
+   "0.003 0.01": {
+    "mean": 0.8137,
+    "low": 0.81368,
+    "high": 0.81368,
+    "each": [
+     0.81368
+    ]
+   },
+   "0.003 0.3": {
+    "mean": 0.8153,
+    "low": 0.81526,
+    "high": 0.81526,
+    "each": [
+     0.81526
+    ]
+   },
+   "0.01 0.01": {
+    "mean": 0.8137,
+    "low": 0.81368,
+    "high": 0.81368,
+    "each": [
+     0.81368
+    ]
+   },
+   "0.01 0.3": {
+    "mean": 0.8205,
+    "low": 0.82053,
+    "high": 0.82053,
+    "each": [
+     0.82053
+    ]
+   }
+  }
+ }
+}

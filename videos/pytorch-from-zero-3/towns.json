@@ -1,0 +1,32 @@
+{
+ "title": "Many letters in, one country out",
+ "alt": "A reader gets the name westerburg letter by letter. Each letter takes its row of 16 numbers from a table. The RNN writes a note of 115 numbers after each letter, drawn as a row of coloured stripes, and each new note is made from the letter and the note before. Only the tenth note goes into the last layer, which gives ten scores. Germany wins with a share of 99 percent. When the last letter is changed to y, the first nine notes stay the same, the tenth is new, and the answer is Britain with 65 percent.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The question",
+   "text": "Which country is the town of westerburg in? This model has never seen the name. All it gets is ten letters."
+  },
+  {
+   "at": 7.1,
+   "name": "Letters to numbers",
+   "text": "It has a table with 16 numbers for every letter. The w takes its row, and so do the others."
+  },
+  {
+   "at": 13.8,
+   "name": "A note grows",
+   "text": "Then the RNN keeps a note, 115 numbers long. It reads the w, and writes the first note. It reads the e together with that note, and writes the next one. And so on, down to the g."
+  },
+  {
+   "at": 27.3,
+   "name": "Only the last note",
+   "text": "Only the last note goes on. Every letter has left something in it. The last layer has 115 weights for each country. Times the note, green speaks for the country, and red against it. Added up, Germany gets the highest score, and a share of 99 percent."
+  },
+  {
+   "at": 44.9,
+   "name": "One other letter",
+   "text": "Now we change one letter, the g into a y. The first nine notes stay as they were. Only the last one is new. And the answer is Britain. Many letters go in, one note comes out, and the answer is read from that note."
+  }
+ ]
+}

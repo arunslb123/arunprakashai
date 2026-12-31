@@ -1,0 +1,2957 @@
+{
+ "by_hand": {
+  "dials": {
+   "what": "one dial, no bias: guesses, errors, squares, loss and slope at each setting",
+   "examples": 3,
+   "seeds": 0,
+   "mean": null,
+   "low": null,
+   "high": null,
+   "settings": [
+    {
+     "w": 0.0,
+     "guess": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "error": [
+      -3.0,
+      -6.0,
+      -12.0
+     ],
+     "square": [
+      9.0,
+      36.0,
+      144.0
+     ],
+     "loss": 63.0,
+     "slopes": [
+      -6.0,
+      -24.0,
+      -96.0
+     ],
+     "slope": -42.0,
+     "slope_b": -14.0
+    },
+    {
+     "w": 1.0,
+     "guess": [
+      1.0,
+      2.0,
+      4.0
+     ],
+     "error": [
+      -2.0,
+      -4.0,
+      -8.0
+     ],
+     "square": [
+      4.0,
+      16.0,
+      64.0
+     ],
+     "loss": 28.0,
+     "slopes": [
+      -4.0,
+      -16.0,
+      -64.0
+     ],
+     "slope": -28.0,
+     "slope_b": -9.333333333333334
+    },
+    {
+     "w": 2.0,
+     "guess": [
+      2.0,
+      4.0,
+      8.0
+     ],
+     "error": [
+      -1.0,
+      -2.0,
+      -4.0
+     ],
+     "square": [
+      1.0,
+      4.0,
+      16.0
+     ],
+     "loss": 7.0,
+     "slopes": [
+      -2.0,
+      -8.0,
+      -32.0
+     ],
+     "slope": -14.0,
+     "slope_b": -4.666666666666667
+    },
+    {
+     "w": 3.0,
+     "guess": [
+      3.0,
+      6.0,
+      12.0
+     ],
+     "error": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "square": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss": 0.0,
+     "slopes": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope": 0.0,
+     "slope_b": 0.0
+    },
+    {
+     "w": 4.0,
+     "guess": [
+      4.0,
+      8.0,
+      16.0
+     ],
+     "error": [
+      1.0,
+      2.0,
+      4.0
+     ],
+     "square": [
+      1.0,
+      4.0,
+      16.0
+     ],
+     "loss": 7.0,
+     "slopes": [
+      2.0,
+      8.0,
+      32.0
+     ],
+     "slope": 14.0,
+     "slope_b": 4.666666666666667
+    },
+    {
+     "w": 5.0,
+     "guess": [
+      5.0,
+      10.0,
+      20.0
+     ],
+     "error": [
+      2.0,
+      4.0,
+      8.0
+     ],
+     "square": [
+      4.0,
+      16.0,
+      64.0
+     ],
+     "loss": 28.0,
+     "slopes": [
+      4.0,
+      16.0,
+      64.0
+     ],
+     "slope": 28.0,
+     "slope_b": 9.333333333333334
+    },
+    {
+     "w": 6.0,
+     "guess": [
+      6.0,
+      12.0,
+      24.0
+     ],
+     "error": [
+      3.0,
+      6.0,
+      12.0
+     ],
+     "square": [
+      9.0,
+      36.0,
+      144.0
+     ],
+     "loss": 63.0,
+     "slopes": [
+      6.0,
+      24.0,
+      96.0
+     ],
+     "slope": 42.0,
+     "slope_b": 14.0
+    }
+   ]
+  },
+  "nudge_at_2": {
+   "what": "loss at 2.0 and 2.01, and the difference divided by 0.01",
+   "examples": 3,
+   "seeds": 0,
+   "mean": -13.929999999999776,
+   "low": -13.929999999999776,
+   "high": -13.929999999999776,
+   "before": 7.0,
+   "after": 6.860700000000002,
+   "float32": -13.929986953735352,
+   "exact": -14.0
+  },
+  "nudge_at_3": {
+   "what": "loss at 3.0 and 3.01, and the difference divided by 0.01",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 0.06999999999999702,
+   "low": 0.06999999999999702,
+   "high": 0.06999999999999702,
+   "before": 0.0,
+   "after": 0.0006999999999999702,
+   "float32": 0.06999986618757248,
+   "exact": 0.0
+  },
+  "nudge_at_4": {
+   "what": "loss at 4.0 and 4.01, and the difference divided by 0.01",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 14.069999999999627,
+   "low": 14.069999999999627,
+   "high": 14.069999999999627,
+   "before": 7.0,
+   "after": 7.140699999999996,
+   "float32": 14.070320129394531,
+   "exact": 14.0
+  },
+  "five_steps": {
+   "what": "the dial after five steps from 2 with learning rate 0.05",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.99757,
+   "low": 2.99757,
+   "high": 2.99757,
+   "steps": [
+    {
+     "step": 1,
+     "w": 2.0,
+     "guess": [
+      2.0,
+      4.0,
+      8.0
+     ],
+     "error": [
+      -1.0,
+      -2.0,
+      -4.0
+     ],
+     "loss": 7.0,
+     "slope": -14.0,
+     "nudge": 0.7000000000000001,
+     "new_w": 2.7,
+     "new_loss": 0.6299999999999993
+    },
+    {
+     "step": 2,
+     "w": 2.7,
+     "guess": [
+      2.7,
+      5.4,
+      10.8
+     ],
+     "error": [
+      -0.2999999999999998,
+      -0.5999999999999996,
+      -1.1999999999999993
+     ],
+     "loss": 0.6299999999999993,
+     "slope": -4.1999999999999975,
+     "nudge": 0.20999999999999988,
+     "new_w": 2.91,
+     "new_loss": 0.05669999999999983
+    },
+    {
+     "step": 3,
+     "w": 2.91,
+     "guess": [
+      2.91,
+      5.82,
+      11.64
+     ],
+     "error": [
+      -0.08999999999999986,
+      -0.17999999999999972,
+      -0.35999999999999943
+     ],
+     "loss": 0.05669999999999983,
+     "slope": -1.259999999999998,
+     "nudge": 0.0629999999999999,
+     "new_w": 2.973,
+     "new_loss": 0.005103000000000051
+    },
+    {
+     "step": 4,
+     "w": 2.973,
+     "guess": [
+      2.973,
+      5.946,
+      11.892
+     ],
+     "error": [
+      -0.027000000000000135,
+      -0.05400000000000027,
+      -0.10800000000000054
+     ],
+     "loss": 0.005103000000000051,
+     "slope": -0.3780000000000019,
+     "nudge": 0.018900000000000097,
+     "new_w": 2.9919,
+     "new_loss": 0.0004592700000000247
+    },
+    {
+     "step": 5,
+     "w": 2.9919,
+     "guess": [
+      2.9919,
+      5.9838,
+      11.9676
+     ],
+     "error": [
+      -0.008100000000000218,
+      -0.016200000000000436,
+      -0.03240000000000087
+     ],
+     "loss": 0.0004592700000000247,
+     "slope": -0.11340000000000305,
+     "nudge": 0.005670000000000153,
+     "new_w": 2.99757,
+     "new_loss": 4.133429999999769e-05
+    }
+   ]
+  },
+  "settings_ten_dials": {
+   "what": "how many settings to try with 7 for each of ten dials",
+   "examples": 0,
+   "seeds": 0,
+   "mean": 282475249,
+   "low": 282475249,
+   "high": 282475249
+  }
+ },
+ "rates": {
+  "0.002": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.002",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.433336423260787,
+   "low": 2.433336423260787,
+   "high": 2.433336423260787,
+   "factor": 0.972,
+   "steps_until_within_0_01": 163,
+   "path": [
+    2.0,
+    2.028,
+    2.0552,
+    2.0817,
+    2.1074,
+    2.1324,
+    2.1567,
+    2.1803,
+    2.2032,
+    2.2255,
+    2.2472,
+    2.2683,
+    2.2888,
+    2.3087,
+    2.3281,
+    2.3469,
+    2.3652,
+    2.3829,
+    2.4002,
+    2.417,
+    2.4333
+   ],
+   "loss_after_20": 2.2477532644201452
+  },
+  "0.02": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.02",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.9985983166046437,
+   "low": 2.9985983166046437,
+   "high": 2.9985983166046437,
+   "factor": 0.72,
+   "steps_until_within_0_01": 15,
+   "path": [
+    2.0,
+    2.28,
+    2.4816,
+    2.6268,
+    2.7313,
+    2.8065,
+    2.8607,
+    2.8997,
+    2.9278,
+    2.948,
+    2.9626,
+    2.973,
+    2.9806,
+    2.986,
+    2.9899,
+    2.9928,
+    2.9948,
+    2.9962,
+    2.9973,
+    2.9981,
+    2.9986
+   ],
+   "loss_after_20": 1.3753014385722765e-05
+  },
+  "0.05": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.05",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.9999999999651323,
+   "low": 2.9999999999651323,
+   "high": 2.9999999999651323,
+   "factor": 0.3,
+   "steps_until_within_0_01": 4,
+   "path": [
+    2.0,
+    2.7,
+    2.91,
+    2.973,
+    2.9919,
+    2.9976,
+    2.9993,
+    2.9998,
+    2.9999,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "loss_after_20": 8.510278101716439e-21
+  },
+  "0.1": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.1",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.9999999890048836,
+   "low": 2.9999999890048836,
+   "high": 2.9999999890048836,
+   "factor": -0.4,
+   "steps_until_within_0_01": 6,
+   "path": [
+    2.0,
+    3.4,
+    2.84,
+    3.064,
+    2.9744,
+    3.0102,
+    2.9959,
+    3.0016,
+    2.9993,
+    3.0003,
+    2.9999,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "loss_after_20": 8.462480883791346e-16
+  },
+  "0.14": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.14",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.5579975661205907,
+   "low": 2.5579975661205907,
+   "high": 2.5579975661205907,
+   "factor": -0.96,
+   "steps_until_within_0_01": 113,
+   "path": [
+    2.0,
+    3.96,
+    2.0784,
+    3.8847,
+    2.1507,
+    3.8154,
+    2.2172,
+    3.7514,
+    2.2786,
+    3.6925,
+    2.3352,
+    3.6382,
+    2.3873,
+    3.5882,
+    2.4353,
+    3.5421,
+    2.4796,
+    3.4996,
+    2.5204,
+    3.4604,
+    2.558
+   ],
+   "loss_after_20": 1.367563060887251
+  },
+  "0.1429": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.1429",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.0,
+   "low": 2.0,
+   "high": 2.0,
+   "factor": -1.0,
+   "steps_until_within_0_01": null,
+   "path": [
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0,
+    4.0,
+    2.0
+   ],
+   "loss_after_20": 7.0
+  },
+  "0.15": {
+   "what": "the dial after 20 steps from 2 with learning rate 0.15",
+   "examples": 3,
+   "seeds": 0,
+   "mean": -3.72749994932561,
+   "low": -3.72749994932561,
+   "high": -3.72749994932561,
+   "factor": -1.1,
+   "steps_until_within_0_01": null,
+   "path": [
+    2.0,
+    4.1,
+    1.79,
+    4.331,
+    1.5359,
+    4.6105,
+    1.2284,
+    4.9487,
+    0.8564,
+    5.3579,
+    0.4063,
+    5.8531,
+    -0.1384,
+    6.4523,
+    -0.7975,
+    7.1772,
+    -1.595,
+    8.0545,
+    -2.5599,
+    9.1159,
+    -3.7275
+   ],
+   "loss_after_20": 316.81478897723264
+  }
+ },
+ "doors": {
+  "one_dial_best": {
+   "what": "the best single dial for 5, 8 and 14 seconds, without a bias",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.6666666666666665,
+   "low": 3.6666666666666665,
+   "high": 3.6666666666666665,
+   "w": 3.6666666666666665,
+   "guess": [
+    3.6666666666666665,
+    7.333333333333333,
+    14.666666666666666
+   ],
+   "error": [
+    -1.3333333333333335,
+    -0.666666666666667,
+    0.6666666666666661
+   ],
+   "square": [
+    1.7777777777777781,
+    0.44444444444444486,
+    0.44444444444444364
+   ],
+   "loss": 0.8888888888888888,
+   "slopes": [
+    -2.666666666666667,
+    -2.666666666666668,
+    5.333333333333329
+   ],
+   "slope": -2.0724163126336257e-15,
+   "slope_b": -0.8888888888888896
+  },
+  "one_dial_trained": {
+   "what": "the same dial found by 200 steps with learning rate 0.05 from 0",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.6666666666666665,
+   "low": 3.6666666666666665,
+   "high": 3.6666666666666665,
+   "loss": 0.8888888888888888
+  },
+  "two_dials_200": {
+   "what": "the loss after 200 steps with two dials from (0, 0), learning rate 0.05",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 5.325604265600626e-05,
+   "low": 5.325604265600626e-05,
+   "high": 5.325604265600626e-05,
+   "w": 3.0053035749506645,
+   "b": 1.984542538172118,
+   "first_step": {
+    "w": 0.0,
+    "guess": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "error": [
+     -5.0,
+     -8.0,
+     -14.0
+    ],
+    "square": [
+     25.0,
+     64.0,
+     196.0
+    ],
+    "loss": 95.0,
+    "slopes": [
+     -10.0,
+     -32.0,
+     -112.0
+    ],
+    "slope": -51.333333333333336,
+    "slope_b": -18.0
+   },
+   "table": [
+    {
+     "step": 0,
+     "w": 0.0,
+     "b": 0.0,
+     "loss": 95.0,
+     "slope_w": -51.333333333333336,
+     "slope_b": -18.0
+    },
+    {
+     "step": 1,
+     "w": 2.566666666666667,
+     "b": 0.9,
+     "loss": 4.748888888888886,
+     "slope_w": -11.199999999999996,
+     "slope_b": -4.2222222222222205
+    },
+    {
+     "step": 2,
+     "w": 3.126666666666667,
+     "b": 1.1111111111111112,
+     "loss": 0.3770024691358023,
+     "slope_w": -2.374814814814813,
+     "slope_b": -1.1866666666666663
+    },
+    {
+     "step": 3,
+     "w": 3.2454074074074075,
+     "b": 1.1704444444444444,
+     "loss": 0.15970029080932763,
+     "slope_w": -0.43555555555555553,
+     "slope_b": -0.5138765432098763
+    },
+    {
+     "step": 5,
+     "w": 3.26772329218107,
+     "b": 1.214181234567901,
+     "loss": 0.13745885462310956,
+     "slope_w": 0.08097185185185414,
+     "slope_b": -0.3222621673525368
+    },
+    {
+     "step": 10,
+     "w": 3.243606753299477,
+     "b": 1.2899964234100354,
+     "loss": 0.11236038862987074,
+     "slope_w": 0.09714452210617115,
+     "slope_b": -0.2831756377823715
+    },
+    {
+     "step": 20,
+     "w": 3.1991639664638276,
+     "b": 1.4195293857924316,
+     "loss": 0.0751022596624676,
+     "slope_w": 0.07943266419160071,
+     "slope_b": -0.2315093849172746
+    },
+    {
+     "step": 50,
+     "w": 3.1088354617639418,
+     "b": 1.6827950936141272,
+     "loss": 0.02242705864882293,
+     "slope_w": 0.04340690156110938,
+     "slope_b": -0.126510991206685
+    },
+    {
+     "step": 100,
+     "w": 3.039752994906416,
+     "b": 1.8841384524540559,
+     "loss": 0.002992066050545365,
+     "slope_w": 0.01585470680875171,
+     "slope_b": -0.04620911886194712
+    },
+    {
+     "step": 128,
+     "w": 3.0226165070999493,
+     "b": 1.934083368590148,
+     "loss": 0.0009684618929036268,
+     "slope_w": 0.009020152819980845,
+     "slope_b": -0.026289563019940825
+    },
+    {
+     "step": 200,
+     "w": 3.0053035749506645,
+     "b": 1.984542538172118,
+     "loss": 5.325604265600626e-05,
+     "slope_w": 0.0021152274458522413,
+     "slope_b": -0.006164907219330236
+    },
+    {
+     "step": 500,
+     "w": 3.0000125940462468,
+     "b": 1.9999632941947783,
+     "loss": 3.0030463676499643e-10,
+     "slope_w": 5.0228897521265026e-06,
+     "slope_b": -1.4639394625722465e-05
+    },
+    {
+     "step": 1000,
+     "w": 3.000000000532304,
+     "b": 1.9999999984485812,
+     "loss": 5.364762852470759e-19,
+     "slope_w": 2.1230247189881388e-10,
+     "slope_b": -6.187518645598781e-10
+    }
+   ]
+  },
+  "steps_until_0_001": {
+   "what": "steps from (0, 0) until the loss is below 0.001",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 128,
+   "low": 128,
+   "high": 128
+  },
+  "edge": {
+   "what": "the largest learning rate that still works with two dials (with one dial it is 1/7 = 0.1429)",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 0.12819551764470433,
+   "low": 0.12819551764470433,
+   "high": 0.12819551764470433,
+   "steepest": 15.60116950066092,
+   "flattest": 0.3988304993390799
+  }
+ },
+ "blame": {
+  "chain": {
+   "what": "one ride, 4 floors in 14 seconds, w 2 and b 1: the loss",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 25.0,
+   "low": 25.0,
+   "high": 25.0,
+   "times": 8.0,
+   "plus": 9.0,
+   "error": -5.0,
+   "loss": 25.0,
+   "blame_error": -10.0,
+   "blame_plus": -10.0,
+   "blame_y": 10.0,
+   "blame_b": -10.0,
+   "blame_times": -10.0,
+   "blame_w": -40.0,
+   "blame_x": -20.0
+  },
+  "nudge_w": {
+   "what": "the change of the loss divided by 0.01 when w moves by 0.01",
+   "examples": 1,
+   "seeds": 0,
+   "mean": -39.839999999999165,
+   "low": -39.839999999999165,
+   "high": -39.839999999999165,
+   "moved": 24.60160000000001,
+   "by_hand": -40.0,
+   "pytorch": -40.0
+  },
+  "nudge_b": {
+   "what": "the change of the loss divided by 0.01 when b moves by 0.01",
+   "examples": 1,
+   "seeds": 0,
+   "mean": -9.98999999999981,
+   "low": -9.98999999999981,
+   "high": -9.98999999999981,
+   "moved": 24.900100000000002,
+   "by_hand": -10.0,
+   "pytorch": -10.0
+  },
+  "nudge_x": {
+   "what": "the change of the loss divided by 0.01 when x moves by 0.01",
+   "examples": 1,
+   "seeds": 0,
+   "mean": -19.959999999999667,
+   "low": -19.959999999999667,
+   "high": -19.959999999999667,
+   "moved": 24.800400000000003,
+   "by_hand": -20.0,
+   "pytorch": -20.0
+  },
+  "nudge_y": {
+   "what": "the change of the loss divided by 0.01 when y moves by 0.01",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 10.009999999999764,
+   "low": 10.009999999999764,
+   "high": 10.009999999999764,
+   "moved": 25.100099999999998,
+   "by_hand": 10.0,
+   "pytorch": 10.0
+  },
+  "used_twice": {
+   "what": "y = w * w at w = 3: the change of y divided by 0.01 when w moves by 0.01",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 6.009999999999849,
+   "low": 6.009999999999849,
+   "high": 6.009999999999849,
+   "by_hand": "3 + 3 = 6"
+  },
+  "square_as_times": {
+   "what": "the square as (-5) x (-5): each side gets -5, together",
+   "examples": 1,
+   "seeds": 0,
+   "mean": -10.0,
+   "low": -10.0,
+   "high": -10.0
+  }
+ },
+ "backward": {
+  "weights": {
+   "what": "weights and biases of the 784-32-10 network",
+   "examples": 0,
+   "seeds": 0,
+   "mean": 25450,
+   "low": 25450,
+   "high": 25450,
+   "sum": "784 x 32 + 32 + 32 x 10 + 10"
+  },
+  "batch_1": {
+   "what": "forward and backward together, as a multiple of forward alone (medians, one core)",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 3.525623604108894,
+   "low": 3.525623604108894,
+   "high": 3.525623604108894,
+   "repeats": 3000,
+   "microseconds_use": 25.333499934276915,
+   "microseconds_forward": 27.220999982091598,
+   "microseconds_both": 95.97100006430992,
+   "nudging_all_weights_seconds": 0.6447629068272818
+  },
+  "batch_64": {
+   "what": "forward and backward together, as a multiple of forward alone (medians, one core)",
+   "examples": 64,
+   "seeds": 0,
+   "mean": 2.6970030567322083,
+   "low": 2.6970030567322083,
+   "high": 2.6970030567322083,
+   "repeats": 3000,
+   "microseconds_use": 61.06050000198593,
+   "microseconds_forward": 61.77949990160414,
+   "microseconds_both": 166.61950007801352,
+   "nudging_all_weights_seconds": 1.5540507855505439
+  },
+  "batch_1024": {
+   "what": "forward and backward together, as a multiple of forward alone (medians, one core)",
+   "examples": 1024,
+   "seeds": 0,
+   "mean": 2.022095787790877,
+   "low": 2.022095787790877,
+   "high": 2.022095787790877,
+   "repeats": 300,
+   "microseconds_use": 540.0870002176816,
+   "microseconds_forward": 556.2824999287841,
+   "microseconds_both": 1124.8564999277733,
+   "nudging_all_weights_seconds": 13.745754242540215
+  },
+  "nudge_all": {
+   "what": "seconds of processor time to get all slopes by nudging each weight once (float64, one core)",
+   "examples": 64,
+   "seeds": 0,
+   "mean": 1.74630249,
+   "low": 1.74630249,
+   "high": 1.74630249,
+   "runs": 25451,
+   "forward_and_backward_seconds": 0.00027880935643564313,
+   "largest_difference": 5.272743645520772e-08,
+   "largest_slope": 0.06610821679244958
+  }
+ },
+ "paper": {
+  "chain": {
+   "what": "numbers kept for the way back in the chain of one ride (the 4 and the -5)",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 2,
+   "low": 2,
+   "high": 2
+  },
+  "digits": {
+   "what": "numbers kept for the way back by the 784-32-10 network, weights not counted: the pictures, and the 32 numbers after the first layer",
+   "examples": 64,
+   "seeds": 0,
+   "mean": 52224,
+   "low": 52224,
+   "high": 52224,
+   "kept": [
+    [
+     64,
+     784
+    ],
+    [
+     64,
+     32
+    ]
+   ],
+   "for_each_picture": 816.0,
+   "the_pictures_themselves": 50176,
+   "new": 2048
+  },
+  "digits_with_loss": {
+   "what": "the same with the loss step: numbers kept, weights not counted",
+   "examples": 64,
+   "seeds": 0,
+   "mean": 52929,
+   "low": 52929,
+   "high": 52929
+  },
+  "digits_inference": {
+   "what": "the same inside torch.inference_mode()",
+   "examples": 64,
+   "seeds": 0,
+   "mean": 0,
+   "low": 0,
+   "high": 0
+  }
+ },
+ "value": {
+  "largest_difference": {
+   "what": "largest difference between the small autograd and PyTorch, 100 random chains of 8 sums (float64, relative above 1)",
+   "examples": 100,
+   "seeds": 1,
+   "mean": 9.992007221626409e-16,
+   "low": 9.992007221626409e-16,
+   "high": 9.992007221626409e-16,
+   "chains_that_use_a_value_twice": 100
+  },
+  "doubling_10": {
+   "what": "seconds for backward() when 10 sums in a row use the last value twice",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 0.0003169840019836556,
+   "low": 0.0003169840019836556,
+   "high": 0.0003169840019836556,
+   "visits": 2047,
+   "grad": 1024.0,
+   "sums_that_pytorch_walks_back_through": 10
+  },
+  "doubling_15": {
+   "what": "seconds for backward() when 15 sums in a row use the last value twice",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 0.009934312001860235,
+   "low": 0.009934312001860235,
+   "high": 0.009934312001860235,
+   "visits": 65535,
+   "grad": 32768.0,
+   "sums_that_pytorch_walks_back_through": 15
+  },
+  "doubling_20": {
+   "what": "seconds for backward() when 20 sums in a row use the last value twice",
+   "examples": 1,
+   "seeds": 0,
+   "mean": 0.3233711639986723,
+   "low": 0.3233711639986723,
+   "high": 0.3233711639986723,
+   "visits": 2097151,
+   "grad": 1048576.0,
+   "sums_that_pytorch_walks_back_through": 20
+  }
+ },
+ "pile": {
+  "without_clearing": {
+   "what": "the dial over 10,000 steps when .grad is never cleared: lowest and highest",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.000014999355987,
+   "low": 1.8990377187728882,
+   "high": 4.100954055786133,
+   "last_30": [
+    2.01,
+    1.99,
+    2.68,
+    3.6,
+    4.09,
+    3.82,
+    2.98,
+    2.15,
+    1.92,
+    2.44,
+    3.36,
+    4.02,
+    3.97,
+    3.24,
+    2.34,
+    1.9,
+    2.23,
+    3.1,
+    3.9,
+    4.07,
+    3.49,
+    2.57,
+    1.95,
+    2.07,
+    2.84,
+    3.72,
+    4.1,
+    3.71,
+    2.82,
+    2.06
+   ]
+  },
+  "without_clearing_late": {
+   "what": "the same for the last 1,000 of the 10,000 steps",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.999394212603569,
+   "low": 1.899052381515503,
+   "high": 4.100945472717285
+  },
+  "without_clearing_rate_0.001": {
+   "what": "lowest and highest dial in steps 2,001 to 3,000, learning rate 0.001",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.9943140276670457,
+   "low": 1.9982441663742065,
+   "high": 4.00175142288208
+  },
+  "without_clearing_rate_0.01": {
+   "what": "lowest and highest dial in steps 2,001 to 3,000, learning rate 0.01",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.0006757758855818,
+   "low": 1.98202645778656,
+   "high": 4.017971515655518
+  },
+  "without_clearing_rate_0.05": {
+   "what": "lowest and highest dial in steps 2,001 to 3,000, learning rate 0.05",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.997996001124382,
+   "low": 1.8990445137023926,
+   "high": 4.100948810577393
+  },
+  "without_clearing_rate_0.1": {
+   "what": "lowest and highest dial in steps 2,001 to 3,000, learning rate 0.1",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.0020543035268785,
+   "low": 1.7596745491027832,
+   "high": 4.240339279174805
+  },
+  "without_clearing_rate_0.2": {
+   "what": "lowest and highest dial in steps 2,001 to 3,000, learning rate 0.2",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.002062582373619,
+   "low": 1.1742656230926514,
+   "high": 4.825736045837402
+  },
+  "two_dials_without_clearing": {
+   "what": "w over 10,000 steps of the loop with the doors, from both dials at 0, when .grad is never cleared: lowest and highest",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 3.0001143762105142,
+   "low": -0.9742370843887329,
+   "high": 6.973870754241943,
+   "last_30": [
+    2.76,
+    -0.13,
+    -0.67,
+    1.52,
+    4.72,
+    6.41,
+    5.24,
+    2.12,
+    -0.53,
+    -0.65,
+    1.85,
+    5.02,
+    6.4,
+    4.92,
+    1.75,
+    -0.62,
+    -0.32,
+    2.45,
+    5.54,
+    6.59,
+    4.8,
+    1.6,
+    -0.48,
+    0.21,
+    3.17,
+    6.11,
+    6.77,
+    4.65,
+    1.43,
+    -0.36
+   ]
+  },
+  "same_as_momentum_1": {
+   "what": "largest gap over 30 steps between \"never cleared\" and SGD with clearing and momentum 1",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 4.76837158203125e-07,
+   "low": 4.76837158203125e-07,
+   "high": 4.76837158203125e-07
+  }
+ },
+ "five": {
+  "seven_floors": {
+   "what": "the guess for 7 floors after 200 rounds, from PyTorch's own start with seed 0",
+   "examples": 3,
+   "seeds": 1,
+   "mean": 23.00963592529297,
+   "low": 23.00963592529297,
+   "high": 23.00963592529297,
+   "w": 3.0023586750030518,
+   "b": 1.9931259155273438,
+   "start_w": -0.007486820220947266,
+   "start_b": 0.5364435911178589,
+   "before_training": 0.484035849571228
+  },
+  "seven_floors_100_starts": {
+   "what": "the same from 100 random starts",
+   "examples": 3,
+   "seeds": 100,
+   "mean": 23.023600963663963,
+   "low": 22.994601393533173,
+   "high": 23.0476108835582,
+   "median": 23.024126533741565
+  }
+ },
+ "penguins_raw": {
+  "first_inf": {
+   "what": "the first step whose loss is too big for float32 (learning rate 0.05, millimetres and kilograms)",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 6,
+   "low": 6,
+   "high": 6
+  },
+  "first_nan": {
+   "what": "the first step whose loss is nan",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 13,
+   "low": 13,
+   "high": 13
+  },
+  "largest_rate": {
+   "what": "the largest learning rate that does not blow up on raw millimetres",
+   "examples": 267,
+   "seeds": 0,
+   "mean": 2.4674407251861392e-05,
+   "low": 2.4674407251861392e-05,
+   "high": 2.4674407251861392e-05,
+   "steepest": 81055.64521105663,
+   "flattest": 0.010219654987722038,
+   "factor_at_0_05": -4051.7822605528318
+  },
+  "best_line": {
+   "what": "average miss on the 66 new birds of the best straight line (solved, not trained), kg",
+   "examples": 66,
+   "seeds": 0,
+   "mean": 0.2844666029082334,
+   "low": 0.2844666029082334,
+   "high": 0.2844666029082334,
+   "w": 0.0507577649558512,
+   "b": -6.0035619946743495
+  },
+  "tiny_rate_200": {
+   "what": "average miss on 66 new birds after 200 steps with learning rate 0.00002 on raw millimetres, kg",
+   "examples": 66,
+   "seeds": 1,
+   "mean": 0.40876693062553465,
+   "low": 0.40876693062553465,
+   "high": 0.40876693062553465,
+   "table": [
+    {
+     "steps": 10,
+     "w": 0.018132709329218052,
+     "b": 0.536557159990212,
+     "miss": 0.41360884681389787,
+     "training_loss": 0.37942440093965596
+    },
+    {
+     "steps": 200,
+     "w": 0.018354769451440146,
+     "b": 0.5363042753639723,
+     "miss": 0.40876693062553465,
+     "training_loss": 0.3774315075410465
+    },
+    {
+     "steps": 1000,
+     "w": 0.018360067377779975,
+     "b": 0.5352349998469524,
+     "miss": 0.4087243063999823,
+     "training_loss": 0.37736004641073334
+    },
+    {
+     "steps": 10000,
+     "w": 0.018419609394672916,
+     "b": 0.5232176902782983,
+     "miss": 0.40824526380952547,
+     "training_loss": 0.37655771696359414
+    },
+    {
+     "steps": 100000,
+     "w": 0.019009044023746525,
+     "b": 0.4042526505014574,
+     "miss": 0.40350299429379693,
+     "training_loss": 0.3686947026429711
+    },
+    {
+     "steps": 1000000,
+     "w": 0.024343647209245402,
+     "b": -0.672425319969938,
+     "miss": 0.3667308347455486,
+     "training_loss": 0.3041096483612287
+    },
+    {
+     "steps": 10000000,
+     "w": 0.04656080457230476,
+     "b": -5.156493406669697,
+     "miss": 0.28420981605733103,
+     "training_loss": 0.16254610274180065
+    },
+    {
+     "steps": 20000000,
+     "w": 0.05021418075207538,
+     "b": -5.893850903342833,
+     "miss": 0.2833683826845275,
+     "training_loss": 0.1589410888461325
+    },
+    {
+     "steps": 50000000,
+     "w": 0.05075658391735293,
+     "b": -6.003323626779086,
+     "miss": 0.2844642168190964,
+     "training_loss": 0.15887958306758174
+    }
+   ]
+  },
+  "tiny_rate_10000_really_taken": {
+   "what": "the same after 10,000 steps, really taken with PyTorch",
+   "examples": 66,
+   "seeds": 1,
+   "mean": 0.40825483217609654,
+   "low": 0.40825483217609654,
+   "high": 0.40825483217609654,
+   "w": 0.01841842010617256,
+   "b": 0.5234580039978027
+  },
+  "tiny_rate_until_good": {
+   "what": "steps (counted in blocks of 10,000) until the loss is within 1% of the best possible one, learning rate 0.00002, raw millimetres",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 12050000,
+   "low": 12050000,
+   "high": 12050000,
+   "miss_on_new_birds": 0.28337813050145816,
+   "w": 0.04799742278430105,
+   "b": -5.446444716457656,
+   "same_with_matrix_power": [
+    0.04799742278175763,
+    -5.446444715944321
+   ]
+  },
+  "standardised_until_good_0.05": {
+   "what": "the same with standardised millimetres and learning rate 0.05",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 44,
+   "low": 44,
+   "high": 44,
+   "miss_on_new_birds": 0.2870677497288013
+  },
+  "standardised_until_good_0.5": {
+   "what": "the same with standardised millimetres and learning rate 0.5",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 1,
+   "low": 1,
+   "high": 1,
+   "miss_on_new_birds": 0.28407259867791973
+  },
+  "largest_rate_standardised": {
+   "what": "the largest learning rate that does not blow up on standardised millimetres",
+   "examples": 267,
+   "seeds": 0,
+   "mean": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  }
+ },
+ "penguins_raw_in_pytorch": {
+  "stands_still": {
+   "what": "how far the loss is above the best possible one when training stops moving, as a share: PyTorch's usual float32, learning rate 0.00002, raw millimetres",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 0.04375927220290832,
+   "low": 0.04375927220290832,
+   "high": 0.04375927220290832,
+   "the_same_after": 7700000,
+   "lowest_loss": 0.15887958277723807,
+   "table": [
+    {
+     "steps": 1000000,
+     "w": 0.02434052899479866,
+     "b": -0.6717958450317383,
+     "loss": 0.30414394651896165,
+     "above_the_best": 0.9143047911033093
+    },
+    {
+     "steps": 2000000,
+     "w": 0.029225733131170273,
+     "b": -1.6577719449996948,
+     "loss": 0.25538559771263364,
+     "above_the_best": 0.6074160898993846
+    },
+    {
+     "steps": 3000000,
+     "w": 0.03301183506846428,
+     "b": -2.42191743850708,
+     "loss": 0.22443096719819244,
+     "above_the_best": 0.41258532578640184
+    },
+    {
+     "steps": 4000000,
+     "w": 0.03647352755069733,
+     "b": -3.1205878257751465,
+     "loss": 0.20135116129103503,
+     "above_the_best": 0.26731929786941544
+    },
+    {
+     "steps": 5000000,
+     "w": 0.03883610665798187,
+     "b": -3.5974249839782715,
+     "loss": 0.18846363134856373,
+     "above_the_best": 0.18620421865536274
+    },
+    {
+     "steps": 6000000,
+     "w": 0.04119868949055672,
+     "b": -4.0742621421813965,
+     "loss": 0.17789983896624206,
+     "above_the_best": 0.1197149177794099
+    },
+    {
+     "steps": 7000000,
+     "w": 0.043561264872550964,
+     "b": -4.5510993003845215,
+     "loss": 0.16965978414418437,
+     "above_the_best": 0.06785139524227612
+    },
+    {
+     "steps": 7700000,
+     "w": 0.044978443533182144,
+     "b": -4.837126731872559,
+     "loss": 0.16583203768747173,
+     "above_the_best": 0.04375927220290832
+    },
+    {
+     "steps": 7800000,
+     "w": 0.044978443533182144,
+     "b": -4.837126731872559,
+     "loss": 0.16583203768747173,
+     "above_the_best": 0.04375927220290832
+    }
+   ]
+  }
+ },
+ "penguins_raw_rounding": {
+  "w": {
+   "what": "the nudge of w where training stands still. It is smaller than half of the last step that float32 can make there, so the sum is rounded back to the old w",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 2.4080276489257814e-10,
+   "low": 2.4080276489257814e-10,
+   "high": 2.4080276489257814e-10,
+   "stands_at": 0.044978443533182144,
+   "half_of_the_last_step": 1.862645149230957e-09
+  },
+  "b": {
+   "what": "the nudge of b where training stands still. It is smaller than half of the last step that float32 can make there, so the sum is rounded back to the old b",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 2.3841850459575656e-07,
+   "low": 2.3841850459575656e-07,
+   "high": 2.3841850459575656e-07,
+   "stands_at": -4.837126731872559,
+   "half_of_the_last_step": 2.384185791015625e-07
+  }
+ },
+ "penguins_raw_adam": {
+  "first_within_1_percent": {
+   "what": "steps until the loss is within 1% of the best possible one for the first time, Adam on raw millimetres at the best of twelve rates",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 3259,
+   "low": 3259,
+   "high": 3259,
+   "best_rate": 0.05,
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "first": 12639,
+     "last_step_above": 19838
+    },
+    {
+     "rate": 0.002,
+     "first": 8900,
+     "last_step_above": 19597
+    },
+    {
+     "rate": 0.005,
+     "first": 6090,
+     "last_step_above": 19924
+    },
+    {
+     "rate": 0.01,
+     "first": 4744,
+     "last_step_above": 19889
+    },
+    {
+     "rate": 0.02,
+     "first": 3864,
+     "last_step_above": null
+    },
+    {
+     "rate": 0.05,
+     "first": 3259,
+     "last_step_above": null
+    },
+    {
+     "rate": 0.1,
+     "first": 3377,
+     "last_step_above": null
+    },
+    {
+     "rate": 0.2,
+     "first": 3517,
+     "last_step_above": null
+    },
+    {
+     "rate": 0.5,
+     "first": 3594,
+     "last_step_above": 19798
+    },
+    {
+     "rate": 1.0,
+     "first": 3622,
+     "last_step_above": 19827
+    },
+    {
+     "rate": 2.0,
+     "first": 3648,
+     "last_step_above": 19870
+    },
+    {
+     "rate": 5.0,
+     "first": 3656,
+     "last_step_above": null
+    }
+   ],
+   "steps_tried": 20000
+  }
+ },
+ "standardised": {
+  "loss_after_200": {
+   "what": "training loss before step 200 with standardised flippers, learning rate 0.05",
+   "examples": 267,
+   "seeds": 1,
+   "mean": 0.1588795781135559,
+   "low": 0.1588795781135559,
+   "high": 0.1588795781135559,
+   "steps": [
+    {
+     "step": 1,
+     "w": -0.0075,
+     "b": 0.5364,
+     "loss": 14.0408,
+     "slope_w": -1.4731,
+     "slope_b": -7.3041
+    },
+    {
+     "step": 2,
+     "w": 0.0662,
+     "b": 0.9016,
+     "loss": 11.4036,
+     "slope_w": -1.3263,
+     "slope_b": -6.5737
+    },
+    {
+     "step": 3,
+     "w": 0.1325,
+     "b": 1.2303,
+     "loss": 9.2674,
+     "slope_w": -1.1942,
+     "slope_b": -5.9163
+    },
+    {
+     "step": 4,
+     "w": 0.1922,
+     "b": 1.5261,
+     "loss": 7.537,
+     "slope_w": -1.0752,
+     "slope_b": -5.3247
+    },
+    {
+     "step": 5,
+     "w": 0.2459,
+     "b": 1.7924,
+     "loss": 6.1354,
+     "slope_w": -0.9681,
+     "slope_b": -4.7922
+    },
+    {
+     "step": 10,
+     "w": 0.4443,
+     "b": 2.7736,
+     "loss": 2.2431,
+     "slope_w": -0.5728,
+     "slope_b": -2.8297
+    },
+    {
+     "step": 20,
+     "w": 0.6311,
+     "b": 3.6951,
+     "loss": 0.4124,
+     "slope_w": -0.2006,
+     "slope_b": -0.9867
+    },
+    {
+     "step": 44,
+     "w": 0.7237,
+     "b": 4.1491,
+     "loss": 0.1605,
+     "slope_w": -0.0162,
+     "slope_b": -0.0787
+    },
+    {
+     "step": 100,
+     "w": 0.7318,
+     "b": 4.1884,
+     "loss": 0.1589,
+     "slope_w": -0.0,
+     "slope_b": -0.0002
+    },
+    {
+     "step": 200,
+     "w": 0.7318,
+     "b": 4.1885,
+     "loss": 0.1589,
+     "slope_w": -0.0,
+     "slope_b": -0.0
+    }
+   ]
+  }
+ },
+ "penguins": {
+  "birds": {
+   "what": "birds with all their measurements",
+   "examples": 333,
+   "seeds": 0,
+   "mean": 333,
+   "low": 333,
+   "high": 333,
+   "Adelie": 146,
+   "Gentoo": 119,
+   "Chinstrap": 68
+  },
+  "model": {
+   "what": "average miss on 66 birds it has not seen, kg: line trained on 267 others",
+   "examples": 66,
+   "seeds": 100,
+   "mean": 0.31307917245951566,
+   "low": 0.24449449958223285,
+   "high": 0.37881891004966967,
+   "better_than_average_bird": 100,
+   "median": 0.3124006029331323
+  },
+  "average_bird": {
+   "what": "the same birds, always guessing the average of the 267",
+   "examples": 66,
+   "seeds": 100,
+   "mean": 0.6833927193281126,
+   "low": 0.5102755078878674,
+   "high": 0.7951935081148563,
+   "median": 0.6873730280331403
+  },
+  "average_of_its_kind": {
+   "what": "the same birds, always guessing the average of its own kind (Adelie, Gentoo or Chinstrap) among the 267",
+   "examples": 66,
+   "seeds": 100,
+   "mean": 0.3763747443256912,
+   "low": 0.29659525461664477,
+   "high": 0.4532637142172715,
+   "line_is_better": 98,
+   "median": 0.37687299346665537
+  },
+  "solved_line": {
+   "what": "the same birds, the best straight line solved exactly",
+   "examples": 66,
+   "seeds": 100,
+   "mean": 0.31307930457730293,
+   "low": 0.24449452122353166,
+   "high": 0.3788188861962862,
+   "median": 0.3124008348685139
+  },
+  "model_split_of_the_post": {
+   "what": "average miss on the 66 new birds of the split in the post, kg",
+   "examples": 66,
+   "seeds": 1,
+   "mean": 0.2844666027494973,
+   "low": 0.2844666027494973,
+   "high": 0.2844666027494973,
+   "w": 0.7318078393466037,
+   "b": 4.188483143490876,
+   "mean_mm": 200.79775280898878,
+   "spread_mm": 14.41765295516782,
+   "w_in_kg_per_mm": 0.05075776491653564,
+   "b_in_kg": -6.003561989356411,
+   "average_bird": 0.5650621382362955,
+   "average_kilos": 4.188483146067416
+  }
+ },
+ "race": {
+  "SGD": {
+   "what": "rides of 1, 2 and 4 floors: steps from (0, 0) until the loss is below 0.001 and stays there to the end of the 5,000 steps, at the best rate of the list",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 63,
+   "low": 63,
+   "high": 63,
+   "best_rate": 0.1,
+   "first_below": 63,
+   "one_rate_lower": {
+    "rate": 0.05,
+    "grows_without_end": false,
+    "first_below": 128,
+    "stays_below": 128,
+    "other_starts_that_arrive": 20,
+    "other_starts": [
+     165.0,
+     5,
+     227
+    ],
+    "other_starts_that_jump_out_later": 0
+   },
+   "one_rate_higher": {
+    "rate": 0.2,
+    "grows_without_end": true,
+    "first_below": null,
+    "stays_below": null
+   },
+   "rates_within_twice_the_best": [
+    0.1
+   ],
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "grows_without_end": false,
+     "first_below": null,
+     "stays_below": null,
+     "other_starts_that_arrive": 2,
+     "other_starts": [
+      1211.0,
+      439,
+      1983
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.002,
+     "grows_without_end": false,
+     "first_below": 3211,
+     "stays_below": 3211,
+     "other_starts_that_arrive": 13,
+     "other_starts": [
+      3626,
+      218,
+      4467
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.005,
+     "grows_without_end": false,
+     "first_below": 1284,
+     "stays_below": 1284,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      1663.5,
+      86,
+      2285
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.01,
+     "grows_without_end": false,
+     "first_below": 642,
+     "stays_below": 642,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      831.5,
+      41,
+      1142
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.02,
+     "grows_without_end": false,
+     "first_below": 320,
+     "stays_below": 320,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      415.0,
+      19,
+      570
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.05,
+     "grows_without_end": false,
+     "first_below": 128,
+     "stays_below": 128,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      165.0,
+      5,
+      227
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.1,
+     "grows_without_end": false,
+     "first_below": 63,
+     "stays_below": 63,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      82.0,
+      12,
+      113
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.2,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.5,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 1.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 2.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 5.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    }
+   ],
+   "steps_tried": 5000
+  },
+  "SGD with momentum 0.9": {
+   "what": "rides of 1, 2 and 4 floors: steps from (0, 0) until the loss is below 0.001 and stays there to the end of the 5,000 steps, at the best rate of the list",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 109,
+   "low": 109,
+   "high": 109,
+   "best_rate": 0.01,
+   "first_below": 58,
+   "one_rate_lower": {
+    "rate": 0.005,
+    "grows_without_end": false,
+    "first_below": 115,
+    "stays_below": 115,
+    "other_starts_that_arrive": 20,
+    "other_starts": [
+     140.5,
+     100,
+     186
+    ],
+    "other_starts_that_jump_out_later": 0
+   },
+   "one_rate_higher": {
+    "rate": 0.02,
+    "grows_without_end": false,
+    "first_below": 62,
+    "stays_below": 109,
+    "other_starts_that_arrive": 20,
+    "other_starts": [
+     112.5,
+     66,
+     126
+    ],
+    "other_starts_that_jump_out_later": 0
+   },
+   "rates_within_twice_the_best": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+   ],
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "grows_without_end": false,
+     "first_below": 627,
+     "stays_below": 627,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      810.0,
+      118,
+      1109
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.002,
+     "grows_without_end": false,
+     "first_below": 306,
+     "stays_below": 306,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      393.0,
+      114,
+      535
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.005,
+     "grows_without_end": false,
+     "first_below": 115,
+     "stays_below": 115,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      140.5,
+      100,
+      186
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.01,
+     "grows_without_end": false,
+     "first_below": 58,
+     "stays_below": 109,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      110.5,
+      64,
+      126
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.02,
+     "grows_without_end": false,
+     "first_below": 62,
+     "stays_below": 109,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      112.5,
+      66,
+      126
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.05,
+     "grows_without_end": false,
+     "first_below": 38,
+     "stays_below": 111,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      112.5,
+      74,
+      128
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.1,
+     "grows_without_end": false,
+     "first_below": 73,
+     "stays_below": 111,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      114.5,
+      73,
+      129
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.2,
+     "grows_without_end": false,
+     "first_below": 86,
+     "stays_below": 125,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      126.5,
+      85,
+      143
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.5,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 1.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 2.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 5.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    }
+   ],
+   "steps_tried": 5000
+  },
+  "Adam": {
+   "what": "rides of 1, 2 and 4 floors: steps from (0, 0) until the loss is below 0.001 and stays there to the end of the 5,000 steps, at the best rate of the list",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 104,
+   "low": 104,
+   "high": 104,
+   "best_rate": 1.0,
+   "first_below": 63,
+   "one_rate_lower": {
+    "rate": 0.5,
+    "grows_without_end": false,
+    "first_below": 69,
+    "stays_below": 106,
+    "other_starts_that_arrive": 20,
+    "other_starts": [
+     111.0,
+     71,
+     198
+    ],
+    "other_starts_that_jump_out_later": 0
+   },
+   "one_rate_higher": {
+    "rate": 2.0,
+    "grows_without_end": false,
+    "first_below": 51,
+    "stays_below": 106,
+    "other_starts_that_arrive": 19,
+    "other_starts": [
+     111,
+     96,
+     4163
+    ],
+    "other_starts_that_jump_out_later": 2
+   },
+   "rates_within_twice_the_best": [
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0
+   ],
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "grows_without_end": false,
+     "first_below": null,
+     "stays_below": null,
+     "other_starts_that_arrive": 3,
+     "other_starts": [
+      3908,
+      3818,
+      4382
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.002,
+     "grows_without_end": false,
+     "first_below": null,
+     "stays_below": null,
+     "other_starts_that_arrive": 3,
+     "other_starts": [
+      2285,
+      2181,
+      2654
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.005,
+     "grows_without_end": false,
+     "first_below": 4247,
+     "stays_below": 4247,
+     "other_starts_that_arrive": 6,
+     "other_starts": [
+      2181.5,
+      949,
+      4138
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.01,
+     "grows_without_end": false,
+     "first_below": 2624,
+     "stays_below": 2624,
+     "other_starts_that_arrive": 15,
+     "other_starts": [
+      3036,
+      499,
+      4202
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.02,
+     "grows_without_end": false,
+     "first_below": 1482,
+     "stays_below": 1482,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      2062.5,
+      263,
+      3649
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.05,
+     "grows_without_end": false,
+     "first_below": 629,
+     "stays_below": 629,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      912.0,
+      106,
+      1822
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.1,
+     "grows_without_end": false,
+     "first_below": 315,
+     "stays_below": 315,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      463.0,
+      69,
+      979
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.2,
+     "grows_without_end": false,
+     "first_below": 158,
+     "stays_below": 158,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      231.0,
+      69,
+      498
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 0.5,
+     "grows_without_end": false,
+     "first_below": 69,
+     "stays_below": 106,
+     "other_starts_that_arrive": 20,
+     "other_starts": [
+      111.0,
+      71,
+      198
+     ],
+     "other_starts_that_jump_out_later": 0
+    },
+    {
+     "rate": 1.0,
+     "grows_without_end": false,
+     "first_below": 63,
+     "stays_below": 104,
+     "other_starts_that_arrive": 18,
+     "other_starts": [
+      110.5,
+      78,
+      123
+     ],
+     "other_starts_that_jump_out_later": 2
+    },
+    {
+     "rate": 2.0,
+     "grows_without_end": false,
+     "first_below": 51,
+     "stays_below": 106,
+     "other_starts_that_arrive": 19,
+     "other_starts": [
+      111,
+      96,
+      4163
+     ],
+     "other_starts_that_jump_out_later": 2
+    },
+    {
+     "rate": 5.0,
+     "grows_without_end": false,
+     "first_below": 39,
+     "stays_below": 110,
+     "other_starts_that_arrive": 18,
+     "other_starts": [
+      115.5,
+      109,
+      2676
+     ],
+     "other_starts_that_jump_out_later": 3
+    }
+   ],
+   "steps_tried": 5000
+  },
+  "Adam at its default 0.001": {
+   "what": "the same with the rate that Adam has when you give none",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 9743,
+   "low": 9743,
+   "high": 9743,
+   "loss_after_1000": 42.15327453613281
+  }
+ },
+ "race_second_knob": {
+  "rides of 1, 2 and 4 floors: SGD with momentum 0.3": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 1,000 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 43,
+   "low": 43,
+   "high": 43,
+   "best_rate": 0.1,
+   "steps_tried": 1000
+  },
+  "rides of 1, 2 and 4 floors: SGD with momentum 0.5": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 1,000 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 30,
+   "low": 30,
+   "high": 30,
+   "best_rate": 0.1,
+   "steps_tried": 1000
+  },
+  "rides of 1, 2 and 4 floors: SGD with momentum 0.7": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 1,000 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 32,
+   "low": 32,
+   "high": 32,
+   "best_rate": 0.1,
+   "steps_tried": 1000
+  },
+  "rides of 1, 2 and 4 floors: SGD with momentum 0.9": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 1,000 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 109,
+   "low": 109,
+   "high": 109,
+   "best_rate": 0.01,
+   "steps_tried": 1000
+  },
+  "rides of 1, 2 and 4 floors: SGD with momentum 0.95": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 1,000 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 217,
+   "low": 217,
+   "high": 217,
+   "best_rate": 0.002,
+   "steps_tried": 1000
+  },
+  "rides of 1, 2 and 4 floors: Adam, first setting 0.5": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 1,000 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 37,
+   "low": 37,
+   "high": 37,
+   "best_rate": 1.0,
+   "steps_tried": 1000
+  },
+  "rides of 5, 6 and 8 floors: SGD with momentum 0.3": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 2,500 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 1064,
+   "low": 1064,
+   "high": 1064,
+   "best_rate": 0.02,
+   "steps_tried": 2500
+  },
+  "rides of 5, 6 and 8 floors: SGD with momentum 0.5": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 2,500 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 759,
+   "low": 759,
+   "high": 759,
+   "best_rate": 0.02,
+   "steps_tried": 2500
+  },
+  "rides of 5, 6 and 8 floors: SGD with momentum 0.7": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 2,500 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 453,
+   "low": 453,
+   "high": 453,
+   "best_rate": 0.02,
+   "steps_tried": 2500
+  },
+  "rides of 5, 6 and 8 floors: SGD with momentum 0.9": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 2,500 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 144,
+   "low": 144,
+   "high": 144,
+   "best_rate": 0.02,
+   "steps_tried": 2500
+  },
+  "rides of 5, 6 and 8 floors: SGD with momentum 0.95": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 2,500 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 256,
+   "low": 256,
+   "high": 256,
+   "best_rate": 0.01,
+   "steps_tried": 2500
+  },
+  "rides of 5, 6 and 8 floors: Adam, first setting 0.5": {
+   "what": "steps until the loss is below 0.001 and stays there to the end of the 2,500 steps, at the best of the twelve rates",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 682,
+   "low": 682,
+   "high": 682,
+   "best_rate": 0.2,
+   "steps_tried": 2500
+  }
+ },
+ "first_steps": {
+  "SGD": {
+   "what": "w after three steps from (0, 0), learning rate 0.01",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 1.311723232269287,
+   "low": 1.311723232269287,
+   "high": 1.311723232269287,
+   "steps": [
+    {
+     "step": 1,
+     "slope_w": -51.3333,
+     "slope_b": -18.0,
+     "move_w": 0.5133,
+     "move_b": 0.18,
+     "w": 0.5133,
+     "b": 0.18
+    },
+    {
+     "step": 2,
+     "slope_w": -43.3067,
+     "slope_b": -15.2444,
+     "move_w": 0.4331,
+     "move_b": 0.1524,
+     "w": 0.9464,
+     "b": 0.3324
+    },
+    {
+     "step": 3,
+     "slope_w": -36.5323,
+     "slope_b": -12.9186,
+     "move_w": 0.3653,
+     "move_b": 0.1292,
+     "w": 1.3117,
+     "b": 0.4616
+    }
+   ]
+  },
+  "SGD with momentum 0.9": {
+   "what": "w after three steps from (0, 0), learning rate 0.01",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 2.5070431232452393,
+   "low": 2.5070431232452393,
+   "high": 2.5070431232452393,
+   "steps": [
+    {
+     "step": 1,
+     "slope_w": -51.3333,
+     "slope_b": -18.0,
+     "move_w": 0.5133,
+     "move_b": 0.18,
+     "w": 0.5133,
+     "b": 0.18
+    },
+    {
+     "step": 2,
+     "slope_w": -43.3067,
+     "slope_b": -15.2444,
+     "move_w": 0.8951,
+     "move_b": 0.3144,
+     "w": 1.4084,
+     "b": 0.4944
+    },
+    {
+     "step": 3,
+     "slope_w": -29.3083,
+     "slope_b": -10.4386,
+     "move_w": 1.0986,
+     "move_b": 0.3874,
+     "w": 2.507,
+     "b": 0.8818
+    }
+   ]
+  },
+  "Adam": {
+   "what": "w after three steps from (0, 0), learning rate 0.5",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 1.4794321060180664,
+   "low": 1.4794321060180664,
+   "high": 1.4794321060180664,
+   "steps": [
+    {
+     "step": 1,
+     "slope_w": -51.3333,
+     "slope_b": -18.0,
+     "move_w": 0.5,
+     "move_b": 0.5,
+     "w": 0.5,
+     "b": 0.5
+    },
+    {
+     "step": 2,
+     "slope_w": -42.0,
+     "slope_b": -14.6667,
+     "move_w": 0.4949,
+     "move_b": 0.4948,
+     "w": 0.9949,
+     "b": 0.9948
+    },
+    {
+     "step": 3,
+     "slope_w": -32.7621,
+     "slope_b": -11.3675,
+     "move_w": 0.4845,
+     "move_b": 0.484,
+     "w": 1.4794,
+     "b": 1.4788
+    }
+   ]
+  }
+ },
+ "race_long_valley": {
+  "SGD": {
+   "what": "rides of 5, 6 and 8 floors, same rule: steps from (0, 0) until the loss is below 0.001 and stays there to the end of the 12,000 steps, at the best rate of the list",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 1521,
+   "low": 1521,
+   "high": 1521,
+   "best_rate": 0.02,
+   "first_below": 1521,
+   "one_rate_lower": {
+    "rate": 0.01,
+    "grows_without_end": false,
+    "first_below": 3043,
+    "stays_below": 3043
+   },
+   "one_rate_higher": {
+    "rate": 0.05,
+    "grows_without_end": true,
+    "first_below": null,
+    "stays_below": null
+   },
+   "rates_within_twice_the_best": [
+    0.02
+   ],
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "grows_without_end": false,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.002,
+     "grows_without_end": false,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.005,
+     "grows_without_end": false,
+     "first_below": 6087,
+     "stays_below": 6087
+    },
+    {
+     "rate": 0.01,
+     "grows_without_end": false,
+     "first_below": 3043,
+     "stays_below": 3043
+    },
+    {
+     "rate": 0.02,
+     "grows_without_end": false,
+     "first_below": 1521,
+     "stays_below": 1521
+    },
+    {
+     "rate": 0.05,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.1,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.2,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.5,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 1.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 2.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 5.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    }
+   ],
+   "steps_tried": 12000
+  },
+  "SGD with momentum 0.9": {
+   "what": "rides of 5, 6 and 8 floors, same rule: steps from (0, 0) until the loss is below 0.001 and stays there to the end of the 12,000 steps, at the best rate of the list",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 144,
+   "low": 144,
+   "high": 144,
+   "best_rate": 0.02,
+   "first_below": 142,
+   "one_rate_lower": {
+    "rate": 0.01,
+    "grows_without_end": false,
+    "first_below": 292,
+    "stays_below": 292
+   },
+   "one_rate_higher": {
+    "rate": 0.05,
+    "grows_without_end": true,
+    "first_below": null,
+    "stays_below": null
+   },
+   "rates_within_twice_the_best": [
+    0.02
+   ],
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "grows_without_end": false,
+     "first_below": 3032,
+     "stays_below": 3032
+    },
+    {
+     "rate": 0.002,
+     "grows_without_end": false,
+     "first_below": 1510,
+     "stays_below": 1510
+    },
+    {
+     "rate": 0.005,
+     "grows_without_end": false,
+     "first_below": 597,
+     "stays_below": 597
+    },
+    {
+     "rate": 0.01,
+     "grows_without_end": false,
+     "first_below": 292,
+     "stays_below": 292
+    },
+    {
+     "rate": 0.02,
+     "grows_without_end": false,
+     "first_below": 142,
+     "stays_below": 144
+    },
+    {
+     "rate": 0.05,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.1,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.2,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.5,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 1.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 2.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 5.0,
+     "grows_without_end": true,
+     "first_below": null,
+     "stays_below": null
+    }
+   ],
+   "steps_tried": 12000
+  },
+  "Adam": {
+   "what": "rides of 5, 6 and 8 floors, same rule: steps from (0, 0) until the loss is below 0.001 and stays there to the end of the 12,000 steps, at the best rate of the list",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 128,
+   "low": 128,
+   "high": 128,
+   "best_rate": 2.0,
+   "first_below": 119,
+   "one_rate_lower": {
+    "rate": 1.0,
+    "grows_without_end": false,
+    "first_below": 192,
+    "stays_below": 192
+   },
+   "one_rate_higher": {
+    "rate": 5.0,
+    "grows_without_end": false,
+    "first_below": 71,
+    "stays_below": 3369,
+    "settled_for_a_while_at": 124,
+    "jumped_out_at": 1388,
+    "highest_loss_after_that": 221.65692138671875
+   },
+   "rates_within_twice_the_best": [
+    1.0,
+    2.0
+   ],
+   "all_rates": [
+    {
+     "rate": 0.001,
+     "grows_without_end": false,
+     "first_below": null,
+     "stays_below": null
+    },
+    {
+     "rate": 0.002,
+     "grows_without_end": false,
+     "first_below": 11248,
+     "stays_below": 11248
+    },
+    {
+     "rate": 0.005,
+     "grows_without_end": false,
+     "first_below": 8166,
+     "stays_below": 8166
+    },
+    {
+     "rate": 0.01,
+     "grows_without_end": false,
+     "first_below": 6066,
+     "stays_below": 6066
+    },
+    {
+     "rate": 0.02,
+     "grows_without_end": false,
+     "first_below": 4169,
+     "stays_below": 4169
+    },
+    {
+     "rate": 0.05,
+     "grows_without_end": false,
+     "first_below": 2189,
+     "stays_below": 2189
+    },
+    {
+     "rate": 0.1,
+     "grows_without_end": false,
+     "first_below": 1225,
+     "stays_below": 1225
+    },
+    {
+     "rate": 0.2,
+     "grows_without_end": false,
+     "first_below": 672,
+     "stays_below": 672
+    },
+    {
+     "rate": 0.5,
+     "grows_without_end": false,
+     "first_below": 320,
+     "stays_below": 320
+    },
+    {
+     "rate": 1.0,
+     "grows_without_end": false,
+     "first_below": 192,
+     "stays_below": 192
+    },
+    {
+     "rate": 2.0,
+     "grows_without_end": false,
+     "first_below": 119,
+     "stays_below": 128
+    },
+    {
+     "rate": 5.0,
+     "grows_without_end": false,
+     "first_below": 71,
+     "stays_below": 3369,
+     "settled_for_a_while_at": 124,
+     "jumped_out_at": 1388,
+     "highest_loss_after_that": 221.65692138671875
+    }
+   ],
+   "steps_tried": 12000
+  },
+  "shape": {
+   "what": "how many times steeper the valley is across than along (rides of 1, 2 and 4 floors: 39)",
+   "examples": 3,
+   "seeds": 0,
+   "mean": 1168.284858330087,
+   "low": 1168.284858330087,
+   "high": 1168.284858330087,
+   "edge": 0.023457561460039383
+  }
+ },
+ "first_errors": {
+  "torch.tensor([1, 2, 4]).dtype": {
+   "gives": "torch.int64",
+   "error": null,
+   "warning": null
+  },
+  "torch.tensor([1., 2., 4.]).dtype": {
+   "gives": "torch.float32",
+   "error": null,
+   "warning": null
+  },
+  "torch.tensor(2, requires_grad=True)": {
+   "gives": null,
+   "error": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients",
+   "warning": null
+  },
+  "2.0 * torch.tensor([1, 2, 4])": {
+   "gives": "tensor([2., 4., 8.])",
+   "error": null,
+   "warning": null
+  },
+  "nn.Linear(1, 1) on whole numbers": {
+   "gives": null,
+   "error": "RuntimeError: mat1 and mat2 must have the same dtype, but got Long and Float",
+   "warning": null
+  },
+  "rides[0]": {
+   "gives": "tensor([1., 3.])",
+   "error": null,
+   "warning": null
+  },
+  "rides[:, 0]": {
+   "gives": "tensor([1., 2., 4.])",
+   "error": null,
+   "warning": null
+  },
+  "rides[0, 1]": {
+   "gives": "tensor(3.)",
+   "error": null,
+   "warning": null
+  },
+  "a class without super().__init__()": {
+   "gives": null,
+   "error": "AttributeError: cannot assign module before Module.__init__() call",
+   "warning": null
+  },
+  "version": "2.16.0"
+ },
+ "old_code": {
+  "Variable(x)": {
+   "gives": "tensor([1., 2.])",
+   "error": null,
+   "warning": null
+  },
+  "Variable(x, volatile=True)": {
+   "gives": "tensor([1., 2.])",
+   "error": null,
+   "warning": "volatile was removed and now has no effect. Use `with torch.no_grad():` instead."
+  },
+  "loss.data[0]": {
+   "gives": null,
+   "error": "IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number",
+   "warning": null
+  },
+  "loss.item()": {
+   "gives": "25.0",
+   "error": null,
+   "warning": null
+  },
+  "nn.MSELoss(size_average=False)": {
+   "gives": "tensor(2.)",
+   "error": null,
+   "warning": "size_average and reduce args will be deprecated, please use reduction='sum' instead."
+  },
+  "nn.MSELoss(reduction=\"sum\")": {
+   "gives": "tensor(2.)",
+   "error": null,
+   "warning": null
+  },
+  "torch.nn.functional.sigmoid(x)": {
+   "gives": "tensor([0.7311, 0.8808])",
+   "error": null,
+   "warning": null
+  },
+  "torch.sigmoid(x)": {
+   "gives": "tensor([0.7311, 0.8808])",
+   "error": null,
+   "warning": null
+  },
+  "x.cuda() without an NVIDIA card": {
+   "gives": null,
+   "error": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx",
+   "warning": null
+  },
+  "x.to(\"cpu\")": {
+   "gives": "tensor([1., 2.])",
+   "error": null,
+   "warning": null
+  },
+  "w -= 0.05 * w.grad without no_grad": {
+   "gives": null,
+   "error": "RuntimeError: a leaf Variable that requires grad is being used in an in-place operation.",
+   "warning": null
+  },
+  "w = w - 0.05 * w.grad without no_grad, one round later": {
+   "gives": "v.grad is None",
+   "error": null,
+   "warning": "The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, us"
+  },
+  "backward() twice on one loss": {
+   "gives": null,
+   "error": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph",
+   "warning": null
+  },
+  "nn.MSELoss() on [3, 1] and [3]": {
+   "gives": "tensor(28.)",
+   "error": null,
+   "warning": "Using a target size (torch.Size([3])) that is different to the input size (torch.Size([3, 1])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size."
+  },
+  "version": "2.16.0"
+ },
+ "changes": {
+  "1: rate 0.1": [
+   "tensor([2., 4., 8.])",
+   "loss 7.0000 new w 3.4000",
+   "loss 1.1200 new w 2.8400",
+   "loss 0.1792 new w 3.0640",
+   "loss 0.0287 new w 2.9744",
+   "loss 0.0046 new w 3.0102"
+  ],
+  "1: rate 0.15": [
+   "tensor([2., 4., 8.])",
+   "loss 7.0000 new w 4.1000",
+   "loss 8.4700 new w 1.7900",
+   "loss 10.2487 new w 4.3310",
+   "loss 12.4009 new w 1.5359",
+   "loss 15.0051 new w 4.6105"
+  ],
+  "2: the ride of 4 floors takes 20 s": [
+   "tensor([2., 4., 8.])",
+   "torch.Size([3, 1])",
+   "w -0.0075 b 0.5364",
+   "w 5.125 b -0.947",
+   "loss 0.857785"
+  ],
+  "3: learn from 20 birds only": [
+   "tensor([2., 4., 8.])",
+   "torch.Size([3, 1])",
+   "w -0.0075 b 0.5364",
+   "torch.Size([20, 1]) torch.Size([66, 1])",
+   "tensor([185.]) tensor([3.6000])",
+   "mean 197.9 mm, spread 16.6 mm",
+   "w 0.794  b 3.985",
+   "the model: off by 0.29 kg",
+   "always the average: off by 0.59 kg",
+   "first new bird: 203 mm, guess 4.23 kg,",
+   "  really 4.05 kg"
+  ],
+  "zero_grad() left out": {
+   "what": "the weight during 10000 rounds of the five lines, learning rate 0.05",
+   "lowest": -0.632419228553772,
+   "highest": 6.632180690765381,
+   "explodes": false
+  },
+  "reduction=\"sum\" at the same rate": {
+   "what": "the weight during 200 rounds of the five lines, learning rate 0.05",
+   "lowest": null,
+   "highest": null,
+   "explodes": true,
+   "largest_rate_that_works": 0.042731839214901444
+  },
+  "20 birds, 100 splits": {
+   "what": "average miss on 66 new birds of the best line through 20 birds, kg",
+   "examples": 66,
+   "seeds": 100,
+   "mean": 0.33047097544688825,
+   "low": 0.26627748246184985,
+   "high": 0.4078260808567977
+  }
+ }
+}

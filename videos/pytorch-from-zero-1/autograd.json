@@ -1,0 +1,32 @@
+{
+ "title": "Autograd: the way back is written down",
+ "alt": "PyTorch works out a loss from the dials w and b in four sums: times 4, plus b, minus 14, squared. It writes each sum on a sheet of paper. Then backward reads the paper from the last entry to the first and passes the blame back. The dial b gets minus 10 and the dial w gets minus 40.",
+ "seconds": 68,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Two dials to watch",
+   "text": "The guess is wrong. Which way should each dial turn, and which one counts more? Line 1 makes the dial w. The last words mean: watch this number. The same for b. Each gets a bucket for its blame."
+  },
+  {
+   "at": 14.1,
+   "name": "Forward, and written down",
+   "text": "The sums run, and PyTorch writes each one down. w times 4 floors makes 8. Plus b, the guess is 9. Minus the 14 of the stopwatch, the error is −5. Squared, the loss is 25. The paper keeps the −5 for later."
+  },
+  {
+   "at": 31.5,
+   "name": "The last entry",
+   "text": "Print the loss, and you also see the last entry on the paper: Pow. That is our square."
+  },
+  {
+   "at": 36.9,
+   "name": "Backward",
+   "text": "Backward reads the paper from the bottom up. The square: 2 times the −5 it kept makes −10. A minus passes the blame on unchanged. A plus passes it to both sides, so b gets −10. And times 4: w gets −40."
+  },
+  {
+   "at": 54.3,
+   "name": "The same as by hand",
+   "text": "The same numbers as by hand. Both are minus, so both dials go up, and w counts four times as much. We wrote the way forward. PyTorch kept notes and found the way back."
+  }
+ ]
+}
