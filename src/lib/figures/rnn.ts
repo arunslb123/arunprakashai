@@ -805,3 +805,26 @@ export const lookup: Drawing = {
     return low + 2;
   },
 };
+
+export const river: Drawing = {
+  alt: 'The 62 layers of River-1-Base side by side, the first on the left. 46 short bars are layers where a token sees only the newest 2,048 tokens. 16 tall bars, every fourth layer and the last, are layers where it sees a card of every token. A green mark under the second and the 31st layer shows where the model looks in its phrase book. Under all 62 layers runs one long box: the think step, where 16 of 1,536 experts work, and 2 more that help every token.',
+  draw(s) {
+    const count = 62, pitch = s.pick(10.8, 5), w = pitch - s.pick(2.6, 1.4), tall = 78, short = 22, top = s.pick(34, 58), low = top + tall;
+    const all = (layer: number) => layer % 4 === 0 || layer === count, x = (layer: number) => (layer - 1) * pitch, end = x(count) + w;
+    const bars = (kind: boolean) => { for (let layer = 1; layer <= count; layer++) if (all(layer) === kind) { const h = kind ? tall : short; s.cells(x(layer), low - h, 1, 1, [w, h], kind ? 'violet' : 'blue'); } };
+    s.key(0, 8, [['blue', 'sees the newest 2,048 tokens: 46 layers'], ['violet', 'sees every token: 16 layers']]);
+    s.wipe(0, 1.4, { x: 0, y: top, w: end, h: tall }, () => bars(false));
+    s.wipe(1.6, 1.4, { x: 0, y: top, w: end, h: tall }, () => bars(true));
+    // the phrase book, under the second and the 31st layer
+    const mark = low + 14, book = (layer: number) => { const cx = x(layer) + w / 2; s.arrow([[cx, mark + 26], [cx, low + 5]], { tone: 'ink' }); };
+    s.at(3.2, () => { book(2); book(31); });
+    s.at(3.2, () => {
+      const y = mark + 32, bw = s.pick(108, 98);
+      s.box(0, y, bw, 28, { fill: 'green', label: 'phrase book', size: 13 });
+      s.box(Math.min(x(31) + w / 2 - bw / 2, s.W - bw), y, bw, 28, { fill: 'green', label: 'phrase book', size: 13 });
+    }, { faint: true });
+    const desk = mark + 78;
+    s.at(4.2, () => s.box(0, desk, end, s.pick(46, 80), { fill: 'amber', label: s.pick('In every layer, after looking back: think', 'In every layer, after looking\nback: think'), sub: s.pick('16 of 1,536 experts work, and 2 more that help every token', '16 of 1,536 experts work,\nand 2 more that help every token') }), { faint: true });
+    return desk + s.pick(46, 80) + 2;
+  },
+};

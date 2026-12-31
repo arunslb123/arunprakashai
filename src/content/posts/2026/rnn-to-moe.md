@@ -8,7 +8,7 @@ cover:
   idea: "What do you keep of the past?"
   motif: lookback
   ground: light
-tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "Kimi K3", "Qwen4", "PyTorch"]
+tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "Kimi K3", "Qwen4", "River-1", "PyTorch"]
 ---
 
 **By the end you can explain to a friend how a chat model keeps track of what you wrote, what that costs in memory and time, and what the newest models do about it.**
@@ -1254,6 +1254,101 @@ So two thirds is about right for a model with one network in each layer, as long
 
 </details>
 
+## Now read a giant
+
+One day after Mert Ünsal’s post, on 31 December, a young company called River AI [wrote on X](https://x.com/river_ai_inc/status/2138699333369495631) that it had made
+
+> a 2.66T-parameter open-weight model (52.8B active, 1M context) that we pretrained from scratch
+
+Its name is River-1-Base. A parameter is a weight, and T stands for a trillion, which is a thousand billion. So it stores 2,660 billion weights, four times as many as DeepSeek-V3 in Part 3. “Active” are the ones that work on a token. “Open-weight” means that everyone may download them. A text may be a million tokens long. And “pretrained from scratch” means that they began with random weights, and not with somebody else’s model.
+
+Four people built it in about 60 days, River says. [Their article](https://river.ai/river-1-base) explains how. It is written for specialists. But you have met nearly all the big parts of this model in this post, so let’s read it.
+
+**Guess first.** Of every 100 weights in River-1-Base, how many work on one token?
+
+Two. (52.8 of 2,660 billion is 2%.) The other 98 wait. Let’s follow one token through the model and see where they are. [](#fig-river) has all 62 layers side by side, and the token goes through them from left to right.
+
+<figure class="figure" id="fig-river" data-draw="rnn/river">
+<figcaption>River-1-Base, drawn from <a href="https://huggingface.co/riverai-org/River-1-Base/blob/main/config.json">its settings file</a>. A tall bar is a layer where a token sees the whole text, a short one a layer where it sees only the newest part.</figcaption>
+</figure>
+
+1. **It uses a phrase book, twice.** There are two, with 733 million rows each. One is for the second layer, the other for the 31st. Each time, the last two, three and four tokens say which 24 rows to fetch. So one token gets 48 rows, with 160 weights in each. That is 7,680 weights, out of 235 billion in the two books. The books are so big that they wait in the computer’s ordinary memory.
+2. **It looks back, but mostly not far.** In 46 layers it sees only the cards of the newest 2,048 tokens. That is the sliding window from Part 1. In every fourth layer, and in the last, it sees the whole text, back to the first token. That makes 16 layers.
+3. **It leaves something for later.** In those 16 layers nothing is ever thrown away, so big cards would pile up. Each token leaves only one short list there, as in Part 3. It takes 576 bytes, because nearly every number in it is rounded to one byte. 16 × 576 bytes is 9 KiB for each token, and 8.6 GiB for a million tokens. The 46 window layers add less than half a GiB, also with one byte for each number, because they never keep more than 2,048 cards.
+4. **It goes to the help desk, in every layer.** The router picks 16 of 1,536 experts, and two more help every token. Here most of the weights are stored: 2,400 of the 2,660 billion.
+
+So a million tokens take about 9 GiB. For the small Qwen4, [](#table-memory) has 19.1 GiB, but we counted two bytes for each number there. With one byte, it would need about as much as this giant.
+
+How can that be? Again it is three to one, as in Qwen4. But this time the three are windows, and not sheets. Both do the same job here: they stop growing. River-1-Base has no sheet at all, and River mentions no loop. Of the four ideas in the reply on X it has one: the phrase book. (It also looks at the whole text in only a quarter of its layers. But there it reads every card, and doesn’t pick a few.)
+
+(We had counted our 43 models before it came out. It would be number 44, and one more without a sheet.)
+
+### Why store experts that nobody asks?
+
+Sixteen of 1,536 is very few. Could we leave some of the others out? [](#fig-desk) shows the experts of one layer, a small square for each. Send some tokens through, and watch how many have been needed.
+
+<figure class="figure" id="fig-desk" data-demo="desk">
+<p class="chart-title">The experts of one layer, after 1 token</p>
+<svg viewBox="0 0 64 24" role="img" aria-label="1,536 small squares, one for each expert of a layer. 16 of them stand out, because they work on the token."><defs><pattern id="desk-cell" width="1" height="1" patternUnits="userSpaceOnUse"><rect class="idle" x="0.1" y="0.1" width="0.8" height="0.8"/></pattern></defs><rect width="64" height="24" fill="url(#desk-cell)"/><path class="busy" d="M17.1 0.1h.8v.8h-.8zM31.1 1.1h.8v.8h-.8zM28.1 23.1h.8v.8h-.8zM49.1 16.1h.8v.8h-.8zM32.1 12.1h.8v.8h-.8zM46.1 9.1h.8v.8h-.8zM12.1 11.1h.8v.8h-.8zM48.1 5.1h.8v.8h-.8zM17.1 13.1h.8v.8h-.8zM33.1 17.1h.8v.8h-.8zM12.1 6.1h.8v.8h-.8zM47.1 3.1h.8v.8h-.8zM21.1 18.1h.8v.8h-.8zM28.1 12.1h.8v.8h-.8zM46.1 4.1h.8v.8h-.8zM53.1 8.1h.8v.8h-.8z"/><path class="past" d=""/></svg>
+<p class="key"><span><i class="busy"></i>Work on this token: <b>16</b></span> <span><i class="past"></i>Needed so far, of 1,536: <b>16</b></span></p>
+<figcaption>Here the 16 are picked at random. In the real model the router chooses them.</figcaption>
+</figure>
+
+With these random picks, two thirds of the experts have been needed after 101 tokens, a handful of sentences. After 500 it is nearly all. In the real model some are asked more often than others, so it may take longer until each has had a turn. But nobody knows beforehand which ones the next token will need. So they all have to be ready, as at the help desk. A giant like this saves sums, not memory.
+
+### Is it any good?
+
+On X, River says that it beats every other open model they tested. How do you test a model that has read nearly everything? You take texts that are newer than all the models. River took 444 files of code from 23 to 29 December, and left out what it found copied from older code. Each model had to guess these files piece by piece.
+
+To see what the score means, picture a game. You go through a text and say each next letter. Many letters you know without help. When you aren’t sure, you may ask one question with the answer yes or no. The better you know such texts, the more letters you get through before the next question. The model doesn’t really ask. Its number is worked out from how sure it was of each piece. [](#fig-hints) has the result.
+
+<figure class="figure" id="fig-hints">
+<p class="chart-title">Letters of new code for each yes-or-no question (more is better)</p>
+<ul class="bars">
+<li><p>River-1-Base</p><p class="value">5.4</p><div class="track"><i style="left:0;width:89.80%"></i></div></li>
+<li><p>Amazon Ergo <span class="small">repaired, see below</span></p><p class="value">5.0</p><div class="track"><i style="left:0;width:83.38%"></i></div></li>
+<li><p>Kimi K3.1 Pro <span class="small">repaired</span></p><p class="value">4.9</p><div class="track"><i style="left:0;width:81.02%"></i></div></li>
+<li><p>Inkling 2 Small <span class="small">repaired</span></p><p class="value">4.6</p><div class="track"><i style="left:0;width:76.59%"></i></div></li>
+<li><p>DeepSeek-V4 Pro</p><p class="value">4.1</p><div class="track"><i style="left:0;width:69.07%"></i></div></li>
+</ul>
+<figcaption>River’s own test, in our words. They write 0.1856 bits per byte. A bit is one yes or no, a byte is nearly always one letter or sign of the code, and 1 ÷ 0.1856 is 5.4. The bars start at 0 and end at 6.</figcaption>
+</figure>
+
+So River’s model gets 8% further than the next one, and 30% further than DeepSeek’s, which was trained on twice as many tokens. That is a good result, if it holds. Before you tell a friend, ask four questions. They work for every new model.
+
+1. **Who tested it?** River did. On the day it came out, we found no test by anybody else. So its numbers are a claim that others still have to check, and so are the four people and the 60 days.
+2. **Against what?** A chat model is trained in two steps. First it learns to go on with a text. That gives the **base model**. Then it learns to answer questions, and that makes it a little worse at plain guessing. Of Ergo, Kimi and Inkling, River could only test the finished chat models. So it trained each a little more on ordinary text and code, to undo the second step. Those are the “repaired” ones in the figure. How well Kimi and Inkling guessed before the second step, River writes that it doesn’t know.
+3. **Everywhere?** No, though the post on X sounds like it. In River’s own article, Kimi is ahead on texts in 100 languages, repaired or not. The repaired Kimi is also a hair ahead on code in C++ from July and on papers about maths. And River says that its model knows fewer facts by heart than DeepSeek-V4 Pro.
+4. **Can I chat with it?** Not yet. It is a base model, so it has had only the first step.
+
+**Say it:** River-1-Base can be so big because only two of every 100 weights work on a token. The rest wait in the experts and the phrase book. It has no sheet, so not every new model is part RNN.
+
+<details class="numbers"><summary>For the curious: what goes wrong on the way</summary>
+
+River trained on 2,304 GPUs with 15.4 trillion tokens. It took 1.38 million GPU hours (one GPU at work for one hour is one GPU hour), so about 25 days if all of them had worked all the time (our division). Three stories from their article:
+
+- **Parts of the model fell asleep.** A small network is made of thousands of units, and each does one little sum. Early in the training, 18 in 100 units had faded away and did nothing. So River took busy units and split each into two that together did exactly the same as before. One of the two took the place of a sleeping unit, and from then on they learned apart. At the end, 8.8 in 100 were still asleep.
+- **Twice, a chip got a number wrong.** A check found a bit that the hardware had flipped: a 1 where a 0 belonged, or the other way round. That was two flipped bits in 544,577 training steps. Each time the step was done again.
+- **Something always breaks.** So every few steps the machines put a copy of the model into the memory of a partner cabinet. Loading it back takes half a second. From River’s normal storage it would take more than three minutes.
+
+In the longest stretch of the training, while everything was running, the chips did 57% of the sums that they can do at most with numbers of 2 bytes. That sounds low. But chips also wait for numbers, from their own memory (the narrow door of Part 3) and from each other. For other models with many experts, River gives 20% to 35%. (River used shorter numbers in many places. Those sums go faster, and we think that this helps its figure.)
+
+</details>
+
+<details class="numbers"><summary>For the curious: their words and ours</summary>
+
+| In River’s article | In the words of this post |
+| --- | --- |
+| Top-16, 96:1 | One expert in 96 works on a token: 16 of 1,536 |
+| Latent MoE | The token’s list is squeezed from 8,192 to 4,096 numbers before the experts get it, and stretched again after |
+| Sliding-window GQA | A window with cards, and four heads share each card |
+| Projected MLA | One short list for each token. From it the layer makes 32 cards, and two heads share each |
+| Engram conditional memory | The phrase book |
+| Loss-free routing | The nudge from Part 3: after every training step, busy experts get a slightly smaller share, so that fewer tokens go to them |
+| 4-stream residual | New. A token carries four lists of numbers up through the layers, where our models carry one |
+
+</details>
+
 ## The whole story on one page
 
 [](#table-short) has all thirteen ideas. The first five are about remembering, the other eight mostly about cost. Cover the right column and try to say it yourself.
@@ -1312,6 +1407,7 @@ That was the last part. You can now read a sentence like the two on X, say what 
 
 <details class="qa"><summary>A friend says: “Transformers are 75% RNNs now.” What do you answer?</summary><p>That it is true for about a third of the new ones. In 15 of the 43 models we counted, about three quarters of the layers or more carry a sheet that never grows, as an RNN carries its note. The other 28 have none. And all of them still keep cards somewhere, to look things up exactly.</p></details>
 <details class="qa"><summary>A card and a row in the phrase book are both lists of numbers that a word can use. What is the difference?</summary><p>A card is about this text. It is written while the model reads, and found by comparing a request with its label. A row was filled in training and is the same for every text. The last two or three words lead straight to it, with nothing to compare.</p></details>
+<details class="qa"><summary>Ask River-1-Base the four questions of <a href="#table-ask">the last table</a>. What does it answer?</summary><p>A word looks only at earlier words, in 46 layers only at the newest 2,048 and in 16 at all of them. It carries cards, and no sheet. River mentions no layer that is used twice. And it does look things up in a table: 48 rows for each token.</p></details>
 <details class="qa"><summary>What do all the ideas in this post have in common?</summary><p>Each one repairs what a model can remember, or what it costs to run. A window can’t see far, so we carry a note. One note is too small, so we keep a card for every word. The cards pile up, so some models go back to one sheet, and keep a few cards beside it.</p></details>
 
 Now pick the idea you like best, and explain it to a friend today.
@@ -1320,7 +1416,7 @@ Now pick the idea you like best, and explain it to a friend today.
 
 - **It is mostly one task, with tiny models.** Reading numbers aloud is about looking things up. Other tasks may rank these models differently, and 150,000 weights say little about models a million times larger.
 - **Most numbers for large models are not ours.** They come from the papers and files we link to.
-- **We ran none of the hybrids in Part 5.** What we did there ourselves is count layers and multiply sizes. The 43 models of one gallery are not all models, and in a few months the count may look different.
+- **We ran none of the hybrids in Part 5.** What we did there ourselves is count layers and multiply sizes. The 43 models of one gallery are not all models, and in a few months the count may look different. What we say about River-1-Base comes from its makers.
 
 <details class="numbers"><summary>For the curious: how the tests were run</summary>
 
