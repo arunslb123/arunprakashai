@@ -1,0 +1,128 @@
+{
+ "guess": {
+  "ready": "",
+  "code": "tensor([2., 4., 8.])",
+  "after": ""
+ },
+ "shapes": {
+  "ready": "",
+  "code": "torch.Size([])\ntorch.Size([3])\ntorch.Size([3, 2])\ntorch.Size([2, 3, 2])",
+  "after": ""
+ },
+ "loss": {
+  "ready": "",
+  "code": "tensor([-1., -2., -4.])\ntensor([ 1.,  4., 16.])\ntensor(7.)",
+  "after": ""
+ },
+ "try_all": {
+  "ready": "",
+  "code": "0 63.0\n1 28.0\n2 7.0\n3 0.0\n4 7.0\n5 28.0\n6 63.0",
+  "after": ""
+ },
+ "nudge": {
+  "ready": "",
+  "code": "tensor(7.) tensor(6.8607)\ntensor(-13.9300)",
+  "after": ""
+ },
+ "exact": {
+  "ready": "",
+  "code": "tensor([ -2.,  -8., -32.])\ntensor(-14.)",
+  "after": ""
+ },
+ "descent": {
+  "ready": "",
+  "code": "loss 7.0000 new w 2.7000\nloss 0.6300 new w 2.9100\nloss 0.0567 new w 2.9730\nloss 0.0051 new w 2.9919\nloss 0.0005 new w 2.9976",
+  "after": ""
+ },
+ "two_dials": {
+  "ready": "",
+  "code": "1 loss 95.0000 w 2.57 b 0.90\n2 loss 4.7489 w 3.13 b 1.11\n10 loss 0.1170 w 3.24 b 1.29\n50 loss 0.0233 w 3.11 b 1.68\n100 loss 0.0031 w 3.04 b 1.88\n200 loss 0.0001 w 3.01 b 1.98",
+  "after": ""
+ },
+ "autograd": {
+  "ready": "",
+  "code": "tensor(25., grad_fn=<PowBackward0>)\ntensor(-40.) tensor(-10.)",
+  "after": ""
+ },
+ "used_twice": {
+  "ready": "",
+  "code": "tensor(6.)",
+  "after": ""
+ },
+ "value": {
+  "ready": "",
+  "code": "",
+  "after": "25.0 -40.0 -10.0",
+  "check": "100 chains, largest difference: 9.992007221626409e-16"
+ },
+ "by_hand_autograd": {
+  "ready": "",
+  "code": "",
+  "after": "w 3.01 b 1.98"
+ },
+ "pile": {
+  "ready": "",
+  "code": "tensor(-40.)\ntensor(-80.)",
+  "after": ""
+ },
+ "forgot": {
+  "ready": "",
+  "code": "2.70  3.61  4.09  3.81  2.96  2.14  1.92  2.46  3.37  4.03  3.97  3.22  ",
+  "after": ""
+ },
+ "parts": {
+  "ready": "",
+  "code": "",
+  "after": "torch.Size([3, 1])\nw -0.0075 b 0.5364"
+ },
+ "shape_trap": {
+  "ready": "",
+  "code": "torch.Size([3, 1]) torch.Size([3])\ntensor([[ 0., -3., -9.],\n        [ 3.,  0., -6.],\n        [ 9.,  6.,  0.]])\ntensor(28.)",
+  "after": ""
+ },
+ "train": {
+  "ready": "",
+  "code": "",
+  "after": "w 3.002 b 1.993\nloss 0.000011"
+ },
+ "use": {
+  "ready": "",
+  "code": "tensor([[23.0096]])",
+  "after": "tensor([[23.0096]])"
+ },
+ "klass": {
+  "ready": "",
+  "code": "",
+  "after": "Elevator(\n  (line): Linear(in_features=1, out_features=1, bias=True)\n)\ntensor([[23.0096]])"
+ },
+ "penguins_load": {
+  "ready": "",
+  "code": "",
+  "after": "torch.Size([267, 1]) torch.Size([66, 1])\ntensor([185.]) tensor([3.6000])"
+ },
+ "penguins_fail": {
+  "ready": "",
+  "code": "27\n4.4e+08\n7.3e+15\n1.2e+23\n2e+30\ninf\ninf\ninf\ninf\ninf\ninf\ninf\nnan",
+  "after": ""
+ },
+ "standardise": {
+  "ready": "",
+  "code": "",
+  "after": ""
+ },
+ "penguins_train": {
+  "ready": "",
+  "code": "",
+  "after": ""
+ },
+ "penguins_test": {
+  "ready": "",
+  "code": "",
+  "after": "mean 200.8 mm, spread 14.4 mm\nw 0.732  b 4.188\nthe model: off by 0.28 kg\nalways the average: off by 0.57 kg\nfirst new bird: 203 mm, guess 4.30 kg,\n  really 4.05 kg"
+ },
+ "optimizers": {
+  "ready": "",
+  "code": "",
+  "after": "63\n109\n104\n30"
+ }
+}

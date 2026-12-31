@@ -1,0 +1,37 @@
+{
+ "title": "Stop at the last letter",
+ "alt": "Four names stand in a table with 20 columns: saint-bonnet-de-mure fills its row, osaki, balapur and guzelyali leave empty places at the end. A reader that has learned to stop at the last letter now goes through all 20 columns. After the last letter of osaki it says Japan with 95 percent, but the empty places write over its note. At the end the three short names have nearly the same note and get the same wrong answer, Britain. Then the letters are counted, 20, 5, 7 and 9, and the rows are packed. Now each note is kept after the last letter, and all four answers are right. Of 435 short names, 327 are answered wrongly without packing and 241 with it.",
+ "seconds": 64,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "One table",
+   "text": "Names have different lengths. But in a table all rows are equally long, so short names get empty places at the end."
+  },
+  {
+   "at": 8,
+   "name": "Read to the end",
+   "text": "This reader has learned to stop at the last letter. Now we let it read every row to the end. After the last letter of osaki it says Japan, and that is right. But it goes on, and each empty place writes over the note. In the end three names have nearly the same note, and the same wrong answer."
+  },
+  {
+   "at": 26.7,
+   "name": "Count the letters",
+   "text": "So we count first. A letter is a number above zero, and an empty place is zero."
+  },
+  {
+   "at": 32,
+   "name": "Pack",
+   "text": "Rows and lengths go into one pack, and the empty places fall away. Each row is a name, and the names can stand in any order."
+  },
+  {
+   "at": 40.3,
+   "name": "Read again",
+   "text": "Now the RNN reads only letters. When a name is over, its note is kept as it is. And all four answers are right."
+  },
+  {
+   "at": 48.4,
+   "name": "What it brings",
+   "text": "Now two readers, one trained without packing and one with it. Without, 327 of 435 short names are wrong. With packing it is 241. Read to the last letter, and no further."
+  }
+ ]
+}

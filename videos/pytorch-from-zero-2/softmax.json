@@ -1,0 +1,32 @@
+{
+ "title": "Softmax: three scores become three shares",
+ "alt": "A model gives three kinds of penguin the scores 3, 1 and 0. On the curve of e to the power of the score, every step to the right makes a number 2.7 times bigger: 1, 2.7, and 20.1 for the score 3. The three numbers are piled up, 23.8 in all, and this pile is 100 percent, so the shares are 84.4, 11.4 and 4.2 percent. The bird is an Adelie, which got 84.4 percent, so the loss is small, 0.17. With 4.2 percent for the truth it would be 3.17. PyTorch’s cross-entropy loss does all of this from the raw scores.",
+ "seconds": 63,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Three scores",
+   "text": "Which kind of penguin is this? The model gives each kind a score: 3, 1 and 0. How sure is that? We want shares that add up to 100 percent."
+  },
+  {
+   "at": 10.2,
+   "name": "Powers of e",
+   "text": "Line 2 takes e, about 2.7, to the power of each score. A score of 0 gives 1. One step to the right makes it 2.7 times as big. After three steps it is 20. To the left it gets tiny, but never 0. So no share is negative."
+  },
+  {
+   "at": 27.7,
+   "name": "One pile",
+   "text": "Line 3 puts all three on one pile. Call the pile 100 percent, and the parts are 84.4, 11.4 and 4.2. Line 6 does both at once: softmax."
+  },
+  {
+   "at": 40.4,
+   "name": "The loss",
+   "text": "The bird is an Adelie, number 0 in the list. So the loss looks only at that share. For 84.4 percent it is 0.17. For 4.2 percent it would be 3.17."
+  },
+  {
+   "at": 54,
+   "name": "All in one line",
+   "text": "Line 10 does it all, from the raw scores. Softmax turns scores into shares, and the loss asks how much the truth got."
+  }
+ ]
+}

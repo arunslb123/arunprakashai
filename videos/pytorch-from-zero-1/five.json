@@ -1,0 +1,32 @@
+{
+ "title": "Five lines that train a model",
+ "alt": "A model with the dials w and b starts at random. In round one it guesses about half a second for each of three elevator rides that took 5, 8 and 14 seconds, so the loss is 86. The old blame is emptied, the new blame flows back, minus 49 for w and minus 17 for b, and the optimizer turns both dials. In round two the loss is 4.2. After 200 rounds w is 3.00 and b is 1.99, the 3 seconds for each floor and the 2 seconds for the doors.",
+ "seconds": 61,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Random dials",
+   "text": "What does each of the five lines do? The model starts with two random dials, so its line is far below the rides."
+  },
+  {
+   "at": 7.3,
+   "name": "Round one",
+   "text": "Line 2 guesses: about half a second for each of the three rides. Line 3 measures. The stopwatch said 5, 8 and 14 seconds. The loss is 86. Line 4 empties the buckets, so that no old blame is left. Line 5 finds the blame: −49 for w, and −17 for b. Line 6 nudges. Each dial turns by 0.05 times its blame, and the line jumps up."
+  },
+  {
+   "at": 33.4,
+   "name": "Round two",
+   "text": "Again. The guesses are much closer, and the loss is down to 4.2. Empty the old blame, find the new, and nudge."
+  },
+  {
+   "at": 41.1,
+   "name": "198 more rounds",
+   "text": "Then 198 more rounds, and the line settles on the rides. Now w is 3 and b almost 2: the 3 seconds for each floor, and the 2 for the doors."
+  },
+  {
+   "at": 52,
+   "name": "Five words",
+   "text": "So the five lines are: guess, measure, empty the buckets, send the blame back, nudge. That is how a model learns."
+  }
+ ]
+}

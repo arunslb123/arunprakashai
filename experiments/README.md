@@ -9,3 +9,13 @@ Some posts on the blog were tested again after they were written, to answer a qu
 | `borrowed-notes` | [Does Claude’s reasoning help a small model, or just the answer?](https://arunprakash.ai/posts/2026/borrowed-notes.html) |
 | `forecast-own-learning` | [Forecasting what training breaks](https://arunprakash.ai/posts/2026/forecast-own-learning.html) |
 | `glm-5-4-loop` | [What does the loop in GLM-5.4 actually do?](https://arunprakash.ai/posts/2026/glm-5-4-loop.html) |
+
+## The code of a teaching series
+
+These three folders aren't second runs. They hold the code of [PyTorch from zero](https://arunprakash.ai/posts/2026/pytorch-from-zero-1.html): every block that the posts show, what each one printed, and every measurement that the posts quote. The README in the folder says how to run it.
+
+| Folder | Post |
+| --- | --- |
+| `pytorch-from-zero-1` | [PyTorch from zero, 1: how a model learns](https://arunprakash.ai/posts/2026/pytorch-from-zero-1.html) |
+| `pytorch-from-zero-2` | [PyTorch from zero, 2: how a model decides](https://arunprakash.ai/posts/2026/pytorch-from-zero-2.html) |
+| `pytorch-from-zero-3` | [PyTorch from zero, 3: how a model sees and reads](https://arunprakash.ai/posts/2026/pytorch-from-zero-3.html) |

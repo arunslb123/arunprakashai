@@ -9,3 +9,5 @@ public/notebook-images/
 shots/
 __pycache__/
 videos/.work/
+experiments/pytorch-from-zero-*/data/
+experiments/pytorch-from-zero-*/cache/

@@ -1,0 +1,37 @@
+{
+ "title": "The Dataset holds the cards, the loader deals them",
+ "alt": "A deck of 267 birds is drawn as 267 thin rows. Each holds four numbers and one answer. The loader asks how many there are, writes down the numbers 0 to 266 and mixes them: 255, 72, 119 and so on. It fetches these birds one by one until it has 32, so x is a table of 32 by 4 and y holds 32 answers. The loop gets nine such hands, the last with only 11 birds. Then every bird was used once, which is one epoch, and the numbers are mixed again.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "The deck",
+   "text": "How do 267 birds get into a model, 32 at a time? First comes a deck, with one card for each bird. It answers two questions. How many cards? What is on card 3? Four numbers, and the answer."
+  },
+  {
+   "at": 14.9,
+   "name": "The dealer",
+   "text": "The loader is the dealer. It gets the deck, and two orders: 32 a hand, and shuffle."
+  },
+  {
+   "at": 20.4,
+   "name": "Shuffle",
+   "text": "The loop starts. The dealer asks how many cards there are, and lists their numbers. Then it mixes the numbers. The deck stays as it is."
+  },
+  {
+   "at": 28.9,
+   "name": "The first hand",
+   "text": "First on the list is 255, so that card comes first. Then 72, then 119, and so on, until there are 32. Now x holds 32 birds with 4 numbers each, and y holds their answers."
+  },
+  {
+   "at": 44.6,
+   "name": "The other hands",
+   "text": "Each time round, the loop gets the next hand. The last hand has only 11 birds. Every bird came once. That is one epoch."
+  },
+  {
+   "at": 53.1,
+   "name": "A new mix",
+   "text": "The next epoch gets a new mix. The Dataset knows the birds, and the loader decides who comes when."
+  }
+ ]
+}

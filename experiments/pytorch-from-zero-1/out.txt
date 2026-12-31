@@ -1,0 +1,104 @@
+== guess
+tensor([2., 4., 8.])
+== shapes
+torch.Size([])
+torch.Size([3])
+torch.Size([3, 2])
+torch.Size([2, 3, 2])
+== loss
+tensor([-1., -2., -4.])
+tensor([ 1.,  4., 16.])
+tensor(7.)
+== try_all
+0 63.0
+1 28.0
+2 7.0
+3 0.0
+4 7.0
+5 28.0
+6 63.0
+== nudge
+tensor(7.) tensor(6.8607)
+tensor(-13.9300)
+== exact
+tensor([ -2.,  -8., -32.])
+tensor(-14.)
+== descent
+loss 7.0000 new w 2.7000
+loss 0.6300 new w 2.9100
+loss 0.0567 new w 2.9730
+loss 0.0051 new w 2.9919
+loss 0.0005 new w 2.9976
+== two_dials
+1 loss 95.0000 w 2.57 b 0.90
+2 loss 4.7489 w 3.13 b 1.11
+10 loss 0.1170 w 3.24 b 1.29
+50 loss 0.0233 w 3.11 b 1.68
+100 loss 0.0031 w 3.04 b 1.88
+200 loss 0.0001 w 3.01 b 1.98
+== autograd
+tensor(25., grad_fn=<PowBackward0>)
+tensor(-40.) tensor(-10.)
+== used_twice
+tensor(6.)
+== value
+25.0 -40.0 -10.0
+100 chains, largest difference: 9.992007221626409e-16
+== by_hand_autograd
+w 3.01 b 1.98
+== pile
+tensor(-40.)
+tensor(-80.)
+== forgot
+2.70  3.61  4.09  3.81  2.96  2.14  1.92  2.46  3.37  4.03  3.97  3.22  
+== parts
+torch.Size([3, 1])
+w -0.0075 b 0.5364
+== shape_trap
+torch.Size([3, 1]) torch.Size([3])
+tensor([[ 0., -3., -9.],
+        [ 3.,  0., -6.],
+        [ 9.,  6.,  0.]])
+tensor(28.)
+== train
+w 3.002 b 1.993
+loss 0.000011
+== use
+tensor([[23.0096]])
+tensor([[23.0096]])
+== klass
+Elevator(
+  (line): Linear(in_features=1, out_features=1, bias=True)
+)
+tensor([[23.0096]])
+== penguins_load
+torch.Size([267, 1]) torch.Size([66, 1])
+tensor([185.]) tensor([3.6000])
+== penguins_fail
+27
+4.4e+08
+7.3e+15
+1.2e+23
+2e+30
+inf
+inf
+inf
+inf
+inf
+inf
+inf
+nan
+== standardise
+== penguins_train
+== penguins_test
+mean 200.8 mm, spread 14.4 mm
+w 0.732  b 4.188
+the model: off by 0.28 kg
+always the average: off by 0.57 kg
+first new bird: 203 mm, guess 4.30 kg,
+  really 4.05 kg
+== optimizers
+63
+109
+104
+30

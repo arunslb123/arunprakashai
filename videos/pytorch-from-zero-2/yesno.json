@@ -1,0 +1,32 @@
+{
+ "title": "A model learns yes or no",
+ "alt": "Six days: the avocado was not ready on days 1, 2 and 3, and ready on days 4, 5 and 6. The model turns each day into a score, and the loss squashes the score into a share. At first the share is about 62% for every day, and the loss is 0.73. After 1,000 rounds the curve has the shape of an S: 0%, 1% and 19% for the first three days, 86%, 99% and 100% for the last three. The loss is 0.06, and all six days are right. For day three and a half the model says 54%.",
+ "seconds": 66,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Six days",
+   "text": "On days 1 to 3 the avocado was not ready. On days 4 to 6 it was. What about day three and a half?"
+  },
+  {
+   "at": 7.8,
+   "name": "The model and its loss",
+   "text": "Line 2 makes the model, with a random weight and bias. Line 3 picks the loss: how big is the surprise? Lines 4 and 5 make the optimizer, the part that nudges."
+  },
+  {
+   "at": 19.1,
+   "name": "Round one",
+   "text": "Line 7 turns each day into a score. Line 8 squashes it into a share: how sure is it of a yes? Day 1 got 63 percent for yes, but it was a no. So the truth got 37 percent, and the surprise is 0.99. The mean of all six is the loss: 0.73. Line 10 goes back and finds the two slopes, and line 11 nudges the weight and bias the other way."
+  },
+  {
+   "at": 44,
+   "name": "A thousand rounds",
+   "text": "The same lines run a thousand times. The left side sinks, the right side climbs, and the loss falls to 0.06."
+  },
+  {
+   "at": 52.9,
+   "name": "Ask the model",
+   "text": "Line 13 squashes the scores into shares. Over 50 percent means yes. Six of six. And day three and a half? 54 percent. That is how a model says maybe."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "title": "The bucket that nobody empties",
+ "alt": "A training loop adds the blame of each round to w.grad and never clears it. In round one minus 14 goes in, and the dial moves from 2 to 2.7. In round two minus 4.2 is added to the old minus 14, so the dial jumps past 3 to 3.61. In round three the new blame says turn down, but the old blame is stronger and the dial goes up to 4.09. The dial swings between about 2 and 4 forever. After round five it stands at 2.96 and the loss is 0.01, but it is only passing by. When the bucket is emptied before each backward, the dial comes to rest at 3.",
+ "seconds": 66,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "One line is missing",
+   "text": "One line is missing here, and the dial w never comes to rest. Why? It starts at 2 and should get to 3. Its blame bucket is empty."
+  },
+  {
+   "at": 9.8,
+   "name": "Round one",
+   "text": "Round one: the guesses are too low, and the loss is 7. Backward drops the blame into the bucket: −14. Minus means turn up, so w goes to 2.7."
+  },
+  {
+   "at": 21.3,
+   "name": "Round two",
+   "text": "Round two: the loss is small, and so is the new blame, −4.2. But the old −14 is still there, so the bucket holds −18.2. So w jumps too far, to 3.61."
+  },
+  {
+   "at": 35.4,
+   "name": "Round three",
+   "text": "Now w is too high. The new blame, +8.5, says: turn down. But the old blame is stronger, and w goes up again."
+  },
+  {
+   "at": 44.5,
+   "name": "It never ends",
+   "text": "The dial swings around 3 forever. After round five it stands at 2.96, and the loss is only 0.01. It looks right. But it is only passing by. And no error appears."
+  },
+  {
+   "at": 58,
+   "name": "Empty it first",
+   "text": "So empty the bucket here, before backward. Then only fresh blame counts, and w rests at 3."
+  }
+ ]
+}

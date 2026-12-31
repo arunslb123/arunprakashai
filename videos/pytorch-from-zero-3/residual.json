@@ -1,0 +1,37 @@
+{
+ "title": "A block that only adds",
+ "alt": "A network with 32 layers gets 534 of 10,000 training digits wrong, one with 8 layers only 204. A map of a 7 is painted anew by every layer of the deep one. So two layers become a block that adds: x goes through the layers and also around them, and a plus joins both. With 5 going in and layers that make a tenth of it, 5.5 comes out. If the layers make 0, the 5 stays a 5. On the way back a blame of 2 takes both roads and arrives as 2.2, and through the layers alone only as 0.2. With shortcuts the map soon changes only a little from block to block, and 32 layers get 208 digits wrong.",
+ "seconds": 62,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Deeper is worse",
+   "text": "8 layers read digits well. Do 32 layers read them better? No. They get more of them wrong, even of those they have learned from."
+  },
+  {
+   "at": 8.7,
+   "name": "Painted anew",
+   "text": "Follow one map of a 7 through the 32 layers. Every layer paints it anew. To keep what was good, it would have to learn to copy it."
+  },
+  {
+   "at": 16.8,
+   "name": "Two roads",
+   "text": "So let two layers be a block. x goes in, and the last line uses it twice: once through the layers, once around them. The plus joins both."
+  },
+  {
+   "at": 26.2,
+   "name": "Only a change",
+   "text": "Say 5 goes in, and the layers make 0.5. Out comes 5.5. If they have nothing to add, they make 0, and the 5 stays a 5."
+  },
+  {
+   "at": 36.5,
+   "name": "The way back",
+   "text": "The blame for a mistake comes back on both roads. The plus passes on all of it. Through the layers alone, only 0.2 would arrive."
+  },
+  {
+   "at": 45.3,
+   "name": "Deep and good",
+   "text": "Back to the deep network and its map. With shortcuts, the map soon changes only a little from block to block. 32 layers get 208 digits wrong, not 534. A block doesn’t start again. It adds."
+  }
+ ]
+}

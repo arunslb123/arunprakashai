@@ -1,0 +1,37 @@
+{
+ "title": "Why the loss explodes, and the repair",
+ "alt": "The five lines should learn how heavy a penguin is from the length of its flipper. The flippers are about 200 millimetres long, so the slope is huge. The dial jumps to 105, then to minus 424,218. The printed loss grows from 27 to more than 400 million and on, becomes inf in round 6 and nan in round 13. Then the average of 201 is taken away from every flipper, and the rest is divided by the spread of 14. Now the numbers lie around 0, a fresh model starts with a slope of only minus 1.5, its line climbs onto the birds, and the loss falls to 0.16.",
+ "seconds": 75,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "A penguin",
+   "text": "This penguin has a flipper of 185 millimetres. It weighs 3.6 kilograms. Can our loop learn from the flipper how heavy a bird is?"
+  },
+  {
+   "at": 10.2,
+   "name": "Round one",
+   "text": "It guesses −0.85 kilograms. The slope is 2 times the error, times what went in: 185. So the slope is huge, and the dial jumps to 105."
+  },
+  {
+   "at": 23.2,
+   "name": "Round two",
+   "text": "Now the model says 19 tonnes for this bird, like three elephants. The loss jumps from 27 to more than 400 million, and the dial flies to the other side."
+  },
+  {
+   "at": 34.8,
+   "name": "inf and nan",
+   "text": "Every round is worse. In round six the squares add up to more than PyTorch can write down: inf. Then nan, not a number."
+  },
+  {
+   "at": 43.7,
+   "name": "The repair",
+   "text": "The repair: from each flipper, take away the average, 201. Then divide by 14.4, the usual distance from it. Now everything that goes in is near 0."
+  },
+  {
+   "at": 55.2,
+   "name": "The same loop again",
+   "text": "A fresh model, because the old one is full of nan. Then the same loop, with x: now the line climbs onto the birds. The slope in round one is only −1.5, where it was −2,094. So the steps are small. If a loss explodes, look at the numbers that go in."
+  }
+ ]
+}

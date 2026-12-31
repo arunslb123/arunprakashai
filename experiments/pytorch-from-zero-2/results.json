@@ -1,0 +1,8388 @@
+{
+ "line": {
+  "w": 0.2571,
+  "b": -0.4,
+  "says_on_day": {
+   "1": -0.1429,
+   "2": 0.1143,
+   "3": 0.3714,
+   "3.5": 0.5,
+   "4": 0.6286,
+   "5": 0.8857,
+   "6": 1.1429,
+   "10": 2.1714
+  }
+ },
+ "neuron": {
+  "six_days": {
+   "1": {
+    "w": {
+     "what": "w after 1 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.242,
+     "low": 0.1516,
+     "high": 0.3092,
+     "spread": 0.0634,
+     "each": [
+      0.1516,
+      0.3092,
+      0.2958,
+      0.2263,
+      0.2272
+     ]
+    },
+    "b": {
+     "what": "b after 1 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -0.1817,
+     "low": -0.5727,
+     "high": 0.474,
+     "spread": 0.4459,
+     "each": [
+      0.474,
+      -0.5727,
+      -0.3044,
+      -0.5588,
+      0.0534
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 1 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.3976,
+     "low": -3.1273,
+     "high": 2.4695,
+     "spread": 2.2154,
+     "each": [
+      -3.1273,
+      1.852,
+      1.029,
+      2.4695,
+      -0.235
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 1 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.6305,
+     "low": 0.53,
+     "high": 0.7168,
+     "spread": 0.0734,
+     "each": [
+      0.7168,
+      0.5878,
+      0.6418,
+      0.53,
+      0.6759
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 1 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.6845,
+     "low": 0.5857,
+     "high": 0.7466,
+     "spread": 0.0637,
+     "each": [
+      0.7466,
+      0.6602,
+      0.7066,
+      0.5857,
+      0.7236
+     ]
+    },
+    "loss": {
+     "what": "loss after 1 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 1.0907,
+     "low": 0.5781,
+     "high": 2.9152,
+     "spread": 1.0217,
+     "each": [
+      0.731,
+      0.5854,
+      0.5781,
+      2.9152,
+      0.644
+     ]
+    }
+   },
+   "10": {
+    "w": {
+     "what": "w after 10 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.4098,
+     "low": 0.2773,
+     "high": 0.4899,
+     "spread": 0.0899,
+     "each": [
+      0.2773,
+      0.4899,
+      0.436,
+      0.4834,
+      0.3625
+     ]
+    },
+    "b": {
+     "what": "b after 10 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -0.8355,
+     "low": -1.1531,
+     "high": -0.3071,
+     "spread": 0.3575,
+     "each": [
+      -0.3071,
+      -1.1531,
+      -0.9408,
+      -1.1273,
+      -0.649
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 10 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 1.9482,
+     "low": 1.1074,
+     "high": 2.3537,
+     "spread": 0.5214,
+     "each": [
+      1.1074,
+      2.3537,
+      2.1579,
+      2.332,
+      1.7902
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 10 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.5971,
+     "low": 0.5785,
+     "high": 0.6283,
+     "spread": 0.021,
+     "each": [
+      0.6283,
+      0.5785,
+      0.5908,
+      0.58,
+      0.6079
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 10 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.6908,
+     "low": 0.6902,
+     "high": 0.6914,
+     "spread": 0.0005,
+     "each": [
+      0.6904,
+      0.6914,
+      0.6907,
+      0.6913,
+      0.6902
+     ]
+    },
+    "loss": {
+     "what": "loss after 10 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.4963,
+     "low": 0.4502,
+     "high": 0.5769,
+     "spread": 0.0534,
+     "each": [
+      0.5769,
+      0.4502,
+      0.479,
+      0.4536,
+      0.5218
+     ]
+    }
+   },
+   "100": {
+    "w": {
+     "what": "w after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 1.2614,
+     "low": 1.2159,
+     "high": 1.2896,
+     "spread": 0.0312,
+     "each": [
+      1.2159,
+      1.2896,
+      1.2699,
+      1.2872,
+      1.2442
+     ]
+    },
+    "b": {
+     "what": "b after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -4.0744,
+     "low": -4.1786,
+     "high": -3.9066,
+     "spread": 0.1152,
+     "each": [
+      -3.9066,
+      -4.1786,
+      -4.1059,
+      -4.1696,
+      -4.0111
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.2299,
+     "low": 3.2129,
+     "high": 3.2402,
+     "spread": 0.0115,
+     "each": [
+      3.2129,
+      3.2402,
+      3.2333,
+      3.2393,
+      3.2238
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.4279,
+     "low": 0.4232,
+     "high": 0.4356,
+     "spread": 0.0053,
+     "each": [
+      0.4356,
+      0.4232,
+      0.4265,
+      0.4236,
+      0.4308
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.7253,
+     "low": 0.7225,
+     "high": 0.7271,
+     "spread": 0.0019,
+     "each": [
+      0.7225,
+      0.7271,
+      0.7258,
+      0.7269,
+      0.7243
+     ]
+    },
+    "loss": {
+     "what": "loss after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.2114,
+     "low": 0.2065,
+     "high": 0.2194,
+     "spread": 0.0055,
+     "each": [
+      0.2194,
+      0.2065,
+      0.2099,
+      0.2069,
+      0.2143
+     ]
+    }
+   },
+   "1000": {
+    "w": {
+     "what": "w after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.2247,
+     "low": 3.2155,
+     "high": 3.2305,
+     "spread": 0.0064,
+     "each": [
+      3.2155,
+      3.2305,
+      3.2264,
+      3.23,
+      3.2211
+     ]
+    },
+    "b": {
+     "what": "b after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -11.1126,
+     "low": -11.1331,
+     "high": -11.08,
+     "spread": 0.0225,
+     "each": [
+      -11.08,
+      -11.1331,
+      -11.1185,
+      -11.1313,
+      -11.0999
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.4461,
+     "low": 3.4459,
+     "high": 3.4462,
+     "spread": 0.0002,
+     "each": [
+      3.4459,
+      3.4462,
+      3.4461,
+      3.4462,
+      3.446
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.1918,
+     "low": 0.1913,
+     "high": 0.1925,
+     "spread": 0.0005,
+     "each": [
+      0.1925,
+      0.1913,
+      0.1916,
+      0.1913,
+      0.1921
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.8565,
+     "low": 0.8559,
+     "high": 0.8568,
+     "spread": 0.0004,
+     "each": [
+      0.8559,
+      0.8568,
+      0.8566,
+      0.8568,
+      0.8562
+     ]
+    },
+    "loss": {
+     "what": "loss after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.0641,
+     "low": 0.0639,
+     "high": 0.0644,
+     "spread": 0.0002,
+     "each": [
+      0.0644,
+      0.0639,
+      0.0641,
+      0.064,
+      0.0642
+     ]
+    }
+   },
+   "10000": {
+    "w": {
+     "what": "w after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 6.9475,
+     "low": 6.9461,
+     "high": 6.9484,
+     "spread": 0.001,
+     "each": [
+      6.9461,
+      6.9484,
+      6.9478,
+      6.9484,
+      6.9469
+     ]
+    },
+    "b": {
+     "what": "b after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -24.179,
+     "low": -24.1823,
+     "high": -24.1739,
+     "spread": 0.0035,
+     "each": [
+      -24.1739,
+      -24.1823,
+      -24.18,
+      -24.182,
+      -24.177
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.4802,
+     "low": 3.4802,
+     "high": 3.4802,
+     "spread": 0.0,
+     "each": [
+      3.4802,
+      3.4802,
+      3.4802,
+      3.4802,
+      3.4802
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.0343,
+     "low": 0.0343,
+     "high": 0.0344,
+     "spread": 0.0,
+     "each": [
+      0.0344,
+      0.0343,
+      0.0343,
+      0.0343,
+      0.0343
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.9737,
+     "low": 0.9737,
+     "high": 0.9737,
+     "spread": 0.0,
+     "each": [
+      0.9737,
+      0.9737,
+      0.9737,
+      0.9737,
+      0.9737
+     ]
+    },
+    "loss": {
+     "what": "loss after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.0103,
+     "low": 0.0103,
+     "high": 0.0103,
+     "spread": 0.0,
+     "each": [
+      0.0103,
+      0.0103,
+      0.0103,
+      0.0103,
+      0.0103
+     ]
+    }
+   }
+  },
+  "six_days_long": {
+   "1": {
+    "w": {
+     "what": "w after 1 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.1516
+    },
+    "b": {
+     "what": "b after 1 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.474
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 1 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": -3.1273
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 1 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.7168
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 1 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.7466
+    },
+    "loss": {
+     "what": "loss after 1 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.731
+    }
+   },
+   "10": {
+    "w": {
+     "what": "w after 10 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.2773
+    },
+    "b": {
+     "what": "b after 10 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": -0.3071
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 10 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 1.1074
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 10 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.6283
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 10 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.6904
+    },
+    "loss": {
+     "what": "loss after 10 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.5769
+    }
+   },
+   "100": {
+    "w": {
+     "what": "w after 100 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 1.2159
+    },
+    "b": {
+     "what": "b after 100 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": -3.9066
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 100 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 3.2129
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 100 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.4356
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 100 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.7225
+    },
+    "loss": {
+     "what": "loss after 100 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.2194
+    }
+   },
+   "1000": {
+    "w": {
+     "what": "w after 1000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 3.2155
+    },
+    "b": {
+     "what": "b after 1000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": -11.08
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 1000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 3.4459
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 1000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.1925
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 1000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.8559
+    },
+    "loss": {
+     "what": "loss after 1000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.0644
+    }
+   },
+   "10000": {
+    "w": {
+     "what": "w after 10000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 6.9461
+    },
+    "b": {
+     "what": "b after 10000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": -24.1739
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 10000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 3.4802
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 10000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.0344
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 10000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.9737
+    },
+    "loss": {
+     "what": "loss after 10000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.0103
+    }
+   },
+   "100000": {
+    "w": {
+     "what": "w after 100000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 11.5083
+    },
+    "b": {
+     "what": "b after 100000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": -40.1459
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 100000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 3.4884
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 100000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.0036
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 100000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.9972
+    },
+    "loss": {
+     "what": "loss after 100000 steps",
+     "examples": 6,
+     "seeds": 1,
+     "mean": 0.0011
+    }
+   }
+  },
+  "with_weight_decay_0.01": {
+   "100": {
+    "w": {
+     "what": "w after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 1.0517,
+     "low": 1.0278,
+     "high": 1.0665,
+     "spread": 0.0164,
+     "each": [
+      1.0278,
+      1.0665,
+      1.0562,
+      1.0652,
+      1.0427
+     ]
+    },
+    "b": {
+     "what": "b after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -3.2998,
+     "low": -3.355,
+     "high": -3.2105,
+     "spread": 0.0612,
+     "each": [
+      -3.2105,
+      -3.355,
+      -3.3168,
+      -3.3503,
+      -3.2665
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.1376,
+     "low": 3.1238,
+     "high": 3.146,
+     "spread": 0.0094,
+     "each": [
+      3.1238,
+      3.146,
+      3.1403,
+      3.1453,
+      3.1326
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.4639,
+     "low": 0.4612,
+     "high": 0.4682,
+     "spread": 0.003,
+     "each": [
+      0.4682,
+      0.4612,
+      0.463,
+      0.4614,
+      0.4655
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.7124,
+     "low": 0.7111,
+     "high": 0.7132,
+     "spread": 0.0009,
+     "each": [
+      0.7111,
+      0.7132,
+      0.7126,
+      0.7131,
+      0.7119
+     ]
+    },
+    "loss": {
+     "what": "loss after 100 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.2519,
+     "low": 0.2485,
+     "high": 0.2574,
+     "spread": 0.0038,
+     "each": [
+      0.2574,
+      0.2485,
+      0.2508,
+      0.2488,
+      0.2539
+     ]
+    }
+   },
+   "1000": {
+    "w": {
+     "what": "w after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 1.2822,
+     "low": 1.2822,
+     "high": 1.2822,
+     "spread": 0.0,
+     "each": [
+      1.2822,
+      1.2822,
+      1.2822,
+      1.2822,
+      1.2822
+     ]
+    },
+    "b": {
+     "what": "b after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -4.1548,
+     "low": -4.1548,
+     "high": -4.1548,
+     "spread": 0.0,
+     "each": [
+      -4.1548,
+      -4.1548,
+      -4.1548,
+      -4.1548,
+      -4.1548
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.2403,
+     "low": 3.2403,
+     "high": 3.2403,
+     "spread": 0.0,
+     "each": [
+      3.2403,
+      3.2403,
+      3.2403,
+      3.2403,
+      3.2403
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.4236,
+     "low": 0.4236,
+     "high": 0.4236,
+     "spread": 0.0,
+     "each": [
+      0.4236,
+      0.4236,
+      0.4236,
+      0.4236,
+      0.4236
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.7259,
+     "low": 0.7259,
+     "high": 0.7259,
+     "spread": 0.0,
+     "each": [
+      0.7259,
+      0.7259,
+      0.7259,
+      0.7259,
+      0.7259
+     ]
+    },
+    "loss": {
+     "what": "loss after 1000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.2067,
+     "low": 0.2067,
+     "high": 0.2067,
+     "spread": 0.0,
+     "each": [
+      0.2067,
+      0.2067,
+      0.2067,
+      0.2067,
+      0.2067
+     ]
+    }
+   },
+   "10000": {
+    "w": {
+     "what": "w after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 1.2822,
+     "low": 1.2822,
+     "high": 1.2822,
+     "spread": 0.0,
+     "each": [
+      1.2822,
+      1.2822,
+      1.2822,
+      1.2822,
+      1.2822
+     ]
+    },
+    "b": {
+     "what": "b after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": -4.1548,
+     "low": -4.1548,
+     "high": -4.1548,
+     "spread": 0.0,
+     "each": [
+      -4.1548,
+      -4.1548,
+      -4.1548,
+      -4.1548,
+      -4.1548
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 3.2403,
+     "low": 3.2403,
+     "high": 3.2403,
+     "spread": 0.0,
+     "each": [
+      3.2403,
+      3.2403,
+      3.2403,
+      3.2403,
+      3.2403
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.4236,
+     "low": 0.4236,
+     "high": 0.4236,
+     "spread": 0.0,
+     "each": [
+      0.4236,
+      0.4236,
+      0.4236,
+      0.4236,
+      0.4236
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.7259,
+     "low": 0.7259,
+     "high": 0.7259,
+     "spread": 0.0,
+     "each": [
+      0.7259,
+      0.7259,
+      0.7259,
+      0.7259,
+      0.7259
+     ]
+    },
+    "loss": {
+     "what": "loss after 10000 steps",
+     "examples": 6,
+     "seeds": 5,
+     "mean": 0.2067,
+     "low": 0.2067,
+     "high": 0.2067,
+     "spread": 0.0,
+     "each": [
+      0.2067,
+      0.2067,
+      0.2067,
+      0.2067,
+      0.2067
+     ]
+    }
+   }
+  },
+  "two_avocados_that_disagree": {
+   "100": {
+    "w": {
+     "what": "w after 100 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 1.0538,
+     "low": 1.0162,
+     "high": 1.0771,
+     "spread": 0.0258,
+     "each": [
+      1.0162,
+      1.0771,
+      1.0608,
+      1.0752,
+      1.0396
+     ]
+    },
+    "b": {
+     "what": "b after 100 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": -3.4652,
+     "low": -3.5547,
+     "high": -3.3211,
+     "spread": 0.099,
+     "each": [
+      -3.3211,
+      -3.5547,
+      -3.4922,
+      -3.5471,
+      -3.4108
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 100 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 3.2881,
+     "low": 3.2682,
+     "high": 3.3001,
+     "spread": 0.0135,
+     "each": [
+      3.2682,
+      3.3001,
+      3.292,
+      3.2991,
+      3.281
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 100 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.4246,
+     "low": 0.4199,
+     "high": 0.4323,
+     "spread": 0.0053,
+     "each": [
+      0.4323,
+      0.4199,
+      0.4232,
+      0.4203,
+      0.4275
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 100 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.6792,
+     "low": 0.6778,
+     "high": 0.68,
+     "spread": 0.0009,
+     "each": [
+      0.6778,
+      0.68,
+      0.6794,
+      0.6799,
+      0.6786
+     ]
+    },
+    "loss": {
+     "what": "loss after 100 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.3323,
+     "low": 0.3291,
+     "high": 0.3375,
+     "spread": 0.0035,
+     "each": [
+      0.3375,
+      0.3291,
+      0.3312,
+      0.3293,
+      0.3341
+     ]
+    }
+   },
+   "1000": {
+    "w": {
+     "what": "w after 1000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 1.8254,
+     "low": 1.8244,
+     "high": 1.8261,
+     "spread": 0.0007,
+     "each": [
+      1.8244,
+      1.8261,
+      1.8256,
+      1.8261,
+      1.825
+     ]
+    },
+    "b": {
+     "what": "b after 1000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": -6.3791,
+     "low": -6.3816,
+     "high": -6.3752,
+     "spread": 0.0027,
+     "each": [
+      -6.3752,
+      -6.3816,
+      -6.3798,
+      -6.3814,
+      -6.3776
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 1000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 3.4946,
+     "low": 3.4944,
+     "high": 3.4947,
+     "spread": 0.0001,
+     "each": [
+      3.4944,
+      3.4947,
+      3.4946,
+      3.4946,
+      3.4945
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 1000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.2885,
+     "low": 0.2884,
+     "high": 0.2886,
+     "spread": 0.0001,
+     "each": [
+      0.2886,
+      0.2884,
+      0.2884,
+      0.2884,
+      0.2885
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 1000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.7156,
+     "low": 0.7155,
+     "high": 0.7156,
+     "spread": 0.0,
+     "each": [
+      0.7155,
+      0.7156,
+      0.7156,
+      0.7156,
+      0.7156
+     ]
+    },
+    "loss": {
+     "what": "loss after 1000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.289,
+     "low": 0.289,
+     "high": 0.289,
+     "spread": 0.0,
+     "each": [
+      0.289,
+      0.289,
+      0.289,
+      0.289,
+      0.289
+     ]
+    }
+   },
+   "10000": {
+    "w": {
+     "what": "w after 10000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 1.8684,
+     "low": 1.8684,
+     "high": 1.8684,
+     "spread": 0.0,
+     "each": [
+      1.8684,
+      1.8684,
+      1.8684,
+      1.8684,
+      1.8684
+     ]
+    },
+    "b": {
+     "what": "b after 10000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": -6.5394,
+     "low": -6.5394,
+     "high": -6.5394,
+     "spread": 0.0,
+     "each": [
+      -6.5394,
+      -6.5394,
+      -6.5394,
+      -6.5394,
+      -6.5394
+     ]
+    },
+    "turns_on_day": {
+     "what": "turns_on_day after 10000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 3.5,
+     "low": 3.5,
+     "high": 3.5,
+     "spread": 0.0,
+     "each": [
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5
+     ]
+    },
+    "share_day_3": {
+     "what": "share_day_3 after 10000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.2821,
+     "low": 0.2821,
+     "high": 0.2821,
+     "spread": 0.0,
+     "each": [
+      0.2821,
+      0.2821,
+      0.2821,
+      0.2821,
+      0.2821
+     ]
+    },
+    "share_day_4": {
+     "what": "share_day_4 after 10000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.7179,
+     "low": 0.7179,
+     "high": 0.7179,
+     "spread": 0.0,
+     "each": [
+      0.7179,
+      0.7179,
+      0.7179,
+      0.7179,
+      0.7179
+     ]
+    },
+    "loss": {
+     "what": "loss after 10000 steps",
+     "examples": 12,
+     "seeds": 5,
+     "mean": 0.2889,
+     "low": 0.2889,
+     "high": 0.2889,
+     "spread": 0.0,
+     "each": [
+      0.2889,
+      0.2889,
+      0.2889,
+      0.2889,
+      0.2889
+     ]
+    }
+   }
+  },
+  "how": "nn.Linear(1, 1), BCEWithLogitsLoss, SGD, rate 0.5, all days at once. The second avocado is ready on day 3, not on day 4, and ready on days 5 and 6."
+ },
+ "penalty": {
+  "what": "Penalty for one example, and how far the penalty falls when the score moves by 1 in the right direction (its slope in the score, without the sign).",
+  "rows": [
+   {
+    "share_of_truth": 0.99,
+    "surprise": 0.01,
+    "squared": 0.0001,
+    "push_surprise": 0.01,
+    "push_squared": 0.0002
+   },
+   {
+    "share_of_truth": 0.9,
+    "surprise": 0.105,
+    "squared": 0.01,
+    "push_surprise": 0.1,
+    "push_squared": 0.018
+   },
+   {
+    "share_of_truth": 0.75,
+    "surprise": 0.288,
+    "squared": 0.0625,
+    "push_surprise": 0.25,
+    "push_squared": 0.0938
+   },
+   {
+    "share_of_truth": 0.5,
+    "surprise": 0.693,
+    "squared": 0.25,
+    "push_surprise": 0.5,
+    "push_squared": 0.25
+   },
+   {
+    "share_of_truth": 0.25,
+    "surprise": 1.386,
+    "squared": 0.5625,
+    "push_surprise": 0.75,
+    "push_squared": 0.2812
+   },
+   {
+    "share_of_truth": 0.1,
+    "surprise": 2.303,
+    "squared": 0.81,
+    "push_surprise": 0.9,
+    "push_squared": 0.162
+   },
+   {
+    "share_of_truth": 0.01,
+    "surprise": 4.605,
+    "squared": 0.9801,
+    "push_surprise": 0.99,
+    "push_squared": 0.0196
+   }
+  ]
+ },
+ "stuck": {
+  "how": "One neuron, six days, all days at once, 10,000 steps. surprise and squared: plain gradient descent. The two with _adam: Adam. Days right means: on the right side of 50%. all_six_from_step_on: from this step to the last one all six days are right (null: not at the end). With a big rate all six can be right once and wrong again, so first_step_with_all_six alone would reward a lucky pass.",
+  "start_-10_35": {
+   "share_at_start": [
+    1.0,
+    1.0,
+    0.99331,
+    0.00669,
+    0.0,
+    0.0
+   ],
+   "surprise": {
+    "0.01": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 1,
+      "w": -8.62,
+      "b": 34.97,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.615,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 2,
+      "w": -6.07,
+      "b": 32.49,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.896,
+       0.02
+      ]
+     },
+     "10000": {
+      "days_right": 2,
+      "w": -0.73,
+      "b": 4.25,
+      "shares": [
+       0.971,
+       0.942,
+       0.886,
+       0.789,
+       0.642,
+       0.463
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": 4745,
+     "all_six_from_step_on": 4745,
+     "100": {
+      "days_right": 1,
+      "w": -7.0,
+      "b": 34.63,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.999,
+       0.404,
+       0.001
+      ]
+     },
+     "1000": {
+      "days_right": 2,
+      "w": -4.84,
+      "b": 26.09,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.999,
+       0.869,
+       0.05
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 2.18,
+      "b": -7.4,
+      "shares": [
+       0.005,
+       0.045,
+       0.296,
+       0.788,
+       0.971,
+       0.997
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": 1423,
+     "all_six_from_step_on": 1423,
+     "100": {
+      "days_right": 2,
+      "w": -6.07,
+      "b": 32.49,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.897,
+       0.02
+      ]
+     },
+     "1000": {
+      "days_right": 2,
+      "w": -0.73,
+      "b": 4.25,
+      "shares": [
+       0.971,
+       0.942,
+       0.886,
+       0.789,
+       0.642,
+       0.463
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 3.97,
+      "b": -13.74,
+      "shares": [
+       0.0,
+       0.003,
+       0.138,
+       0.895,
+       0.998,
+       1.0
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": 474,
+     "all_six_from_step_on": 474,
+     "100": {
+      "days_right": 2,
+      "w": -4.84,
+      "b": 26.09,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.999,
+       0.869,
+       0.05
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 2.18,
+      "b": -7.41,
+      "shares": [
+       0.005,
+       0.045,
+       0.296,
+       0.789,
+       0.971,
+       0.997
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 5.92,
+      "b": -20.57,
+      "shares": [
+       0.0,
+       0.0,
+       0.056,
+       0.957,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.5": {
+     "first_step_with_all_six": 285,
+     "all_six_from_step_on": 285,
+     "100": {
+      "days_right": 2,
+      "w": -3.65,
+      "b": 19.72,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.994,
+       0.813,
+       0.101
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 2.91,
+      "b": -10.0,
+      "shares": [
+       0.001,
+       0.015,
+       0.219,
+       0.838,
+       0.99,
+       0.999
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 6.9,
+      "b": -24.02,
+      "shares": [
+       0.0,
+       0.0,
+       0.035,
+       0.973,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": 132,
+     "all_six_from_step_on": 154,
+     "100": {
+      "days_right": 2,
+      "w": -0.73,
+      "b": 4.24,
+      "shares": [
+       0.971,
+       0.942,
+       0.886,
+       0.789,
+       0.642,
+       0.463
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 3.98,
+      "b": -13.76,
+      "shares": [
+       0.0,
+       0.003,
+       0.138,
+       0.895,
+       0.998,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 8.27,
+      "b": -28.82,
+      "shares": [
+       0.0,
+       0.0,
+       0.018,
+       0.986,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "3": {
+     "first_step_with_all_six": 50,
+     "all_six_from_step_on": 105,
+     "100": {
+      "days_right": 5,
+      "w": 3.8,
+      "b": -10.94,
+      "shares": [
+       0.001,
+       0.035,
+       0.616,
+       0.986,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 6.12,
+      "b": -21.28,
+      "shares": [
+       0.0,
+       0.0,
+       0.051,
+       0.961,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 10.5,
+      "b": -36.62,
+      "shares": [
+       0.0,
+       0.0,
+       0.006,
+       0.995,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "10": {
+     "first_step_with_all_six": 24,
+     "all_six_from_step_on": 41,
+     "100": {
+      "days_right": 6,
+      "w": 8.89,
+      "b": -30.99,
+      "shares": [
+       0.0,
+       0.0,
+       0.013,
+       0.99,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 9.91,
+      "b": -34.56,
+      "shares": [
+       0.0,
+       0.0,
+       0.008,
+       0.994,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 13.13,
+      "b": -45.84,
+      "shares": [
+       0.0,
+       0.0,
+       0.002,
+       0.999,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "30": {
+     "first_step_with_all_six": 11,
+     "all_six_from_step_on": 28,
+     "100": {
+      "days_right": 6,
+      "w": 24.26,
+      "b": -88.08,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 24.81,
+      "b": -87.94,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 25.15,
+      "b": -87.9,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "100": {
+     "first_step_with_all_six": 29,
+     "all_six_from_step_on": 29,
+     "100": {
+      "days_right": 6,
+      "w": 89.88,
+      "b": -331.7,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 89.88,
+      "b": -331.7,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 89.88,
+      "b": -331.7,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "squared": {
+    "0.01": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 0,
+      "w": -10.0,
+      "b": 35.0,
+      "shares": [
+       1.0,
+       1.0,
+       0.993,
+       0.007,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 0,
+      "w": -9.97,
+      "b": 35.0,
+      "shares": [
+       1.0,
+       1.0,
+       0.994,
+       0.008,
+       0.0,
+       0.0
+      ]
+     },
+     "10000": {
+      "days_right": 2,
+      "w": -6.63,
+      "b": 35.74,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.929,
+       0.017
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 0,
+      "w": -9.99,
+      "b": 35.0,
+      "shares": [
+       1.0,
+       1.0,
+       0.993,
+       0.007,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 0,
+      "w": -9.81,
+      "b": 35.03,
+      "shares": [
+       1.0,
+       1.0,
+       0.996,
+       0.014,
+       0.0,
+       0.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.3,
+      "b": 35.97,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.985
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 0,
+      "w": -9.97,
+      "b": 35.0,
+      "shares": [
+       1.0,
+       1.0,
+       0.994,
+       0.008,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 2,
+      "w": -6.64,
+      "b": 35.74,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.927,
+       0.016
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.17,
+      "b": 35.99,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.993
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 0,
+      "w": -9.82,
+      "b": 35.03,
+      "shares": [
+       1.0,
+       1.0,
+       0.996,
+       0.014,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.3,
+      "b": 35.97,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.985
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.07,
+      "b": 36.0,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.996
+      ]
+     }
+    },
+    "0.5": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 1,
+      "w": -8.51,
+      "b": 35.36,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.792,
+       0.001,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.24,
+      "b": 35.98,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.99
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.03,
+      "b": 36.01,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.997
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 2,
+      "w": -6.68,
+      "b": 35.74,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.913,
+       0.013
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.17,
+      "b": 35.99,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.993
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -4.97,
+      "b": 36.02,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.998
+      ]
+     }
+    },
+    "3": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -5.21,
+      "b": 35.98,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.991
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.06,
+      "b": 36.01,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.996
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -4.88,
+      "b": 36.04,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.999
+      ]
+     }
+    },
+    "10": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -5.15,
+      "b": 36.0,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.994
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -4.97,
+      "b": 36.03,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.998
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -4.78,
+      "b": 36.06,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.999
+      ]
+     }
+    },
+    "30": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -4.1,
+      "b": 36.44,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -4.1,
+      "b": 36.44,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -4.1,
+      "b": 36.44,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "100": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -2.61,
+      "b": 36.39,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -2.61,
+      "b": 36.39,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -2.61,
+      "b": 36.39,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "surprise_adam": {
+    "0.01": {
+     "first_step_with_all_six": 3330,
+     "all_six_from_step_on": 3330,
+     "100": {
+      "days_right": 0,
+      "w": -9.0,
+      "b": 33.6,
+      "shares": [
+       1.0,
+       1.0,
+       0.999,
+       0.082,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 2,
+      "w": -3.61,
+      "b": 18.82,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.988,
+       0.682,
+       0.055
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 5.55,
+      "b": -19.29,
+      "shares": [
+       0.0,
+       0.0,
+       0.067,
+       0.949,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": 1132,
+     "all_six_from_step_on": 1132,
+     "100": {
+      "days_right": 1,
+      "w": -7.24,
+      "b": 30.65,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.846,
+       0.004,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 5,
+      "w": 0.43,
+      "b": -0.94,
+      "shares": [
+       0.374,
+       0.479,
+       0.586,
+       0.685,
+       0.77,
+       0.837
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 10.04,
+      "b": -35.01,
+      "shares": [
+       0.0,
+       0.0,
+       0.007,
+       0.994,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.05": {
+     "first_step_with_all_six": 698,
+     "all_six_from_step_on": 698,
+     "100": {
+      "days_right": 1,
+      "w": -5.79,
+      "b": 28.3,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.994,
+       0.347,
+       0.002
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 1.67,
+      "b": -5.56,
+      "shares": [
+       0.02,
+       0.097,
+       0.362,
+       0.75,
+       0.941,
+       0.988
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 11.77,
+      "b": -41.08,
+      "shares": [
+       0.0,
+       0.0,
+       0.003,
+       0.998,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": 364,
+     "all_six_from_step_on": 364,
+     "100": {
+      "days_right": 2,
+      "w": -4.3,
+      "b": 22.53,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.995,
+       0.738,
+       0.037
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 2.95,
+      "b": -10.15,
+      "shares": [
+       0.001,
+       0.014,
+       0.215,
+       0.839,
+       0.99,
+       0.999
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 13.94,
+      "b": -48.67,
+      "shares": [
+       0.0,
+       0.0,
+       0.001,
+       0.999,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": 129,
+     "all_six_from_step_on": 129,
+     "100": {
+      "days_right": 2,
+      "w": -0.71,
+      "b": 4.1,
+      "shares": [
+       0.967,
+       0.936,
+       0.879,
+       0.781,
+       0.638,
+       0.465
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 5.47,
+      "b": -19.0,
+      "shares": [
+       0.0,
+       0.0,
+       0.069,
+       0.946,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 17.16,
+      "b": -59.94,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": 44,
+     "all_six_from_step_on": 44,
+     "100": {
+      "days_right": 6,
+      "w": 3.66,
+      "b": -12.62,
+      "shares": [
+       0.0,
+       0.005,
+       0.162,
+       0.883,
+       0.997,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 8.7,
+      "b": -30.33,
+      "shares": [
+       0.0,
+       0.0,
+       0.014,
+       0.989,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 20.46,
+      "b": -71.5,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "squared_adam": {
+    "0.01": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 1,
+      "w": -8.7,
+      "b": 36.28,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.815,
+       0.001,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.81,
+      "b": 38.72,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.979
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.36,
+      "b": 39.1,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.999
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 1,
+      "w": -8.06,
+      "b": 36.84,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       0.99,
+       0.03,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.63,
+      "b": 38.9,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.994
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.24,
+      "b": 39.21,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.05": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -5.67,
+      "b": 38.9,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.993
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -5.46,
+      "b": 39.07,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.998
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -5.2,
+      "b": 39.29,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -4.99,
+      "b": 39.55,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -4.99,
+      "b": 39.55,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -4.98,
+      "b": 39.56,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -3.2,
+      "b": 41.22,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -3.2,
+      "b": 41.22,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -3.2,
+      "b": 41.22,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": 1.51,
+      "b": 44.9,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": 1.51,
+      "b": 44.9,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": 1.51,
+      "b": 44.9,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "start_-2_7": {
+   "share_at_start": [
+    0.99331,
+    0.95257,
+    0.73106,
+    0.26894,
+    0.04743,
+    0.00669
+   ],
+   "surprise": {
+    "0.01": {
+     "first_step_with_all_six": 5222,
+     "all_six_from_step_on": 5222,
+     "100": {
+      "days_right": 2,
+      "w": -1.3,
+      "b": 6.83,
+      "shares": [
+       0.996,
+       0.986,
+       0.95,
+       0.837,
+       0.584,
+       0.277
+      ]
+     },
+     "1000": {
+      "days_right": 2,
+      "w": -0.72,
+      "b": 4.21,
+      "shares": [
+       0.97,
+       0.94,
+       0.884,
+       0.787,
+       0.642,
+       0.465
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 1.48,
+      "b": -4.86,
+      "shares": [
+       0.033,
+       0.129,
+       0.393,
+       0.739,
+       0.925,
+       0.982
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": 1740,
+     "all_six_from_step_on": 1740,
+     "100": {
+      "days_right": 2,
+      "w": -1.13,
+      "b": 6.24,
+      "shares": [
+       0.994,
+       0.982,
+       0.946,
+       0.849,
+       0.646,
+       0.371
+      ]
+     },
+     "1000": {
+      "days_right": 4,
+      "w": 0.27,
+      "b": -0.28,
+      "shares": [
+       0.497,
+       0.565,
+       0.63,
+       0.691,
+       0.746,
+       0.794
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 2.55,
+      "b": -8.74,
+      "shares": [
+       0.002,
+       0.026,
+       0.254,
+       0.814,
+       0.983,
+       0.999
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": 522,
+     "all_six_from_step_on": 522,
+     "100": {
+      "days_right": 2,
+      "w": -0.72,
+      "b": 4.21,
+      "shares": [
+       0.97,
+       0.94,
+       0.884,
+       0.787,
+       0.642,
+       0.465
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 1.48,
+      "b": -4.86,
+      "shares": [
+       0.033,
+       0.129,
+       0.393,
+       0.739,
+       0.925,
+       0.982
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 4.11,
+      "b": -14.24,
+      "shares": [
+       0.0,
+       0.002,
+       0.13,
+       0.901,
+       0.998,
+       1.0
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": 174,
+     "all_six_from_step_on": 174,
+     "100": {
+      "days_right": 4,
+      "w": 0.27,
+      "b": -0.29,
+      "shares": [
+       0.495,
+       0.563,
+       0.629,
+       0.691,
+       0.746,
+       0.795
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 2.55,
+      "b": -8.74,
+      "shares": [
+       0.002,
+       0.026,
+       0.254,
+       0.814,
+       0.983,
+       0.999
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 5.97,
+      "b": -20.77,
+      "shares": [
+       0.0,
+       0.0,
+       0.055,
+       0.958,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.5": {
+     "first_step_with_all_six": 104,
+     "all_six_from_step_on": 104,
+     "100": {
+      "days_right": 5,
+      "w": 0.83,
+      "b": -2.45,
+      "shares": [
+       0.164,
+       0.31,
+       0.507,
+       0.702,
+       0.843,
+       0.925
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 3.15,
+      "b": -10.86,
+      "shares": [
+       0.0,
+       0.01,
+       0.198,
+       0.852,
+       0.993,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 6.94,
+      "b": -24.14,
+      "shares": [
+       0.0,
+       0.0,
+       0.035,
+       0.974,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": 35,
+     "all_six_from_step_on": 63,
+     "100": {
+      "days_right": 6,
+      "w": 1.52,
+      "b": -5.02,
+      "shares": [
+       0.029,
+       0.121,
+       0.386,
+       0.742,
+       0.929,
+       0.984
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 4.12,
+      "b": -14.27,
+      "shares": [
+       0.0,
+       0.002,
+       0.13,
+       0.902,
+       0.998,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 8.29,
+      "b": -28.89,
+      "shares": [
+       0.0,
+       0.0,
+       0.018,
+       0.986,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "3": {
+     "first_step_with_all_six": 18,
+     "all_six_from_step_on": 73,
+     "100": {
+      "days_right": 6,
+      "w": 3.48,
+      "b": -12.01,
+      "shares": [
+       0.0,
+       0.006,
+       0.173,
+       0.871,
+       0.995,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 6.17,
+      "b": -21.47,
+      "shares": [
+       0.0,
+       0.0,
+       0.05,
+       0.962,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 10.51,
+      "b": -36.64,
+      "shares": [
+       0.0,
+       0.0,
+       0.006,
+       0.995,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "10": {
+     "first_step_with_all_six": 15,
+     "all_six_from_step_on": 31,
+     "100": {
+      "days_right": 6,
+      "w": 9.15,
+      "b": -31.9,
+      "shares": [
+       0.0,
+       0.0,
+       0.012,
+       0.991,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 10.07,
+      "b": -35.12,
+      "shares": [
+       0.0,
+       0.0,
+       0.007,
+       0.994,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 13.17,
+      "b": -45.95,
+      "shares": [
+       0.0,
+       0.0,
+       0.002,
+       0.999,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "30": {
+     "first_step_with_all_six": 24,
+     "all_six_from_step_on": 24,
+     "100": {
+      "days_right": 6,
+      "w": 28.07,
+      "b": -99.47,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 28.11,
+      "b": -99.46,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 28.31,
+      "b": -99.41,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "100": {
+     "first_step_with_all_six": 9,
+     "all_six_from_step_on": 9,
+     "100": {
+      "days_right": 6,
+      "w": 55.73,
+      "b": -177.76,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 55.26,
+      "b": -177.91,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 54.6,
+      "b": -178.13,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "squared": {
+    "0.01": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 0,
+      "w": -1.85,
+      "b": 7.01,
+      "shares": [
+       0.994,
+       0.965,
+       0.81,
+       0.4,
+       0.095,
+       0.016
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -0.83,
+      "b": 7.15,
+      "shares": [
+       0.998,
+       0.996,
+       0.991,
+       0.979,
+       0.953,
+       0.897
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -0.73,
+      "b": 6.93,
+      "shares": [
+       0.998,
+       0.996,
+       0.991,
+       0.982,
+       0.964,
+       0.928
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -1.17,
+      "b": 7.12,
+      "shares": [
+       0.997,
+       0.992,
+       0.974,
+       0.92,
+       0.781,
+       0.526
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -0.76,
+      "b": 7.11,
+      "shares": [
+       0.998,
+       0.996,
+       0.992,
+       0.983,
+       0.965,
+       0.928
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -0.66,
+      "b": 6.23,
+      "shares": [
+       0.996,
+       0.993,
+       0.986,
+       0.974,
+       0.95,
+       0.909
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": 6528,
+     "all_six_from_step_on": 6528,
+     "100": {
+      "days_right": 3,
+      "w": -0.83,
+      "b": 7.15,
+      "shares": [
+       0.998,
+       0.996,
+       0.991,
+       0.979,
+       0.953,
+       0.898
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -0.73,
+      "b": 6.93,
+      "shares": [
+       0.998,
+       0.996,
+       0.991,
+       0.982,
+       0.964,
+       0.928
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 1.79,
+      "b": -6.12,
+      "shares": [
+       0.013,
+       0.072,
+       0.318,
+       0.735,
+       0.943,
+       0.99
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": 2175,
+     "all_six_from_step_on": 2175,
+     "100": {
+      "days_right": 3,
+      "w": -0.76,
+      "b": 7.11,
+      "shares": [
+       0.998,
+       0.996,
+       0.992,
+       0.983,
+       0.965,
+       0.928
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -0.66,
+      "b": 6.23,
+      "shares": [
+       0.996,
+       0.993,
+       0.986,
+       0.974,
+       0.95,
+       0.908
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 3.49,
+      "b": -12.14,
+      "shares": [
+       0.0,
+       0.006,
+       0.16,
+       0.862,
+       0.995,
+       1.0
+      ]
+     }
+    },
+    "0.5": {
+     "first_step_with_all_six": 1304,
+     "all_six_from_step_on": 1304,
+     "100": {
+      "days_right": 3,
+      "w": -0.74,
+      "b": 7.06,
+      "shares": [
+       0.998,
+       0.996,
+       0.992,
+       0.983,
+       0.966,
+       0.93
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -0.49,
+      "b": 4.7,
+      "shares": [
+       0.985,
+       0.976,
+       0.962,
+       0.938,
+       0.903,
+       0.85
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 4.2,
+      "b": -14.62,
+      "shares": [
+       0.0,
+       0.002,
+       0.117,
+       0.898,
+       0.998,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": 651,
+     "all_six_from_step_on": 651,
+     "100": {
+      "days_right": 3,
+      "w": -0.73,
+      "b": 6.92,
+      "shares": [
+       0.998,
+       0.996,
+       0.991,
+       0.982,
+       0.964,
+       0.927
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 1.79,
+      "b": -6.14,
+      "shares": [
+       0.013,
+       0.072,
+       0.317,
+       0.736,
+       0.944,
+       0.99
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 5.09,
+      "b": -17.76,
+      "shares": [
+       0.0,
+       0.001,
+       0.078,
+       0.932,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "3": {
+     "first_step_with_all_six": 213,
+     "all_six_from_step_on": 281,
+     "100": {
+      "days_right": 3,
+      "w": -0.65,
+      "b": 6.19,
+      "shares": [
+       0.996,
+       0.992,
+       0.986,
+       0.973,
+       0.949,
+       0.907
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 3.53,
+      "b": -12.28,
+      "shares": [
+       0.0,
+       0.005,
+       0.157,
+       0.864,
+       0.995,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 6.39,
+      "b": -22.31,
+      "shares": [
+       0.0,
+       0.0,
+       0.042,
+       0.963,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "10": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": -1.83,
+      "b": -1.49,
+      "shares": [
+       0.035,
+       0.006,
+       0.001,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -2.25,
+      "b": -2.28,
+      "shares": [
+       0.011,
+       0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -2.72,
+      "b": -3.02,
+      "shares": [
+       0.003,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "30": {
+     "first_step_with_all_six": 9699,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": 6.29,
+      "b": 5.88,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": 6.24,
+      "b": 5.83,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -1.84,
+      "b": -7.64,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "100": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": 8.19,
+      "b": 7.0,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": 8.19,
+      "b": 6.99,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": 8.1,
+      "b": 6.91,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "surprise_adam": {
+    "0.01": {
+     "first_step_with_all_six": 1063,
+     "all_six_from_step_on": 1063,
+     "100": {
+      "days_right": 1,
+      "w": -1.17,
+      "b": 5.68,
+      "shares": [
+       0.989,
+       0.966,
+       0.899,
+       0.734,
+       0.463,
+       0.212
+      ]
+     },
+     "1000": {
+      "days_right": 5,
+      "w": 0.77,
+      "b": -2.24,
+      "shares": [
+       0.186,
+       0.33,
+       0.515,
+       0.695,
+       0.831,
+       0.914
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 8.2,
+      "b": -28.56,
+      "shares": [
+       0.0,
+       0.0,
+       0.019,
+       0.986,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": 380,
+     "all_six_from_step_on": 380,
+     "100": {
+      "days_right": 2,
+      "w": -0.6,
+      "b": 3.52,
+      "shares": [
+       0.949,
+       0.91,
+       0.848,
+       0.754,
+       0.627,
+       0.48
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 2.1,
+      "b": -7.13,
+      "shares": [
+       0.007,
+       0.051,
+       0.305,
+       0.782,
+       0.967,
+       0.996
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 11.95,
+      "b": -41.69,
+      "shares": [
+       0.0,
+       0.0,
+       0.003,
+       0.998,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.05": {
+     "first_step_with_all_six": 235,
+     "all_six_from_step_on": 235,
+     "100": {
+      "days_right": 3,
+      "w": -0.21,
+      "b": 1.76,
+      "shares": [
+       0.824,
+       0.791,
+       0.754,
+       0.712,
+       0.667,
+       0.618
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 2.86,
+      "b": -9.83,
+      "shares": [
+       0.001,
+       0.016,
+       0.223,
+       0.834,
+       0.989,
+       0.999
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 13.51,
+      "b": -47.15,
+      "shares": [
+       0.0,
+       0.0,
+       0.001,
+       0.999,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": 119,
+     "all_six_from_step_on": 119,
+     "100": {
+      "days_right": 5,
+      "w": 0.61,
+      "b": -1.64,
+      "shares": [
+       0.263,
+       0.397,
+       0.547,
+       0.69,
+       0.803,
+       0.882
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 4.18,
+      "b": -14.46,
+      "shares": [
+       0.0,
+       0.002,
+       0.126,
+       0.904,
+       0.998,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 15.54,
+      "b": -54.25,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": 38,
+     "all_six_from_step_on": 38,
+     "100": {
+      "days_right": 6,
+      "w": 2.08,
+      "b": -7.07,
+      "shares": [
+       0.007,
+       0.052,
+       0.307,
+       0.781,
+       0.966,
+       0.996
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 6.87,
+      "b": -23.91,
+      "shares": [
+       0.0,
+       0.0,
+       0.035,
+       0.972,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 18.63,
+      "b": -65.08,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": 12,
+     "all_six_from_step_on": 19,
+     "100": {
+      "days_right": 6,
+      "w": 4.27,
+      "b": -14.81,
+      "shares": [
+       0.0,
+       0.002,
+       0.119,
+       0.906,
+       0.999,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 9.95,
+      "b": -34.69,
+      "shares": [
+       0.0,
+       0.0,
+       0.008,
+       0.994,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 21.73,
+      "b": -75.94,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "squared_adam": {
+    "0.01": {
+     "first_step_with_all_six": 1803,
+     "all_six_from_step_on": 1803,
+     "100": {
+      "days_right": 3,
+      "w": -1.05,
+      "b": 7.94,
+      "shares": [
+       0.999,
+       0.997,
+       0.992,
+       0.977,
+       0.937,
+       0.839
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": -0.78,
+      "b": 7.32,
+      "shares": [
+       0.999,
+       0.997,
+       0.993,
+       0.985,
+       0.968,
+       0.932
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 6.56,
+      "b": -22.87,
+      "shares": [
+       0.0,
+       0.0,
+       0.039,
+       0.966,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.03": {
+     "first_step_with_all_six": 688,
+     "all_six_from_step_on": 688,
+     "100": {
+      "days_right": 3,
+      "w": -0.8,
+      "b": 8.06,
+      "shares": [
+       0.999,
+       0.998,
+       0.997,
+       0.992,
+       0.983,
+       0.963
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 1.95,
+      "b": -6.73,
+      "shares": [
+       0.008,
+       0.056,
+       0.296,
+       0.748,
+       0.954,
+       0.993
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 8.94,
+      "b": -31.25,
+      "shares": [
+       0.0,
+       0.0,
+       0.012,
+       0.989,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.05": {
+     "first_step_with_all_six": 464,
+     "all_six_from_step_on": 464,
+     "100": {
+      "days_right": 3,
+      "w": -0.62,
+      "b": 8.17,
+      "shares": [
+       0.999,
+       0.999,
+       0.998,
+       0.997,
+       0.994,
+       0.988
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 3.05,
+      "b": -10.59,
+      "shares": [
+       0.001,
+       0.011,
+       0.191,
+       0.833,
+       0.991,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 9.83,
+      "b": -34.33,
+      "shares": [
+       0.0,
+       0.0,
+       0.008,
+       0.993,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.1": {
+     "first_step_with_all_six": 397,
+     "all_six_from_step_on": 397,
+     "100": {
+      "days_right": 3,
+      "w": -0.15,
+      "b": 8.54,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 6,
+      "w": 4.39,
+      "b": -15.31,
+      "shares": [
+       0.0,
+       0.001,
+       0.106,
+       0.906,
+       0.999,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 10.94,
+      "b": -38.25,
+      "shares": [
+       0.0,
+       0.0,
+       0.004,
+       0.996,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "0.3": {
+     "first_step_with_all_six": 1143,
+     "all_six_from_step_on": 1143,
+     "100": {
+      "days_right": 3,
+      "w": 1.29,
+      "b": 9.63,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": 1.0,
+      "b": 8.28,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 6,
+      "w": 11.93,
+      "b": -41.69,
+      "shares": [
+       0.0,
+       0.0,
+       0.003,
+       0.998,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "1": {
+     "first_step_with_all_six": null,
+     "all_six_from_step_on": null,
+     "100": {
+      "days_right": 3,
+      "w": 6.44,
+      "b": 12.35,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "1000": {
+      "days_right": 3,
+      "w": 6.44,
+      "b": 12.35,
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "10000": {
+      "days_right": 3,
+      "w": -29.8,
+      "b": -36.34,
+      "shares": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "normal_start": {
+  "how": "One neuron, six days, all days at once, 10,000 steps of plain gradient descent from 100 random starts: nn.Linear(1, 1) with torch.manual_seed(0) to 99. arrived: how many starts have all six days right at the end. step: from this step to the last one all six are right, over the starts that arrived. surprise and squared run from the same starts.",
+  "all_six_right_before_training": 2,
+  "surprise": {
+   "0.01": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 2357.3,
+     "low": 1723.0,
+     "high": 2990.0,
+     "spread": 316.4,
+     "middle": 2360
+    }
+   },
+   "0.03": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 785.8,
+     "low": 574.0,
+     "high": 997.0,
+     "spread": 105.4,
+     "middle": 787
+    }
+   },
+   "0.1": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 235.8,
+     "low": 172.0,
+     "high": 299.0,
+     "spread": 31.6,
+     "middle": 236
+    }
+   },
+   "0.3": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 78.7,
+     "low": 58.0,
+     "high": 100.0,
+     "spread": 10.5,
+     "middle": 79
+    }
+   },
+   "0.5": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 47.2,
+     "low": 35.0,
+     "high": 60.0,
+     "spread": 6.3,
+     "middle": 47
+    }
+   },
+   "1": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 33.9,
+     "low": 28.0,
+     "high": 39.0,
+     "spread": 2.9,
+     "middle": 34
+    }
+   },
+   "3": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 62.8,
+     "low": 58.0,
+     "high": 70.0,
+     "spread": 2.5,
+     "middle": 63
+    }
+   },
+   "10": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 28.2,
+     "low": 14.0,
+     "high": 46.0,
+     "spread": 7.1,
+     "middle": 29
+    }
+   },
+   "30": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 17.2,
+     "low": 6.0,
+     "high": 30.0,
+     "spread": 7.3,
+     "middle": 15
+    }
+   },
+   "100": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 17.1,
+     "low": 4.0,
+     "high": 30.0,
+     "spread": 8.3,
+     "middle": 13
+    }
+   }
+  },
+  "squared": {
+   "0.01": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 3417.4,
+     "low": 1975.0,
+     "high": 5124.0,
+     "spread": 721.9,
+     "middle": 3478
+    }
+   },
+   "0.03": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 1139.4,
+     "low": 658.0,
+     "high": 1709.0,
+     "spread": 240.7,
+     "middle": 1160
+    }
+   },
+   "0.1": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 342.1,
+     "low": 198.0,
+     "high": 514.0,
+     "spread": 72.3,
+     "middle": 348
+    }
+   },
+   "0.3": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 114.3,
+     "low": 66.0,
+     "high": 172.0,
+     "spread": 24.2,
+     "middle": 117
+    }
+   },
+   "0.5": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 68.7,
+     "low": 40.0,
+     "high": 104.0,
+     "spread": 14.5,
+     "middle": 70
+    }
+   },
+   "1": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 34.6,
+     "low": 20.0,
+     "high": 53.0,
+     "spread": 7.3,
+     "middle": 35
+    }
+   },
+   "3": {
+    "arrived": 100,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 100,
+     "mean": 75.8,
+     "low": 67.0,
+     "high": 83.0,
+     "spread": 3.2,
+     "middle": 76
+    }
+   },
+   "10": {
+    "arrived": 85,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 85,
+     "mean": 371.1,
+     "low": 123.0,
+     "high": 6671.0,
+     "spread": 932.2,
+     "middle": 168
+    }
+   },
+   "30": {
+    "arrived": 7,
+    "step": {
+     "what": "step from which all six days stay right",
+     "examples": 6,
+     "seeds": 7,
+     "mean": 3283.9,
+     "low": 339.0,
+     "high": 7190.0,
+     "spread": 2675.5,
+     "each": [
+      7190.0,
+      5082.0,
+      339.0,
+      3700.0,
+      1085.0,
+      526.0,
+      5065.0
+     ],
+     "middle": 3700
+    }
+   },
+   "100": {
+    "arrived": 0
+   }
+  }
+ },
+ "nine_one": {
+  "one_neuron": {
+   "days_right": {
+    "what": "days right of 9",
+    "examples": 9,
+    "seeds": 20,
+    "mean": 6.0,
+    "low": 6.0,
+    "high": 6.0,
+    "spread": 0.0
+   },
+   "smallest_share": {
+    "what": "smallest share on any day",
+    "examples": 9,
+    "seeds": 20,
+    "mean": 0.3333,
+    "low": 0.3333,
+    "high": 0.3333,
+    "spread": 0.0
+   },
+   "largest_share": {
+    "what": "largest share on any day",
+    "examples": 9,
+    "seeds": 20,
+    "mean": 0.3333,
+    "low": 0.3333,
+    "high": 0.3333,
+    "spread": 0.0
+   }
+  },
+  "three_layers_no_bend": {
+   "days_right": {
+    "what": "days right of 9",
+    "examples": 9,
+    "seeds": 20,
+    "mean": 6.0,
+    "low": 6.0,
+    "high": 6.0,
+    "spread": 0.0
+   },
+   "smallest_share": {
+    "what": "smallest share on any day",
+    "examples": 9,
+    "seeds": 20,
+    "mean": 0.3333,
+    "low": 0.3331,
+    "high": 0.3333,
+    "spread": 0.0
+   },
+   "largest_share": {
+    "what": "largest share on any day",
+    "examples": 9,
+    "seeds": 20,
+    "mean": 0.3334,
+    "low": 0.3333,
+    "high": 0.3347,
+    "spread": 0.0003
+   }
+  },
+  "one_neuron_plain_rate_0.5_after_1000": {
+   "shares": [
+    0.254,
+    0.1676,
+    0.1064,
+    0.0658,
+    0.04,
+    0.0241,
+    0.0144,
+    0.0086,
+    0.0051
+   ],
+   "loss_lowest_of_last_100_steps": 0.6378,
+   "loss_highest_of_last_100_steps": 1.6555
+  },
+  "one_neuron_plain_rate_0.5_after_20000": {
+   "shares": [
+    0.1923,
+    0.0925,
+    0.0418,
+    0.0184,
+    0.0079,
+    0.0034,
+    0.0015,
+    0.0006,
+    0.0003
+   ],
+   "loss_lowest_of_last_100_steps": 0.6381,
+   "loss_highest_of_last_100_steps": 1.6551
+  },
+  "always_no": {
+   "what": "days right of 9 for always saying no",
+   "examples": 9,
+   "seeds": 1,
+   "mean": 6.0
+  },
+  "how": "Adam, rate 0.05, 1,000 steps, all nine days at once."
+ },
+ "widths": {
+  "how": "1 -> width -> 1, 200 random starts, all nine days at once, Adam. Counted: starts with all 9 days right at the end.",
+  "days_1_to_9_rate_0.05": {
+   "sigmoid_2": {
+    "1000": 31.5,
+    "3000": 37.5,
+    "how_many_right_after_1000": {
+     "4": 6,
+     "5": 45,
+     "6": 86,
+     "9": 63
+    }
+   },
+   "sigmoid_3": {
+    "1000": 50.0,
+    "3000": 64.5,
+    "how_many_right_after_1000": {
+     "4": 5,
+     "5": 44,
+     "6": 50,
+     "7": 1,
+     "9": 100
+    }
+   },
+   "sigmoid_4": {
+    "1000": 74.5,
+    "3000": 82.5,
+    "how_many_right_after_1000": {
+     "4": 5,
+     "5": 28,
+     "6": 18,
+     "9": 149
+    }
+   },
+   "sigmoid_8": {
+    "1000": 97.5,
+    "3000": 99.0,
+    "how_many_right_after_1000": {
+     "5": 4,
+     "6": 1,
+     "9": 195
+    }
+   },
+   "sigmoid_16": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "relu_2": {
+    "1000": 14.0,
+    "3000": 14.0,
+    "how_many_right_after_1000": {
+     "6": 172,
+     "9": 28
+    }
+   },
+   "relu_3": {
+    "1000": 21.0,
+    "3000": 22.0,
+    "how_many_right_after_1000": {
+     "5": 1,
+     "6": 157,
+     "9": 42
+    }
+   },
+   "relu_4": {
+    "1000": 43.5,
+    "3000": 45.0,
+    "how_many_right_after_1000": {
+     "6": 113,
+     "9": 87
+    }
+   },
+   "relu_8": {
+    "1000": 76.0,
+    "3000": 79.0,
+    "how_many_right_after_1000": {
+     "6": 48,
+     "9": 152
+    }
+   },
+   "relu_16": {
+    "1000": 99.5,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "6": 1,
+     "9": 199
+    }
+   }
+  },
+  "days_1_to_9_rate_0.01": {
+   "sigmoid_2": {
+    "1000": 43.5,
+    "3000": 49.0,
+    "how_many_right_after_1000": {
+     "6": 112,
+     "7": 1,
+     "9": 87
+    }
+   },
+   "sigmoid_3": {
+    "1000": 73.5,
+    "3000": 83.5,
+    "how_many_right_after_1000": {
+     "6": 53,
+     "9": 147
+    }
+   },
+   "sigmoid_4": {
+    "1000": 88.0,
+    "3000": 93.5,
+    "how_many_right_after_1000": {
+     "6": 24,
+     "9": 176
+    }
+   },
+   "sigmoid_8": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "sigmoid_16": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "relu_2": {
+    "1000": 14.0,
+    "3000": 15.0,
+    "how_many_right_after_1000": {
+     "6": 171,
+     "8": 1,
+     "9": 28
+    }
+   },
+   "relu_3": {
+    "1000": 21.5,
+    "3000": 21.5,
+    "how_many_right_after_1000": {
+     "6": 157,
+     "9": 43
+    }
+   },
+   "relu_4": {
+    "1000": 42.5,
+    "3000": 42.5,
+    "how_many_right_after_1000": {
+     "6": 115,
+     "9": 85
+    }
+   },
+   "relu_8": {
+    "1000": 66.0,
+    "3000": 66.0,
+    "how_many_right_after_1000": {
+     "6": 68,
+     "9": 132
+    }
+   },
+   "relu_16": {
+    "1000": 94.5,
+    "3000": 94.5,
+    "how_many_right_after_1000": {
+     "6": 11,
+     "9": 189
+    }
+   }
+  },
+  "days_standardised_rate_0.05": {
+   "sigmoid_2": {
+    "1000": 85.5,
+    "3000": 86.5,
+    "how_many_right_after_1000": {
+     "5": 7,
+     "6": 22,
+     "9": 171
+    }
+   },
+   "sigmoid_3": {
+    "1000": 97.0,
+    "3000": 97.5,
+    "how_many_right_after_1000": {
+     "6": 6,
+     "9": 194
+    }
+   },
+   "sigmoid_4": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "sigmoid_8": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "sigmoid_16": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "relu_2": {
+    "1000": 32.5,
+    "3000": 32.5,
+    "how_many_right_after_1000": {
+     "6": 135,
+     "9": 65
+    }
+   },
+   "relu_3": {
+    "1000": 55.0,
+    "3000": 55.0,
+    "how_many_right_after_1000": {
+     "6": 90,
+     "9": 110
+    }
+   },
+   "relu_4": {
+    "1000": 77.0,
+    "3000": 77.0,
+    "how_many_right_after_1000": {
+     "6": 46,
+     "9": 154
+    }
+   },
+   "relu_8": {
+    "1000": 99.5,
+    "3000": 99.5,
+    "how_many_right_after_1000": {
+     "6": 1,
+     "9": 199
+    }
+   },
+   "relu_16": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   }
+  },
+  "days_standardised_rate_0.01": {
+   "sigmoid_2": {
+    "1000": 75.5,
+    "3000": 77.0,
+    "how_many_right_after_1000": {
+     "4": 1,
+     "6": 48,
+     "9": 151
+    }
+   },
+   "sigmoid_3": {
+    "1000": 92.5,
+    "3000": 92.5,
+    "how_many_right_after_1000": {
+     "6": 15,
+     "9": 185
+    }
+   },
+   "sigmoid_4": {
+    "1000": 97.0,
+    "3000": 97.0,
+    "how_many_right_after_1000": {
+     "6": 6,
+     "9": 194
+    }
+   },
+   "sigmoid_8": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "sigmoid_16": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   },
+   "relu_2": {
+    "1000": 36.0,
+    "3000": 36.5,
+    "how_many_right_after_1000": {
+     "6": 128,
+     "9": 72
+    }
+   },
+   "relu_3": {
+    "1000": 59.0,
+    "3000": 59.0,
+    "how_many_right_after_1000": {
+     "6": 82,
+     "9": 118
+    }
+   },
+   "relu_4": {
+    "1000": 81.5,
+    "3000": 81.5,
+    "how_many_right_after_1000": {
+     "6": 37,
+     "9": 163
+    }
+   },
+   "relu_8": {
+    "1000": 99.5,
+    "3000": 99.5,
+    "how_many_right_after_1000": {
+     "6": 1,
+     "9": 199
+    }
+   },
+   "relu_16": {
+    "1000": 100.0,
+    "3000": 100.0,
+    "how_many_right_after_1000": {
+     "9": 200
+    }
+   }
+  }
+ },
+ "depth": {
+  "how": "Ten linear layers, 32 wide, a bend after each of the first nine. Mean size (without sign) of the slope of the loss for the weights of each layer, before any training, 10 random starts. On digits: 256 training digits, ten answers. On days: the nine avocado days, yes or no.",
+  "digits": {
+   "sigmoid": {
+    "mean_of_each_layer": [
+     9.75e-11,
+     1.26e-09,
+     8.5e-09,
+     6.26e-08,
+     4.79e-07,
+     3.56e-06,
+     2.25e-05,
+     0.000166,
+     0.00126,
+     0.0146
+    ],
+    "lowest": [
+     7e-11,
+     5.71e-10,
+     3.59e-09,
+     2.38e-08,
+     1.8e-07,
+     1.51e-06,
+     1.07e-05,
+     8.56e-05,
+     0.000501,
+     0.0075
+    ],
+    "highest": [
+     1.21e-10,
+     3.05e-09,
+     1.83e-08,
+     1.31e-07,
+     9.78e-07,
+     7.03e-06,
+     4.32e-05,
+     0.000379,
+     0.00282,
+     0.0259
+    ],
+    "last_over_second": 11600000.0,
+    "last_over_first": 150000000.0
+   },
+   "relu": {
+    "mean_of_each_layer": [
+     6.95e-07,
+     7.54e-07,
+     8.02e-07,
+     1.1e-06,
+     2.78e-06,
+     7.61e-06,
+     1.55e-05,
+     4.6e-05,
+     0.000121,
+     0.000794
+    ],
+    "lowest": [
+     3.25e-07,
+     3.03e-07,
+     3.49e-07,
+     3.76e-07,
+     8.17e-07,
+     2.73e-06,
+     7.28e-06,
+     2.03e-05,
+     3.58e-05,
+     0.000421
+    ],
+    "highest": [
+     1.22e-06,
+     1.35e-06,
+     1.56e-06,
+     1.9e-06,
+     5.92e-06,
+     1.22e-05,
+     2.75e-05,
+     7.65e-05,
+     0.000188,
+     0.00135
+    ],
+    "last_over_second": 1050.0,
+    "last_over_first": 1140.0
+   },
+   "tanh": {
+    "mean_of_each_layer": [
+     2.39e-05,
+     3.33e-05,
+     3.76e-05,
+     4.43e-05,
+     6.35e-05,
+     0.000102,
+     0.000155,
+     0.000286,
+     0.000549,
+     0.00168
+    ],
+    "lowest": [
+     1.91e-05,
+     2.61e-05,
+     2.87e-05,
+     3.12e-05,
+     4.25e-05,
+     5.88e-05,
+     7.53e-05,
+     0.000139,
+     0.000263,
+     0.00113
+    ],
+    "highest": [
+     3.03e-05,
+     4.28e-05,
+     4.96e-05,
+     6.61e-05,
+     9.74e-05,
+     0.000195,
+     0.000238,
+     0.000614,
+     0.000801,
+     0.00238
+    ],
+    "last_over_second": 50.4,
+    "last_over_first": 70.2
+   },
+   "sigmoid_xavier_start": {
+    "mean_of_each_layer": [
+     1.41e-08,
+     1.59e-07,
+     6.45e-07,
+     2.76e-06,
+     1.23e-05,
+     5.28e-05,
+     0.000229,
+     0.000975,
+     0.00429,
+     0.0224
+    ],
+    "lowest": [
+     9.44e-09,
+     8.06e-08,
+     3.66e-07,
+     1.25e-06,
+     8.15e-06,
+     3.05e-05,
+     0.000133,
+     0.000614,
+     0.00226,
+     0.015
+    ],
+    "highest": [
+     2.23e-08,
+     2.55e-07,
+     9.94e-07,
+     5.43e-06,
+     1.79e-05,
+     8.33e-05,
+     0.000362,
+     0.00172,
+     0.00758,
+     0.0316
+    ],
+    "last_over_second": 141000.0,
+    "last_over_first": 1590000.0
+   },
+   "relu_he_start": {
+    "mean_of_each_layer": [
+     0.00313,
+     0.00414,
+     0.00409,
+     0.00378,
+     0.00392,
+     0.0035,
+     0.00398,
+     0.00355,
+     0.00349,
+     0.00642
+    ],
+    "lowest": [
+     0.00131,
+     0.00166,
+     0.00128,
+     0.00111,
+     0.00117,
+     0.00108,
+     0.00076,
+     0.000484,
+     0.000608,
+     0.00142
+    ],
+    "highest": [
+     0.00628,
+     0.00815,
+     0.00915,
+     0.00724,
+     0.00999,
+     0.00844,
+     0.00963,
+     0.00778,
+     0.0069,
+     0.0143
+    ],
+    "last_over_second": 1.55,
+    "last_over_first": 2.05
+   }
+  },
+  "days": {
+   "sigmoid": {
+    "mean_of_each_layer": [
+     7.95e-10,
+     2.13e-09,
+     1.33e-08,
+     1.04e-07,
+     6.94e-07,
+     5.4e-06,
+     4.12e-05,
+     0.000283,
+     0.00222,
+     0.103
+    ],
+    "lowest": [
+     2.54e-10,
+     1.16e-09,
+     7.86e-09,
+     4.58e-08,
+     3.03e-07,
+     2.3e-06,
+     1.8e-05,
+     0.00013,
+     0.000748,
+     0.0319
+    ],
+    "highest": [
+     1.82e-09,
+     4.06e-09,
+     2.3e-08,
+     1.68e-07,
+     1.07e-06,
+     8.4e-06,
+     7.15e-05,
+     0.00049,
+     0.00456,
+     0.181
+    ],
+    "last_over_second": 48400000.0,
+    "last_over_first": 130000000.0
+   },
+   "relu": {
+    "mean_of_each_layer": [
+     2.67e-05,
+     1.6e-05,
+     1.75e-05,
+     2.04e-05,
+     2.28e-05,
+     3.68e-05,
+     6.07e-05,
+     0.000137,
+     0.000394,
+     0.0091
+    ],
+    "lowest": [
+     3.42e-06,
+     2.61e-06,
+     2.97e-06,
+     5.03e-06,
+     6.82e-06,
+     1.07e-05,
+     1.8e-05,
+     3e-05,
+     0.000184,
+     0.00336
+    ],
+    "highest": [
+     7.08e-05,
+     4.54e-05,
+     4.67e-05,
+     5.82e-05,
+     5.9e-05,
+     0.000102,
+     0.000115,
+     0.000237,
+     0.000816,
+     0.013
+    ],
+    "last_over_second": 567.0,
+    "last_over_first": 341.0
+   },
+   "tanh": {
+    "mean_of_each_layer": [
+     0.00011,
+     0.000157,
+     0.000132,
+     0.000151,
+     0.000181,
+     0.000314,
+     0.000547,
+     0.00081,
+     0.00157,
+     0.0186
+    ],
+    "lowest": [
+     4.9e-05,
+     7.4e-05,
+     7.34e-05,
+     8.14e-05,
+     9.65e-05,
+     0.000228,
+     0.000386,
+     0.00051,
+     0.000918,
+     0.0106
+    ],
+    "highest": [
+     0.000262,
+     0.000281,
+     0.000243,
+     0.000285,
+     0.000274,
+     0.0005,
+     0.00079,
+     0.0011,
+     0.00228,
+     0.0248
+    ],
+    "last_over_second": 119.0,
+    "last_over_first": 169.0
+   },
+   "sigmoid_xavier_start": {
+    "mean_of_each_layer": [
+     2.79e-07,
+     1.79e-07,
+     8.22e-07,
+     3.55e-06,
+     1.42e-05,
+     6.01e-05,
+     0.000243,
+     0.00109,
+     0.00461,
+     0.0982
+    ],
+    "lowest": [
+     3.45e-08,
+     2.93e-08,
+     1.31e-07,
+     4.85e-07,
+     2.24e-06,
+     7.98e-06,
+     4.03e-05,
+     0.000148,
+     0.000555,
+     0.0139
+    ],
+    "highest": [
+     5.67e-07,
+     3.62e-07,
+     1.57e-06,
+     8.36e-06,
+     2.79e-05,
+     0.000109,
+     0.000462,
+     0.0023,
+     0.00871,
+     0.177
+    ],
+    "last_over_second": 547000.0,
+    "last_over_first": 352000.0
+   },
+   "relu_he_start": {
+    "mean_of_each_layer": [
+     0.149,
+     0.0907,
+     0.1,
+     0.0837,
+     0.0865,
+     0.09,
+     0.086,
+     0.0871,
+     0.0801,
+     0.893
+    ],
+    "lowest": [
+     0.00474,
+     0.00254,
+     0.00247,
+     0.00292,
+     0.00346,
+     0.00224,
+     0.0014,
+     0.00134,
+     0.00111,
+     0.0137
+    ],
+    "highest": [
+     0.449,
+     0.253,
+     0.231,
+     0.15,
+     0.212,
+     0.245,
+     0.28,
+     0.204,
+     0.268,
+     2.29
+    ],
+    "last_over_second": 9.85,
+    "last_over_first": 5.98
+   }
+  },
+  "trained_2_epochs": {
+   "sigmoid": {
+    "what": "% of test digits right after 2 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 20.88,
+    "low": 20.52,
+    "high": 21.13,
+    "spread": 0.32,
+    "each": [
+     20.98,
+     21.13,
+     20.52
+    ]
+   },
+   "relu": {
+    "what": "% of test digits right after 2 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 91.76,
+    "low": 90.5,
+    "high": 92.83,
+    "spread": 1.18,
+    "each": [
+     90.5,
+     91.94,
+     92.83
+    ]
+   },
+   "relu_he_start": {
+    "what": "% of test digits right after 2 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 94.46,
+    "low": 94.06,
+    "high": 94.84,
+    "spread": 0.39,
+    "each": [
+     94.84,
+     94.48,
+     94.06
+    ]
+   }
+  },
+  "trained_rivals": {
+   "sigmoid_one_hidden_layer_2_epochs": {
+    "what": "% of test digits right after 2 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 92.55,
+    "low": 92.52,
+    "high": 92.61,
+    "spread": 0.05,
+    "each": [
+     92.61,
+     92.52,
+     92.52
+    ]
+   },
+   "relu_one_hidden_layer_2_epochs": {
+    "what": "% of test digits right after 2 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 94.08,
+    "low": 93.94,
+    "high": 94.19,
+    "spread": 0.13,
+    "each": [
+     93.94,
+     94.19,
+     94.1
+    ]
+   },
+   "sigmoid_ten_layers_6_epochs": {
+    "what": "% of test digits right after 6 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 45.94,
+    "low": 29.95,
+    "high": 56.18,
+    "spread": 14.03,
+    "each": [
+     56.18,
+     29.95,
+     51.69
+    ]
+   },
+   "relu_ten_layers_6_epochs": {
+    "what": "% of test digits right after 6 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 94.84,
+    "low": 94.44,
+    "high": 95.19,
+    "spread": 0.38,
+    "each": [
+     94.44,
+     94.9,
+     95.19
+    ]
+   }
+  }
+ },
+ "birds": {
+  "how": "50 random splits into 267 training and 66 new birds. Four numbers of each bird, standardised with the training birds. All 267 at once, Adam, rate 0.01, 1,000 steps for every network. Hidden layers are 16 wide with ReLU.",
+  "sex": {
+   "hidden_layers_0": {
+    "weights": 5,
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 90.37,
+     "low": 88.01,
+     "high": 92.88,
+     "spread": 1.04
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.73,
+     "low": 81.82,
+     "high": 96.97,
+     "spread": 3.6
+    },
+    "training_loss": {
+     "what": "loss, training birds",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 0.243,
+     "low": 0.2,
+     "high": 0.27,
+     "spread": 0.016
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.251,
+     "low": 0.151,
+     "high": 0.415,
+     "spread": 0.061
+    }
+   },
+   "hidden_layers_1": {
+    "weights": 97,
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 96.01,
+     "low": 94.01,
+     "high": 98.13,
+     "spread": 1.19
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 88.7,
+     "low": 72.73,
+     "high": 96.97,
+     "spread": 4.31
+    },
+    "training_loss": {
+     "what": "loss, training birds",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 0.095,
+     "low": 0.039,
+     "high": 0.135,
+     "spread": 0.023
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.393,
+     "low": 0.082,
+     "high": 1.363,
+     "spread": 0.239
+    }
+   },
+   "hidden_layers_2": {
+    "weights": 369,
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 99.7,
+     "low": 98.13,
+     "high": 100.0,
+     "spread": 0.51
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 87.3,
+     "low": 75.76,
+     "high": 96.97,
+     "spread": 4.08
+    },
+    "training_loss": {
+     "what": "loss, training birds",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 0.011,
+     "low": 0.0,
+     "high": 0.043,
+     "spread": 0.012
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 1.319,
+     "low": 0.188,
+     "high": 3.326,
+     "spread": 0.827
+    }
+   },
+   "hidden_1_minus_one_layer": {
+    "what": "% of new birds right, minus that of the network without a hidden layer on the same split",
+    "examples": 66,
+    "seeds": 50,
+    "mean": -1.03,
+    "low": -12.12,
+    "high": 9.09,
+    "spread": 4.21,
+    "splits_better": 16,
+    "splits_equal": 13,
+    "splits_worse": 21
+   },
+   "hidden_2_minus_one_layer": {
+    "what": "% of new birds right, minus that of the network without a hidden layer on the same split",
+    "examples": 66,
+    "seeds": 50,
+    "mean": -2.42,
+    "low": -18.18,
+    "high": 7.58,
+    "spread": 4.59,
+    "splits_better": 13,
+    "splits_equal": 6,
+    "splits_worse": 31
+   },
+   "always_male": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 50,
+    "mean": 50.79,
+    "low": 39.39,
+    "high": 62.12,
+    "spread": 5.16
+   },
+   "cut_on_weight": {
+    "cut_in_grams": {
+     "what": "best cut-off, grams",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 3714.0,
+     "low": 3712.0,
+     "high": 3738.0,
+     "spread": 6.0
+    },
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 72.45,
+     "low": 70.04,
+     "high": 74.53,
+     "spread": 1.23
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 71.91,
+     "low": 63.64,
+     "high": 81.82,
+     "spread": 5.11
+    }
+   }
+  },
+  "kind": {
+   "hidden_layers_0": {
+    "weights": 15,
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 99.27,
+     "low": 98.88,
+     "high": 100.0,
+     "spread": 0.28
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 98.7,
+     "low": 95.45,
+     "high": 100.0,
+     "spread": 1.4
+    },
+    "training_loss": {
+     "what": "loss, training birds",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 0.035,
+     "low": 0.025,
+     "high": 0.043,
+     "spread": 0.005
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.039,
+     "low": 0.015,
+     "high": 0.085,
+     "spread": 0.015
+    }
+   },
+   "hidden_layers_1": {
+    "weights": 131,
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 100.0,
+     "low": 100.0,
+     "high": 100.0,
+     "spread": 0.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 98.82,
+     "low": 96.97,
+     "high": 100.0,
+     "spread": 1.2
+    },
+    "training_loss": {
+     "what": "loss, training birds",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 0.003,
+     "low": 0.001,
+     "high": 0.005,
+     "spread": 0.001
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.033,
+     "low": 0.0,
+     "high": 0.176,
+     "spread": 0.038
+    }
+   },
+   "hidden_layers_2": {
+    "weights": 403,
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 100.0,
+     "low": 100.0,
+     "high": 100.0,
+     "spread": 0.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 98.55,
+     "low": 95.45,
+     "high": 100.0,
+     "spread": 1.22
+    },
+    "training_loss": {
+     "what": "loss, training birds",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "spread": 0.0
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.078,
+     "low": 0.0,
+     "high": 0.375,
+     "spread": 0.081
+    }
+   },
+   "hidden_1_minus_one_layer": {
+    "what": "% of new birds right, minus that of the network without a hidden layer on the same split",
+    "examples": 66,
+    "seeds": 50,
+    "mean": 0.12,
+    "low": -3.03,
+    "high": 4.55,
+    "spread": 1.53,
+    "splits_better": 14,
+    "splits_equal": 26,
+    "splits_worse": 10
+   },
+   "hidden_2_minus_one_layer": {
+    "what": "% of new birds right, minus that of the network without a hidden layer on the same split",
+    "examples": 66,
+    "seeds": 50,
+    "mean": -0.15,
+    "low": -4.55,
+    "high": 4.55,
+    "spread": 1.57,
+    "splits_better": 11,
+    "splits_equal": 28,
+    "splits_worse": 11
+   },
+   "always_adelie": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 50,
+    "mean": 44.82,
+    "low": 36.36,
+    "high": 57.58,
+    "spread": 4.53
+   }
+  }
+ },
+ "birds_by_steps": {
+  "how": "Male or female, the same splits, starts and rate as in birds, looked at after 50 to 1,000 steps. Nobody chose a step with the new birds: all of them are listed.",
+  "hidden_layers_0": {
+   "50": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 75.2,
+     "low": 58.1,
+     "high": 90.3,
+     "spread": 8.1
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 74.6,
+     "low": 57.6,
+     "high": 90.9,
+     "spread": 9.6
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.529,
+     "low": 0.399,
+     "high": 0.662,
+     "spread": 0.06
+    }
+   },
+   "100": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 84.2,
+     "low": 75.7,
+     "high": 89.5,
+     "spread": 3.3
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 84.1,
+     "low": 69.7,
+     "high": 95.5,
+     "spread": 6.1
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.431,
+     "low": 0.333,
+     "high": 0.515,
+     "spread": 0.045
+    }
+   },
+   "200": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 88.4,
+     "low": 84.6,
+     "high": 90.6,
+     "spread": 1.2
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 88.7,
+     "low": 78.8,
+     "high": 97.0,
+     "spread": 4.0
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.341,
+     "low": 0.273,
+     "high": 0.42,
+     "spread": 0.039
+    }
+   },
+   "400": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 89.4,
+     "low": 86.1,
+     "high": 91.8,
+     "spread": 1.2
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.2,
+     "low": 80.3,
+     "high": 95.5,
+     "spread": 3.7
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.281,
+     "low": 0.202,
+     "high": 0.383,
+     "spread": 0.045
+    }
+   },
+   "1000": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 90.4,
+     "low": 88.0,
+     "high": 92.9,
+     "spread": 1.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.7,
+     "low": 81.8,
+     "high": 97.0,
+     "spread": 3.6
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.251,
+     "low": 0.151,
+     "high": 0.415,
+     "spread": 0.061
+    }
+   }
+  },
+  "hidden_layers_1": {
+   "50": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 89.9,
+     "low": 87.3,
+     "high": 92.1,
+     "spread": 1.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.1,
+     "low": 81.8,
+     "high": 97.0,
+     "spread": 3.6
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.26,
+     "low": 0.138,
+     "high": 0.354,
+     "spread": 0.052
+    }
+   },
+   "100": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 91.9,
+     "low": 89.5,
+     "high": 93.3,
+     "spread": 0.8
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 90.5,
+     "low": 83.3,
+     "high": 98.5,
+     "spread": 3.5
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.241,
+     "low": 0.122,
+     "high": 0.448,
+     "spread": 0.07
+    }
+   },
+   "200": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 92.4,
+     "low": 89.9,
+     "high": 94.0,
+     "spread": 1.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.9,
+     "low": 81.8,
+     "high": 98.5,
+     "spread": 3.5
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.242,
+     "low": 0.088,
+     "high": 0.508,
+     "spread": 0.083
+    }
+   },
+   "400": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 93.9,
+     "low": 91.0,
+     "high": 96.3,
+     "spread": 1.3
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.5,
+     "low": 78.8,
+     "high": 97.0,
+     "spread": 3.5
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.263,
+     "low": 0.065,
+     "high": 0.581,
+     "spread": 0.104
+    }
+   },
+   "1000": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 96.0,
+     "low": 94.0,
+     "high": 98.1,
+     "spread": 1.2
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 88.7,
+     "low": 72.7,
+     "high": 97.0,
+     "spread": 4.3
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.393,
+     "low": 0.082,
+     "high": 1.363,
+     "spread": 0.239
+    }
+   }
+  },
+  "hidden_layers_2": {
+   "50": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 92.0,
+     "low": 90.3,
+     "high": 93.6,
+     "spread": 0.9
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 90.3,
+     "low": 81.8,
+     "high": 98.5,
+     "spread": 3.2
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.244,
+     "low": 0.116,
+     "high": 0.452,
+     "spread": 0.078
+    }
+   },
+   "100": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 93.2,
+     "low": 91.0,
+     "high": 96.3,
+     "spread": 1.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 89.7,
+     "low": 80.3,
+     "high": 95.5,
+     "spread": 3.5
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.249,
+     "low": 0.111,
+     "high": 0.582,
+     "spread": 0.096
+    }
+   },
+   "200": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 95.9,
+     "low": 93.3,
+     "high": 98.9,
+     "spread": 1.0
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 88.7,
+     "low": 75.8,
+     "high": 95.5,
+     "spread": 3.7
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.34,
+     "low": 0.118,
+     "high": 1.216,
+     "spread": 0.198
+    }
+   },
+   "400": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 98.1,
+     "low": 95.1,
+     "high": 100.0,
+     "spread": 1.3
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 88.3,
+     "low": 78.8,
+     "high": 95.5,
+     "spread": 3.7
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 0.618,
+     "low": 0.137,
+     "high": 1.988,
+     "spread": 0.409
+    }
+   },
+   "1000": {
+    "training": {
+     "what": "% of training birds right",
+     "examples": 267,
+     "seeds": 50,
+     "mean": 99.7,
+     "low": 98.1,
+     "high": 100.0,
+     "spread": 0.5
+    },
+    "new": {
+     "what": "% of new birds right",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 87.3,
+     "low": 75.8,
+     "high": 97.0,
+     "spread": 4.1
+    },
+    "new_loss": {
+     "what": "loss, new birds",
+     "examples": 66,
+     "seeds": 50,
+     "mean": 1.319,
+     "low": 0.188,
+     "high": 3.326,
+     "spread": 0.827
+    }
+   }
+  }
+ },
+ "batches": {
+  "how": "Male or female, 4 -> 16 -> 1, ReLU, Adam, 20 epochs. The rate of each batch size is the one with the lowest loss on all training birds after the last epoch, out of [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0], chosen on splits 100 to 104. Reported on splits 0 to 9. Loss of all 267 training birds after each epoch. Seconds: processor time on one core, training only.",
+  "batch_1": {
+   "rate": 0.01,
+   "tried": {
+    "0.001": 0.2176,
+    "0.003": 0.1968,
+    "0.01": 0.1838,
+    "0.03": 0.1933,
+    "0.1": 0.2505,
+    "0.3": 0.4465,
+    "1.0": 0.7532
+   },
+   "steps": 5340,
+   "steps_for_each_epoch": 267,
+   "loss_before": 0.686,
+   "loss_after_each_epoch": [
+    0.26,
+    0.243,
+    0.236,
+    0.222,
+    0.232,
+    0.217,
+    0.22,
+    0.214,
+    0.209,
+    0.216,
+    0.213,
+    0.208,
+    0.203,
+    0.203,
+    0.202,
+    0.204,
+    0.201,
+    0.197,
+    0.195,
+    0.204
+   ],
+   "lowest": [
+    0.231,
+    0.213,
+    0.203,
+    0.189,
+    0.189,
+    0.179,
+    0.172,
+    0.164,
+    0.171,
+    0.185,
+    0.165,
+    0.171,
+    0.155,
+    0.158,
+    0.144,
+    0.17,
+    0.162,
+    0.146,
+    0.139,
+    0.162
+   ],
+   "highest": [
+    0.337,
+    0.28,
+    0.259,
+    0.253,
+    0.267,
+    0.25,
+    0.263,
+    0.271,
+    0.243,
+    0.241,
+    0.262,
+    0.256,
+    0.244,
+    0.239,
+    0.251,
+    0.243,
+    0.255,
+    0.225,
+    0.235,
+    0.248
+   ],
+   "one_run": [
+    0.235,
+    0.226,
+    0.24,
+    0.219,
+    0.212,
+    0.238,
+    0.21,
+    0.205,
+    0.217,
+    0.209,
+    0.201,
+    0.204,
+    0.208,
+    0.202,
+    0.195,
+    0.203,
+    0.2,
+    0.203,
+    0.202,
+    0.221
+   ],
+   "seconds": {
+    "what": "seconds of training",
+    "examples": 267,
+    "seeds": 10,
+    "mean": 2.822,
+    "low": 2.355,
+    "high": 3.504,
+    "spread": 0.438,
+    "each": [
+     3.305,
+     2.981,
+     3.504,
+     3.411,
+     2.572,
+     2.587,
+     2.573,
+     2.54,
+     2.396,
+     2.355
+    ]
+   },
+   "new": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 10,
+    "mean": 89.1,
+    "low": 83.3,
+    "high": 93.9,
+    "spread": 3.4,
+    "each": [
+     87.9,
+     89.4,
+     89.4,
+     93.9,
+     87.9,
+     83.3,
+     90.9,
+     84.8,
+     93.9,
+     89.4
+    ]
+   }
+  },
+  "batch_32": {
+   "rate": 0.1,
+   "tried": {
+    "0.001": 0.5275,
+    "0.003": 0.281,
+    "0.01": 0.2089,
+    "0.03": 0.1893,
+    "0.1": 0.1834,
+    "0.3": 0.2158,
+    "1.0": 0.2611
+   },
+   "steps": 180,
+   "steps_for_each_epoch": 9,
+   "loss_before": 0.686,
+   "loss_after_each_epoch": [
+    0.279,
+    0.252,
+    0.229,
+    0.221,
+    0.216,
+    0.22,
+    0.212,
+    0.206,
+    0.203,
+    0.197,
+    0.197,
+    0.198,
+    0.198,
+    0.193,
+    0.196,
+    0.19,
+    0.191,
+    0.2,
+    0.185,
+    0.189
+   ],
+   "lowest": [
+    0.228,
+    0.21,
+    0.191,
+    0.185,
+    0.196,
+    0.198,
+    0.186,
+    0.173,
+    0.17,
+    0.155,
+    0.15,
+    0.162,
+    0.148,
+    0.151,
+    0.151,
+    0.127,
+    0.142,
+    0.132,
+    0.118,
+    0.11
+   ],
+   "highest": [
+    0.331,
+    0.337,
+    0.26,
+    0.259,
+    0.247,
+    0.261,
+    0.257,
+    0.25,
+    0.243,
+    0.238,
+    0.233,
+    0.227,
+    0.243,
+    0.232,
+    0.235,
+    0.218,
+    0.217,
+    0.304,
+    0.225,
+    0.233
+   ],
+   "one_run": [
+    0.275,
+    0.232,
+    0.237,
+    0.235,
+    0.21,
+    0.209,
+    0.203,
+    0.209,
+    0.196,
+    0.199,
+    0.204,
+    0.206,
+    0.2,
+    0.201,
+    0.2,
+    0.19,
+    0.2,
+    0.214,
+    0.19,
+    0.194
+   ],
+   "seconds": {
+    "what": "seconds of training",
+    "examples": 267,
+    "seeds": 10,
+    "mean": 0.11,
+    "low": 0.108,
+    "high": 0.112,
+    "spread": 0.001,
+    "each": [
+     0.109,
+     0.109,
+     0.11,
+     0.11,
+     0.112,
+     0.11,
+     0.111,
+     0.112,
+     0.108,
+     0.109
+    ]
+   },
+   "new": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 10,
+    "mean": 89.2,
+    "low": 80.3,
+    "high": 95.5,
+    "spread": 4.5,
+    "each": [
+     87.9,
+     89.4,
+     95.5,
+     93.9,
+     87.9,
+     84.8,
+     92.4,
+     80.3,
+     92.4,
+     87.9
+    ]
+   }
+  },
+  "batch_267": {
+   "rate": 0.3,
+   "tried": {
+    "0.001": 0.6974,
+    "0.003": 0.6438,
+    "0.01": 0.4912,
+    "0.03": 0.2486,
+    "0.1": 0.2069,
+    "0.3": 0.193,
+    "1.0": 0.564
+   },
+   "steps": 20,
+   "steps_for_each_epoch": 1,
+   "loss_before": 0.686,
+   "loss_after_each_epoch": [
+    0.519,
+    0.359,
+    0.322,
+    0.286,
+    0.27,
+    0.271,
+    0.263,
+    0.248,
+    0.24,
+    0.236,
+    0.233,
+    0.217,
+    0.22,
+    0.222,
+    0.211,
+    0.21,
+    0.207,
+    0.203,
+    0.199,
+    0.196
+   ],
+   "lowest": [
+    0.399,
+    0.311,
+    0.274,
+    0.237,
+    0.217,
+    0.232,
+    0.241,
+    0.222,
+    0.196,
+    0.194,
+    0.197,
+    0.188,
+    0.191,
+    0.179,
+    0.17,
+    0.174,
+    0.171,
+    0.168,
+    0.155,
+    0.153
+   ],
+   "highest": [
+    0.672,
+    0.412,
+    0.392,
+    0.351,
+    0.321,
+    0.33,
+    0.309,
+    0.274,
+    0.268,
+    0.257,
+    0.259,
+    0.249,
+    0.248,
+    0.245,
+    0.244,
+    0.239,
+    0.235,
+    0.232,
+    0.232,
+    0.229
+   ],
+   "one_run": [
+    0.399,
+    0.379,
+    0.379,
+    0.339,
+    0.276,
+    0.33,
+    0.281,
+    0.264,
+    0.268,
+    0.251,
+    0.237,
+    0.205,
+    0.218,
+    0.24,
+    0.212,
+    0.213,
+    0.219,
+    0.209,
+    0.201,
+    0.194
+   ],
+   "seconds": {
+    "what": "seconds of training",
+    "examples": 267,
+    "seeds": 10,
+    "mean": 0.029,
+    "low": 0.029,
+    "high": 0.03,
+    "spread": 0.0,
+    "each": [
+     0.029,
+     0.029,
+     0.029,
+     0.03,
+     0.029,
+     0.029,
+     0.03,
+     0.03,
+     0.029,
+     0.029
+    ]
+   },
+   "new": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 10,
+    "mean": 87.7,
+    "low": 77.3,
+    "high": 95.5,
+    "spread": 5.3,
+    "each": [
+     86.4,
+     90.9,
+     95.5,
+     92.4,
+     86.4,
+     86.4,
+     83.3,
+     77.3,
+     92.4,
+     86.4
+    ]
+   }
+  }
+ },
+ "ordered": {
+  "how": "Hands of 32, 4 -> 16 -> answers, ReLU, Adam, rate 0.01, 20 epochs, 20 splits, % of new birds right after each epoch. sorted: all birds of one answer first, never shuffled. mixed_once: mixed one time, then always the same order. shuffled: mixed again for each epoch.",
+  "sex": {
+   "sorted": {
+    "right_after_each_epoch": [
+     58.4,
+     72.2,
+     79.6,
+     83.0,
+     85.5,
+     87.7,
+     88.7,
+     89.5,
+     89.5,
+     89.2,
+     89.5,
+     89.5,
+     89.7,
+     89.6,
+     89.8,
+     90.1,
+     90.2,
+     90.1,
+     90.2,
+     90.4
+    ],
+    "after_5": {
+     "what": "% of new birds right after 5 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 85.5,
+     "low": 74.2,
+     "high": 95.5,
+     "spread": 6.1
+    },
+    "after_20": {
+     "what": "% of new birds right after 20 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 90.4,
+     "low": 83.3,
+     "high": 95.5,
+     "spread": 3.7
+    },
+    "says_the_last_answer": {
+     "what": "% of new birds given the answer that comes last in the sorted file (male, Gentoo)",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 52.5,
+     "low": 43.9,
+     "high": 59.1,
+     "spread": 3.9
+    }
+   },
+   "mixed_once": {
+    "right_after_each_epoch": [
+     74.0,
+     80.8,
+     85.6,
+     87.7,
+     89.2,
+     88.9,
+     89.5,
+     89.5,
+     89.8,
+     90.1,
+     90.1,
+     90.2,
+     90.2,
+     90.4,
+     90.3,
+     90.2,
+     90.3,
+     90.4,
+     90.6,
+     90.6
+    ],
+    "after_5": {
+     "what": "% of new birds right after 5 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 89.2,
+     "low": 83.3,
+     "high": 97.0,
+     "spread": 4.0
+    },
+    "after_20": {
+     "what": "% of new birds right after 20 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 90.6,
+     "low": 84.8,
+     "high": 97.0,
+     "spread": 3.8
+    },
+    "says_the_last_answer": {
+     "what": "% of new birds given the answer that comes last in the sorted file (male, Gentoo)",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 51.7,
+     "low": 45.5,
+     "high": 60.6,
+     "spread": 3.9
+    }
+   },
+   "shuffled": {
+    "right_after_each_epoch": [
+     75.2,
+     81.7,
+     85.3,
+     88.0,
+     89.5,
+     89.5,
+     89.0,
+     90.1,
+     90.1,
+     90.0,
+     90.7,
+     90.6,
+     90.4,
+     90.5,
+     90.8,
+     90.9,
+     90.7,
+     90.8,
+     91.4,
+     90.8
+    ],
+    "after_5": {
+     "what": "% of new birds right after 5 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 89.5,
+     "low": 83.3,
+     "high": 97.0,
+     "spread": 3.5
+    },
+    "after_20": {
+     "what": "% of new birds right after 20 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 90.8,
+     "low": 86.4,
+     "high": 97.0,
+     "spread": 3.9
+    },
+    "says_the_last_answer": {
+     "what": "% of new birds given the answer that comes last in the sorted file (male, Gentoo)",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 51.1,
+     "low": 43.9,
+     "high": 57.6,
+     "spread": 3.6
+    }
+   }
+  },
+  "kind": {
+   "sorted": {
+    "right_after_each_epoch": [
+     58.9,
+     83.6,
+     86.5,
+     89.5,
+     92.7,
+     95.3,
+     96.2,
+     96.4,
+     97.0,
+     97.2,
+     97.5,
+     97.6,
+     97.8,
+     98.0,
+     98.1,
+     98.2,
+     98.3,
+     98.5,
+     98.6,
+     98.6
+    ],
+    "after_5": {
+     "what": "% of new birds right after 5 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 92.7,
+     "low": 84.8,
+     "high": 98.5,
+     "spread": 3.7
+    },
+    "after_20": {
+     "what": "% of new birds right after 20 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 98.6,
+     "low": 95.5,
+     "high": 100.0,
+     "spread": 1.5
+    },
+    "says_the_last_answer": {
+     "what": "% of new birds given the answer that comes last in the sorted file (male, Gentoo)",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 36.5,
+     "low": 21.2,
+     "high": 47.0,
+     "spread": 5.9
+    }
+   },
+   "mixed_once": {
+    "right_after_each_epoch": [
+     82.1,
+     89.1,
+     93.2,
+     95.7,
+     96.4,
+     97.3,
+     97.6,
+     97.8,
+     98.3,
+     98.3,
+     98.6,
+     98.6,
+     98.7,
+     98.7,
+     98.6,
+     98.6,
+     98.6,
+     98.6,
+     98.6,
+     98.6
+    ],
+    "after_5": {
+     "what": "% of new birds right after 5 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 96.4,
+     "low": 89.4,
+     "high": 100.0,
+     "spread": 2.5
+    },
+    "after_20": {
+     "what": "% of new birds right after 20 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 98.6,
+     "low": 97.0,
+     "high": 100.0,
+     "spread": 1.4
+    },
+    "says_the_last_answer": {
+     "what": "% of new birds given the answer that comes last in the sorted file (male, Gentoo)",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 36.5,
+     "low": 21.2,
+     "high": 47.0,
+     "spread": 5.9
+    }
+   },
+   "shuffled": {
+    "right_after_each_epoch": [
+     82.3,
+     88.5,
+     93.3,
+     95.5,
+     96.4,
+     97.2,
+     97.5,
+     97.7,
+     98.2,
+     98.3,
+     98.6,
+     98.5,
+     98.6,
+     98.6,
+     98.5,
+     98.5,
+     98.8,
+     98.6,
+     98.6,
+     98.6
+    ],
+    "after_5": {
+     "what": "% of new birds right after 5 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 96.4,
+     "low": 87.9,
+     "high": 100.0,
+     "spread": 2.8
+    },
+    "after_20": {
+     "what": "% of new birds right after 20 epochs",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 98.6,
+     "low": 97.0,
+     "high": 100.0,
+     "spread": 1.5
+    },
+    "says_the_last_answer": {
+     "what": "% of new birds given the answer that comes last in the sorted file (male, Gentoo)",
+     "examples": 66,
+     "seeds": 20,
+     "mean": 36.5,
+     "low": 21.2,
+     "high": 47.0,
+     "spread": 5.9
+    }
+   }
+  }
+ },
+ "ordered_digits": {
+  "how": "784-32-10, Adam, rate 0.001, hands of 64, 5 epochs, seeds 0, 1 and 2. sorted: all pictures of 0 first, then all of 1, and so on, never shuffled. shuffled: mixed again for each epoch. Same start, same number of steps.",
+  "sorted": {
+   "right_after_each_epoch": [
+    27.3,
+    12.7,
+    22.1,
+    27.6,
+    31.1
+   ],
+   "after_1": {
+    "what": "% of test digits right after 1 epoch",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 27.3,
+    "low": 23.6,
+    "high": 31.2,
+    "spread": 3.8,
+    "each": [
+     27.0,
+     31.2,
+     23.6
+    ]
+   },
+   "after_5": {
+    "what": "% of test digits right after 5 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 31.1,
+    "low": 29.6,
+    "high": 33.1,
+    "spread": 1.8,
+    "each": [
+     30.8,
+     33.1,
+     29.6
+    ]
+   },
+   "says_9": {
+    "what": "% of test digits read as a 9 after 5 epochs (10.1% are)",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 49.8,
+    "low": 44.9,
+    "high": 56.1,
+    "spread": 5.8,
+    "each": [
+     56.1,
+     44.9,
+     48.4
+    ]
+   }
+  },
+  "shuffled": {
+   "right_after_each_epoch": [
+    92.6,
+    94.1,
+    95.0,
+    95.5,
+    95.9
+   ],
+   "after_1": {
+    "what": "% of test digits right after 1 epoch",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 92.6,
+    "low": 92.4,
+    "high": 92.8,
+    "spread": 0.2,
+    "each": [
+     92.4,
+     92.8,
+     92.5
+    ]
+   },
+   "after_5": {
+    "what": "% of test digits right after 5 epochs",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.9,
+    "low": 95.8,
+    "high": 96.1,
+    "spread": 0.2,
+    "each": [
+     95.9,
+     96.1,
+     95.8
+    ]
+   },
+   "says_9": {
+    "what": "% of test digits read as a 9 after 5 epochs (10.1% are)",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 10.1,
+    "low": 9.9,
+    "high": 10.2,
+    "spread": 0.2,
+    "each": [
+     9.9,
+     10.2,
+     10.2
+    ]
+   }
+  }
+ },
+ "digit_models": {
+  "how": "60,000 training digits, tested on 10,000 others. Adam, rate 0.001, hands of 64, 5 epochs for every network, seeds 0, 1 and 2. Hidden layers use ReLU.",
+  "most_common_digit": {
+   "digit": 1,
+   "weights": 0,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 1,
+    "mean": 11.35
+   }
+  },
+  "nearest_average_picture": {
+   "weights": 7840,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 1,
+    "mean": 82.03
+   }
+  },
+  "784-10": {
+   "weights": 7850,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 92.52,
+    "low": 92.48,
+    "high": 92.54,
+    "spread": 0.03,
+    "each": [
+     92.54,
+     92.53,
+     92.48
+    ]
+   },
+   "wrong_of_10000": 748,
+   "training_right": {
+    "what": "% of training digits right",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 92.6,
+    "low": 92.57,
+    "high": 92.63,
+    "spread": 0.03,
+    "each": [
+     92.63,
+     92.61,
+     92.57
+    ]
+   },
+   "loss_before": {
+    "what": "loss on 10,000 training digits before training",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 2.316,
+    "low": 2.278,
+    "high": 2.351,
+    "spread": 0.036,
+    "each": [
+     2.351,
+     2.278,
+     2.319
+    ]
+   },
+   "loss_last_epoch": {
+    "what": "mean training loss, epoch 5",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 0.274,
+    "low": 0.273,
+    "high": 0.274,
+    "spread": 0.0,
+    "each": [
+     0.274,
+     0.273,
+     0.274
+    ]
+   },
+   "seconds": {
+    "what": "processor seconds of training",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 2.8,
+    "low": 2.7,
+    "high": 2.8,
+    "spread": 0.0,
+    "each": [
+     2.8,
+     2.8,
+     2.7
+    ]
+   }
+  },
+  "784-32-10": {
+   "weights": 25450,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.91,
+    "low": 95.75,
+    "high": 96.1,
+    "spread": 0.18,
+    "each": [
+     95.89,
+     96.1,
+     95.75
+    ]
+   },
+   "wrong_of_10000": 409,
+   "training_right": {
+    "what": "% of training digits right",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 96.45,
+    "low": 96.29,
+    "high": 96.61,
+    "spread": 0.16,
+    "each": [
+     96.45,
+     96.61,
+     96.29
+    ]
+   },
+   "loss_before": {
+    "what": "loss on 10,000 training digits before training",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 2.31,
+    "low": 2.298,
+    "high": 2.323,
+    "spread": 0.012,
+    "each": [
+     2.323,
+     2.31,
+     2.298
+    ]
+   },
+   "loss_last_epoch": {
+    "what": "mean training loss, epoch 5",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 0.138,
+    "low": 0.134,
+    "high": 0.143,
+    "spread": 0.004,
+    "each": [
+     0.138,
+     0.134,
+     0.143
+    ]
+   },
+   "seconds": {
+    "what": "processor seconds of training",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 4.1,
+    "low": 4.0,
+    "high": 4.2,
+    "spread": 0.1,
+    "each": [
+     4.2,
+     4.1,
+     4.0
+    ]
+   }
+  },
+  "784-128-10": {
+   "weights": 101770,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 97.36,
+    "low": 97.14,
+    "high": 97.49,
+    "spread": 0.19,
+    "each": [
+     97.46,
+     97.49,
+     97.14
+    ]
+   },
+   "wrong_of_10000": 264,
+   "training_right": {
+    "what": "% of training digits right",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 98.35,
+    "low": 98.22,
+    "high": 98.48,
+    "spread": 0.13,
+    "each": [
+     98.22,
+     98.48,
+     98.35
+    ]
+   },
+   "loss_before": {
+    "what": "loss on 10,000 training digits before training",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 2.303,
+    "low": 2.297,
+    "high": 2.31,
+    "spread": 0.007,
+    "each": [
+     2.302,
+     2.297,
+     2.31
+    ]
+   },
+   "loss_last_epoch": {
+    "what": "mean training loss, epoch 5",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 0.067,
+    "low": 0.065,
+    "high": 0.069,
+    "spread": 0.002,
+    "each": [
+     0.067,
+     0.069,
+     0.065
+    ]
+   },
+   "seconds": {
+    "what": "processor seconds of training",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 7.7,
+    "low": 7.4,
+    "high": 8.4,
+    "spread": 0.6,
+    "each": [
+     7.4,
+     8.4,
+     7.4
+    ]
+   }
+  },
+  "784-32-32-32-32-10": {
+   "weights": 28618,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 96.03,
+    "low": 95.94,
+    "high": 96.09,
+    "spread": 0.08,
+    "each": [
+     96.09,
+     95.94,
+     96.06
+    ]
+   },
+   "wrong_of_10000": 397,
+   "training_right": {
+    "what": "% of training digits right",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 96.85,
+    "low": 96.64,
+    "high": 97.05,
+    "spread": 0.21,
+    "each": [
+     97.05,
+     96.64,
+     96.86
+    ]
+   },
+   "loss_before": {
+    "what": "loss on 10,000 training digits before training",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 2.308,
+    "low": 2.307,
+    "high": 2.309,
+    "spread": 0.001,
+    "each": [
+     2.307,
+     2.307,
+     2.309
+    ]
+   },
+   "loss_last_epoch": {
+    "what": "mean training loss, epoch 5",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 0.125,
+    "low": 0.12,
+    "high": 0.129,
+    "spread": 0.005,
+    "each": [
+     0.12,
+     0.127,
+     0.129
+    ]
+   },
+   "seconds": {
+    "what": "processor seconds of training",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 6.4,
+    "low": 5.7,
+    "high": 7.1,
+    "spread": 0.7,
+    "each": [
+     5.7,
+     7.1,
+     6.3
+    ]
+   }
+  },
+  "784-128-128-128-128-10": {
+   "weights": 151306,
+   "right": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 97.45,
+    "low": 97.31,
+    "high": 97.69,
+    "spread": 0.21,
+    "each": [
+     97.69,
+     97.36,
+     97.31
+    ]
+   },
+   "wrong_of_10000": 255,
+   "training_right": {
+    "what": "% of training digits right",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 98.65,
+    "low": 98.6,
+    "high": 98.7,
+    "spread": 0.05,
+    "each": [
+     98.7,
+     98.64,
+     98.6
+    ]
+   },
+   "loss_before": {
+    "what": "loss on 10,000 training digits before training",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 2.304,
+    "low": 2.304,
+    "high": 2.306,
+    "spread": 0.001,
+    "each": [
+     2.304,
+     2.306,
+     2.304
+    ]
+   },
+   "loss_last_epoch": {
+    "what": "mean training loss, epoch 5",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 0.057,
+    "low": 0.055,
+    "high": 0.06,
+    "spread": 0.003,
+    "each": [
+     0.055,
+     0.06,
+     0.055
+    ]
+   },
+   "seconds": {
+    "what": "processor seconds of training",
+    "examples": 60000,
+    "seeds": 3,
+    "mean": 12.9,
+    "low": 11.9,
+    "high": 14.6,
+    "spread": 1.4,
+    "each": [
+     12.3,
+     11.9,
+     14.6
+    ]
+   }
+  }
+ },
+ "digit_time": {
+  "how": "The loader and the loop of the blocks, 1 processor core, no graphics card. pictures: seconds of waiting for the next hand (fetch, ToTensor, stack). network: guess, loss, slopes and nudge. seeds: how often it was timed. at_most_times_as_fast: if the network took no time at all. The larger network was timed on the first 100 hands only.",
+  "784-32-10": {
+   "weights": 25450,
+   "hands": 938,
+   "pictures_seconds": {
+    "what": "seconds",
+    "examples": 60000,
+    "seeds": 5,
+    "mean": 3.1,
+    "low": 2.59,
+    "high": 3.74,
+    "spread": 0.47,
+    "each": [
+     2.68,
+     2.59,
+     3.14,
+     3.74,
+     3.35
+    ]
+   },
+   "network_seconds": {
+    "what": "seconds",
+    "examples": 60000,
+    "seeds": 5,
+    "mean": 0.79,
+    "low": 0.71,
+    "high": 0.86,
+    "spread": 0.07,
+    "each": [
+     0.71,
+     0.71,
+     0.82,
+     0.86,
+     0.85
+    ]
+   },
+   "pictures_percent_of_the_time": {
+    "what": "% of the time",
+    "examples": 60000,
+    "seeds": 5,
+    "mean": 79.5,
+    "low": 78.4,
+    "high": 81.3,
+    "spread": 1.1,
+    "each": [
+     79.0,
+     78.4,
+     79.2,
+     81.3,
+     79.7
+    ]
+   },
+   "at_most_times_as_fast": {
+    "what": "times",
+    "examples": 60000,
+    "seeds": 5,
+    "mean": 1.26,
+    "low": 1.23,
+    "high": 1.27,
+    "spread": 0.02,
+    "each": [
+     1.27,
+     1.27,
+     1.26,
+     1.23,
+     1.25
+    ]
+   }
+  },
+  "784-2048-2048-10": {
+   "weights": 5824522,
+   "hands": 100,
+   "pictures_seconds": {
+    "what": "seconds",
+    "examples": 6400,
+    "seeds": 3,
+    "mean": 0.43,
+    "low": 0.41,
+    "high": 0.46,
+    "spread": 0.03,
+    "each": [
+     0.42,
+     0.46,
+     0.41
+    ]
+   },
+   "network_seconds": {
+    "what": "seconds",
+    "examples": 6400,
+    "seeds": 3,
+    "mean": 7.06,
+    "low": 6.54,
+    "high": 7.39,
+    "spread": 0.45,
+    "each": [
+     7.24,
+     7.39,
+     6.54
+    ]
+   },
+   "pictures_percent_of_the_time": {
+    "what": "% of the time",
+    "examples": 6400,
+    "seeds": 3,
+    "mean": 5.7,
+    "low": 5.5,
+    "high": 5.9,
+    "spread": 0.2,
+    "each": [
+     5.5,
+     5.8,
+     5.9
+    ]
+   },
+   "at_most_times_as_fast": {
+    "what": "times",
+    "examples": 6400,
+    "seeds": 3,
+    "mean": 17.48,
+    "low": 16.95,
+    "high": 18.34,
+    "spread": 0.76,
+    "each": [
+     18.34,
+     17.14,
+     16.95
+    ]
+   }
+  },
+  "of_the_pictures_time_percent": {
+   "fetch": 36.0,
+   "ToTensor": 62.0,
+   "stack": 2.0
+  }
+ },
+ "shifts": {
+  "how": "The network 784-32-10 of the table, seeds 0, 1 and 2, never trained on moved digits. The empty side is filled with 0. Ink lost: what falls off at the right edge.",
+  "ink": {
+   "0": {
+    "ink_lost_percent": 0.0,
+    "pictures_that_lose_ink_percent": 0.0
+   },
+   "2": {
+    "ink_lost_percent": 0.02,
+    "pictures_that_lose_ink_percent": 1.2
+   },
+   "4": {
+    "ink_lost_percent": 0.4,
+    "pictures_that_lose_ink_percent": 14.1
+   },
+   "6": {
+    "ink_lost_percent": 2.63,
+    "pictures_that_lose_ink_percent": 41.1
+   },
+   "8": {
+    "ink_lost_percent": 8.97,
+    "pictures_that_lose_ink_percent": 75.3
+   }
+  },
+  "right": {
+   "0": {
+    "what": "% of test digits right, moved right by 0 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.9,
+    "low": 95.7,
+    "high": 96.1,
+    "spread": 0.2,
+    "each": [
+     95.9,
+     96.1,
+     95.7
+    ]
+   },
+   "2": {
+    "what": "% of test digits right, moved right by 2 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 73.2,
+    "low": 72.5,
+    "high": 74.5,
+    "spread": 1.1,
+    "each": [
+     72.5,
+     74.5,
+     72.6
+    ]
+   },
+   "4": {
+    "what": "% of test digits right, moved right by 4 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 28.4,
+    "low": 27.1,
+    "high": 29.6,
+    "spread": 1.2,
+    "each": [
+     28.5,
+     27.1,
+     29.6
+    ]
+   },
+   "6": {
+    "what": "% of test digits right, moved right by 6 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 11.1,
+    "low": 10.2,
+    "high": 12.0,
+    "spread": 0.9,
+    "each": [
+     12.0,
+     10.9,
+     10.2
+    ]
+   },
+   "8": {
+    "what": "% of test digits right, moved right by 8 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 7.4,
+    "low": 6.6,
+    "high": 8.5,
+    "spread": 1.0,
+    "each": [
+     8.5,
+     7.2,
+     6.6
+    ]
+   }
+  },
+  "left": {
+   "0": {
+    "what": "% of test digits right, moved left by 0 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.9,
+    "low": 95.7,
+    "high": 96.1,
+    "spread": 0.2,
+    "each": [
+     95.9,
+     96.1,
+     95.7
+    ]
+   },
+   "2": {
+    "what": "% of test digits right, moved left by 2 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 70.9,
+    "low": 70.4,
+    "high": 71.4,
+    "spread": 0.5,
+    "each": [
+     71.4,
+     71.0,
+     70.4
+    ]
+   },
+   "4": {
+    "what": "% of test digits right, moved left by 4 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 31.9,
+    "low": 29.9,
+    "high": 33.4,
+    "spread": 1.8,
+    "each": [
+     33.4,
+     32.5,
+     29.9
+    ]
+   },
+   "6": {
+    "what": "% of test digits right, moved left by 6 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 18.8,
+    "low": 17.7,
+    "high": 20.2,
+    "spread": 1.3,
+    "each": [
+     20.2,
+     18.4,
+     17.7
+    ]
+   },
+   "8": {
+    "what": "% of test digits right, moved left by 8 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 16.0,
+    "low": 14.6,
+    "high": 16.7,
+    "spread": 1.2,
+    "each": [
+     16.7,
+     16.7,
+     14.6
+    ]
+   }
+  },
+  "down": {
+   "0": {
+    "what": "% of test digits right, moved down by 0 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.9,
+    "low": 95.7,
+    "high": 96.1,
+    "spread": 0.2,
+    "each": [
+     95.9,
+     96.1,
+     95.7
+    ]
+   },
+   "2": {
+    "what": "% of test digits right, moved down by 2 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 69.7,
+    "low": 68.3,
+    "high": 71.5,
+    "spread": 1.6,
+    "each": [
+     68.3,
+     71.5,
+     69.2
+    ]
+   },
+   "4": {
+    "what": "% of test digits right, moved down by 4 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 12.2,
+    "low": 11.2,
+    "high": 13.4,
+    "spread": 1.1,
+    "each": [
+     12.0,
+     13.4,
+     11.2
+    ]
+   },
+   "6": {
+    "what": "% of test digits right, moved down by 6 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 3.3,
+    "low": 2.7,
+    "high": 3.6,
+    "spread": 0.4,
+    "each": [
+     3.4,
+     3.6,
+     2.7
+    ]
+   },
+   "8": {
+    "what": "% of test digits right, moved down by 8 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 3.1,
+    "low": 2.7,
+    "high": 3.6,
+    "spread": 0.4,
+    "each": [
+     3.6,
+     3.0,
+     2.7
+    ]
+   }
+  },
+  "up": {
+   "0": {
+    "what": "% of test digits right, moved up by 0 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.9,
+    "low": 95.7,
+    "high": 96.1,
+    "spread": 0.2,
+    "each": [
+     95.9,
+     96.1,
+     95.7
+    ]
+   },
+   "2": {
+    "what": "% of test digits right, moved up by 2 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 70.5,
+    "low": 69.6,
+    "high": 71.9,
+    "spread": 1.2,
+    "each": [
+     69.6,
+     71.9,
+     70.0
+    ]
+   },
+   "4": {
+    "what": "% of test digits right, moved up by 4 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 15.2,
+    "low": 15.1,
+    "high": 15.3,
+    "spread": 0.1,
+    "each": [
+     15.1,
+     15.3,
+     15.3
+    ]
+   },
+   "6": {
+    "what": "% of test digits right, moved up by 6 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 8.8,
+    "low": 8.1,
+    "high": 9.7,
+    "spread": 0.8,
+    "each": [
+     8.7,
+     9.7,
+     8.1
+    ]
+   },
+   "8": {
+    "what": "% of test digits right, moved up by 8 pixels",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 14.0,
+    "low": 13.3,
+    "high": 14.4,
+    "spread": 0.6,
+    "each": [
+     13.3,
+     14.2,
+     14.4
+    ]
+   }
+  }
+ },
+ "twice": {
+  "how": "784-32-10, seeds 0, 1 and 2, the same start, the same order of the pictures, the same steps, Adam, rate 0.001, hands of 64, 5 epochs. Checked on the test digits every 10 steps until 90% are right.",
+  "lowest_possible_loss": {
+   "3": 0.5514,
+   "10": 1.4612
+  },
+  "highest_possible_share": {
+   "3": 0.5761,
+   "10": 0.232
+  },
+  "scores": {
+   "loss_of_each_epoch": [
+    0.46,
+    0.234,
+    0.188,
+    0.159,
+    0.138
+   ],
+   "right_after_each_epoch": [
+    92.6,
+    94.08,
+    94.95,
+    95.49,
+    95.91
+   ],
+   "right_after_5": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 95.91,
+    "low": 95.75,
+    "high": 96.1,
+    "spread": 0.18,
+    "each": [
+     95.89,
+     96.1,
+     95.75
+    ]
+   },
+   "steps_to_90": {
+    "what": "steps until 90% of the test digits are right (-1: never)",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 297.0,
+    "low": 290.0,
+    "high": 300.0,
+    "spread": 6.0,
+    "each": [
+     300.0,
+     290.0,
+     300.0
+    ]
+   }
+  },
+  "extra_softmax": {
+   "loss_of_each_epoch": [
+    1.68,
+    1.553,
+    1.537,
+    1.529,
+    1.522
+   ],
+   "right_after_each_epoch": [
+    90.91,
+    92.87,
+    93.38,
+    94.04,
+    94.31
+   ],
+   "right_after_5": {
+    "what": "% of test digits right",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 94.31,
+    "low": 94.01,
+    "high": 94.53,
+    "spread": 0.27,
+    "each": [
+     94.01,
+     94.53,
+     94.39
+    ]
+   },
+   "steps_to_90": {
+    "what": "steps until 90% of the test digits are right (-1: never)",
+    "examples": 10000,
+    "seeds": 3,
+    "mean": 643.0,
+    "low": 420.0,
+    "high": 920.0,
+    "spread": 254.0,
+    "each": [
+     420.0,
+     590.0,
+     920.0
+    ]
+   }
+  },
+  "ten_starts": {
+   "how": "The same, with ten starts (seeds 0 to 9), at two rates. middle_steps_to_90: half of the starts need fewer steps.",
+   "scores_rate_0.001": {
+    "right_after_5": {
+     "what": "% of test digits right",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 95.7,
+     "low": 95.49,
+     "high": 96.1,
+     "spread": 0.2,
+     "each": [
+      95.89,
+      96.1,
+      95.75,
+      95.75,
+      95.59,
+      95.49,
+      95.8,
+      95.57,
+      95.56,
+      95.49
+     ]
+    },
+    "steps_to_90": {
+     "what": "steps until 90% of the test digits are right (-1: never)",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 280.0,
+     "low": 250.0,
+     "high": 300.0,
+     "spread": 17.0,
+     "each": [
+      300.0,
+      290.0,
+      300.0,
+      260.0,
+      270.0,
+      270.0,
+      250.0,
+      290.0,
+      280.0,
+      290.0
+     ]
+    },
+    "middle_steps_to_90": [
+     280,
+     290
+    ]
+   },
+   "extra_softmax_rate_0.001": {
+    "right_after_5": {
+     "what": "% of test digits right",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 94.25,
+     "low": 93.95,
+     "high": 94.6,
+     "spread": 0.25,
+     "each": [
+      94.01,
+      94.53,
+      94.39,
+      93.95,
+      94.02,
+      94.06,
+      94.35,
+      94.6,
+      94.09,
+      94.54
+     ]
+    },
+    "steps_to_90": {
+     "what": "steps until 90% of the test digits are right (-1: never)",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 721.0,
+     "low": 320.0,
+     "high": 2700.0,
+     "spread": 721.0,
+     "each": [
+      420.0,
+      590.0,
+      920.0,
+      410.0,
+      2700.0,
+      320.0,
+      320.0,
+      710.0,
+      350.0,
+      470.0
+     ]
+    },
+    "middle_steps_to_90": [
+     420,
+     470
+    ]
+   },
+   "scores_rate_0.003": {
+    "right_after_5": {
+     "what": "% of test digits right",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 96.24,
+     "low": 95.59,
+     "high": 96.72,
+     "spread": 0.32,
+     "each": [
+      96.35,
+      96.41,
+      95.97,
+      96.14,
+      96.13,
+      95.59,
+      96.41,
+      96.57,
+      96.72,
+      96.1
+     ]
+    },
+    "steps_to_90": {
+     "what": "steps until 90% of the test digits are right (-1: never)",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 150.0,
+     "low": 130.0,
+     "high": 170.0,
+     "spread": 12.0,
+     "each": [
+      170.0,
+      140.0,
+      150.0,
+      160.0,
+      160.0,
+      140.0,
+      150.0,
+      140.0,
+      130.0,
+      160.0
+     ]
+    },
+    "middle_steps_to_90": [
+     150,
+     150
+    ]
+   },
+   "extra_softmax_rate_0.003": {
+    "right_after_5": {
+     "what": "% of test digits right",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 95.26,
+     "low": 94.91,
+     "high": 95.71,
+     "spread": 0.3,
+     "each": [
+      94.93,
+      95.62,
+      95.25,
+      94.92,
+      95.17,
+      94.91,
+      95.71,
+      95.3,
+      95.18,
+      95.57
+     ]
+    },
+    "steps_to_90": {
+     "what": "steps until 90% of the test digits are right (-1: never)",
+     "examples": 10000,
+     "seeds": 10,
+     "mean": 520.0,
+     "low": 150.0,
+     "high": 1580.0,
+     "spread": 492.0,
+     "each": [
+      210.0,
+      480.0,
+      270.0,
+      240.0,
+      1580.0,
+      1260.0,
+      150.0,
+      220.0,
+      470.0,
+      320.0
+     ]
+    },
+    "middle_steps_to_90": [
+     270,
+     320
+    ]
+   }
+  },
+  "penguins_scores": {
+   "loss": {
+    "what": "training loss after 1,000 steps",
+    "examples": 267,
+    "seeds": 20,
+    "mean": 0.035,
+    "low": 0.026,
+    "high": 0.043,
+    "spread": 0.005
+   },
+   "new": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 20,
+    "mean": 98.4,
+    "low": 95.5,
+    "high": 100.0,
+    "spread": 1.6
+   }
+  },
+  "penguins_extra_softmax": {
+   "loss": {
+    "what": "training loss after 1,000 steps",
+    "examples": 267,
+    "seeds": 20,
+    "mean": 0.569,
+    "low": 0.565,
+    "high": 0.573,
+    "spread": 0.002
+   },
+   "new": {
+    "what": "% of new birds right",
+    "examples": 66,
+    "seeds": 20,
+    "mean": 98.3,
+    "low": 95.5,
+    "high": 100.0,
+    "spread": 1.5
+   }
+  }
+ },
+ "changes": {
+  "how": "What the last block prints when one thing in the blocks is changed. One start each, the seed of the block.",
+  "hidden_with_2_neurons": {
+   "seed 0": "6 of 9 right",
+   "seed 1": "9 of 9 right"
+  },
+  "loop2_hands_of_32": [
+   "epoch 10: loss 0.251",
+   "60 of 66 new ones"
+  ],
+  "loop2_one_hand_of_267": [
+   "epoch 10: loss 0.533",
+   "45 of 66 new ones"
+  ],
+  "digits_128_neurons": [
+   "moved by 0 pixels: 9729 of 10,000",
+   "moved by 2 pixels: 8210 of 10,000",
+   "moved by 4 pixels: 3812 of 10,000",
+   "moved by 6 pixels: 1427 of 10,000"
+  ],
+  "weights_set_by_hand": {
+   "of_267_training_birds": 241,
+   "of_66_new_birds": 60
+  }
+ },
+ "one_neuron_longer": {
+  "how": "The block one_neuron with other numbers of steps. right: of all 333 birds. ours: the weights that the block matrix sets by hand.",
+  "1000": {
+   "weights": [
+    0.66,
+    3.08,
+    0.29,
+    2.81
+   ],
+   "bias": 0.09,
+   "right": 298
+  },
+  "3000": {
+   "weights": [
+    0.91,
+    3.44,
+    -0.81,
+    4.35
+   ],
+   "bias": 0.06,
+   "right": 301
+  },
+  "10000": {
+   "weights": [
+    0.92,
+    3.46,
+    -0.85,
+    4.41
+   ],
+   "bias": 0.06,
+   "right": 301
+  },
+  "ours": {
+   "weights": [
+    1,
+    3,
+    -1,
+    4
+   ],
+   "bias": 0.1,
+   "right": 301
+  }
+ },
+ "cases": {
+  "how": "The models of the blocks, with their seeds, asked about single cases.",
+  "half_past_day_3": {
+   "score": 0.174,
+   "share": 0.5434
+  },
+  "nine_days_one_neuron_day_5": {
+   "score": -0.693,
+   "share": 0.3333
+  },
+  "light_male": {
+   "row": 128,
+   "measured": [
+    40.7,
+    17.0,
+    190.0,
+    3725.0
+   ],
+   "average_of_267": [
+    43.8,
+    17.1,
+    200.8,
+    4188.5
+   ],
+   "one_neuron": {
+    "score": -2.297,
+    "share": 0.0914
+   },
+   "two_hidden_layers": {
+    "score": 9.724,
+    "share": 0.9999
+   }
+  },
+  "digits_loss_before_training": {
+   "what": "loss on the first 1,000 new digits before any nudge",
+   "examples": 1000,
+   "seeds": 1,
+   "mean": 2.314
+  },
+  "digits_train_processor_seconds": {
+   "what": "processor seconds for five epochs, pictures decoded one by one",
+   "examples": 60000,
+   "seeds": 1,
+   "mean": 21.6
+  }
+ },
+ "browser": {
+  "how": "The network of the code blocks digits_model and digits_train. 8 bits for each weight with one scale for each neuron; scales and biases stay exact.",
+  "bytes": 25408,
+  "right": {
+   "full": 95.68,
+   "8_bits": 95.62,
+   "8_bits_16_grey_levels": 95.62
+  },
+  "answers_that_change": 10,
+  "largest_change_of_a_share": 0.0385,
+  "mean_change_of_a_share": 0.000254,
+  "how_sure_and_how_right": {
+   "0 to 0.5": {
+    "digits": 132,
+    "right": 51
+   },
+   "0.5 to 0.9": {
+    "digits": 1212,
+    "right": 932
+   },
+   "0.9 to 0.99": {
+    "digits": 2726,
+    "right": 2656
+   },
+   "0.99 to 1": {
+    "digits": 5930,
+    "right": 5923
+   }
+  },
+  "mistakes": {
+   "digits": 438,
+   "middle_share": 0.682,
+   "over_90_percent_sure": 77,
+   "of_all_digits_over_90_percent_sure": 8656,
+   "under_50_percent_sure": 81
+  }
+ },
+ "centring": {
+  "how": "Measured on the first 10,000 training digits (the pen on the first 1,000). Centre of mass: the average place of the ink, with rows and columns counted from 0 to 27.",
+  "longer_side_in_pixels_percent_of_digits": {
+   "19": 0.0,
+   "20": 100.0
+  },
+  "centre_row": {
+   "what": "centre of mass, row",
+   "examples": 10000,
+   "seeds": 1,
+   "mean": 14.0,
+   "low": 13.5,
+   "high": 14.5,
+   "spread": 0.29
+  },
+  "centre_column": {
+   "what": "centre of mass, column",
+   "examples": 10000,
+   "seeds": 1,
+   "mean": 14.0,
+   "low": 13.5,
+   "high": 14.5,
+   "spread": 0.29
+  },
+  "pen_in_pixels": {
+   "what": "about how thick the pen is",
+   "examples": 1000,
+   "seeds": 1,
+   "mean": 2.4,
+   "low": 0.7,
+   "high": 5.6,
+   "spread": 0.5
+  },
+  "test": {
+   "how": "First 2,000 test digits. Corner: shrunk from 28 to 16 pixels and put at the top left. Placed: cut out, longer side made 20 pixels, centre of mass put on pixel 14.",
+   "as_they_are": 94.1,
+   "as_they_are_placed": 94.1,
+   "corner": 15.9,
+   "corner_placed": 93.6
+  }
+ }
+}

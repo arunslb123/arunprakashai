@@ -1,0 +1,37 @@
+{
+ "title": "A table times a table",
+ "alt": "A penguin is described by four numbers, and a neuron has four weights and a bias. The four numbers of the first bird stand beside the four weights. Each pair is multiplied, and everything is added up, with the bias: minus 3.0. That is under 0, so the bird is female. The same weights give the next three birds minus 5.4, 5.0 and 3.1: female, male, male. Then one line of code does it for all 333 birds. A table of 333 by 4 times a table of 4 by 1 gives 333 by 1. A layer of 16 neurons has 16 columns of weights, and gives 333 by 16.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "One penguin",
+   "text": "Is this penguin a male or a female? We know its bill length, bill depth, flipper length and body mass. Each number then says: how far from the average bird?"
+  },
+  {
+   "at": 10.8,
+   "name": "Weights and birds",
+   "text": "Our neuron has four weights, one for each number, and a bias. Line 3 takes four birds, one in each row."
+  },
+  {
+   "at": 18.2,
+   "name": "One row, one score",
+   "text": "Line 5 puts the first bird beside the weights. Multiply each pair. Add it all up, with the bias: minus 3. Under 0 means female. That is right."
+  },
+  {
+   "at": 28.9,
+   "name": "The same weights again",
+   "text": "The next bird meets the same weights: minus 5.4. Then 5.0 and 3.1, two males. All four are right."
+  },
+  {
+   "at": 36.9,
+   "name": "All 333 birds",
+   "text": "Line 7 does all 333 birds in one go. The sizes in the middle must match: 4 and 4. The outer two remain: 333 by 1."
+  },
+  {
+   "at": 48.5,
+   "name": "Sixteen neurons",
+   "text": "Line 10 makes 16 neurons: 16 columns of weights. Now every bird gets 16 scores. A layer is a table times a table, plus a bias."
+  }
+ ]
+}

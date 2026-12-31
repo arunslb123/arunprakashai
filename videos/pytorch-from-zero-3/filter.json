@@ -1,0 +1,37 @@
+{
+ "title": "One small window for the whole picture",
+ "alt": "A picture of a 7 is a table of 5 by 5 squares, 1 for ink and 0 for paper. A filter of nine weights, 1 in its top row and minus 1 in its bottom row, is laid on the first corner. The nine pairs are multiplied and added up to 3. The filter goes to all nine places, and the nine sums are the feature map: 3, 2, 2 in the top row, where the flat stroke is. When the 7 is drawn one row lower, the 3, 2, 2 stand one row lower too. On a real handwritten 7 the same filter finds the flat stroke again.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "What to look for",
+   "text": "A small picture of a 7: 1 is ink, 0 is paper. Where is a flat stroke, ink above and paper below? Nine weights ask that: plus 1 for ink above, minus 1 for ink below. They are a filter."
+  },
+  {
+   "at": 14.2,
+   "name": "Four numbers",
+   "text": "First, what comes in: one picture, one colour, 5 rows, 5 columns. Then the same for the filter."
+  },
+  {
+   "at": 20.9,
+   "name": "The first place",
+   "text": "conv2d lays the filter on the first corner. Each square is multiplied by the weight on it. Add up all nine: 3. The filter fits here."
+  },
+  {
+   "at": 30.4,
+   "name": "Every other place",
+   "text": "One step to the right there is ink below too, so only 2. The same nine weights go everywhere, and each place gives one sum."
+  },
+  {
+   "at": 38.3,
+   "name": "The map",
+   "text": "Out comes one picture with one map, 3 by 3. This is a feature map. Its large numbers stand where the stroke is."
+  },
+  {
+   "at": 45.9,
+   "name": "Wherever it is",
+   "text": "Draw the 7 one row lower, and look again. The 3 and both 2s move down with it. On a real 7, the same nine weights find the stroke again. A filter finds its shape wherever it is."
+  }
+ ]
+}

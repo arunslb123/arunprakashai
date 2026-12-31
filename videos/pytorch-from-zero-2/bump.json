@@ -1,0 +1,32 @@
+{
+ "title": "Two switches make a bump",
+ "alt": "Nine days: the avocado is ready only on days 4, 5 and 6. One neuron can only turn on or only turn off, so it gets three days wrong. Two neurons set by hand solve it. A turns on at day 3.5, B at day 6.5, and A minus B is a bump: on day 5 it is 0.95 minus 0.05, so 0.90. Then the code trains eight neurons that start with random weights. In 1,000 steps their curves slide along the days and get sharper. Three of them end near day 3, two at day 6.5, and all nine days are right.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Nine days",
+   "text": "After day 6 the avocado is too old. Can one neuron learn that? It can turn on, but then it stays on. Or it turns off. Three days are always wrong."
+  },
+  {
+   "at": 11.2,
+   "name": "Two switches",
+   "text": "Take two neurons, set by hand, and send in day 5. A asks: is it soft? The sum is 3, squashed to 0.95. It is on. B asks: is it brown? The sum is minus 3, squashed to 0.05. It is off. Now take A minus B: 0.90. That is over a half, so yes. Do the same for all nine days, and you get a bump. Nine of nine."
+  },
+  {
+   "at": 36.6,
+   "name": "Eight neurons",
+   "text": "The code makes eight neurons, with random weights. Line 5 adds up all eight, and the result is squashed once more. No bump yet."
+  },
+  {
+   "at": 45.4,
+   "name": "Training",
+   "text": "Line 7 trains them for a thousand steps. They slide along the days and get sharper. Nobody told them where to turn."
+  },
+  {
+   "at": 53.2,
+   "name": "Nine of nine",
+   "text": "Now all nine days are right. One neuron is a switch. A few of them make a bump."
+  }
+ ]
+}

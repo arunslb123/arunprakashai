@@ -18,6 +18,9 @@ import NotesDemo from '../../../components/NotesDemo.astro';
 import RnnCharts from '../../../components/RnnCharts.astro';
 import RnnDemo from '../../../components/RnnDemo.astro';
 import MixDemo from '../../../components/MixDemo.astro';
+import Torch1Demo from '../../../components/Torch1Demo.astro';
+import Torch2Demo from '../../../components/Torch2Demo.astro';
+import Torch3Demo from '../../../components/Torch3Demo.astro';
 import Videos from '../../../components/Videos.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
@@ -97,6 +100,9 @@ const schema = {
       {post.body?.includes('data-demo="loop') && <LoopDemo />}
       {post.body?.includes('data-demo="notes') && <NotesDemo />}
       {post.body?.includes('data-grades-demo') && <GradeDemo />}
+      {post.body?.includes('data-demo="torch1') && <Torch1Demo />}
+      {post.body?.includes('data-demo="torch2') && <Torch2Demo />}
+      {post.body?.includes('data-demo="torch3') && <Torch3Demo />}
       {post.body?.includes('data-video="') && <Videos />}
       {cite && (
         <section class="cite" aria-labelledby="cite">

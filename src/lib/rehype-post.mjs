@@ -90,7 +90,7 @@ async function film(address) {
   return [
     wrap('screen', [element('video', { controls: true, preload: 'none', playsInline: true, width: 1120, height: 630, ariaLabel: `Video: ${title}. ${alt}`, dataPoster: `${file}.jpg`, dataTall: `${file}-tall.jpg`, dataSeconds: seconds, dataTitle: title }, [source('-tall', '(max-width: 40rem)'), source('')])]),
     element('ol', { className: ['steps'], ariaLabel: 'Steps of the video' }, steps.map(({ at, name }) => element('li', {}, [element('button', { type: 'button', dataAt: at }, [element('span', {}, [text(clock(at))]), text(name)])]))),
-    element('details', { className: ['numbers', 'words'] }, [element('summary', {}, [text('Read it instead')]), element('ol', {}, steps.map(({ name, text: said }) => element('li', {}, [element('b', {}, [text(`${name}.`)]), text(` ${said}`)])))]),
+    element('details', { className: ['numbers', 'words'] }, [element('summary', {}, [text('Read it instead')]), element('ol', {}, steps.map(({ name, text: said }) => element('li', {}, [element('b', {}, [text(/[.?!]$/.test(name) ? name : `${name}.`)]), text(` ${said}`)])))]),
   ];
 }
 
