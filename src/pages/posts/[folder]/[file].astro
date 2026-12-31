@@ -17,6 +17,7 @@ import NotesCharts from '../../../components/NotesCharts.astro';
 import NotesDemo from '../../../components/NotesDemo.astro';
 import RnnCharts from '../../../components/RnnCharts.astro';
 import RnnDemo from '../../../components/RnnDemo.astro';
+import MixDemo from '../../../components/MixDemo.astro';
 import Videos from '../../../components/Videos.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
@@ -89,6 +90,7 @@ const schema = {
       {post.body?.includes('data-notes="') && <NotesCharts />}
       {post.body?.includes('data-rnn="') && <RnnCharts />}
       {post.body?.includes('data-rnn-demo') && <RnnDemo />}
+      {post.body?.includes('data-demo="mix') && <MixDemo />}
       {post.body?.includes('data-demo="forecast') && <ForecastDemo />}
       {post.body?.includes('data-demo="cache') && <CacheDemo />}
       {post.body?.includes('data-demo="colab') && <ColabDemo />}

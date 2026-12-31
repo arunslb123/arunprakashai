@@ -689,3 +689,119 @@ export const guess: Drawing = {
     return y + s.key(0, y, [['blue', 'guessed right'], ['coral', 'guessed wrong'], ['green', 'goes on the tape']]);
   },
 };
+
+export const hybrid: Drawing = {
+  alt: 'Four layers, one above the other, after 3 words and after 12 words. Layers 1 to 3 each hold one sheet, and it has the same size both times. Layer 4 holds a row of cards, 3 of them after 3 words and 12 after 12 words. Qwen4 has ten such groups, each with weights of its own.',
+  draw(s) {
+    const h = 34, gap = 9, unit = s.pick(18, 14.5), step = s.pick(21, 16.8), sheetW = s.pick(48, 44), left = s.pick(78, 64);
+    const stack = (x: number, top: number, title: string, words: number, start: number) => {
+      s.text(x, top, title, { anchor: 'start', weight: 600 });
+      [4, 3, 2, 1].forEach((layer, i) => {
+        const y = top + 22 + i * (h + gap);
+        s.text(x, y + h / 2, `layer ${layer}`, { anchor: 'start', size: 13, tone: 'soft' });
+        if (layer < 4) { s.box(x + left, y, sheetW, h, { fill: 'violet', label: 'sheet', size: 13 }); return; }
+        for (let k = 0; k < words; k++) s.at(start + k * 0.3, () => s.box(x + left + k * step, y, unit, h, { fill: 'violet' }), { faint: true });
+      });
+      return top + 22 + 4 * h + 3 * gap;
+    };
+    if (s.narrow) {
+      const first = stack(0, 8, 'After 3 words', 3, 0.3);
+      s.text(left + 3 * step + 8, 8 + 22 + h / 2, 'one card for each word', { anchor: 'start', size: 13 });
+      s.text(left + sheetW + 12, 8 + 22 + 2 * (h + gap) + h / 2, 'always the same size', { anchor: 'start', size: 13 });
+      s.rule(first + 20);
+      return stack(0, first + 44, 'After 12 words', 12, 0.3) + 4;
+    }
+    stack(0, 8, 'After 3 words', 3, 0.3);
+    s.text(left + 3 * step + 6, 8 + 22 + h / 2, 'one card for each word', { anchor: 'start', size: 13 });
+    s.brace(8 + 22 + h + gap, 8 + 22 + 4 * h + 3 * gap, left + sheetW + 14, 'always the\nsame size');
+    return stack(340, 8, 'After 12 words', 12, 0.3) + 4;
+  },
+};
+
+export const asks: Drawing = {
+  alt: 'Two questions about the same list of pairs. Above, the question is about mango: after the three layers with a sheet, the list of the last word says that it wants mango. The layer with cards finds the card mango, wood, and the answer is wood. Below, the question is still about mango, but what the three layers added for a question about carrot is copied in. Now the layer with cards finds carrot, red, and the model answers red.',
+  draw(s) {
+    const pairs: [string, string][] = [['elder', 'iron'], ['carrot', 'red'], ['cherry', 'steel'], ['mango', 'wood']];
+    const row = (y: number, title: string, wanted: string, copied: boolean, start: number) => {
+      const found = pairs.findIndex(([name]) => name === wanted), ch = 26, cg = 5;
+      s.text(0, y, title, { anchor: 'start', weight: 600 });
+      if (s.narrow) {
+        const top = y + 24;
+        s.box(0, top, 126, 46, { fill: 'white', label: '3 sheet layers', sub: copied ? 'asked for carrot' : 'asked for mango', dash: copied });
+        s.arrow([[132, top + 23], [176, top + 23]], { tone: 'ink', dash: copied });
+        s.box(182, top, 130, 46, { fill: 'amber', label: `wants ${wanted}`, sub: copied ? 'the copied list' : 'the last word’s list' });
+        s.arrow([[247, top + 52], [247, top + 74]], { tone: 'ink' });
+        const low = top + 100;
+        s.text(156, low - 13, 'layer with cards', { anchor: 'start', size: 13, tone: 'soft' });
+        pairs.forEach(([name, value], i) => { const cy = low + i * (ch + cg); s.box(156, cy, 156, ch, { fill: i === found ? 'violet' : 'white', label: `${name} = ${value}`, size: 13 }); if (i === found) s.lit({ x: 156, y: cy, w: 156, h: ch }, start + 1.2, start + 2.4); });
+        const cy = low + found * (ch + cg) + ch / 2;
+        s.arrow([[150, cy], [92, cy]], { tone: 'ink' });
+        s.at(start + 2.4, () => s.box(20, cy - 17, 66, 34, { fill: copied ? 'coral' : 'green', label: pairs[found][1] }), { faint: true });
+        return low + 4 * (ch + cg);
+      }
+      const top = y + 24, high = 4 * ch + 3 * cg, mid = top + high / 2;
+      s.box(0, mid - 25, 130, 50, { fill: 'white', label: '3 sheet layers', sub: copied ? 'asked for carrot' : 'asked for mango', dash: copied });
+      s.arrow([[136, mid], [180, mid]], { tone: 'ink', dash: copied });
+      s.box(186, mid - 25, 128, 50, { fill: 'amber', label: `wants ${wanted}`, sub: copied ? 'the copied list' : 'the last word’s list' });
+      s.lit({ x: 186, y: mid - 25, w: 128, h: 50 }, start, start + 1.2);
+      const cy = top + found * (ch + cg) + ch / 2;
+      s.arrow([[320, mid], [342, mid], [342, cy], [362, cy]], { tone: 'ink' });
+      pairs.forEach(([name, value], i) => { const py = top + i * (ch + cg); s.box(368, py, 150, ch, { fill: i === found ? 'violet' : 'white', label: `${name} = ${value}`, size: 13 }); if (i === found) s.lit({ x: 368, y: py, w: 150, h: ch }, start + 1.2, start + 2.4); });
+      s.text(443, top - 14, 'layer with cards', { size: 13, tone: 'soft' });
+      s.arrow([[524, cy], [560, cy]], { tone: 'ink' });
+      s.at(start + 2.4, () => s.box(566, cy - 17, 84, 34, { fill: copied ? 'coral' : 'green', label: pairs[found][1] }), { faint: true });
+      return top + high;
+    };
+    const first = row(8, 'Asked for mango', 'mango', false, 0) + s.pick(24, 22);
+    s.rule(first);
+    return row(first + 26, s.pick('Asked for mango, with the list from the other question', 'Asked for mango, with the other list'), 'carrot', true, 3) + 4;
+  },
+};
+
+export const lookup: Drawing = {
+  alt: 'The last two tokens are New, number 31, and York, number 4. The rule 7 times the first plus the second gives 221, and its last digit, 1, says which of the ten rows to fetch. A gate decides how useful the row is, and that much of it is added to the token York.',
+  draw(s) {
+    const rows = 10, cell = 22, rh = s.pick(19, 17), beat = 1.3;
+    const table = (x: number, y: number) => {
+      for (let r = 0; r < rows; r++) {
+        s.text(x - 10, y + r * (rh + 2) + rh / 2, String(r), { size: 12.5, tone: r === 1 ? 'ink' : 'soft', weight: r === 1 ? 600 : 400, anchor: 'end' });
+        s.cells(x, y + r * (rh + 2), 5, 1, [cell, rh], r === 1 ? 'violet' : 'white');
+      }
+      s.lit({ x, y: y + rh + 2, w: 5 * cell, h: rh }, 2 * beat, 3 * beat);
+      return y + rows * (rh + 2);
+    };
+    if (s.narrow) {
+      s.box(0, 0, 66, 34, { fill: 'blue', label: 'New' }); s.box(72, 0, 66, 34, { fill: 'amber', label: 'York' });
+      s.text(33, 47, '31', { size: 13 }); s.text(105, 47, '4', { size: 13 });
+      s.arrow([[146, 17], [168, 17]], { tone: 'ink' });
+      s.box(174, 0, 138, 50, { fill: 'white', label: '7 × 31 + 4 = 221', sub: 'last digit: 1', size: 13.5 });
+      s.lit({ x: 174, y: 0, w: 138, h: 50 }, beat, 2 * beat);
+      const top = 92, x = 100, ry = top + rh + 2 + rh / 2;
+      s.text(x, top - 14, 'the table', { anchor: 'start', size: 13, tone: 'soft' });
+      s.arrow([[290, 56], [290, ry], [x + 5 * cell + 7, ry]], { tone: 'ink' });
+      const low = table(x, top);
+      s.arrow([[x - 28, ry], [36, ry], [36, low + 10]], { tone: 'ink' });
+      s.box(0, low + 16, 116, 44, { fill: 'white', label: 'gate', sub: 'how useful is it?' });
+      s.lit({ x: 0, y: low + 16, w: 116, h: 44 }, 3 * beat, 4 * beat);
+      s.arrow([[122, low + 38], [150, low + 38]], { tone: 'ink' });
+      s.at(4 * beat, () => s.box(156, low + 20, 156, 36, { fill: 'green', label: 'added to “York”' }), { faint: true });
+      return low + 62;
+    }
+    const top = 26, x = 330, ry = top + rh + 2 + rh / 2;
+    s.text(0, 8, 'the last two tokens', { anchor: 'start', size: 13, tone: 'soft' });
+    s.box(0, top, 58, 34, { fill: 'blue', label: 'New' }); s.box(64, top, 58, 34, { fill: 'amber', label: 'York' });
+    s.text(29, top + 48, '31', { size: 13 }); s.text(93, top + 48, '4', { size: 13 });
+    s.arrow([[128, top + 17], [140, top + 17]], { tone: 'ink' });
+    s.box(146, top - 8, 128, 50, { fill: 'white', label: '7 × 31 + 4 = 221', sub: 'last digit: 1', size: 13.5 });
+    s.lit({ x: 146, y: top - 8, w: 128, h: 50 }, beat, 2 * beat);
+    s.arrow([[280, ry], [306, ry]], { tone: 'ink' });
+    s.text(x, 8, 'the table', { anchor: 'start', size: 13, tone: 'soft' });
+    const low = table(x, top), right = x + 5 * cell;
+    s.arrow([[right + 7, ry], [right + 40, ry]], { tone: 'ink' });
+    s.box(right + 46, ry - 24, 124, 48, { fill: 'white', label: 'gate', sub: 'how useful is it?' });
+    s.lit({ x: right + 46, y: ry - 24, w: 124, h: 48 }, 3 * beat, 4 * beat);
+    s.arrow([[right + 108, ry + 30], [right + 108, ry + 62]], { tone: 'ink' });
+    s.at(4 * beat, () => s.box(right + 38, ry + 68, 140, 36, { fill: 'green', label: 'added to “York”' }), { faint: true });
+    return low + 2;
+  },
+};

@@ -13,7 +13,7 @@ Short narrated films that show a piece of code at work: the code on the left wit
 export default {
   title: 'The RNN: one note, written again',
   alt: 'What a person who can’t see the video should know.',
-  code: `note = torch.zeros(220)…`,           // at most 11 lines of 43 letters, so that it can be read on a phone
+  code: `note = torch.zeros(220)…`,           // at most 13 lines of 43 letters, better 11, so that it can be read on a phone
   steps: [
     // "|" is a cue. `lines` marks lines of the code: one list for the step, or one list for each cue.
     { name: 'Read the 4', lines: [[3], [4]], say: 'The loop takes the first token, the 4. | One machine turns it into a list of numbers.' },

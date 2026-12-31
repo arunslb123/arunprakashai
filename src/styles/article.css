@@ -406,6 +406,7 @@
   .prose .figure .table td:last-child:not(:first-child) { min-width: 4rem; }
   .prose .tabular :is(th, td) { min-width: 4rem; padding-inline: 0.6rem; }
   .prose .tabular tbody th { min-width: 7rem; }
+  .prose .tabular .marks :is(th, td) { min-width: 0; padding-inline: 0.45rem; }
   .prose .verdicts, .verdicts tbody, .verdicts tr, .prose .verdicts tbody :is(th, td) { display: block; width: auto; }
   .prose .verdicts thead { display: none; }
   .verdicts tr { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }

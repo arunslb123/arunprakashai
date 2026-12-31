@@ -7,7 +7,7 @@ export const LAYOUTS = {
   tall: { W: 640, H: 992, scale: 3 / 2, code: { x: 20, y: 86, w: 600, h: 286 }, stage: { x: 20, y: 384, w: 600, h: 490 }, said: { x: 20, y: 902, w: 600, size: 21, line: 28 }, title: { x: 20, y: 30, size: 23 }, step: { x: 20, y: 61, anchor: 'start' } },
 };
 /** The most letters in a line of code, and lines, that still fit on a phone. */
-export const FITS = { letters: 43, lines: 11 };
+export const FITS = { letters: 43, lines: 13 };
 
 const COLOUR = { comment: '#5B6891', string: '#0B6B4F', keyword: '#B0125B', number: '#6A3BC9', call: '#1D4FC4', plain: '#14204A' };
 const TOKENS = /(#.*$)|('[^']*'|"[^"]*")|\b(for|in|while|if|else|def|class|return|import|from|and|or|not|break|lambda|with|as)\b|\b(\d[\d_]*\.?\d*|None|True|False)\b|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*|\s+|.)/g;
@@ -15,7 +15,7 @@ const paint = line => [...line.matchAll(TOKENS)].map(([all, comment, string, key
 
 function codePanel(sheet, { x, y, w, h }, code, lit) {
   const lines = code.split('\n'), longest = Math.max(...lines.map(line => line.length)), gutter = 30;
-  const size = Math.min(19, (w - 24 - gutter) / (Math.max(longest, 24) * 0.6)), step = Math.min(size * 1.75, (h - 24) / lines.length), top = y + (h - step * lines.length) / 2;
+  const size = Math.min(19, (w - 24 - gutter) / (Math.max(longest, 24) * 0.6), (h - 24) / lines.length / 1.2), step = Math.min(size * 1.75, (h - 24) / lines.length), top = y + (h - step * lines.length) / 2;
   sheet.raw(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#f7f9ff" stroke="#d3dbf2"/>`);
   lines.forEach((_, i) => { if (lit[i] > 0.01) sheet.raw(`<rect x="${x + 5}" y="${top + i * step + 1}" width="${w - 10}" height="${step - 2}" rx="3" fill="#ffe24a" opacity="${lit[i].toFixed(2)}"/>`); });
   const any = Math.max(0, ...lit);

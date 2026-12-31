@@ -1,14 +1,14 @@
 ---
 title: "RNNs, transformers, MoE and loops"
-description: "How a chat model remembers what you wrote, what that costs, and what the newest models do about it. From the RNN to looped transformers, one step at a time."
+description: "How a chat model remembers what you wrote, what that costs, and what the newest models do about it. From the RNN to the mixed models of 2026, one step at a time."
 date: 2026-12-26T12:00:00Z
-updated: 2026-12-27
+updated: 2026-12-31
 topic: models
 cover:
   idea: "What do you keep of the past?"
   motif: lookback
   ground: light
-tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "Kimi K3", "PyTorch"]
+tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "Kimi K3", "Qwen4", "PyTorch"]
 ---
 
 **By the end you can explain to a friend how a chat model keeps track of what you wrote, what that costs in memory and time, and what the newest models do about it.**
@@ -33,7 +33,7 @@ What would you change? Perhaps you would keep all the words, and look for the ri
 
 The whole post is about this choice. Every model in it has its own answer to two questions: **what do I keep, and what does it cost?**
 
-There are four parts, each fifteen to twenty minutes long, with a place to stop after each one. Every idea ends with a line to say to a friend. The few lines of code repeat what we have just done by hand, so you can skip them. (If you want to read them, [The code behind RNNs, transformers and loops](/posts/2026/rnn-to-moe-code.html) goes through the code line by line, with a short video for each idea.) [](#table-short) at the end has it all on one page.
+There are five parts, each fifteen to twenty minutes long, with a place to stop after each one. Every idea ends with a line to say to a friend. The few lines of code repeat what we have just done by hand, so you can skip them. (If you want to read them, [The code behind RNNs, transformers and loops](/posts/2026/rnn-to-moe-code.html) goes through the code line by line, with a short video for each idea.) [](#table-short) at the end has it all on one page.
 
 <h2 class="bare part">Part 1: One note</h2>
 
@@ -789,7 +789,7 @@ In our test the busiest expert got 48% of the tokens without the nudge and 28% w
 
 <h2 class="bare">Third stop</h2>
 
-Three parts done, one to go. You can now say why a chat model is so much work to run, and what helps. The sums are fast, the fetching is slow, and the pile of cards grows with every word.
+Three parts done, two to go. You can now say why a chat model is so much work to run, and what helps. The sums are fast, the fetching is slow, and the pile of cards grows with every word.
 
 | Trick | What it saves | Same answer? |
 | --- | --- | --- |
@@ -1012,9 +1012,251 @@ Its cache is now a sum you can do: 24 layers × 576 numbers × 2 bytes = 27,648 
 
 </details>
 
+<h2 class="bare">Fourth stop</h2>
+
+Four parts done, one to go. You can now say what one sheet of fixed size saves and loses, what a loop is good for, and what each part of that sentence on X does. Try these out loud before you open them.
+
+<details class="qa"><summary>What does one sheet save, compared with a pile of cards, and what does it lose?</summary><p>It stays the same size however long the text gets, so there is less to store and to fetch. But when it is full, things get mixed up. Rubbing out first keeps the newest right, and the older ones suffer.</p></details>
+<details class="qa"><summary>A model stores 78 layers, and 106 layers run. How, and what is it good for?</summary><p>It sends the text through 28 of its layers twice. That helps when a question takes several steps, each building on the last. It adds no facts and saves no time.</p></details>
+<details class="qa"><summary>In Kimi K3, 69 layers have a sheet and 24 have cards. Who decides where a word goes?</summary><p>Nobody. Every word goes through all 93 layers, and each layer adds what it found. Where a sheet was blurry, a later layer with cards can add the exact answer.</p></details>
+
+<h2 class="bare part">Part 5: What a model of 2026 is made of</h2>
+
+On 30 December 2026 Mert Ünsal, who trains models at Mistral AI, [wrote on X](https://x.com/mertunsal2020/status/2138183986405142843):
+
+> It’s also good to remember that transformers today is not at all like the one in Attention is All you Need - in fact, we removed most of the global attention by now and %75 of layers are effectively RNNs, aka linear layers!
+
+“Attention Is All You Need” is the paper of 2017 that introduced the transformer. “Linear layers” are the layers with linear attention from Part 4, the ones that carry a sheet. “Global” we explain when we get there. One of the replies went further:
+
+> 2026 transformers are basically 75% fast weight rnns + 25% sparse global attention and looped weight reuse + zero-FLOP lookup memory.
+
+That is four ideas in one line, and you know most of them. We take them one at a time, and check which of them are true.
+
+If you are coming back after a break: a **sheet** has a fixed size and is changed at every word. When it is full, old things get blurry. A **card** is made for every word and never changed, so the pile grows, but what is on it stays exact. A model has dozens of **layers**, and in each of them a word looks at one or the other.
+
+**Guess first.** We went through 43 models that came out in the last three months of 2026. In how many of them do most of the layers carry a sheet? Write your guess down. The count is in [](#fig-share).
+
+## Three sheets, then one pile
+
+Why would a model want both? Let’s do the sum for a real one. [Qwen4-35B-A3B](https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/) came out in December 2026 and has 40 layers. They come in fours: three layers with a sheet, then one with cards. That happens ten times, so 30 layers have a sheet and 10 have cards. [](#fig-hybrid) shows one group of four.
+
+<figure class="figure" id="fig-hybrid" data-draw="rnn/hybrid">
+<figcaption>Four layers while a text gets longer. Qwen4 has ten such groups, one on top of the other. A model with 40 layers of the old kind would have the top row 40 times.</figcaption>
+</figure>
+
+1. **The sheets.** To be exact, each of the 30 layers has 32 sheets, one for each head. In Part 4 a pigeonhole held one number. Here a sheet has 128 pigeonholes, and each holds a list of 128 numbers of 4 bytes. 30 × 32 × 128 × 128 × 4 bytes is 60 MiB. (One MiB is about a million bytes.) That is what the sheets take after ten words, and also after a million.
+2. **The cards.** In each of the other 10 layers, every token leaves a card with 1,024 numbers of 2 bytes. (To be exact, it is two smaller cards, which the heads share. Each has a label and contents of 256 numbers.) 10 × 1,024 × 2 bytes is 20 KiB for each token of the text, and 1,024 KiB make one MiB.
+
+[](#table-memory) adds the two together for texts of different lengths. Next to it stands the same model with cards in all 40 layers.
+
+| Length of the text | Memory with 30 sheet layers and 10 card layers | Memory with cards in all 40 layers |
+| --- | --- | --- |
+| 1,000 tokens | 80 MiB | 78 MiB |
+| 10,000 tokens | 255 MiB | 781 MiB |
+| 100,000 tokens | 2.0 GiB | 7.6 GiB |
+| 1,000,000 tokens | 19.1 GiB | 76.3 GiB |
+
+*Table: What one text takes in memory while the model works on it. We worked it out from [the model’s settings](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json). One GiB is 1,024 MiB. We left out the small extra labels that serve to pick the cards. Programs that run the model often store the cards with fewer bytes. {#table-memory}*
+
+Look at the first row. For a short text the mix saves nothing, because the sheets take their 60 MiB before the first word arrives. Above 1,024 tokens, about 750 words, the mix is smaller. At a million tokens it needs a quarter. In [](#fig-mix) you can change the length of the text and the number of layers with cards.
+
+<figure class="figure" id="fig-mix" data-demo="mix">
+<p class="chart-title">Memory for one text of 100,000 tokens</p>
+<ul class="bars">
+<li><p>Sheets in 30 layers</p><p class="value">60 MiB</p><div class="track"><i style="left:0;width:0.77%"></i></div></li>
+<li><p>Cards in 10 layers</p><p class="value">1.9 GiB</p><div class="track"><i style="left:0;width:25.00%"></i></div></li>
+<li><p>Both together</p><p class="value">2.0 GiB</p><div class="track"><i class="gradient" style="left:0;width:25.77%"></i></div></li>
+<li><p>For comparison: cards in all 40 layers</p><p class="value">7.6 GiB</p><div class="track"><i style="left:0;width:100%"></i></div></li>
+</ul>
+<figcaption>The same sums as in the table. A model with 40 sheet layers would need 80 MiB for any text. But then nothing in it could look up a word exactly.</figcaption>
+</figure>
+
+So why not only sheets? Part 4 has the answer: a full sheet is blurry, and a card is exact. And why three to one? The makers of [Kimi Linear](https://arxiv.org/abs/2510.26692) simply tried it. They trained five small models of 16 layers that differ in how many of the layers have a sheet. Then each had to predict the next token of texts it had never seen. The score in [](#table-ratio) says how unsure it was. A score of 5 means as unsure as someone who has to pick blindly among 5 tokens, so less is better.
+
+| Layers with a sheet for each layer with cards | How unsure the model is about the next token |
+| --- | --- |
+| None, all layers have cards | 5.77 |
+| 1 | 5.66 |
+| 3 | 5.65 |
+| 7 | 5.70 |
+| 15 | 5.82 |
+
+*Table: Table 1 of the Kimi Linear paper, the score on texts kept out of training. It is called perplexity. Each row is one model, and the test is by the makers of the design. {#table-ratio}*
+
+Look at the row that starts with 3: three layers with a sheet for each one with cards. Its 5.65 is the best of the five, and even a little better than cards in every layer. The worst is 3% behind the best. With seven to one the score is 5.70, and the model keeps only half as many cards. The makers call that clearly worse, and chose three to one. But it is no law, and some models have more sheets, as you will see.
+
+So most layers have a sheet, because a sheet never grows. A few have cards, because only a card gives a word back exactly. And a few are enough, because every word goes through all the layers. A model that uses both is a **hybrid**.
+
+But who does what in it? [A paper from November](https://arxiv.org/abs/2611.01909) took a few of them apart. (It is a preprint: other researchers haven’t reviewed it yet.) We follow one, Qwen3.5-9B, which has 32 layers in the same three-to-one pattern. It got a list of eight pairs, much like the one with Maya and Leo at the start of this post, and a question about one of them:
+
+```text
+elder=iron, carrot=red, cherry=steel, mango=wood, …
+What is the value of mango?
+```
+
+Follow the last word of the question on its way up, as in the upper half of [](#fig-asks).
+
+1. **Three layers with a sheet.** Each of them adds what it found to the word’s list of numbers. After the third, the list says in its own way: I am looking for mango.
+2. **A layer with cards.** It makes its request from that list. The request fits the card of mango best, and “wood” comes back.
+
+<figure class="figure" id="fig-asks" data-draw="rnn/asks">
+<figcaption>Four of the eight pairs, with the words of an example in the paper. Which two questions were swapped is our choice.</figcaption>
+</figure>
+
+How do they know that it works like this? They swapped something, as in the lower half. The list of pairs stays the same, and the model is asked about mango. But at the last word, they put in what the three layers had added when the question was about carrot. In 99 of 100 such swaps, the model gave the answer to the *other* question. The wrong card came back, and it came back exactly.
+
+<details class="numbers"><summary>For the curious: what happens without the sheet layers</summary>
+
+The researchers also wiped out what three sheet layers in a row add. They asked 100 questions each time.
+
+- **Without the first three,** only 1 answer in 100 was right.
+- **Without the three just before the layer with cards that does most of the fetching,** all 100 were still right. But the lead of the right word over the others was cut in half. So other layers can partly step in.
+
+</details>
+
+**Say it:** in a hybrid, most layers carry a sheet that never grows, and a few keep a card for every word. In the one that was taken apart, the layers with a sheet worked out what to ask, and a layer with cards looked up the answer.
+
+## Do all new models do this?
+
+Sebastian Raschka keeps [a gallery](https://sebastianraschka.com/llm-architecture-gallery/) that lists new models layer by layer. It has 43 that came out between October and December 2026. For each of them we counted the layers that have a sheet, and not cards. [](#fig-share) has the result. How close was your guess?
+
+<figure class="figure" id="fig-share">
+<p class="chart-title">Layers with a sheet, in % of all layers with a sheet or cards</p>
+<ul class="bars">
+<li><p>Ling 3.3 Flash <span class="small">63 of 72 layers</span></p><p class="value">88%</p><div class="track"><i style="left:0;width:87.50%"></i></div></li>
+<li><p>Ling 3.1 Flash <span class="small">63 of 72</span></p><p class="value">88%</p><div class="track"><i style="left:0;width:87.50%"></i></div></li>
+<li><p>Nemotron 3.5 Super VL <span class="small">40 of 48</span></p><p class="value">83%</p><div class="track"><i style="left:0;width:83.33%"></i></div></li>
+<li><p>Olala v1.0 Mini <span class="small">29 of 36</span></p><p class="value">81%</p><div class="track"><i style="left:0;width:80.56%"></i></div></li>
+<li><p>Mistral 5 Nano Preview <span class="small">32 of 40</span></p><p class="value">80%</p><div class="track"><i style="left:0;width:80%"></i></div></li>
+<li><p>Olmicro <span class="small">24 of 30</span></p><p class="value">80%</p><div class="track"><i style="left:0;width:80%"></i></div></li>
+<li><p>Nemotron Cascade 3 <span class="small">23 of 29</span></p><p class="value">79%</p><div class="track"><i style="left:0;width:79.31%"></i></div></li>
+<li><p>Dory2.0 <span class="small">23 of 29</span></p><p class="value">79%</p><div class="track"><i style="left:0;width:79.31%"></i></div></li>
+<li><p>Mistral 5 Flash Preview <span class="small">40 of 52</span></p><p class="value">77%</p><div class="track"><i style="left:0;width:76.92%"></i></div></li>
+<li><p>Qwen4-35B-A3B <span class="small">30 of 40</span></p><p class="value">75%</p><div class="track"><i style="left:0;width:75%"></i></div></li>
+<li><p>GigaChat 4 <span class="small">48 of 64</span></p><p class="value">75%</p><div class="track"><i style="left:0;width:75%"></i></div></li>
+<li><p>Arete <span class="small">48 of 64</span></p><p class="value">75%</p><div class="track"><i style="left:0;width:75%"></i></div></li>
+<li><p>DR-Tulu2 <span class="small">24 of 32</span></p><p class="value">75%</p><div class="track"><i style="left:0;width:75%"></i></div></li>
+<li><p>Sage-NCP-Preview <span class="small">24 of 32</span></p><p class="value">75%</p><div class="track"><i style="left:0;width:75%"></i></div></li>
+<li><p>Kimi K3.1 Pro <span class="small">69 of 93</span></p><p class="value">74%</p><div class="track"><i style="left:0;width:74.19%"></i></div></li>
+<li><p>Each of the other 28 models <span class="small">no layer</span></p><p class="value">0%</p><div class="track"></div></li>
+</ul>
+<figcaption>Counted on the gallery’s page for each model. The sheets go by the names Kimi Delta Attention, Gated DeltaNet, Gated DeltaProduct, Mamba-2 and Mamba-3. A few models also have layers that only think, which we left out. The gallery is one person’s choice, so other new models are missing.</figcaption>
+</figure>
+
+15 of 43, so about one in three. In those 15, the 75% of the post on X is about right. In the other 28 it is zero, and there is nothing in between. So it is a choice that some makers take and others don’t.
+
+Are there more and more of them? In October it was 2 of 13 models, in November 5 of 13, and in December 8 of 17. It looks like that. But three months are few, and some makers are in the list twice or three times.
+
+What do the other 28 do about the growing pile? In 18 of them, some layers have a sliding window: they throw the old cards away. In 12, some layers keep the whole pile, but for each word only a part of it has to come through the narrow door. (Five do both.) And three do nothing about it. [](#table-looks) has the ways to look back that you find today.
+
+| Way of looking back | What the layer keeps | What one word reads | For example |
+| --- | --- | --- | --- |
+| **Full attention** | A card for every word | All the cards | The transformer of 2017, and 13 of the 52 layers in Muse Glimmer 1.5 |
+| **Sliding window**, as in Part 1, but with cards | The newest cards | The newest cards, for example 2,048 | The other 39 layers in Muse Glimmer 1.5 |
+| **Sparse attention** | A card for every word | A selection. A small part of the model picks the cards first, for example 2,048 of them | GLM-5.4, and the 10 card layers in Qwen4 |
+| **Linear attention** | One sheet | The whole sheet | 30 of the 40 layers in Qwen4 |
+
+*Table: Four ways to look back. {#table-looks .stack}*
+
+That is the other half of the post on X, “we removed most of the global attention”. Here **global attention** means that a word reads every card. In 36 of the 43 models, at most a quarter of the layers still do that. In four it is up to a third. And in three it is every layer, as in 2017. So this half is true for most of the new models, also for those without a sheet. (Two of the 43 have layers that read everything, but squeezed: 128 tokens to one card. We didn’t count those.)
+
+Will everybody move to sheets, then? In 2025 one maker went the other way. [MiniMax](https://www.lmsys.org/blog/2025-11-04-miminmax-m2/) had built a hybrid, and for its next model went back to full attention in every layer. They say that their small hybrids did as well as the others in the usual tests. But larger ones fell behind on questions that need several steps, each building on the last. (Think of the trail from fox to owl to bee.) They give no numbers for that. They had practical reasons too. For example, a sheet suffers more than cards do when its numbers are rounded to save memory.
+
+**Say it:** “75% of the layers are RNNs” is true for about a third of the new models, and not at all for the rest. What most of them share: only a few of the layers still read every card.
+
+## A phrase book beside the model
+
+Read this: “New York”.
+
+You didn’t think of something new, and then of York. You thought of a city, at once. A transformer reads two tokens there. Its layers have to work out that together they mean a city, and they do so again each time the name comes up.
+
+A traveller has a phrase book for this: look up a few words, and get what they mean together. Why not give one to the model?
+
+You know a table like that. In Part 1 the model looked up every token in a table with one list of numbers for each. Now it gets a second table, for two tokens in a row. The list for “New York” might say: a city, in America. (We made that up.) It is filled in during training, like all weights.
+
+There is one problem. With 100,000 different tokens there are 10 billion pairs, far too many to give each a row of its own. So the rows only have numbers, and a rule turns a pair into the number of a row. [](#fig-lookup) does it with a tiny table of ten rows.
+
+1. **Take the last two tokens.** Every token has a fixed number in the model’s list of words. Say “New” is 31 and “York” is 4.
+2. **Turn them into a row.** Our rule is: 7 × the first, plus the second, and keep only the last digit. 7 × 31 + 4 = 221, so it is row 1.
+3. **Fetch the row.** No request is compared with any label. The same two tokens always lead to the same row.
+4. **Add what is useful.** A gate, like those of the LSTM, looks at what the token holds already. It decides how much of the row is added. In Qwen4 all this happens once, at the second layer.
+
+<figure class="figure" id="fig-lookup" data-draw="rnn/lookup">
+<figcaption>A made-up table with ten rows. Real rows are longer, and there are millions of them.</figcaption>
+</figure>
+
+**Guess first.** Say “green” is 30 and “boat” is 1. Which row does “green boat” get?
+
+7 × 30 + 1 = 211, so it is row 1 again. Two pairs that have nothing to do with each other now share one list of numbers.
+
+So real tables are huge, and every token fetches several rows, each found by a different rule. If one of them is shared, the others probably aren’t. Qwen4 has 10 million rows, and each token fetches 16 of them: eight for the last two tokens, and eight for the last three.
+
+A row is easy to mix up with a card. A **card** is about the text in front of the model, and is written while it reads. A **row** was filled in training and is the same for every text.
+
+The table is big. With one byte for each weight, it takes 20.5 of the 60.2 GB of Qwen4. But a token needs only 16 rows of it. So it doesn’t have to be in the store of the GPU. It can wait in the computer’s ordinary memory, which is slower but much larger, and only those 16 rows go across. Such tables are an old idea. In January 2026 DeepSeek brought them to large models, under the name [Engram](https://arxiv.org/abs/2601.07372). With a table of 100 billion numbers, they report less than 3% lost time.
+
+Does it help? DeepSeek trained two models with equally many weights, which do equally many sums for each token. One of them had a table in place of some experts. In every 100 questions it got 5 more right on a set of hard puzzles, and nearly 4 more on school science. (This is their own test, in a preprint.)
+
+Then they switched the table off in a finished model. According to [a summary of the paper](https://www.marktechpost.com/2026/01/14/deepseek-ai-researchers-introduce-engram-a-conditional-memory-axis-for-sparse-llms/), it kept only about 29% of its score on trivia questions. It seems that much of what the model knows is stored there.
+
+That is the “zero-FLOP lookup memory” in the reply on X. A **FLOP** is one sum with decimal numbers. Finding the row takes none, because the rule works with whole numbers. Joining the 16 rows and working the gate does take some. So it is nearly free, but not quite.
+
+**Say it:** some models have a phrase book. The last two or three words say which row to fetch, and the row says what they mean together. So the layers don’t have to work that out every time.
+
+## Now read the reply on X
+
+> 2026 transformers are basically 75% fast weight rnns + 25% sparse global attention and looped weight reuse + zero-FLOP lookup memory.
+
+1. **75% fast weight RNNs.** These are the layers with a sheet. A model’s own weights are slow: they change only in training. The numbers on a sheet change with every word, so they are called fast weights. The name is from the 1980s. In the early 1990s Jürgen Schmidhuber built networks that learn to write such weights. [A paper from 2021](https://arxiv.org/abs/2102.11174), of which he is an author, showed that linear attention does nearly the same sums.
+2. **25% sparse global attention.** These are the layers with cards. “Global” here means that a card from anywhere in the text can be picked, even the very first. “Sparse” means that a word reads only the ones that were picked.
+3. **Looped weight reuse.** The text goes through the same layers more than once.
+4. **Zero-FLOP lookup memory.** The phrase book.
+
+[](#table-parts) looks for each of the four in eleven of the 43 models. We chose them so that you see many different mixes. The last line counts all 43. Take Nemotron: most of its layers carry a sheet. The others have cards, and there a word reads all of them.
+
+<figure class="figure tabular" id="table-parts">
+<table class="full marks">
+<thead><tr><th>Model</th><th>Mostly sheets</th><th>Reads only picked cards</th><th>Loops</th><th>Phrase book</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ling 3.3 Flash</th><td>yes</td><td>yes</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Nemotron 3.5 Super VL</th><td>yes</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Mistral 5 Nano Preview</th><td>yes</td><td>yes</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Dory2.0</th><td>yes</td><td>–</td><td>yes</td><td>–</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>yes</td><td>yes</td><td>–</td><td>yes</td></tr>
+<tr><th scope="row">Sage-NCP-Preview</th><td>yes</td><td>not stated</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Kimi K3.1 Pro</th><td>yes</td><td>yes</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">GLM-5.4</th><td>–</td><td>yes</td><td>yes</td><td>–</td></tr>
+<tr><th scope="row">Hy4.1-flash</th><td>–</td><td>yes</td><td>–</td><td>yes</td></tr>
+<tr><th scope="row">INTELLECT-4</th><td>–</td><td>yes</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Muse Glimmer 1.5</th><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Of all 43 models</th><td><b>15</b></td><td><b>18</b></td><td><b>4</b></td><td><b>6</b></td></tr>
+</tbody>
+</table>
+<figcaption>What the gallery lists for each model. A dash means that its page doesn’t mention it. Sage has cards too, but its page doesn’t say whether a word reads all of them. A page can leave something out, so the real numbers in the last line may be higher.</figcaption>
+</figure>
+
+Each of the four ideas is real. But only six of the 43 clearly have the first two together: mostly sheets, and picked cards in the rest. None has all four. Qwen4 comes closest, with three. So the reply on X doesn’t describe a usual model of 2026. It adds up the parts that a maker can choose from today.
+
+Is it still a transformer? These models still look, think and add, over and over. And all 43 keep cards in at least some of their layers. What has changed since 2017 is how a word looks back.
+
+<details class="numbers"><summary>For the curious: does the thinking take two thirds of the work?</summary>
+
+The reply on X goes on to say that one part is left as it was in 2017: the small network of the “think” step, with about two thirds of all the sums. We counted the multiplications for one token from the settings of two models.
+
+| | Qwen3.5-4B, one network in each layer | Qwen4-35B-A3B, nine experts at work in each layer |
+| --- | --- | --- |
+| Think, in each layer | 71 million | 29 million |
+| Look at a sheet | 44 million | 36 million |
+| Look at cards | 45 million, after 1,000 tokens | 44 million, with 2,048 cards picked |
+| Share of the thinking, in all layers | 61% | 43% |
+
+So two thirds is about right for a model with one network in each layer, as long as the text is short. (After 10,000 tokens it is 53%, because looking at the cards takes more.) For the one with experts it is too much. We counted every weight that a token uses once, and the work on the sheets and cards. We left out small things, such as picking the cards.
+
+</details>
+
 ## The whole story on one page
 
-[](#table-short) has all eleven ideas. The first five are about remembering, the other six about cost. Cover the right column and try to say it yourself.
+[](#table-short) has all thirteen ideas. The first five are about remembering, the other eight mostly about cost. Cover the right column and try to say it yourself.
 
 | Idea | What was wrong before it | What it does about it |
 | --- | --- | --- |
@@ -1029,16 +1271,27 @@ Its cache is now a sum you can do: 24 layers × 576 numbers × 2 bytes = 27,648 
 | **Mixture of experts** | Every word uses every weight | Has many small networks, and sends each word to only one or a few |
 | **Linear attention, KDA** | The pile of cards never stops growing | Goes back to one sheet of fixed size, and keeps it tidy |
 | **Looped transformer** | More steps need more layers, and more weights to store | Sends the text through the same layers again |
+| **Hybrid** | A sheet gets blurry, and a pile of cards never stops growing | Has both. Often three layers with a sheet, then one with cards |
+| **Phrase book** (Engram, a lookup table) | The layers work out again and again what a few words mean together | The last two or three words point to a row that training has filled in |
 
-*Table: Eleven ideas, and what each one repairs. {#table-short}*
+*Table: Thirteen ideas, and what each one repairs. {#table-short}*
 
-[](#fig-map) puts the main ones on one drawing. Each box is one word in one layer. In the bottom row, an RNN or LSTM hands on its note. The amber word looks back at the violet cards. The dashed line is the loop.
+[](#fig-map) puts the main ones on one drawing. Each box is one word in one layer. In the bottom row, an RNN or LSTM hands on its note. The amber word looks back at the violet cards. The dashed line is the loop. No model has all of these at once. A sheet would go along a row just as the note does, and the phrase book isn’t drawn.
 
 <figure class="figure" id="fig-map" data-draw="rnn/map">
 <figcaption>The first column shows the adding, usually called a residual connection. A word’s list of numbers is added to on its way up, and never written over.</figcaption>
 </figure>
 
-When you meet a new model, ask three questions. **Who may look where? What does it carry along? Does it use the same layers more than once?** For GLM-5.4 the answers are: a word may look only at earlier words, and in a long text a small part of the model picks 2,048 of them. It keeps cards. And yes, it uses 28 of its 78 layers twice.
+When you meet a new model, ask four questions. [](#table-ask) has them, with the answers for two models of this post.
+
+| Ask | GLM-5.4 | Qwen4-35B-A3B |
+| --- | --- | --- |
+| **Who may look where?** | A word looks only at earlier words. In a long text, a small part of the model picks the cards for it | The same |
+| **What does it carry along?** | Cards, in all 78 layers | Sheets in 30 layers, cards in 10 |
+| **Does it use layers more than once?** | Yes, 28 of the 78 run twice | No |
+| **Does it look anything up in a table?** | Its page doesn’t mention one | Yes, 16 rows for each token |
+
+*Table: Four questions for a new model. {#table-ask .stack}*
 
 <details class="numbers"><summary>For the curious: the rest of the family</summary>
 
@@ -1055,11 +1308,11 @@ When you meet a new model, ask three questions. **Who may look where? What does 
 
 <h2 class="bare">The last stop</h2>
 
-You can now say what one sheet of fixed size saves and loses, what a loop is good for, and what each part of that sentence on X does. Try these out loud before you open them.
+That was the last part. You can now read a sentence like the two on X, say what each word in it means, and check whether it is true. Try these out loud before you open them.
 
-<details class="qa"><summary>What does one sheet save, compared with a pile of cards, and what does it lose?</summary><p>It stays the same size however long the text gets, so there is less to store and to fetch. But when it is full, things get mixed up. Rubbing out first keeps the newest right, and the older ones suffer.</p></details>
-<details class="qa"><summary>A model stores 78 layers, and 106 layers run. How, and what is it good for?</summary><p>It sends the text through 28 of its layers twice. That helps when a question takes several steps, each building on the last. It adds no facts and saves no time.</p></details>
-<details class="qa"><summary>What do all the ideas in this post have in common?</summary><p>Each one repairs what a model can remember, or what it costs to run. A window can’t see far, so we carry a note. One note is too small, so we keep a card for every word. The cards pile up, so some models go back to one sheet.</p></details>
+<details class="qa"><summary>A friend says: “Transformers are 75% RNNs now.” What do you answer?</summary><p>That it is true for about a third of the new ones. In 15 of the 43 models we counted, about three quarters of the layers or more carry a sheet that never grows, as an RNN carries its note. The other 28 have none. And all of them still keep cards somewhere, to look things up exactly.</p></details>
+<details class="qa"><summary>A card and a row in the phrase book are both lists of numbers that a word can use. What is the difference?</summary><p>A card is about this text. It is written while the model reads, and found by comparing a request with its label. A row was filled in training and is the same for every text. The last two or three words lead straight to it, with nothing to compare.</p></details>
+<details class="qa"><summary>What do all the ideas in this post have in common?</summary><p>Each one repairs what a model can remember, or what it costs to run. A window can’t see far, so we carry a note. One note is too small, so we keep a card for every word. The cards pile up, so some models go back to one sheet, and keep a few cards beside it.</p></details>
 
 Now pick the idea you like best, and explain it to a friend today.
 
@@ -1067,6 +1320,7 @@ Now pick the idea you like best, and explain it to a friend today.
 
 - **It is mostly one task, with tiny models.** Reading numbers aloud is about looking things up. Other tasks may rank these models differently, and 150,000 weights say little about models a million times larger.
 - **Most numbers for large models are not ours.** They come from the papers and files we link to.
+- **We ran none of the hybrids in Part 5.** What we did there ourselves is count layers and multiply sizes. The 43 models of one gallery are not all models, and in a few months the count may look different.
 
 <details class="numbers"><summary>For the curious: how the tests were run</summary>
 
@@ -1078,7 +1332,7 @@ GLM-5.4 with four passes is our own test, on a copy compressed to about 2 bits p
 
 ## Run it yourself
 
-[The notebook](/notebooks/rnn-to-moe.ipynb) has nearly all the numbers, and the code for everything we measured here except the test on GLM-5.4. For [](#fig-far) and [](#fig-used) it shows one run of each model, where this post has the average of three. Its last part has the tests on the two readers and the three gates. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). Most of it runs on an A100 in under 40 minutes. New to code? Start with [The code behind RNNs, transformers and loops](/posts/2026/rnn-to-moe-code.html), which has a small notebook that needs no graphics card.
+[The notebook](/notebooks/rnn-to-moe.ipynb) has nearly all the numbers, and the code for everything we measured in Parts 1 to 4 except the test on GLM-5.4. For [](#fig-far) and [](#fig-used) it shows one run of each model, where this post has the average of three. Its last part has the tests on the two readers and the three gates. You can [open it in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe.ipynb). Most of it runs on an A100 in under 40 minutes. New to code? Start with [The code behind RNNs, transformers and loops](/posts/2026/rnn-to-moe-code.html), which has a small notebook that needs no graphics card. That one also has the memory sum of Part 5 and the tiny phrase book, and it is [free to run in Colab](https://colab.research.google.com/github/arunslb123/arunprakashai/blob/main/public/notebooks/rnn-to-moe-code.ipynb).
 
 Change something, and guess what will happen before you run it. Three to start with:
 
