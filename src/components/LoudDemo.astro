@@ -1,0 +1,13 @@
+---
+// The figure in the RNN to transformer post where the reader makes the pile of cards longer and the request louder (src/scripts/loud.ts).
+---
+<script>
+  import '../scripts/loud';
+</script>
+
+<style is:global>
+  [data-demo='loud'] .slide output { min-width: 5.25rem; text-align: right; }
+  /* until the script has put its slider above the bars, its room is kept free */
+  @media (scripting: enabled) { [data-demo='loud'] .chart-title:first-child { padding-top: 4rem; } }
+  @media print { [data-demo='loud'] .chart-title:first-child { padding-top: 0; } }
+</style>

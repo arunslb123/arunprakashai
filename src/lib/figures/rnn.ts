@@ -828,3 +828,107 @@ export const river: Drawing = {
     return desk + s.pick(46, 80) + 2;
   },
 };
+
+export const plan: Drawing = {
+  alt: 'The plan of one layer of River-1-Base, in eight steps. 1: four lists of 8,192 numbers run down the left side. 2: in the second and the 31st layer, 24 rows from the phrase book are added to them. 3: the four lists are blended into one. 4: the look. Three of four layers see the newest 2,048 tokens, every fourth and the last see all tokens, with short lists of 576 bytes. It has four helpers: labels know their neighbours, only what is new to the token, a volume knob for each head, and, only where all tokens are seen, louder requests in long texts. 5: the four lists trade parts with each other, and what the look found is added. 6: they are blended again. 7: the think step. The list is squeezed from 8,192 to 4,096 numbers, 16 of 1,536 experts work on it, and it is stretched again. Two more experts help every token. 8: the lists trade again, and the result is added. All this happens 62 times.',
+  draw(s) {
+    const x0 = s.pick(150, 56), end = s.W - 1, w = end - x0, spine = s.pick(38, 11), gap = s.pick(12, 5), right = spine + 3 * gap, pad = s.pick(14, 10), full = w - 2 * pad;
+    const number = (x: number, y: number, step: number) => { s.dot(x, y, 10, 'deep'); s.text(x, y, String(step), { size: 13, weight: 600, tone: 'white' }); };
+    const head = (y: number, h: number, fill: 'green' | 'violet' | 'amber', step: number, title: string) => { s.box(x0, y, w, h, { fill, faint: true }); number(x0 + pad + 10, y + 20, step); s.text(x0 + pad + 28, y + 20, title, { size: 15, weight: 600, anchor: 'start' }); };
+    const out = (y: number, step: number, label: string) => { s.arrow([[right + 4, y], [x0 - 5, y]], { tone: 'ink' }); if (!s.narrow) { s.text((right + x0) / 2 + 9, y - 17, label, { size: 13 }); number((right + x0) / 2 - 21, y - 18, step); } else number(right + 14, y - 18, step); };
+    const back = (y: number, step: number | false, label: string) => { s.arrow([[x0, y], [right + 7, y]], { tone: 'ink' }); if (!s.narrow) { s.text((right + x0) / 2 + (step ? 9 : 0), y - (step ? 17 : 12), label, { size: 13 }); if (step) number((right + x0) / 2 - 21, y - 18, step); } else if (step) number(right + 14, y - 18, step); };
+    // the strands cross where the lists trade
+    const trade = (y: number, step: number) => {
+      for (let i = 0; i < 3; i++) for (const [a, b] of [[i, i + 1], [i + 1, i]]) s.line([[spine + a * gap, y - 28], [spine + b * gap, y - 10]], { tone: 'blue' });
+      back(y, step, 'trade');
+      if (!s.narrow) s.text((right + x0) / 2 + 9, y + 13, 'and add', { size: 13 });
+    };
+
+    // the phrase book
+    const book = 30, bookH = s.pick(66, 96);
+    s.at(1, () => { head(book, bookH, 'green', 2, 'Phrase book'); s.text(x0 + pad, book + 44, s.pick('Only in the 2nd and the 31st layer: 24 rows for the last 2, 3 and 4 tokens', 'Only in the 2nd and the 31st\nlayer: 24 rows for the last\n2, 3 and 4 tokens'), { size: 13, anchor: 'start' }); back(book + s.pick(44, 50), false, 'add'); });
+
+    // the look
+    const look = book + bookH + 16, kinds = look + 38, kindH = s.pick(62, 56), helpers = kinds + (s.narrow ? 2 * kindH + 8 + 45 : kindH + 28), half = (full - 10) / 2, helpH = 44;
+    const lookH = helpers - look + s.pick(helpH, 2 * helpH + 8) + pad;
+    s.at(2.2, () => out(look + 34, 3, 'blend'));
+    s.at(3.2, () => {
+      head(look, lookH, 'violet', 4, 'Look');
+      s.box(x0 + pad, kinds, s.pick(half, full), kindH, { label: '3 of 4 layers', sub: 'the newest 2,048 tokens', size: 14 });
+      s.box(s.pick(x0 + pad + half + 10, x0 + pad), s.pick(kinds, kinds + kindH + 8), s.pick(half, full), kindH, { label: 'Every 4th layer, and the last', sub: 'all tokens, one short list for each', size: 14 });
+      s.text(x0 + pad, helpers - s.pick(13, 30), s.pick('Four helpers (the last one only where all tokens are seen)', 'Four helpers (the last one only\nwhere all tokens are seen)'), { size: 13, anchor: 'start', tone: 'soft' });
+      const four = ['labels know\ntheir neighbours', 'only what\nis new', 'a knob for\neach head', 'louder in\nlong texts'];
+      const gapH = 8, cols = s.pick(4, 2), each = s.pick([134, 112, 96, 0], [0, 0, 0, 0]), rest = full - 3 * gapH - 134 - 112 - 96;
+      let x = x0 + pad;
+      four.forEach((label, i) => {
+        const wide = s.narrow ? (full - gapH) / 2 : i < 3 ? each[i] : rest;
+        s.box(s.narrow ? x0 + pad + (i % cols) * (wide + gapH) : x, helpers + (s.narrow ? Math.floor(i / 2) * (helpH + 8) : 0), wide, helpH, { label, size: 13, weight: 400 });
+        x += wide + gapH;
+      });
+    });
+    s.at(4.4, () => trade(look + lookH - 34, 5));
+
+    // the think step
+    const think = look + lookH + 16, row = think + 38, rowH = 50, side = s.pick(118, 0), arrow = 20;
+    const shared = row + (s.narrow ? 3 * rowH + 2 * 18 : rowH) + 10, thinkH = shared - think + s.pick(34, 50) + pad;
+    s.at(5.6, () => out(think + 34, 6, 'blend'));
+    s.at(6.6, () => {
+      head(think, thinkH, 'amber', 7, 'Think');
+      const squeeze: [string, string] = ['Squeeze', '8,192 to 4,096'], stretch: [string, string] = ['Stretch', '4,096 to 8,192'];
+      if (s.narrow) {
+        const at = (i: number) => row + i * (rowH + 18), cx = x0 + w / 2;
+        s.box(x0 + pad, at(0), full, rowH, { label: squeeze[0], sub: `${squeeze[1]} numbers`, size: 14 }); s.arrow([[cx, at(0) + rowH + 2], [cx, at(1) - 4]]);
+        s.box(x0 + pad, at(1), full, rowH, { label: '16 of 1,536 experts', sub: 'picked by the router', size: 14 }); s.arrow([[cx, at(1) + rowH + 2], [cx, at(2) - 4]]);
+        s.box(x0 + pad, at(2), full, rowH, { label: stretch[0], sub: `${stretch[1]} numbers`, size: 14 });
+      } else {
+        const middle = full - 2 * side - 2 * arrow, x1 = x0 + pad, x2 = x1 + side + arrow, x3 = x2 + middle + arrow, y = row + rowH / 2;
+        s.box(x1, row, side, rowH, { label: squeeze[0], sub: squeeze[1], size: 14 }); s.arrow([[x1 + side + 2, y], [x2 - 4, y]]);
+        s.box(x2, row, middle, rowH, { label: '16 of 1,536 experts', sub: 'picked by the router', size: 14 }); s.arrow([[x2 + middle + 2, y], [x3 - 4, y]]);
+        s.box(x3, row, side, rowH, { label: stretch[0], sub: stretch[1], size: 14 });
+      }
+      s.box(x0 + pad, shared, full, s.pick(34, 50), { label: s.pick('2 experts that help every token, on the full list', '2 experts that help every\ntoken, on the full list'), size: 13, weight: 400 });
+    });
+    s.at(7.8, () => trade(think + thinkH - 34, 8));
+
+    // the four lists
+    const low = think + thinkH + 8;
+    number(right + s.pick(20, 18), 10, 1);
+    s.text(right + s.pick(36, 34), 10, s.pick('Four lists of 8,192 numbers for one token', 'Four lists for one token'), { size: 13, anchor: 'start' });
+    for (let i = 0; i < 4; i++) s.arrow([[spine + i * gap, 2], [spine + i * gap, low]], { tone: 'blue', head: 'none' });
+    s.text(spine + 1.5 * gap, low + 14, s.pick('62 times', '62×'), { size: 13, weight: 500 });
+    s.text(x0, low + 14, s.pick('After the last layer: one more blend, then a score for every possible next token', 'After the last layer: one more\nblend, then the scores'), { size: 13, anchor: 'start', tone: 'soft' });
+    return low + s.pick(24, 42);
+  },
+};
+
+export const lists: Drawing = {
+  alt: 'The four lists of one token, with one number in each: 8, 4, 0 and 0, together 12. A blend of them, 50% of the first, 25% of the second, 25% of the third and 0% of the last, is 5. It goes into the look, and the look finds a 2. Meanwhile the four lists trade parts with each other and become 7, 4, 1 and 0, still 12 together. Then each gets its own amount of the 2: 1 time, half, half and 1.5 times. The new lists are 9, 5, 2 and 3.',
+  draw(s) {
+    const cw = s.pick(76, 42), rh = 34, gap = 8, y0 = 112, share = s.pick(18, 14), cols = s.pick([54, 236, 412, 596], [36, 112, 186, 270]), wide = s.pick(144, 64), row = (i: number) => y0 + i * (rh + gap), foot = row(4) + 6;
+    const column = (at: number, values: string[], fill: Fill) => values.forEach((value, i) => s.box(cols[at], row(i), cw, rh, { fill, label: value, size: 15 }));
+    const name = (at: number, label: string) => s.text(cols[at] + cw / 2, y0 - s.pick(16, 16), label, { size: 13, tone: 'soft' });
+    column(0, ['8', '4', '0', '0'], 'blue'); name(0, s.pick('four lists', 'lists'));
+    s.text(cols[0] + cw / 2, foot + 8, '12', { size: 14, weight: 600 });
+    // read: a blend goes into the look
+    const top = 30, bx = s.pick(cols[1], 74), find = s.pick(cols[2] - 6, 199), lw = s.pick(76, 50);
+    s.at(1, () => { ['50%', '25%', '25%', '0%'].forEach((part, i) => s.text(share, row(i) + rh / 2, part, { size: 13 })); s.arrow([[share, y0 - 8], [share, top], [bx - 5, top]], { tone: 'ink' }); s.text(share + 8, top - 14, 'blend', { size: 13, anchor: 'start' }); s.box(bx, top - 17, s.pick(cw, 38), rh, { fill: 'blue', label: '5', size: 15 }); });
+    const lookX = s.pick(cols[1] + cw + 24, 130);
+    s.at(2, () => { s.arrow([[bx + s.pick(cw, 38) + 3, top], [lookX - 5, top]], { tone: 'ink' }); s.box(lookX, top - 17, lw, rh, { fill: 'violet', label: 'look', size: 14 }); });
+    s.at(2.8, () => { const fx = s.pick(find + 40, find); s.arrow([[lookX + lw + 3, top], [fx - 5, top]], { tone: 'ink' }); s.box(fx, top - 17, s.pick(cw, 38), rh, { fill: 'green', label: '2', size: 15 }); });
+    // the lists trade parts
+    s.at(4, () => {
+      for (let i = 0; i < 4; i++) for (let j = Math.max(0, i - 1); j <= Math.min(3, i + 1); j++) s.line([[cols[0] + cw + 3, row(i) + rh / 2], [cols[1] - 3, row(j) + rh / 2]], { tone: 'soft' });
+      column(1, ['7', '4', '1', '0'], 'blue'); name(1, s.pick('after the trade', 'traded')); s.text(cols[1] + cw / 2, foot + 8, '12', { size: 14, weight: 600 });
+    });
+    // write: each list gets its own amount of what was found
+    s.at(5.4, () => {
+      const fx = s.pick(find + 40 + cw / 2, find + 19);
+      s.arrow([[fx, top + 20], [fx, y0 - 28]], { tone: 'ink' });
+      ['1', '½', '½', '1½'].forEach((amount, i) => { s.text((cols[1] + cw + cols[2]) / 2, row(i) + rh / 2, '+', { size: 16 }); s.box(cols[2], row(i), wide, rh, { fill: 'green', label: `${amount} × 2`, size: 15 }); s.text((cols[2] + wide + cols[3]) / 2, row(i) + rh / 2, '=', { size: 16 }); });
+      s.text(cols[2] + wide / 2, y0 - 16, s.pick('its own amount', 'amount'), { size: 13, tone: 'soft' });
+    });
+    s.at(6.6, () => { column(3, ['9', '5', '2', '3'], 'blue'); name(3, s.pick('new lists', 'new')); });
+    s.text(cols[0], foot + 30, s.pick('Added up, the four lists still hold 12 after the trade. Only what the look found is new.', 'After the trade, the four lists\nstill hold 12 together. Only what\nthe look found is new.'), { size: 13, anchor: 'start', tone: 'soft' });
+    return foot + s.pick(40, 75);
+  },
+};

@@ -8,7 +8,7 @@ cover:
   idea: "What do you keep of the past?"
   motif: lookback
   ground: light
-tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "Kimi K3", "Qwen4", "River-1", "PyTorch"]
+tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "hyper-connections", "Kimi K3", "Qwen4", "River-1", "PyTorch"]
 ---
 
 **By the end you can explain to a friend how a chat model keeps track of what you wrote, what that costs in memory and time, and what the newest models do about it.**
@@ -1262,7 +1262,7 @@ One day after Mert Ünsal’s post, on 31 December, a young company called River
 
 Its name is River-1-Base. A parameter is a weight, and T stands for a trillion, which is a thousand billion. So it stores 2,660 billion weights, four times as many as DeepSeek-V3 in Part 3. “Active” are the ones that work on a token. “Open-weight” means that everyone may download them. A text may be a million tokens long. And “pretrained from scratch” means that they began with random weights, and not with somebody else’s model.
 
-Four people built it in about 60 days, River says. [Their article](https://river.ai/river-1-base) explains how. It is written for specialists. But you have met nearly all the big parts of this model in this post, so let’s read it.
+The company was started in 2026 by [Igor Babuschkin](https://x.com/ibab), who had helped to found xAI and had worked at OpenAI and Google DeepMind before that. Four people built the model in about 60 days, River says. [Their article](https://river.ai/river-1-base) explains how. It is written for specialists. But you have met nearly all the big parts of this model in this post, so let’s read it.
 
 **Guess first.** Of every 100 weights in River-1-Base, how many work on one token?
 
@@ -1296,7 +1296,187 @@ Sixteen of 1,536 is very few. Could we leave some of the others out? [](#fig-des
 
 With these random picks, two thirds of the experts have been needed after 101 tokens, a handful of sentences. After 500 it is nearly all. In the real model some are asked more often than others, so it may take longer until each has had a turn. But nobody knows beforehand which ones the next token will need. So they all have to be ready, as at the help desk. A giant like this saves sums, not memory.
 
-### Is it any good?
+**Say it:** River-1-Base can be so big because only two of every 100 weights work on a token. The rest wait in the experts and the phrase books. It has no sheet, so not every new model is part RNN.
+
+## Open one layer of the giant
+
+So far we have walked past the parts. Now let’s open one layer. [](#fig-river-original) is from River’s article. It shows the **architecture**, the plan of how the parts fit together.
+
+![River’s own drawing of River-1-Base, with many small boxes. On the left, four lines run down through all 62 blocks. On the right are three large boxes: 3:1 hybrid attention, Engram conditional memory, and the latent mixture of experts. A strip at the bottom names the optimizer, the precision and WireMean.](./rnn-to-moe/river-1-architecture.png)
+
+*The architecture of River-1-Base, as its makers draw it. Picture: River AI, from [their article](https://river.ai/river-1-base), where you can also open it larger. {#fig-river-original}*
+
+That is a lot of names. Don’t try to read them yet. [](#fig-plan) is the same plan in the words of this post. The numbers show the order, which we took from [the model’s code](https://huggingface.co/riverai-org/River-1-Base/blob/main/modeling_river1.py). At the end of this section, a table goes through River’s names one by one.
+
+<figure class="figure" id="fig-plan" data-draw="rnn/plan">
+<figcaption>One layer of River-1-Base in plain words. River’s drawing has the phrase book in the middle, but its small print says that it comes before the look. The code does the same.</figcaption>
+</figure>
+
+It is still look, think, add, as in Part 2. Follow a token from top to bottom.
+
+1. **The token brings four lists.** Each has 8,192 numbers. In all our models so far it was one list.
+2. **The phrase book adds to them,** but only in two of the 62 layers. A gate decides how much goes into each of the four lists.
+3. **The four lists are blended into one,** because the look can only work with one.
+4. **The look.** The token makes its request, compares it with the labels and gets its mix. That is what you know from Part 2. Here it has three helpers, and a fourth one in the 16 layers that see everything.
+5. **The four lists trade parts with each other,** and what the look found is added to them.
+6. **The four lists are blended again,** for the think step.
+7. **The think step.** The router reads the blended list and picks 16 experts. They are spread over many chips, and the list has to travel to them. So it is first squeezed to half its length. The experts do their work, and the result is stretched again. The two experts that help every token add their part.
+8. **The lists trade again, and the result is added.** Then the next layer begins.
+
+The four lists are one new thing. The four helpers are four more. Let’s take them one at a time.
+
+### Four lists instead of one
+
+A token goes through 62 looks and 62 think steps, and each adds what it found. With one list, all 124 write into the same place. Think of one whiteboard for 124 people, and nobody wipes it. After a while it is hard to make out what the first ones wrote. So River gives the token four boards.
+
+[](#fig-lists) shows what one step does with them. To keep it small, each list has only one number. At the very start, all four lists are the same. Here we are a few layers further on.
+
+<figure class="figure" id="fig-lists" data-draw="rnn/lists">
+<figcaption>The four lists of one token during a look, with made-up numbers. The real ones have 8,192 numbers each. The think step does the same.</figcaption>
+</figure>
+
+1. **Blend.** The look gets 50% of the first list, 25% of the second, 25% of the third and nothing of the last. 4 + 1 + 0 + 0 = 5.
+2. **Trade.** Each list gives a part away and gets a part back. The first keeps 75% of its 8 and gets 25% of the 4 below it. That makes 7. The second keeps half of its 4 and gets 25% of the 8. That makes 4 again. The third gets the last quarter of the 4, so it has 1 now.
+3. **Add.** The look found a 2, and each list gets its own amount of it. The first gets it once: 7 + 2 = 9. The last gets it one and a half times: 0 + 3 = 3.
+
+Why trade at all, when we wanted four separate boards? Because what stands on one board should be able to reach the others. How much they trade is up to the model. It works out all these percentages from the four lists, afresh for every token and at every step.
+
+Now look at the two totals in the drawing, 12 and 12. The trade has lost nothing and made nothing up. That is a rule in this model. Each list splits up exactly 100% of itself: the first keeps 75% and gives 25% away. And each new list is made of shares that add up to 100% too: 75% of the first and 25% of the second.
+
+**Guess first.** Say we drop that rule, and each trade makes the numbers just 10% bigger. How many times as big are they after 124 trades?
+
+About 136,000 times. That is 1.1 × 1.1 × 1.1 and so on, 124 times. The numbers would explode. With the rule, the total stays the same through any number of trades, and only what the layers find is added. (Several lists like this are called **hyper-connections**, [an idea from 2024](https://arxiv.org/abs/2409.19606). The rule comes from [a DeepSeek paper](https://arxiv.org/abs/2512.24880) of December 2025.)
+
+### Helper 1: labels know their neighbours
+
+Think of the game at the very start: “Leo 8, Nina 2”. The token “8” makes a card. To be found later, its label should say that this 8 belongs to Leo. But the token only knows that it is an 8. In an ordinary transformer it first looks back to Leo in one layer. Only the next layer can put him on the label.
+
+River-1-Base takes a short cut. Each label gets a little of the labels of the three tokens before it. Say “Leo” has the label [1, 0] and “8” has [0, 1]. Add half of Leo’s label, and the 8 has [0.5, 1]. Now it says: an 8, and Leo is close. For each neighbour, every number of the label has its own weight. Training sets these weights, and they are the same for every token. (In the 16 layers that see everything, this is done to the short list from which the whole card is made.)
+
+The results get the same help. What the look found for a token gets a little of what it found for the three tokens before. The same happens after the think step.
+
+(The usual name is a **short convolution**. In 2021, [researchers at Google](https://arxiv.org/abs/2109.08668) let a program try out many changes to the transformer. This was one of the two that helped most.)
+
+### Helper 2: only what is new
+
+A token sees its own card too. In trained models, what the look brings back is often much like that card. But the token knows its own card already. So River takes that part out.
+
+Say the token’s own contents are [1, 0], and the look comes back with [3, 2]. Its own contents have something only in the first place. So we take out what came back in the first place, the 3. [0, 2] is left, and that can only come from other cards.
+
+Does it help? In [the paper by Apple](https://arxiv.org/abs/2603.09078) that has the idea, a model with 2.7 billion weights got 59.4% with this change, and 58.1% without it. That is the average of eight tests. In one of the eight it got a little worse.
+
+### Helper 3: a knob for each head
+
+In River-1-Base the look is made of 64 small looks, the heads. For one token a head may find just the right thing, and for the next it finds nothing useful. So each head has a volume knob. That is a number between 0 and 2, worked out from the token, and the head’s result is multiplied by it. At 0 the head is silent. At 1 nothing changes. At 2 it counts double.
+
+You know this from the LSTM in Part 1. It is a gate, like `show`. There is one more gate before each look and each think step. It has its own setting for each of the 8,192 numbers.
+
+### Helper 4: louder requests in long texts
+
+This one is only for the 16 layers that see the whole text. Say one card fits the request, with a score of 10. All others don’t fit, and score 0. In the shares of Part 2, a score of 10 counts as 22,026 (2.718 multiplied by itself, ten times), and a score of 0 counts as 1. Among 1,000 cards, the right one gets 22,026 of 23,025, which is 96%.
+
+**Guess first.** What share does it get among a million cards? Then look at [](#fig-loud).
+
+<figure class="figure" id="fig-loud" data-demo="loud">
+<p class="chart-title">Share of the right card among 1,000,000</p>
+<ul class="bars">
+<li><p>The usual request</p><p class="value">2%</p><div class="track"><i style="left:0;width:2.16%"></i></div></li>
+<li><p>Request 1.66 times as loud</p><p class="value">94%</p><div class="track"><i class="gradient" style="left:0;width:94.42%"></i></div></li>
+</ul>
+<figcaption>With made-up scores: 10 for the right card and 0 for all others. How loud the request gets is worked out with the formula in River-1-Base’s code.</figcaption>
+</figure>
+
+It gets 2%. The card fits as well as before. But 999,999 cards that count as 1 each are far more than 22,026. So the look would bring back a blur of a million cards.
+
+River’s repair is to multiply every number in the request when the text is long. We call that a louder request. All scores are multiplied by the same amount. Up to 4,096 tokens nothing changes. At a million tokens it is 1.66 times. The 10 becomes 16.64, and the 0 stays 0. A score of 16.64 counts as about 17 million, so the right card gets 94%. (The idea is from [the University of Tokyo](https://arxiv.org/abs/2501.19399). River uses a formula of its own.)
+
+River’s article doesn’t say how much each of these five parts helps.
+
+**Say it:** a layer of River-1-Base is still look, think, add. New are four lists for each token instead of one, and four helpers for the look.
+
+<details class="numbers"><summary>For the curious: the new parts in code</summary>
+
+These are the small examples from above. You can paste them into [an empty notebook](https://colab.research.google.com/#create=true) and run them. They need no GPU.
+
+```python
+import torch
+
+# Four lists with one number each
+lists  = torch.tensor([8., 4., 0., 0.])
+blend  = torch.tensor([.50, .25, .25, 0.])
+trade  = torch.tensor([[.75, .25, .00, .00],
+                       [.25, .50, .25, .00],
+                       [.00, .25, .50, .25],
+                       [.00, .00, .25, .75]])   # every row and every column adds up to 1
+amount = torch.tensor([1., .5, .5, 1.5])
+print(blend @ lists)                  # 5: this goes into the look
+found = 2.                            # say this is what the look found
+print(trade @ lists + amount * found) # 9, 5, 2, 3
+
+# Helper 1: labels know their neighbours
+leo, eight = torch.tensor([1., 0.]), torch.tensor([0., 1.])
+print(eight + 0.5 * leo)              # 0.5, 1
+
+# Helper 2: only what is new
+own, found = torch.tensor([1., 0.]), torch.tensor([3., 2.])
+print(found - (found @ own) / (own @ own) * own)   # 0, 2
+
+# Helper 4: louder requests in long texts
+cards  = 1_000_000
+scores = torch.zeros(cards, dtype=torch.float64)
+scores[0] = 10                        # the right card
+loud = max(1, ((1 + (cards + 1) / 2048) / 3) ** 0.1)
+print(loud)                           # 1.66
+print(scores.softmax(0)[0], (loud * scores).softmax(0)[0])   # 0.02 and 0.94
+```
+
+</details>
+
+<details class="numbers"><summary>For the curious: the names in River’s drawing</summary>
+
+Read this next to River’s drawing in [](#fig-river-original), from top to bottom. River counts layers from 0, so its layers 1 and 30 are our 2nd and 31st.
+
+| In River’s drawing | In plain words |
+| --- | --- |
+| **The left side** | |
+| DS-mHC spine, 4 streams | The four lists that run through all layers |
+| H_res, Σ row = 1, Σ col = 1 | The table for the trade. It says how much each list gets from each. Every row and every column adds up to 1. River draws it where the lists are read. The code uses it when the result is added, which comes to the same |
+| Birkhoff projection, 20-step Sinkhorn-Knopp | How the table is made to add up: divide each row by its sum, then each column by its sum, and do that 20 times |
+| Read-in: simplex softmax | The percentages for the blend. They add up to 100% |
+| Write-back: softcap 3.0, or “cap 3” | How much of a result each list gets. The 3 is a limit inside the formula. What comes out is always between about 0.1 and 1.9 |
+| FP32 controller | These few sums use numbers of 4 bytes, so they are more exact than the rest |
+| All-layer fused AGC, 496 clip sites | Only for training: where the blame gets too big, it is cut down. That happens at 8 places in each layer |
+| **The look** | |
+| Sliding-window GQA, 64 Q / 16 KV heads | The window. 64 heads make requests, and four share each card |
+| Half-RoPE | The place of a token, worked into half of the numbers of its requests and labels |
+| Projected MLA, d_c = 512 | One short list of 512 numbers for each token. From it the layer makes 32 cards when it needs them, and two heads share each |
+| 576 B/tok FP8 KV | What that list takes in memory, with one byte for each number and 64 bytes extra. The whole cards would take 14.2 times as much |
+| NoPE | In these 16 layers, the place is not worked into requests and labels |
+| Zero YaRN distortion | YaRN is a trick that stretches the places to make them reach further in long texts. Without places in these layers, it isn’t needed |
+| Clipped 10th-root SSMax | Helper 4, the louder requests |
+| Gated RMSNorm | Before each step the list is brought to a standard size. Then a gate can turn down each number |
+| Short conv (k = 4) | Helper 1, the neighbours: the token itself and three before it |
+| Exclusive attn (XSA) | Helper 2, only what is new |
+| Per-head gates | Helper 3, the knobs |
+| **The phrase book** | |
+| Engram, prime-hash lookup tables | The phrase book. A fixed sum turns the last 2, 3 or 4 tokens into the numbers of the rows |
+| Quartic-root gate | The gate that decides how much goes into each of the four lists |
+| Host memory offload, NVLink-C2C | The books lie in the computer’s ordinary memory. Only the rows that are needed go to the GPU, over a fast link called NVLink-C2C |
+| **The think step** | |
+| Latent down, up-projection | Squeeze and stretch |
+| Routed SwiGLU experts, 96:1 | The experts that the router picks: 16 of 1,536. SwiGLU is a kind of small network in which one half works as a gate for the other |
+| Zero-aux-loss, quantile bias | Like the nudge from Part 3: after every training step, busy experts count less when the router picks. There is no extra penalty for a poor balance |
+| L0 FP32 router | In the first layer, the router also uses numbers of 4 bytes |
+| Shared experts | The two that help every token |
+| **The strip at the bottom, mostly about training** | |
+| MuonH + AdamH, hyperballs | The rule for moving the weights in training. After each move, a table of weights is brought back to a fixed size |
+| Polar Express, Newton-Schulz | A fast way to do one of the sums that this rule needs, in 6 rounds |
+| NVFP4, MXFP8, stochastic rounding | Short numbers: half a byte in many sums of the first 51 layers, one byte in others and in the last 11. Chance decides whether a number is rounded up or down |
+| WireMean, SDC isolation | River doesn’t explain this name. SDC is short for silent data corruption: a chip gets a number wrong, and nobody notices. So it is probably part of the check that finds such numbers |
+
+</details>
+
+## Is the giant any good?
 
 On X, River says that it beats every other open model they tested. How do you test a model that has read nearly everything? You take texts that are newer than all the models. River took 444 files of code from 23 to 29 December, and left out what it found copied from older code. Each model had to guess these files piece by piece.
 
@@ -1321,7 +1501,7 @@ So River’s model gets 8% further than the next one, and 30% further than DeepS
 3. **Everywhere?** No, though the post on X sounds like it. In River’s own article, Kimi is ahead on texts in 100 languages, repaired or not. The repaired Kimi is also a hair ahead on code in C++ from July and on papers about maths. And River says that its model knows fewer facts by heart than DeepSeek-V4 Pro.
 4. **Can I chat with it?** Not yet. It is a base model, so it has had only the first step.
 
-**Say it:** River-1-Base can be so big because only two of every 100 weights work on a token. The rest wait in the experts and the phrase book. It has no sheet, so not every new model is part RNN.
+**Say it:** in a test by its own makers, River-1-Base guesses new code better than the other open models they tried. Others still have to check that, and even there it doesn’t win everywhere.
 
 <details class="numbers"><summary>For the curious: what goes wrong on the way</summary>
 
@@ -1332,20 +1512,6 @@ River trained on 2,304 GPUs with 15.4 trillion tokens. It took 1.38 million GPU 
 - **Something always breaks.** So every few steps the machines put a copy of the model into the memory of a partner cabinet. Loading it back takes half a second. From River’s normal storage it would take more than three minutes.
 
 In the longest stretch of the training, while everything was running, the chips did 57% of the sums that they can do at most with numbers of 2 bytes. That sounds low. But chips also wait for numbers, from their own memory (the narrow door of Part 3) and from each other. For other models with many experts, River gives 20% to 35%. (River used shorter numbers in many places. Those sums go faster, and we think that this helps its figure.)
-
-</details>
-
-<details class="numbers"><summary>For the curious: their words and ours</summary>
-
-| In River’s article | In the words of this post |
-| --- | --- |
-| Top-16, 96:1 | One expert in 96 works on a token: 16 of 1,536 |
-| Latent MoE | The token’s list is squeezed from 8,192 to 4,096 numbers before the experts get it, and stretched again after |
-| Sliding-window GQA | A window with cards, and four heads share each card |
-| Projected MLA | One short list for each token. From it the layer makes 32 cards, and two heads share each |
-| Engram conditional memory | The phrase book |
-| Loss-free routing | The nudge from Part 3: after every training step, busy experts get a slightly smaller share, so that fewer tokens go to them |
-| 4-stream residual | New. A token carries four lists of numbers up through the layers, where our models carry one |
 
 </details>
 
@@ -1408,6 +1574,7 @@ That was the last part. You can now read a sentence like the two on X, say what 
 <details class="qa"><summary>A friend says: “Transformers are 75% RNNs now.” What do you answer?</summary><p>That it is true for about a third of the new ones. In 15 of the 43 models we counted, about three quarters of the layers or more carry a sheet that never grows, as an RNN carries its note. The other 28 have none. And all of them still keep cards somewhere, to look things up exactly.</p></details>
 <details class="qa"><summary>A card and a row in the phrase book are both lists of numbers that a word can use. What is the difference?</summary><p>A card is about this text. It is written while the model reads, and found by comparing a request with its label. A row was filled in training and is the same for every text. The last two or three words lead straight to it, with nothing to compare.</p></details>
 <details class="qa"><summary>Ask River-1-Base the four questions of <a href="#table-ask">the last table</a>. What does it answer?</summary><p>A word looks only at earlier words, in 46 layers only at the newest 2,048 and in 16 at all of them. It carries cards, and no sheet. River mentions no layer that is used twice. And it does look things up in a table: 48 rows for each token.</p></details>
+<details class="qa"><summary>In River-1-Base a token carries four lists, and they trade parts at every step. Why must the shares add up to 100%?</summary><p>So that a trade makes the total neither bigger nor smaller. There are 124 trades, one after another. If each made the numbers only 10% bigger, they would be about 136,000 times as big at the end.</p></details>
 <details class="qa"><summary>What do all the ideas in this post have in common?</summary><p>Each one repairs what a model can remember, or what it costs to run. A window can’t see far, so we carry a note. One note is too small, so we keep a card for every word. The cards pile up, so some models go back to one sheet, and keep a few cards beside it.</p></details>
 
 Now pick the idea you like best, and explain it to a friend today.
