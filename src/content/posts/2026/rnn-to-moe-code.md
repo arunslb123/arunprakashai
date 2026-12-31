@@ -1,13 +1,14 @@
 ---
 title: "The code behind RNNs, transformers and loops"
-description: "The big ideas behind chat models as a few lines of Python each, from the RNN to looped transformers. With a short video for each, for people who have never written code."
+description: "The big ideas behind chat models as a few lines of Python each, from the RNN to the mixed models of 2026. With a short video for each, for people who have never written code."
 date: 2026-12-29T09:00:00Z
+updated: 2026-12-31
 topic: models
 cover:
   idea: "One line of code at a time"
   motif: program
   ground: deep
-tags: ["RNN", "LSTM", "attention", "transformer", "KV cache", "FlashAttention", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "PyTorch", "Python", "video", "beginner"]
+tags: ["RNN", "LSTM", "attention", "transformer", "KV cache", "FlashAttention", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "PyTorch", "Python", "video", "beginner"]
 ---
 
 **By the end you can read the code behind the ideas of our main post, line by line, and say what each line does.** You need no experience with code. The main post, [RNNs, transformers, MoE and loops](/posts/2026/rnn-to-moe.html), says why each idea is there.
@@ -25,7 +26,7 @@ for new in [8, 2, 6]:
 
 You have run a program. It is almost an **RNN**, the first kind of model with a memory in the main post: each new number is mixed into a note. (A **model** is a program that has learned its job from examples.)
 
-**The quick way** is to play the 19 videos and skip the text. That takes 20 minutes. Two words to know first: a **token** is one piece of the text, here a digit, a word or a sign such as `en` for English, and the **tape** is the row of tokens so far. The voice is a computer’s, and all it says is on the screen too, so you can turn the sound off. [](#table-lines), near the end, has every idea in one line.
+**The quick way** is to play the 21 videos and skip the text. That takes 22 minutes. Two words to know first: a **token** is one piece of the text, here a digit, a word or a sign such as `en` for English, and the **tape** is the row of tokens so far. The voice is a computer’s, and all it says is on the screen too, so you can turn the sound off. [](#table-lines), near the end, has every idea in one line.
 
 **The full way** has four parts of 10 to 20 minutes, with a stop after each of the first three. In every section, take a guess, play the video, then read the lines by their numbers.
 
@@ -861,7 +862,7 @@ Those were four ways to save work, memory or waiting: keep the cards, forget the
 
 <h2 class="bare part">Part 4: The old ideas come back</h2>
 
-The newest models go back to two old ideas: a memory that never grows, and a piece of code that runs again.
+The newest models go back to old ideas: a memory that never grows, and a piece of code that runs again. Then they mix the old with the new, and look up what they know by heart.
 
 ## One sheet that never grows
 
@@ -943,6 +944,100 @@ In the main post, a model that runs its one layer once writes 81% of the numbers
 
 **Say it:** when one step isn’t enough, a looped model asks the same layer again, and starts from its last answer.
 
+## Three sheets, then one pile
+
+A sheet never grows, but it gets blurry. Cards stay exact, but their pile grows. A **hybrid** is a model with both, in different layers. Here is the plan of a real one, Qwen4-35B-A3B from December 2026, and the memory it needs for a text. (35B-A3B stands for 35 billion weights, of which about 3 billion work on each token.)
+
+**Guess first.** For a text of 1,000 tokens, which takes less memory: the hybrid, or the same model with cards in all 40 layers?
+
+[](#video-hybrid) builds the plan, and then tries three texts, from short to very long.
+
+<figure class="figure video" id="video-hybrid" data-video="rnn-to-moe-code/hybrid">
+<figcaption>The layers and the sizes are real, worked out from the model’s settings. The shades of the weights are made up, and the 4 that became 4.6 is from our made-up sheet.</figcaption>
+</figure>
+
+```python numbered
+four = ["sheet", "sheet", "sheet", "cards"]
+plan = four * 10
+fixed = plan.count("sheet") * 2048
+grows = plan.count("cards") * 2
+for tokens in [1000, 100000, 1000000]:
+    total = fixed + grows * tokens
+    all_cards = 40 * 2 * tokens
+    print(tokens, total, all_cards)
+```
+
+1. `four` is a list of names for four layers: three with a sheet, then one with cards. They are only words. No layer runs here.
+2. `* 10` repeats the names, so `plan` has 40. (With `layers * 4` in the last section, the same layer ran again. Here only the names repeat: the real model has 40 different layers, each with its own weights.)
+3. Count the word “sheet” in the plan: 30. Each of these layers takes 2,048 KiB, however long the text is. So `fixed` is 61,440. (One **KiB** holds about 1,000 letters of text. To be exact, such a layer has 32 sheets.)
+4. Count “cards”: 10. In each of these layers, every token leaves a card of 2 KiB. So `grows` is 20 for each token.
+5. Take three lengths of text, and run lines 6 to 8 for each.
+6. The hybrid takes the sheets, plus 20 for each token.
+7. With cards in all 40 layers, each token would take 40 × 2 = 80.
+8. Print the length and the two sizes in KiB.
+
+```text printed
+1000 81440 80000
+100000 2061440 8000000
+1000000 20061440 80000000
+```
+
+For 1,000 tokens, cards in all layers take a little less, because the sheets need their room before the first token comes. For 100,000 tokens the hybrid takes only about a quarter, and for a million too.
+
+So why keep any cards? A full sheet gets blurry, and a card stays exact. With sheets alone, the model couldn’t look up a word exactly.
+
+**In the notebook:** the notebook of the main post has no such model. This sum is in the small notebook of this post, linked at the end.
+
+**Say it:** three layers remember the text roughly, and the fourth can look it up word for word.
+
+## A phrase book for two words
+
+“New York” is a city, but neither token says so alone. A model works that out in its layers, each time the name comes up. So some models get a **phrase book**: a table whose rows say what a few words mean together.
+
+**Guess first.** A rule finds the row: 7 × the first token, plus the second, and only the last digit counts. “New” is token 31 and “York” is 4. That makes 221, so row 1. Say “green” is 30 and “boat” is 1. Which row does “green boat” get?
+
+[](#video-book) looks up “New York” first, and then “green boat”.
+
+<figure class="figure video" id="video-book" data-video="rnn-to-moe-code/book">
+<figcaption>A made-up table, with the same rule as in the main post. We filled in row 1 by hand, as training would. Qwen4’s 10 million rows, and 16 for each token, are real.</figcaption>
+</figure>
+
+Three things are ready: the `table`, `x` with the numbers that “York” holds so far (1, 2, 0), and `gate`, a small machine with the weights 2, −1 and 3.
+
+```python numbered
+def find(first, second):
+    return (7 * first + second) % 10
+
+row = find(31, 4)
+found = table[row]
+part = torch.sigmoid(gate(x))
+x = x + part * found
+print(row, x)
+```
+
+1. `def` gives the pushed-in line under it a name, `find`, so that it can run later. Two token numbers go in.
+2. Follow the rule, and hand the result back. `% 10` takes away all the tens and keeps the rest: 221 becomes 1.
+3. An empty line. Here `find` ends.
+4. Run `find` for “New” and “York”. The 1 goes into the box `row`.
+5. Take a copy of row 1: 4, −2, 6. Finding it compares nothing and needs no weights.
+6. How much of the row is useful? The gate looks at what “York” holds: 1 × 2 + 2 × −1 + 0 × 3 = 0. `sigmoid` squashes any number to between 0 and 1, and turns 0 into 0.5. The door is half open.
+7. Add half of the row, 2, −1, 3, to what “York” holds.
+8. Print the row and the new list.
+
+```text printed
+1 tensor([3., 1., 3.])
+```
+
+The row doesn’t give the next word. It says what the two words mean together. Ours might say: a city, in America. (We made that up.)
+
+“Green boat” gets row 1 too: 7 × 30 + 1 = 211. So real tables are huge, and each token fetches several rows, found by different rules. If one is shared, the others probably aren’t. In Qwen4 there are 10 million rows, and each token fetches 16. Such a table is known as **Engram**, or as an n-gram table.
+
+A row is not a card. A card is about this text, and is written while the model reads. A row is the same for every text.
+
+**In the notebook:** the notebook of the main post has no such table. This tiny one is in the small notebook of this post, linked at the end.
+
+**Say it:** what a few words mean together can be looked up, and a gate decides how much of it to use.
+
 ## Every idea, one line each
 
 You have read every idea in code, and [](#video-recap) runs through one line from each.
@@ -951,7 +1046,7 @@ You have read every idea in code, and [](#video-recap) runs through one line fro
 <figcaption>Each picture uses the numbers of its own section, some real and some made up.</figcaption>
 </figure>
 
-[](#table-lines) has the same eleven lines. Cover all but the line of code, and say what it does and what it costs.
+[](#table-lines) has the same thirteen lines. Cover all but the line of code, and say what it does and what it costs.
 
 | Idea and its line | What it does | What it costs |
 | --- | --- | --- |
@@ -966,6 +1061,8 @@ You have read every idea in code, and [](#video-recap) runs through one line fro
 | **Experts**<br>`who = shares.argmax()` | Finds the one expert that will work | All eight have to be stored |
 | **One sheet**<br>`sheet = sheet + label * (5 - old)` | Writes only the difference | Older things get a little blurry |
 | **Loop**<br>`for layer in layers * 4:` | Runs the same layer four times | As much time as four layers |
+| **Hybrid**<br>`total = fixed + grows * tokens` | Adds up the sheets, which stay the same size, and the cards, which don’t | The cards still grow, but in fewer layers |
+| **Phrase book**<br>`found = table[row]` | Fetches the row that the last two tokens lead to | A very large table |
 
 *Table: One line from each piece of code. {#table-lines .stack}*
 

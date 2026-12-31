@@ -1,11 +1,11 @@
 {
  "title": "Every idea, one line each",
- "alt": "Eleven small pictures, one for each line of code: a window slides, a note is written again, an LSTM adds to its note, attention mixes three cards, a layer adds what it found, a pile of cards grows, two totals are counted, guesses are checked, one expert of eight works, a sheet is corrected, and a layer is used four times.",
- "seconds": 62,
+ "alt": "Thirteen small pictures, one for each line of code: a window slides, a note is written again, an LSTM adds to its note, attention mixes three cards, a layer adds what it found, a pile of cards grows, two totals are counted, guesses are checked, one expert of eight works, a sheet is corrected, a layer is used four times, three sheets stay the same size while a row of cards grows, and two words lead to one row of a table.",
+ "seconds": 72,
  "steps": [
   {
    "at": 0.5,
-   "name": "Eleven lines",
+   "name": "Thirteen lines",
    "text": "Here is one line of code from each idea, in three groups."
   },
   {
@@ -21,12 +21,12 @@
   {
    "at": 47.6,
    "name": "Old ideas again",
-   "text": "One sheet never grows. We write only the difference between new and old. The loop sends the text through the same layer again, here four times in all."
+   "text": "One sheet never grows. We write only the difference between new and old. The loop sends the text through the same layer again, here four times in all. A hybrid has sheets in most layers, and cards in a few. Only the cards grow. The phrase book turns the last two words into a row, and fetches it."
   },
   {
-   "at": 57.3,
-   "name": "All eleven",
-   "text": "Those are all eleven, and now you can read every one of them."
+   "at": 66.9,
+   "name": "All thirteen",
+   "text": "Those are all thirteen, and now you can read every one of them."
   }
  ]
 }

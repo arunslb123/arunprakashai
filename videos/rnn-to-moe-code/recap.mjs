@@ -171,12 +171,35 @@ const PICTURES = [
     [1, 2, 3, 4].forEach(i => s.box(166 + (i - 1) * 62, 336, 48, 46, { fill: i <= round ? 'blue' : 'none', dash: i > round, label: i <= round ? String(i) : undefined, size: 21, lit: i === round && go < 1 ? 1 : 0 }));
     s.text(152, 359, 'round', { anchor: 'end', size: 20 });
   }],
+  ['The hybrid', (s, p) => {
+    const y = [310, 252, 194, 136], cards = [0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3, 3.3];
+    y.slice(0, 3).forEach((top, i) => { s.text(24, top + 23, `layer ${i + 1}`, { anchor: 'start', size: 19 }); s.box(108, top, 84, 46, { fill: 'violet', label: 'sheet', size: 20 }); });
+    s.text(24, y[3] + 23, 'layer 4', { anchor: 'start', size: 19 });
+    cards.forEach((late, i) => s.box(108 + i * 39, y[3], 34, 46, { fill: 'violet', o: p(0.3, late) }));
+    s.line([[206, y[2] + 2], [216, y[2] + 2], [216, y[0] + 44], [206, y[0] + 44]], { o: p(0.4, 0.6) });
+    s.text(230, y[1] + 23, 'fixed', { mono: true, anchor: 'start', size: 21, o: p(0.4, 0.6) });
+    s.text(108, y[3] - 24, 'grows * tokens', { mono: true, anchor: 'start', size: 21, o: p(0.4, 1.6) });
+  }],
+  ['The phrase book', (s, p) => {
+    const X = 250, W = 62, H = 28, row = i => 66 + i * 34, found = p(0.4, 1.4);
+    s.token(24, 92, 'New', { fill: 'blue', w: 66, h: 44 }); s.token(98, 92, 'York', { fill: 'amber', w: 74, h: 44 });
+    s.arrow([[178, 114], [218, 114]], { p: p(0.4, 0.7) });
+    for (let i = 0; i < 10; i++) {
+      const hit = i === 1;
+      s.text(X - 12, row(i) + H / 2, String(i), { anchor: 'end', size: 17, tone: hit ? 'ink' : 'soft', weight: hit && found > 0.5 ? 600 : 400 });
+      s.list(X, row(i), hit ? ['4', '−2', '6'] : [0, 0, 0], { w: W, h: H, numbers: hit, fill: hit && found > 0.5 ? 'violet' : 'white', lit: hit ? found : 0 });
+    }
+    s.text(X + 3 * W, 44, 'table', { mono: true, size: 20, anchor: 'end' });
+    s.arrow([[X + 3 * W + 8, row(1) + H / 2], [496, row(1) + H / 2], [496, 212]], { p: p(0.5, 2) });
+    s.list(465, 218, ['4', '−2', '6'], { w: 62, h: 36, down: true, size: 20, fill: 'violet', o: p(0.4, 2.4) });
+    s.text(496, 346, 'found', { mono: true, size: 20, o: p(0.4, 2.4) });
+  }],
 ];
-const CUES = [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [4, 0]];
+const CUES = [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3], [4, 0]];
 
 export default {
   title: 'Every idea, one line each',
-  alt: 'Eleven small pictures, one for each line of code: a window slides, a note is written again, an LSTM adds to its note, attention mixes three cards, a layer adds what it found, a pile of cards grows, two totals are counted, guesses are checked, one expert of eight works, a sheet is corrected, and a layer is used four times.',
+  alt: 'Thirteen small pictures, one for each line of code: a window slides, a note is written again, an LSTM adds to its note, attention mixes three cards, a layer adds what it found, a pile of cards grows, two totals are counted, guesses are checked, one expert of eight works, a sheet is corrected, a layer is used four times, three sheets stay the same size while a row of cards grows, and two words lead to one row of a table.',
   code: `result.append(net(last4.flatten()))
 note = torch.tanh(a + b)
 note = keep * note + add * new
@@ -187,13 +210,15 @@ top = top + people * height
 while ok < 4 and guess[ok] == right[ok]:
 who = shares.argmax()
 sheet = sheet + label * (5 - old)
-for layer in layers * 4:`,
+for layer in layers * 4:
+total = fixed + grows * tokens
+found = table[row]`,
   steps: [
-    { name: 'Eleven lines', lines: [], say: 'Here is one line of code from each idea, in three groups.' },
+    { name: 'Thirteen lines', lines: [], say: 'Here is one line of code from each idea, in three groups.' },
     { name: 'What to keep', lines: [[1], [2], [3], [4], [5]], say: 'The window reads the last four tokens, and forgets the rest. | The RNN mixes each new token with its old note, and writes the note again. | The LSTM edits its note: it keeps most of the old, and adds a part of the new. | Attention keeps a card for each token, and takes most from the one that fits best. | A transformer layer looks back, and adds what it finds to each list.' },
     { name: 'Making it cheaper', lines: [[6], [7], [8], [9]], say: 'The KV cache keeps the old cards, so only the new token has to be worked out. | FlashAttention forgets each score once it is counted in two totals. | A small model guesses four words. The big one keeps them up to the first mistake. | The router gives out shares, and only the expert with the biggest one works.' },
-    { name: 'Old ideas again', lines: [[10], [11]], say: 'One sheet never grows. We write only the difference between new and old. | The loop sends the text through the same layer again, here four times in all.' },
-    { name: 'All eleven', lines: [], say: 'Those are all eleven, and now you can read every one of them.' },
+    { name: 'Old ideas again', lines: [[10], [11], [12], [13]], say: 'One sheet never grows. We write only the difference between new and old. | The loop sends the text through the same layer again, here four times in all. | A hybrid has sheets in most layers, and cards in a few. Only the cards grow. | The phrase book turns the last two words into a row, and fetches it.' },
+    { name: 'All thirteen', lines: [], say: 'Those are all thirteen, and now you can read every one of them.' },
   ],
   poster: [1, 3],
   stage(s, T) {
@@ -203,10 +228,10 @@ for layer in layers * 4:`,
     });
     // all of them, at the start and at the end
     const list = T.t < T.time(2) ? T.off(1, 0, 0.25, -0.1) : 1, there = i => (T.t < T.time(2) ? T.on(0, 0, 0.4, i * 0.2) : T.on(4, 0, 0.4, 0.2 + i * 0.12)) * list;
-    [['What to keep', 0, 5], ['Making it cheaper', 5, 9], ['Old ideas again', 9, 11]].forEach(([name, from, to], c) => {
+    [['What to keep', 0, 5], ['Making it cheaper', 5, 9], ['Old ideas again', 9, 13]].forEach(([name, from, to], c) => {
       const x = 20 + c * 176;
       s.text(x + 84, 60, name, { size: 18, weight: 600, o: there(from) });
-      ['Window', 'RNN', 'LSTM', 'Attention', 'Transformer', 'KV cache', 'FlashAttention', 'Guessing ahead', 'Experts', 'One sheet', 'Loop'].slice(from, to).forEach((title, i) => {
+      ['Window', 'RNN', 'LSTM', 'Attention', 'Transformer', 'KV cache', 'FlashAttention', 'Guessing ahead', 'Experts', 'One sheet', 'Loop', 'Hybrid', 'Phrase book'].slice(from, to).forEach((title, i) => {
         const o = there(from + i), y = 88 + i * 62;
         s.box(x, y, 168, 48, { o });
         s.text(x + 26, y + 24, String(from + i + 1), { mono: true, tone: 'soft', size: 17, anchor: 'end', o });

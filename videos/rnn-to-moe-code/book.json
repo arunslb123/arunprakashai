@@ -1,0 +1,42 @@
+{
+ "title": "A phrase book for two words",
+ "alt": "New is token 31 and York is token 4. 7 times 31 plus 4 is 221, and the last digit, 1, says to fetch row 1 of a table with ten rows: 4, −2, 6. A made-up reading of these numbers is: a city, in America. A gate looks at what York holds, 1, 2, 0, and opens by half. So 2, −1, 3 is added, and York holds 3, 1, 3. The words green boat, 30 and 1, give 211, and so the same row 1.",
+ "seconds": 60,
+ "steps": [
+  {
+   "at": 0.5,
+   "name": "Two words",
+   "text": "The model reads “New York”: token 31, then token 4. Its phrase book is a table of ten rows."
+  },
+  {
+   "at": 7.7,
+   "name": "Which row?",
+   "text": "A rule finds the row: 7 times 31 plus 4 is 221. Only the last digit counts: row 1."
+  },
+  {
+   "at": 16.3,
+   "name": "Fetch it",
+   "text": "We copy row 1, filled in by training. Its numbers say what the two words mean together: a city, in America."
+  },
+  {
+   "at": 23.7,
+   "name": "How much is useful?",
+   "text": "York holds 1, 2, 0. How much of the row is useful? The gate works that out with its weights: 0. Sigmoid makes it 0.5: the door is half open."
+  },
+  {
+   "at": 35,
+   "name": "Let half in",
+   "text": "Half of the row gets through, and is added to what York holds. Now York holds 3, 1, 3."
+  },
+  {
+   "at": 41,
+   "name": "The same row again",
+   "text": "Now “green boat”: 30, then 1. 7 times 30 plus 1 is 211. Row 1 again, shared with “New York”."
+  },
+  {
+   "at": 49.9,
+   "name": "A real table",
+   "text": "Real tables are huge: 10 million rows in Qwen4, and 16 for each token. If one is shared, the others probably aren’t."
+  }
+ ]
+}

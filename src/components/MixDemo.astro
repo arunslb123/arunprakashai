@@ -1,0 +1,16 @@
+---
+// The figure in the RNN to transformer post where the reader mixes layers with a sheet and layers with cards (src/scripts/mix.ts).
+---
+<script>
+  import '../scripts/mix';
+</script>
+
+<style is:global>
+  [data-demo='mix'] .slide output { min-width: 5.25rem; text-align: right; }
+  /* until the script has put its controls above the bars, their room is kept free */
+  @media (scripting: enabled) {
+    [data-demo='mix'] .chart-title:first-child { padding-top: 7.5rem; }
+    @container (max-width: 30rem) { [data-demo='mix'] .chart-title:first-child { padding-top: 10.95rem; } }
+  }
+  @media print { [data-demo='mix'] .chart-title:first-child { padding-top: 0; } }
+</style>
