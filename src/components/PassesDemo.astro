@@ -1,0 +1,12 @@
+---
+// The figure in the RNN to transformer post where the reader sets how often a token goes through the middle layers of a large model (src/scripts/passes.ts).
+---
+<script>
+  import '../scripts/passes';
+</script>
+
+<style is:global>
+  /* until the script has put its slider above the bars, its room is kept free */
+  @media (scripting: enabled) { [data-demo='passes'] .chart-title:first-child { padding-top: 4rem; } }
+  @media print { [data-demo='passes'] .chart-title:first-child { padding-top: 0; } }
+</style>

@@ -20,6 +20,7 @@ import RnnDemo from '../../../components/RnnDemo.astro';
 import MixDemo from '../../../components/MixDemo.astro';
 import DeskDemo from '../../../components/DeskDemo.astro';
 import LoudDemo from '../../../components/LoudDemo.astro';
+import PassesDemo from '../../../components/PassesDemo.astro';
 import BlameDemo from '../../../components/BlameDemo.astro';
 import SlotDemo from '../../../components/SlotDemo.astro';
 import SharesDemo from '../../../components/SharesDemo.astro';
@@ -101,6 +102,7 @@ const schema = {
       {post.body?.includes('data-demo="mix') && <MixDemo />}
       {post.body?.includes('data-demo="desk') && <DeskDemo />}
       {post.body?.includes('data-demo="loud') && <LoudDemo />}
+      {post.body?.includes('data-demo="passes') && <PassesDemo />}
       {post.body?.includes('data-demo="blame') && <BlameDemo />}
       {post.body?.includes('data-demo="slot') && <SlotDemo />}
       {post.body?.includes('data-demo="shares') && <SharesDemo />}

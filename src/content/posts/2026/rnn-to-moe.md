@@ -8,7 +8,7 @@ cover:
   idea: "What do you keep of the past?"
   motif: lookback
   ground: light
-tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "hyper-connections", "Kimi K3", "Qwen4", "River-1", "PyTorch"]
+tags: ["RNN", "LSTM", "BiLSTM", "attention", "transformer", "FlashAttention", "KV cache", "speculative decoding", "mixture of experts", "linear attention", "looped transformer", "hybrid attention", "Engram", "hyper-connections", "Kimi K3", "Qwen4", "River-1", "Neo-Flash", "PyTorch"]
 ---
 
 **By the end you can explain to a friend how a chat model keeps track of what you wrote, and what that costs in memory and time. You will also know what the newest models do about it.**
@@ -2449,12 +2449,13 @@ It saves no cards either. The weights are the same in each pass, but a card is m
 
 **Why does the big one have only 3.2 times the weights, and not 4 times?** Because the first step and the last step don’t grow. In our model these two take 20,992 weights, and a layer takes 62,856. With one layer that makes 83,848, and with four it is 20,992 + 4 × 62,856 = 272,416.
 
-The idea is from 2018, when it was called the [Universal Transformer](https://arxiv.org/abs/1807.03819). Some large models do it now, and there a layer less to store saves a lot of memory. Here are two. In both, only some layers in the middle go round. Which ones is up to the people who build the model.
+The idea is from 2018, when it was called the [Universal Transformer](https://arxiv.org/abs/1807.03819). Some large models do it now, and there a layer less to store saves a lot of memory. Here are three. In all of them, only some layers in the middle go round. Which ones is up to the people who build the model.
 
 | Model | Layers it stores | Which of them run more than once | Layers that run in all |
 | --- | --- | --- | --- |
 | [GLM-5.4](https://sebastianraschka.com/llm-architecture-gallery/models/glm-5-4/), from Z.ai | 78 | The middle 28, twice | 78 + 28 = 106 |
 | [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/), from Thinking Machines | 24 | The middle 12, three times | 24 + 12 + 12 = 48 |
+| [Neo-Flash-Base](https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base), from Arcee AI | 48 | The middle 24, three times | 48 + 24 + 24 = 96 |
 
 So GLM-5.4 does the work of 106 layers with the weights of 78.
 
@@ -2562,7 +2563,7 @@ So we also trained four layers that may stop after the last clue. In two of thre
 
 **Why does the loop get lost in the end?** Because it hands on a list of numbers, and not a name. Each pass leaves small errors in that list, and the next pass starts from there. So they add up, as in the RNN’s note. After seven or eight passes, it takes one name for another more and more often.
 
-**Why did the loop that reads numbers go wrong so much sooner?** With eight passes it gets only 28% right, and this one 92%. Perhaps that comes from how they practised. This one made one, two, three or four passes, so its result went sometimes to the last step and sometimes into another pass. The one that reads numbers always made exactly four.
+**Why did the loop that reads numbers go wrong so much sooner?** With eight passes it gets only 28% right, and this one 92%. Perhaps that comes from how they practised. This one made one, two, three or four passes, so its result went sometimes to the last step and sometimes into another pass. The one that reads numbers always made exactly four. (In Part 5 we meet a test on larger models that fits this.)
 
 ### Thinking inside, thinking written down
 
@@ -2598,11 +2599,13 @@ We tried this with a large model. [We gave a compressed copy of GLM-5.4 four pas
 | Simple sums, with nothing written down first | 64% | 95% | More steps help when something has to be worked out |
 | Questions about facts | 84% | 84% | More steps don’t bring new facts |
 
+We added these passes after the training. If the extra passes are there while a model learns, facts can gain a little too. We come to that in Part 5.
+
 **Didn’t passes that were never practised spoil the answer before?** In our small models they did. GLM-5.4 has also practised only two passes. But it has something that ours lack, a gate. Before each pass it sets a number between 0 and 1, like the gates of the LSTM. Only that much of what the pass finds is added to the list. On average the gate stood at 0.53 in the second pass, and at only about 0.2 in the third and the fourth. So an extra pass changes the list far less than the second one did. That may be why it does so little harm. Too many passes still do some: with eight, only 80% of the facts are right, and not 84%.
 
 Not all of the gain on sums comes from the extra passes. Normally the model sets its gates for each token anew. If we set them by hand, the same two numbers for every token, two passes alone bring a third to a half of the gain. And an extra pass may repair some of the harm done by compressing, so the full model may gain less.
 
-**Say it:** some new models send a text through the same part of themselves twice, like reading a page again. That gives them more steps to think, but no new facts.
+**Say it:** some new models send a text through the same part of themselves twice, like reading a page again. That gives them more steps to think, but no more weights to keep facts in.
 
 <details class="qa"><summary>Start at hen and follow two clues of the first puzzle. What does the token hold after each pass, and why isn’t one pass enough?</summary><p>After the first pass it holds “fox”, and after the second “owl”. Before the first pass it knows only “hen”, so it can’t ask for the clue that starts with fox. That question needs the answer of the first look.</p></details>
 
@@ -3737,6 +3740,404 @@ River trained on 2,304 GPUs with 15.4 trillion tokens. It took 1.38 million GPU 
 
 </details>
 
+## A giant that goes round three times
+
+One day after River’s model, on 1 January 2027, [the next one came out](https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base). It is called Neo-Flash-Base, and it comes from the American company Arcee AI. It stores 426 billion weights. That is less than a sixth of River’s, and still far too many for a computer at home.
+
+You know nearly all of its parts by now: experts, windows, cards. But it also has something that River doesn’t mention, a **loop**. Every token goes through the middle of the model three times.
+
+That is lucky for us. In Part 4 we built tiny loops, and tried out one giant that somebody else had trained. Arcee trained loops of five sizes in between, and wrote down what happened. So now we can see whether larger loops behave like our tiny ones.
+
+**Guess first.** Neo-Flash-Base stores 48 layers, but a token goes through 96. Some of the 48 run three times, the others once. How many are in the loop?
+
+It is 24. All 48 layers run at least once, so the loop has to bring another 48 runs. A layer that runs three times brings two extra runs, and 24 × 2 = 48.
+
+### From 48 layers to 96
+
+[](#fig-neo) shows the way of one token, from left to right. Each bar is a layer, and the frame is the part that goes round. The tall bars are the layers where a token sees the whole text. That is every eighth one, so 6 of the 48. In the other 42 it sees only the newest 512 tokens. (River’s window is four times as long.) The dots are gates, and we come to them below.
+
+<figure class="figure" id="fig-neo" data-draw="rnn/neo">
+<figcaption>Neo-Flash-Base, drawn from <a href="https://huggingface.co/arcee-ai/Neo-Flash-Base/blob/main/config.json">its settings file</a>. The three frames below are the one frame above, used three times.</figcaption>
+</figure>
+
+1. **Layers 1 to 12 run once.** In each, the token looks, thinks and adds what it found, as always.
+2. **Layers 13 to 36 run three times.** What comes out of layer 36 goes back into layer 13. So these 24 layers run, then the same 24 again, and then once more. That makes 3 × 24 = 72.
+3. **Layers 37 to 48 run once.** And 12 + 72 + 12 = 96.
+
+**Why is only the middle in the loop?** Arcee doesn’t say. GLM-5.4 and Inkling 2 Mini from Part 4 do the same. Our guess: the first layers find out what the tokens mean, and the last ones get the next word ready. Both are jobs to do once. What has to be worked out in several steps lies in between.
+
+### The plan from top to bottom
+
+[](#fig-neo-plan) is the plan of the model in the words of this post. Follow the numbers.
+
+<figure class="figure" id="fig-neo-plan" data-draw="rnn/neoplan">
+<figcaption>Neo-Flash-Base in plain words. The blue line is the token’s list on its way through a pass. The dashed line is the same list as it was before the pass. That one sets the gate, and the gate then mixes the two. The violet line is the way back to the top, after the first and the second pass.</figcaption>
+</figure>
+
+1. **The first step** looks up the token’s list. Here it has 2,304 numbers. River’s lists have 8,192.
+2. **Layers 1 to 12** run. They are built like the layer in the frame. Only the first two are simpler: they have one network for the think step, and no experts.
+3. **The look.** The token makes its requests and brings something back from the cards. In seven of eight layers it can reach only the window, and in every eighth the whole text. Then comes a knob for each number that it brought back. The token’s own list sets it, as in River’s model. It can turn a number down, as far as 0, when it is no use.
+4. **The think step.** The router picks 4 of 576 experts. Besides them, there is one expert that helps every token.
+5. **The gate.** There is only one place for it, after layer 36, and not one in every layer. We come to it in a moment. After the first and the second pass, the list goes back to layer 13.
+6. **Layers 37 to 48** run, each once.
+7. **The last step** gives every possible next token a score.
+
+**What is different from River’s layer?** It is simpler. Here a token carries one list, and not four. Of River’s four helpers, two are missing: labels don’t get anything from their neighbours, and a token may get its own card back. The other two are here in another form:
+
+- **The knobs.** River has one for each head. Neo-Flash-Base has one for each number that the heads bring back. There are 48 heads, and each brings back 128 numbers. That makes 6,144 knobs in every layer.
+- **The louder requests.** They are for the layers that see the whole text, where the right card could drown among thousands of others. River uses one formula for all heads. Here each head learns for itself how much louder it gets as the text goes on. At the beginning of a text, all ask at about the usual loudness. At the end of the longest text, most ask two to four times as loud. (We read that off a drawing that we come to below. One head even gets quieter.)
+
+### What the loop saves, and what it costs
+
+In Part 4 we said that a loop saves weights, but neither work nor cards. Now we can count that on a real giant. Let’s compare three models:
+
+- **Each layer once.** That is Neo-Flash-Base without its loop.
+- **The real one.** 24 of its 48 layers run three times.
+- **96 different layers.** Nobody has built this one. It takes as many steps as the real one, but every layer has weights of its own.
+
+| What we count | Each layer once | The real one | 96 different layers |
+| --- | --- | --- | --- |
+| Layers a token goes through | 48 | 96 | 96 |
+| Weights the model stores | 426 billion | 426 billion | About 870 billion |
+| Weights that work on one token | 7.0 billion | 13.2 billion | 13.2 billion |
+| Sets of cards that a token leaves until the end of the text | 6 | 12 | 12 |
+
+(A set is what a token leaves in one layer. 426, 7.0 and 13.2 billion are Arcee’s numbers. The others are our sums, from the settings file.)
+
+Take the last three rows one at a time, and compare the first two models:
+
+1. **Stored weights.** The loop adds next to nothing. It uses what is already there.
+2. **Work.** A layer that runs three times does its sums three times, so its weights are counted three times. That nearly doubles the work. (The router picks anew in each pass, because the token’s list has changed. So a token can get other experts the second time.)
+3. **Cards.** Each pass makes new cards, as in Part 4. Of the 6 layers that see the whole text, 3 are in the loop. They leave 3 × 3 = 9 sets, and the other 3 layers leave one each. That makes 12. (The 42 window layers throw their old cards away.)
+
+In [](#fig-passes) you can set the number of passes yourself. One of the four bars never moves. Which one, and why?
+
+<figure class="figure" id="fig-passes" data-demo="passes">
+<p class="chart-title">What Neo-Flash-Base needs, compared with one pass</p>
+<ul class="bars">
+<li><p>Weights it stores</p><p class="value">426 billion</p><div class="track"><i style="left:0;width:18.18%"></i></div></li>
+<li><p>Weights it would store if every run had a layer of its own</p><p class="value">869 billion</p><div class="track"><i class="gradient" style="left:0;width:37.10%"></i></div></li>
+<li><p>Weights that work on one token</p><p class="value">13.2 billion</p><div class="track"><i style="left:0;width:34.07%"></i></div></li>
+<li><p>Cards for the longest text it can read, about 524,000 tokens</p><p class="value">24 GiB</p><div class="track"><i style="left:0;width:36.36%"></i></div></li>
+</ul>
+<figcaption>With one pass, all four bars are equally long. The real model makes three. Our sums, with 2 bytes for each number on a card, and without the small piles in the windows.</figcaption>
+</figure>
+
+The first bar stays where it is, because every pass uses the same weights.
+
+**Is that a good exchange?** For memory it is. At 2 bytes for each weight, 48 more layers would take almost 900 GB. With the loop, only the cards grow. Those of the longest text, about 524,000 tokens, take 24 GiB in place of 12. That is for each such text, but the weights are stored only once for all. What a loop can’t save is the work.
+
+### A gate at the end of each pass
+
+You met such a gate in Part 4, in GLM-5.4. Arcee writes that the idea came from there. What is it for?
+
+Say you read a page again, with your notes beside you. You don’t throw the notes away and write new ones. Where the second reading tells you something, you change them, a little or a lot. The gate says how much.
+
+Here it is for a token. A pass wants to change the token’s list. The gate is a number between 0 and 1:
+
+- At 1, the whole change counts.
+- At 0.5, half of it counts.
+- At 0, the list stays as it was before the pass.
+
+What do the gates of the real model do? On the day it came out, somebody ran it on real text, measured the gates, and put the numbers into a drawing. We don’t know yet who made that drawing, so we can’t give a name here, and we haven’t checked the numbers ourselves. It says 0.13 for the first pass, 0.17 for the second, and 0.35 for the third. Each token gets gates of its own, and these are the middle values over 40,000 tokens. Half of the tokens got a smaller gate, and half a larger one.
+
+Let’s follow one number of the list through these gates. It is made up. It starts as 1, and we say that every pass wants to add 10.
+
+| Pass | The number before | Gate × 10 | The number afterwards |
+| --- | --- | --- | --- |
+| First | 1 | 0.13 × 10 = 1.3 | 1 + 1.3 = 2.3 |
+| Second | 2.3 | 0.17 × 10 = 1.7 | 2.3 + 1.7 = 4 |
+| Third | 4 | 0.35 × 10 = 3.5 | 4 + 3.5 = 7.5 |
+
+Read the last row. The number is 4, and the third pass wants to make it 14. But only 35% of the 10 counts, which is 3.5. So it becomes 7.5.
+
+**If only 13% of a pass counts, why run it at all?** Because a pass wants to change a lot. While a token goes through the 24 layers, each look and each think step adds something, and the numbers in its list grow. In the drawing, the first pass makes them about 17 times as big. So a 1 would become about 17. Of the 16 that are added, 13% is about 2. That is still twice as much as was there before.
+
+**Isn’t that the LSTM again?** Nearly. Read the last row in another way. The old number is 4, and the pass would make it 14. Take 65% of the old one and 35% of the new one: 2.6 + 4.9 = 7.5. So the list keeps one part and adds another, like the LSTM’s note with its gates `keep` and `add`. There are two differences:
+
+1. Here one gate does both jobs. What it doesn’t take from the new number, it keeps of the old one.
+2. The LSTM has a gate for every slot, and sets it at every word. Here one gate holds for the token’s whole list, and it is set at every pass.
+
+**Who sets the gate?** The token’s own list, as it was before the pass. Each of its 2,304 numbers is multiplied by a weight, all of it is added up, and the sum is squashed to between 0 and 1, as in the LSTM. Each of the three passes has weights of its own for this. In all that is about 7,000 weights, next to 426 billion.
+
+So the gate is set before the pass, but used after it. It can’t know what the pass will find. It can only say what sort of token this is, and how far it has got. In training, its weights have learned how much a pass is worth for such a token.
+
+In GLM-5.4 the gates got smaller from pass to pass, and here they get larger. But GLM-5.4 had never practised the third and the fourth pass. Neo-Flash-Base has practised all three.
+
+### First learn to read, then read again
+
+Neo-Flash-Base didn’t have its loop from the beginning. It learned from 18 trillion tokens. For the first 10.5 trillion, each token went through every layer once. Only then was the loop switched on, for the last 7.5 trillion.
+
+**Why not from the start?** Because the loop nearly doubles the work, and training is a huge job even without it. Let’s add it up for three plans:
+
+| Plan | Tokens in trillions × weights at work in billions |
+| --- | --- |
+| Never loop | 18 × 7.04 = 127 |
+| Loop for the last 7.5 trillion tokens, as Arcee did | 10.5 × 7.04 + 7.5 × 13.19 = 173 |
+| Always loop | 18 × 13.19 = 237 |
+
+(The results have no everyday name. We only need them to compare the three plans.)
+
+So starting late saved more than a quarter of the work, 173 in place of 237. Arcee tried out several moments for the switch in small models. Then it weighed what the loop wins against the work it takes, and chose this one.
+
+You can picture it like learning to read. At the beginning you need to see many pages. Only later do you go back and read one page three times. (That picture is ours. Arcee’s reason is the work.)
+
+**Doesn’t it upset the model when it suddenly has to go round?** It does. In Part 4, a pass that the model had never practised spoiled its answer. Arcee saw the same in its small models: when the loop was switched on, their guesses got worse at once. But here the training went on, so the models could practise the new passes. Soon they guessed as well as before, and then better than copies that had gone on without a loop.
+
+The gate makes this trouble smaller:
+
+1. At first, all its weights are 0.
+2. So whatever list comes in, the sum is 0.
+3. Squashed to between 0 and 1, a 0 becomes one half.
+4. So at first only half of each change counts, and the model isn’t thrown off so much.
+
+After that, training has moved the gates to the 0.13, 0.17 and 0.35 from above.
+
+### Does going round help?
+
+To find out, Arcee trained five small models, with 8 to 28 layers. Each was trained for most of the way and then copied. One twin went on as before. The other one got a loop, three times through the middle half of its layers, but no gate yet. In the end both took 69 tests. Blind guessing gets 0 points there, and a perfect model 100.
+
+[](#fig-gain) shows how many points the twin with the loop was ahead.
+
+<figure class="figure" id="fig-gain">
+<p class="chart-title">How many points the twin with the loop was ahead, by number of layers</p>
+<div class="strips" style="--n:5;--name:12rem">
+<div class="head"><p>Layers</p><div class="cells"><i>8</i><i>12</i><i>16</i><i>20</i><i>28</i></div></div>
+<div><p>Facts</p><div class="cells" role="img" aria-label="Facts. 8 layers: 1.7, 12: 2.7, 16: 3.3, 20: 3.6, 28: 2.6"><i style="--v:0.213">1.7</i><i style="--v:0.338">2.7</i><i style="--v:0.413">3.3</i><i style="--v:0.450">3.6</i><i style="--v:0.325">2.6</i></div></div>
+<div><p>Reading and common sense</p><div class="cells" role="img" aria-label="Reading and common sense. 8 layers: 3.1, 12: 3.9, 16: 4.8, 20: 3.4, 28: 3.6"><i style="--v:0.388">3.1</i><i style="--v:0.488">3.9</i><i style="--v:0.600">4.8</i><i style="--v:0.425">3.4</i><i style="--v:0.450">3.6</i></div></div>
+<div><p>Reasoning and maths</p><div class="cells" role="img" aria-label="Reasoning and maths. 8 layers: 1.1, 12: 2.3, 16: 5.8, 20: 8.0, 28: 7.8"><i style="--v:0.138">1.1</i><i style="--v:0.288">2.3</i><i style="--v:0.725">5.8</i><i style="--v:1.000">8.0</i><i style="--v:0.975">7.8</i></div></div>
+<div><p>Code</p><div class="cells" role="img" aria-label="Code. 8 layers: 2.2, 12: 3.1, 16: 4.4, 20: 3.9, 28: 2.8"><i style="--v:0.275">2.2</i><i style="--v:0.388">3.1</i><i style="--v:0.550">4.4</i><i style="--v:0.488">3.9</i><i style="--v:0.350">2.8</i></div></div>
+<div class="gap"><p>Average of the four</p><div class="cells" role="img" aria-label="Average of the four. 8 layers: 2.0, 12: 3.0, 16: 4.6, 20: 4.7, 28: 4.2"><i style="--v:0.250">2.0</i><i style="--v:0.375">3.0</i><i style="--v:0.575">4.6</i><i style="--v:0.588">4.7</i><i style="--v:0.525">4.2</i></div></div>
+</div>
+<figcaption>Redrawn from <a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base">Arcee’s figure 4</a>. The tests go from 0 to 100 points. The names of the rows are ours.</figcaption>
+</figure>
+
+Take the column for 28 layers. In reasoning and maths, the twin with the loop is 7.8 points ahead, and in facts 2.6. Three things stand out:
+
+1. **Every number is above 0.** The loop helped in every kind of test, at every size.
+2. **Reasoning and maths gain most in the larger models.** That fits Part 4, where four passes helped GLM-5.4 with sums. More steps help when something has to be worked out.
+3. **Facts gain too.** That is a surprise.
+
+**Was that a fair race?** Not quite. The twin with the loop has no more weights, but it also did more work. So we can’t say whether the same work, spent in another way, would have helped as much.
+
+**Didn’t we say that a loop brings no new facts?** Yes, and for GLM-5.4 that is what we saw: 84% with two passes, and 84% with four. But we had added those passes after the training. Here the twin went on learning with the loop. It may have learned to use the same weights better. So passes that are there while a model learns can help a little with facts too.
+
+Then there is the gate. Arcee added one to three of these models. The one with 8 layers got 0.3 points more, the one with 12 got 1.3 more, and the one with 16 about 1 more. A finer gate, with a value of its own for every number of the list, as in the LSTM, helped less.
+
+**If three passes help, why not nine?** Arcee tried that as well. Here is the model with 12 layers, still without a gate. The last column says how much work so many passes would be for Neo-Flash-Base.
+
+| Passes | Points won by the small model, compared with one pass | Work of Neo-Flash-Base, if one pass is 100 |
+| --- | --- | --- |
+| 1 | 0 | 100 |
+| 3 | 3.0 | 187 |
+| 5 | 4.3 | 275 |
+| 7 | 4.5 | 362 |
+| 9 | 5.4 | 449 |
+
+The first two extra passes win 3.0 points. The next two are as much work again, and win only 1.3 more. Arcee weighed the gain against the work and took three.
+
+**And the giant itself, does the loop help it?** That we don’t know. It probably does, because it helped at all five sizes. But to see it, you would need a twin of Neo-Flash-Base that went on without a loop, and Arcee shows none.
+
+### Passes that nobody practised
+
+In Part 4, a model that had always made four passes wrote a wrong number with eight. Does that happen to larger models too? Arcee trained two more models with 12 layers, now with a gate. One always made three passes. For the other, chance decided each time how many it made. (Arcee doesn’t say between which numbers.) Then both were tested with fewer and with more:
+
+| Passes in the test | Points of the one that always made three | Points of the one with a different number each time | What that tells us |
+| --- | --- | --- | --- |
+| 1 | 3.7 | 21.7 | Without its second and third pass, the first model is lost. A twin that never loops gets 23.5 |
+| 3 | 27.9 | 26.7 | At the number it has practised, the first model is the best of all |
+| 5 | About 17 | About 26 | Two passes too many spoil the first model. The second one doesn’t mind |
+| 7 | About 7 | About 27 | Four too many spoil it even more |
+
+(Where it says “about”, we read the number off Arcee’s picture. And why 27.9? 23.5 for the twin, 3.0 for the loop and 1.3 for the gate make 27.8. The rest is rounding.)
+
+So it is as we saw in Part 4. And it fits a guess that we made there. Two of our loops were tested with eight passes. The one that had always made four went wrong, and the one that had made one to four still got 92% right. We thought that it came from how they had practised. In Arcee’s test, too, the model that has practised different numbers of passes gets along with more.
+
+**Then why does Neo-Flash-Base always make three?** Because it is a little better that way. At three passes the first model is ahead, 27.9 against 26.7. With 8 and 16 layers it was the same.
+
+**And the giant itself?** The maker of the drawing with the gates tried that too. They let Neo-Flash-Base guess code, with one to five passes. The score is the letters game from the last section: how many letters it gets through for each yes-or-no question. More is better.
+
+| Passes | Letters of code for each question | What that tells us |
+| --- | --- | --- |
+| 1 | 2.7 | With too few passes, it guesses far worse |
+| 2 | 2.4 | Two are even worse than one. We don’t know why |
+| 3 | 3.7 | This is the number it has practised |
+| 4 | 3.7 | One more does no harm, but it doesn’t help either |
+| 5 | 3.7 | The same again |
+
+(Further down you will read 3.9 for the same model. That is from Arcee’s own test. The drawing doesn’t say which code it used, so we can’t compare the two.)
+
+**Doesn’t this show that the loop helps the giant?** No. It shows that the giant has got used to three passes. The small model was lost with one pass too, and came out far behind its twin that never looped. Such a twin is missing here.
+
+With too few passes, the giant is like the small model. With too many it isn’t: five do it hardly any harm. But the small model with 12 layers was the worst case. With five passes, the one with 8 layers lost less than 1 point, and the one with 16 about 2 of its 41. So the giant is more like those two.
+
+**But it did practise one pass, for 10.5 trillion tokens. Has it forgotten that?** It seems so. Here is our guess. After that came 7.5 trillion tokens with three passes, and in these the first gate closed to 0.13. So if only one pass runs, 87% of its change is held back. Then layers 37 to 48 get a list that they aren’t used to any more.
+
+### Where the 426 billion weights are
+
+Nearly all of them belong to experts. In 46 of the 48 layers, a help desk has 576 experts, and each of them has 15.93 million weights:
+
+576 × 46 × 15.93 million = about 422 billion
+
+Here is the whole model. The last two columns are the weights that work on one token:
+
+| Where the weights are | Stored, in billions | At work with one pass, in billions | At work with three passes, in billions |
+| --- | --- | --- | --- |
+| In the experts that the router picks from | 422 | 2.9 | 6.0 |
+| In the looks | 2.3 | 2.3 | 4.5 |
+| In the expert that helps every token | 0.7 | 0.7 | 1.5 |
+| In the first and the last step | 0.9 | 0.9 | 0.9 |
+| Everywhere else, for example in the routers | 0.2 | 0.2 | 0.3 |
+| The whole model | 426 | 7.0 | 13.2 |
+
+(Arcee counts the first step in full, although a token needs only one row of its table.)
+
+Read the first row. 422 billion weights are stored, but the router picks only 4 of 576 experts for a token. That is one in 144, and 422 ÷ 144 = 2.9. (River’s model picks one in 96.)
+
+Now go along to the last column. With three passes, half of the layers run twice more, and the first number goes from 2.9 to 6.0. That is twice as much, but still tiny next to the 422 that are stored. That is why experts and a loop go so well together. Experts save work, but no memory. A loop saves memory, but no work.
+
+### The two giants side by side
+
+[](#table-giants) puts both models next to each other.
+
+| What to compare | River-1-Base | Neo-Flash-Base |
+| --- | --- | --- |
+| Weights it stores | 2,660 billion | 426 billion |
+| Weights that work on one token | 52.8 billion | 13.2 billion, with all three passes |
+| Layers it stores, and layers a token goes through | 62 and 62 | 48 and 96 |
+| What a token sees in most layers | The newest 2,048 tokens | The newest 512 tokens |
+| Layers where it sees the whole text | 16 | 6, and 3 of them run three times |
+| What a token leaves in those layers | Short lists, 9 KiB in all | Full cards, 48 KiB in all |
+| Experts that work in each layer | 16 of 1,536, and 2 that always help | 4 of 576, and 1 that always helps (none in the first two layers) |
+| Lists that a token carries | Four | One |
+| Phrase books | Two | None |
+| The longest text it can read | A million tokens | About 524,000 tokens |
+| Tokens it learned from | 15.4 trillion | 18 trillion |
+
+*Table: Two giants that came out one day apart. {#table-giants .stack}*
+
+Look at what a token leaves. Neo-Flash-Base stores far fewer weights, but each token leaves it more to keep. Where do the 48 KiB come from?
+
+1. In each layer a token makes 8 cards, and six heads share each of them.
+2. A card has 128 numbers for the label and 128 for the contents. So a set has 8 × 256 = 2,048 numbers. (River’s window has 2,048 tokens. That is chance.)
+3. Each number takes 2 bytes, and a token leaves 12 sets: 2,048 × 2 × 12 = 49,152 bytes, or 48 KiB.
+
+But careful, River counts only 1 byte for each number. With 1 byte, Neo-Flash-Base would need 24 KiB. That is still more than twice as much as River’s 9. It has full cards in place of short lists, and the loop doubles the sets.
+
+Of the four ideas in the reply on X, each of the two has exactly one. River’s model has the phrase book, and Arcee’s has the loop.
+
+### Is this one any good?
+
+Ask the four questions from the last section.
+
+1. **Who tested it?** Arcee did, but with texts from outside. [Uncheatable Eval](https://arxiv.org/abs/2609.27510) is a public collection of texts that were new when they were collected. So a model has probably not read them before, but nobody can promise that. Arcee took the code from October, and doesn’t say when it stopped collecting its own texts. Neo-Flash-Base gets 3.9 letters for each yes-or-no question.
+2. **Against what?** [](#table-code) has some of the models in Arcee’s chart. Six models there are ahead of Neo-Flash-Base, and we show two of them, Kimi and Inkling. Arcee marks all six as finished chat models, and it says nothing of a repair like River’s. Learning to chat makes a model a little worse at guessing. So these six are probably better than they look here. Among the real base models in that chart, Neo-Flash-Base is the best.
+3. **Everywhere?** That isn’t shown. In its article, Arcee compares Neo-Flash-Base with the models of others only on code. In a second test, models write small programs or say what a program gives out. Only base models took part, and only one of the 13 models by others was ahead. But 40 of every 100 tokens that Neo-Flash-Base learned from were code. So this is probably its best side. What speaks for it is the work. In both tests, every model that was ahead had taken more work to train. (For some of them, Arcee had to estimate that.)
+4. **Can I chat with it?** Not yet. This is a base model too, so it only goes on with a text. Arcee says that it will build more on it.
+
+| Model | Letters of code for each yes-or-no question |
+| --- | --- |
+| Kimi K3.1 Pro, a finished chat model | 4.4 |
+| Inkling 2 Small, a finished chat model | 4.3 |
+| **Neo-Flash-Base** | 3.9 |
+| DeepSeek-V4 Pro | 3.5 |
+| Trinity Large, Arcee’s big model of a year ago | 2.9 |
+
+*Table: Arcee’s test on code from October. More letters are better. We read the numbers off the chart, so they are rounded. {#table-code}*
+
+**So which of the two giants guesses better?** Probably River’s. Its 5.4 letters don’t count here, because they come from other texts. But River also tested its model on public code from October, and there it got 4.9 letters. Neo-Flash-Base got 3.9 in Arcee’s test. Can we put the two side by side? DeepSeek-V4 Pro took both tests, and got 3.5 each time. So the tests seem to be nearly the same. But Arcee doesn’t say how much of a text a model could see at once, and that changes the score. So it isn’t certain. And River’s model has four times as many weights at work on each token.
+
+**Did it need 156 times less work than Arcee’s last big model?** That number is in the article, and it is easy to misread. That last model is Trinity Large. Neo-Flash-Base needed about a quarter less work than Trinity Large, and became better. The 156 is about the small models with a loop. Arcee drew a curve through five of them and looked where it reaches the score of Trinity Large. No model was trained at exactly that point. But the largest of the five was trained, and by our reading of the picture it took about 45 times less work than Trinity Large. It even guesses code a little better. That is still a lot.
+
+On the same day, Arcee also brought out a smaller and older model, **Neo-Lite-Base**. It has no loop. It stores 206 billion weights, 4.07 billion of them work on a token, and it gets 3.6 letters for each question. So it guesses code a little worse, although it has read more than three times as much: 65 trillion tokens. As far as Arcee knows, no other open model has reported so many. If you read day and night, without a break, you would need about 370,000 years for that. (At 250 words a minute, and with three words for four tokens.)
+
+**Say it:** Neo-Flash-Base goes through the middle half of its layers three times. So a token goes through 96 layers, but only 48 are stored. After each pass, a gate says how much of the change counts.
+
+<details class="qa"><summary>A model stores 20 layers. The middle 10 run four times, the others once. How many layers does a token go through, and what does the loop save, compared with so many different layers?</summary><p>5 + 4 × 10 + 5 = 50. The loop saves the weights of 30 layers. It saves no work, because the token still goes through 50. And it saves no cards, because each pass leaves new ones.</p></details>
+<details class="qa"><summary>A number in the list is 6 before a pass, and the pass would make it 2. The gate stands at 0.25. What is it afterwards?</summary><p>The pass wants to take 4 away. A quarter of that counts, so 1 is taken away, and the 6 becomes a 5. The other way round: 75% of 6 is 4.5, and 25% of 2 is 0.5. Together that is 5 too.</p></details>
+<details class="qa"><summary>We set a model that has always made three passes to one pass, to save work. What happens?</summary><p>It gets much worse. In Arcee’s test it was even worse than a twin that has never looped. Our guess is that its layers have got used to another pass coming, and the last layers to what comes out of the third.</p></details>
+
+<details class="numbers"><summary>For the curious: the loop and its gate in code</summary>
+
+This is the heart of it, made small. You can paste it into [an empty notebook](https://colab.research.google.com/#create=true). The three layers here only multiply and add with random weights, so the numbers mean nothing. What counts is the order.
+
+```python
+import torch
+from torch import nn
+
+size, passes = 8, 3
+first  = nn.Linear(size, size)   # layers 1 to 12
+middle = nn.Linear(size, size)   # layers 13 to 36
+last   = nn.Linear(size, size)   # layers 37 to 48
+
+# the gate has weights of its own for each pass,
+# and one number more to add
+weight = nn.Parameter(torch.zeros(passes, size))
+extra  = nn.Parameter(torch.zeros(passes))
+
+# 5 tokens, each with a list of 8 numbers
+x = first(torch.randn(5, size))
+
+for p in range(passes):
+    # the whole pass, with nothing held back
+    found = x + middle(x)
+    # the old list, brought to a standard size
+    sized = x / x.pow(2).mean(-1, keepdim=True).sqrt()
+    # one number from 0 to 1 for each token
+    gate = torch.sigmoid(sized @ weight[p] + extra[p])
+    print(p + 1, gate.tolist())
+    # only this share of the change counts
+    x = x + gate[:, None] * (found - x)
+
+x = last(x)
+```
+
+It prints 0.5 everywhere, because the weights of the gate are still 0. The line with `gate[:, None]` is the one from our table. `found - x` is what the pass wants to add.
+
+Now write `torch.tensor([-1.9, -1.6, -0.6])` in the line with `extra`, in place of `torch.zeros(passes)`, and run it again. The gates become 0.13, 0.17 and 0.35, if you round them. We chose the three numbers so that they come out like the gates in the drawing. Squashed to between 0 and 1, −1.9 gives 0.13.
+
+</details>
+
+<details class="numbers"><summary>For the curious: how do you keep 576 experts busy?</summary>
+
+With points off for those that are picked too often, as in Part 3. But how many points?
+
+In DeepSeek-V3, each expert’s points go up or down by a small fixed amount after every training step. So they creep towards the right number. Neo-Flash-Base [works the number out](https://arxiv.org/abs/2609.28053). After each step, the training asks for every expert: how many points would have given it its fair share, one token in 144? With these points it goes into the next step.
+
+This is called **exact quantile balancing**, or EQB. The basic idea comes from Jianlin Su. Researchers at the German company Aleph Alpha made it exact.
+
+</details>
+
+<details class="numbers"><summary>For the curious: how the training went</summary>
+
+Neo-Flash-Base was trained on 2,016 GPUs, in 28 cabinets, in under 19 days. For the first 15 trillion tokens, each text that it learned from had up to about 65,000 tokens, and for the last 3 trillion up to about 524,000.
+
+Something broke about seven times a day. Chips got too hot, memory failed, or a part of the network was damaged. At first it took about 15 minutes until the training ran again. Then Arcee built a program that repairs many faults by itself. It is called Astromech. In the end it took 2 minutes, and more than nine in ten repairs needed nobody to help.
+
+</details>
+
+<details class="numbers"><summary>For the curious: the usual names of these parts</summary>
+
+You will meet these names in drawings of the model and in its code. There, layers are counted from 0, so layers 12 to 35 are our 13 to 36.
+
+| The usual name | In plain words |
+| --- | --- |
+| Token embedding, LM head | The first step and the last step |
+| Residual stream | The list that a token carries up through the layers |
+| x + β (h − x) | The gate at the end of a pass. x is the list before the pass, h the list after it, and β the gate. Gates of this kind, between layers and not between words, are from 2015. They were called [highway networks](https://arxiv.org/abs/1507.06228), and their makers write that the LSTM gave them the idea |
+| RMSNorm × g | Each look and each think step works on a copy of the list that is brought to a standard size. What the step found is brought to a standard size too, before it is added. Both times, each of the 2,304 numbers is also multiplied by a factor of its own, which training has found. The list itself is left alone, so it can grow |
+| Local, sliding window | The layers where a token sees only the newest 512 tokens |
+| Global, full causal | The layers where it sees the whole text so far |
+| Q 48 × 128, K 8 × 128, V 8 × 128 | 48 heads make requests, with 128 numbers each. There are only 8 labels and 8 contents, so six heads share a card (GQA in Part 3) |
+| RoPE, “no positions” | RoPE is a way to tell a label how far away it is. The window layers use it. In the layers that see the whole text, a card doesn’t say where it comes from |
+| QK-Norm | Requests and labels are brought to a standard size before they are compared |
+| a ln n + b | How loud a request is at place n in the text. Each head has learned its own a and b. The ln is a function that grows more and more slowly: from place 512 to place 524,000 it only about doubles |
+| Sigmoid gate, per channel | The knob for each number that comes back |
+| Logit + EQB bias | The router’s score for an expert, with its points off or extra. EQB is exact quantile balancing |
+| Bits per byte | The yes-or-no questions for each letter. Divide 1 by it, and you have the letters for each question |
+
+</details>
+
 ## The whole story on one page
 
 You have met thirteen ideas, and each one repairs something that went wrong before it. [](#table-short) has them all. The first five are about remembering, the other eight mostly about cost.
@@ -3831,6 +4232,7 @@ That was the last part. You can now read a sentence like the ones on X, say what
 <details class="qa"><summary>A card and a row in the phrase book are both lists of numbers that a word can use. What is the difference?</summary><p>A card is about this text. It is written while the model reads, and found by comparing a request with its label. A row was filled in training and is the same for every text. The last two or three words lead straight to it, with nothing to compare.</p></details>
 <details class="qa"><summary>Ask River-1-Base the four questions of <a href="#table-ask">the last table</a>. What does it answer?</summary><p>A word looks only at earlier words, in 46 layers only at the newest 2,048 and in 16 at all of them. It carries cards, and no sheet. River mentions no layer that is used twice. And it does look things up in a table: 48 rows for each token.</p></details>
 <details class="qa"><summary>In River-1-Base a token carries four lists, and they trade parts at every step. Why must the shares add up to 100%?</summary><p>So that a trade makes the total neither bigger nor smaller. There are 124 trades, one after another. If each made the numbers only 10% bigger, they would be about 136,000 times as big at the end.</p></details>
+<details class="qa"><summary>River-1-Base stores 62 layers, and Neo-Flash-Base stores 48. In which of them does a token go through more layers?</summary><p>In Neo-Flash-Base. Its middle 24 layers run three times, so a token goes through 12 + 72 + 12 = 96. In River-1-Base every layer runs once, so it is 62. The layers that are stored say how much memory a model needs. The layers that run say how much work it is.</p></details>
 <details class="qa"><summary>What do all the ideas in this post have in common?</summary><p>Each one repairs what a model can remember, or what it costs to run. A window can’t see far, so we carry a note. One note is too small, so we keep a card for every word. The cards pile up, so some models go back to a sheet in most of their layers, and keep the cards only in a few.</p></details>
 
 Now pick the idea you like best, and explain it to a friend today.
@@ -3839,7 +4241,7 @@ Now pick the idea you like best, and explain it to a friend today.
 
 - **It is mostly one task, with tiny models.** Reading numbers aloud is about looking things up. Other tasks may rank these models differently, and 150,000 weights say little about models a million times larger.
 - **Most numbers for large models are not ours.** They come from the papers and files we link to.
-- **We ran none of the hybrids in Part 5.** What we did there ourselves is count layers and multiply sizes. The 43 models of one gallery are not all models, and in a few months the count may look different. What we say about River-1-Base comes from its makers.
+- **We ran none of the hybrids in Part 5.** What we did there ourselves is count layers and multiply sizes. The 43 models of one gallery are not all models, and in a few months the count may look different. What we say about River-1-Base and Neo-Flash-Base comes mostly from their makers.
 
 <details class="numbers"><summary>For the curious: how the tests were run</summary>
 
