@@ -932,3 +932,91 @@ export const lists: Drawing = {
     return foot + s.pick(40, 75);
   },
 };
+
+export const neo: Drawing = {
+  alt: 'Two rows of bars, one bar for each layer of Neo-Flash-Base. The upper row is what the model stores, 48 layers: 12, then 24 in a frame, then 12. The lower row is what a token goes through, 96 layers: the first 12 once, the framed 24 three times, one pass after the other, and the last 12 once. At the end of each pass stands a gate. Every eighth bar is tall. There a token sees the whole text, and in all others only the newest 512 tokens. That makes 6 tall bars above and 12 below.',
+  draw(s) {
+    const pitch = s.pick(6, 2.75), w = pitch - s.pick(1.6, 0.75), gap = s.pick(24, 12), tall = s.pick(60, 52), short = s.pick(20, 18), pad = s.pick(5, 3);
+    const wide = (layers: number) => layers * pitch - (pitch - w);
+    const group = (x: number, low: number, first: number, count: number, framed: boolean) => {
+      if (framed) s.box(x - pad, low - tall - 7, wide(count) + 2 * pad, tall + 14, { fill: 'amber', faint: true });
+      for (let i = 0; i < count; i++) { const all = (first + i) % 8 === 0, h = all ? tall : short; s.cells(x + i * pitch, low - h, 1, 1, [w, h], all ? 'violet' : 'blue'); }
+    };
+    const keys = s.key(0, 8, [['blue', 'sees the newest 512 tokens'], ['violet', 'sees the whole text']]);
+    s.dot(s.pick(366, 177), s.pick(8, keys - 8), 5, 'deep'); s.text(s.pick(378, 189), s.pick(8, keys - 8), 'gate', { size: 13, anchor: 'start' });
+    // what is stored
+    const title = keys + 26, low = title + 24 + tall, x0 = (s.W - 48 * pitch - 2 * gap) / 2, core = x0 + 12 * pitch + gap;
+    s.text(0, title, 'What is stored: 48 layers', { size: 14, weight: 600, anchor: 'start' });
+    group(x0, low, 1, 12, false); group(core, low, 13, 24, true); group(core + 24 * pitch + gap, low, 37, 12, false);
+    // what a token goes through
+    const second = low + s.pick(50, 46), base = second + 24 + tall, start = (i: number) => (i ? 12 * pitch + gap + (i - 1) * (24 * pitch + gap) : 0);
+    s.text(0, second, 'What a token goes through: 96 layers', { size: 14, weight: 600, anchor: 'start' });
+    const name = (i: number, count: number, label: string) => s.text(start(i) + wide(count) / 2, base + 22, label, { size: 13, tone: 'soft' });
+    s.at(0.6, () => { group(start(0), base, 1, 12, false); name(0, 12, 'once'); });
+    [1, 2, 3].forEach(pass => {
+      const time = 0.4 + pass * 1.3, x = start(pass);
+      s.lit({ x: core - pad, y: low - tall - 7, w: wide(24) + 2 * pad, h: tall + 14 }, time, time + 1.1);
+      s.at(time, () => { group(x, base, 13, 24, true); name(pass, 24, s.pick(['first pass', 'second pass', 'third pass'], ['pass 1', 'pass 2', 'pass 3'])[pass - 1]); });
+      s.at(time + 0.8, () => s.dot(x + 24 * pitch + (gap - pitch + w) / 2, base - tall / 2, s.pick(5, 2.8), 'deep'));
+    });
+    s.at(5.6, () => { group(start(4), base, 37, 12, false); name(4, 12, 'once'); });
+    return base + 32;
+  },
+};
+
+export const neoplan: Drawing = {
+  alt: 'The plan of Neo-Flash-Base, from top to bottom. 1: the first step turns the token into a list of 2,304 numbers. 2: layers 1 to 12, each once. Then a large frame, layers 13 to 36, three times. It shows one of these 24 layers. 3: the look. Seven of eight layers see the newest 512 tokens, every eighth sees the whole text, with louder requests. A knob for each number can turn down what was found, and the rest is added to the list. 4: the think step. 4 of 576 experts are picked by the router, 1 more expert helps every token, and the result is added. 5: at the end of the frame, after layer 36, stands the gate. It gets the list from before the pass and the list from after it, and decides how much of the change counts. After the first and the second pass, a line leads from the gate back to the top of the frame. 6: after the third pass come layers 37 to 48, each once. 7: the last step gives every possible next token a score.',
+  draw(s) {
+    const W = s.W, side = s.pick(40, 16), frameX = 0.5, frameW = W - 1, spine = s.pick(40, 24), old = s.pick(16, 9), back = W - s.pick(22, 11), x0 = s.pick(150, 50), end = W - s.pick(46, 24), w = end - x0, pad = s.pick(14, 9), full = w - 2 * pad;
+    const number = (x: number, y: number, step: number) => { s.dot(x, y, 10, 'deep'); s.text(x, y, String(step), { size: 13, weight: 600, tone: 'white' }); };
+    const bar = (y: number, step: number, label: string, h = 36) => { s.box(side, y, W - 2 * side, h, { fill: 'white' }); number(side + 20, y + h / 2, step); s.text(side + 38, y + h / 2 - (label.split('\n').length - 1) * 9, label, { size: 14, weight: 500, anchor: 'start' }); return y + h; };
+    const head = (y: number, h: number, fill: 'violet' | 'amber', step: number, title: string) => { s.box(x0, y, w, h, { fill, faint: true }); number(x0 + pad + 10, y + 21, step); s.text(x0 + pad + 28, y + 21, title, { size: 15, weight: 600, anchor: 'start' }); };
+    const down = (x: number, from: number, to: number) => s.arrow([[x, from], [x, to]], { tone: 'ink' });
+
+    let y = bar(0, 1, s.pick('First step: the token becomes a list of 2,304 numbers', 'First step: the token\nbecomes 2,304 numbers'), s.pick(36, 50));
+    down(W / 2, y + 2, y + 18); y = bar(y + 22, 2, 'Layers 1 to 12, each once');
+
+    // the part that goes round
+    const top = y + 24, start = top + 62;
+    const look = start + 20, half = (full - 10) / 2, kindH = s.pick(54, 54), kinds = look + 42, knob = kinds + (s.narrow ? 2 * kindH + 8 : kindH) + 10, lookH = knob - look + 34 + pad;
+    const think = look + lookH + 18, desk = think + 42, thinkH = (s.narrow ? 2 * 50 + 8 : 50) + 42 + pad;
+    const gate = think + thinkH + 26, gateH = s.pick(66, 86), low = gate + gateH + 14;
+    s.box(frameX, top, frameW, low - top, { fill: 'none', dash: true });
+    down(W / 2, y + 2, top - 3);
+    s.text(s.pick(20, 12), top + 22, s.pick('Layers 13 to 36, three times. One of these 24 layers:', 'Layers 13 to 36, three times.\nOne of these 24 layers:'), { size: 15, weight: 600, anchor: 'start' });
+    s.line([[spine, start], [spine, gate - 3]], { tone: 'blue' });
+    s.arrow([[old, start], [old, gate - 5]], { tone: 'soft', dash: true });
+    s.line([[old, start], [spine, start]], { tone: 'soft' });
+    s.arrow([[spine, gate - 12], [spine, gate - 5]], { tone: 'blue' });
+    const read = (at: number) => s.arrow([[spine + 3, at], [x0 - 5, at]], { tone: 'ink' });
+    const add = (at: number) => { s.arrow([[x0, at], [spine + 5, at]], { tone: 'ink' }); if (!s.narrow) s.text((spine + x0) / 2, at - 12, 'add', { size: 13 }); };
+
+    s.at(1, () => {
+      head(look, lookH, 'violet', 3, 'Look'); read(look + 30);
+      s.box(x0 + pad, kinds, s.pick(half, full), kindH, { label: '7 of 8 layers', sub: 'the newest 512 tokens', size: 14 });
+      s.box(s.pick(x0 + pad + half + 10, x0 + pad), s.pick(kinds, kinds + kindH + 8), s.pick(half, full), kindH, { label: 'Every 8th layer: the whole text', sub: 'with louder requests', size: s.pick(14, 13) });
+      s.box(x0 + pad, knob, full, 34, { label: s.pick('A knob for each number that comes back', 'A knob for each number'), size: 13, weight: 400 });
+      add(look + lookH - 31);
+    }, { faint: true });
+    s.at(2.2, () => {
+      head(think, thinkH, 'amber', 4, 'Think'); read(think + 30);
+      s.box(x0 + pad, desk, s.pick(half, full), 50, { label: '4 of 576 experts', sub: 'picked by the router', size: 14 });
+      s.box(s.pick(x0 + pad + half + 10, x0 + pad), s.pick(desk, desk + 58), s.pick(half, full), 50, { label: '1 more expert', sub: 'helps every token', size: 14 });
+      add(think + thinkH - 25);
+    }, { faint: true });
+    s.at(3.4, () => {
+      const gx = s.pick(8, 5), gw = end - gx;
+      s.box(gx, gate, gw, gateH, { fill: 'green' }); number(gx + 20, gate + 22, 5);
+      s.text(gx + 38, gate + 22, 'Gate, only after layer 36', { size: 15, weight: 600, anchor: 'start' });
+      s.text(gx + 38, gate + 45, s.pick('How much of the change counts, from the list before the pass to the list after it?', 'How much of the change counts,\nfrom before the pass to after it?'), { size: 13, anchor: 'start' });
+    }, { faint: true });
+    s.at(4.2, () => s.arrow([[end + 2, gate + gateH / 2], [back, gate + gateH / 2], [back, start], [spine + 6, start]], { tone: 'violet' }));
+    if (!s.narrow) s.at(4.2, () => s.text(back - 8, start - 12, 'after passes 1 and 2: once more', { size: 13, anchor: 'end' }));
+
+    down(W / 2, low + 2, low + 30);
+    s.text(W / 2 + 10, low + 15, 'after pass 3', { size: 13, anchor: 'start' });
+    y = bar(low + 34, 6, 'Layers 37 to 48, each once');
+    down(W / 2, y + 2, y + 18);
+    return bar(y + 22, 7, s.pick('Last step: a score for every possible next token', 'Last step: a score for\nevery possible next token'), s.pick(36, 50)) + 1;
+  },
+};
