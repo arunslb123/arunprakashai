@@ -20,6 +20,9 @@ import RnnDemo from '../../../components/RnnDemo.astro';
 import MixDemo from '../../../components/MixDemo.astro';
 import DeskDemo from '../../../components/DeskDemo.astro';
 import LoudDemo from '../../../components/LoudDemo.astro';
+import BlameDemo from '../../../components/BlameDemo.astro';
+import SlotDemo from '../../../components/SlotDemo.astro';
+import SharesDemo from '../../../components/SharesDemo.astro';
 import Torch1Demo from '../../../components/Torch1Demo.astro';
 import Torch2Demo from '../../../components/Torch2Demo.astro';
 import Torch3Demo from '../../../components/Torch3Demo.astro';
@@ -98,6 +101,9 @@ const schema = {
       {post.body?.includes('data-demo="mix') && <MixDemo />}
       {post.body?.includes('data-demo="desk') && <DeskDemo />}
       {post.body?.includes('data-demo="loud') && <LoudDemo />}
+      {post.body?.includes('data-demo="blame') && <BlameDemo />}
+      {post.body?.includes('data-demo="slot') && <SlotDemo />}
+      {post.body?.includes('data-demo="shares') && <SharesDemo />}
       {post.body?.includes('data-demo="forecast') && <ForecastDemo />}
       {post.body?.includes('data-demo="cache') && <CacheDemo />}
       {post.body?.includes('data-demo="colab') && <ColabDemo />}

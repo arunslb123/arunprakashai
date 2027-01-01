@@ -1,0 +1,44 @@
+---
+// The figure in the RNN to transformer post where the reader picks what every note multiplies the blame by (src/scripts/blame.ts).
+---
+<script>
+  import '../scripts/blame';
+</script>
+
+<style is:global>
+  [data-demo='blame'] {
+    .slide output { min-width: 2.25rem; text-align: right; }
+    .by { margin-top: 0.3rem; }
+    .by b { font-variant-numeric: tabular-nums; }
+    .sentence { margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
+
+    /* a column for each note and one for the wrong word, which stands a little apart. What is left after 30, 20 and 10 notes is under them, in the same grid. */
+    .way, .after { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)) 0.25rem minmax(0, 1fr); column-gap: 2px; margin-right: 2.25rem; }
+    .way { position: relative; height: 12rem; margin-top: 2.6rem; border-bottom: 1px solid var(--ink-soft); }
+    .way::before { content: ''; position: absolute; inset: 0 0 auto; border-top: 1px solid var(--rule); }
+    .way i { position: relative; }
+    .way i:last-of-type { grid-column: 32; }
+    .way i::before, .way i::after { content: ''; position: absolute; inset: auto 0 0; }
+    .way i::before { height: var(--one); background: color-mix(in srgb, var(--grey-fill) 60%, transparent); }
+    .way i::after { height: var(--v); border-radius: 2px 2px 0 0; background: var(--coral); }
+    .way s { position: absolute; inset: auto 0 var(--one); border-top: 1.5px dashed var(--ink-soft); }
+    .way span { position: absolute; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .way .one { left: calc(100% + 0.6rem); bottom: calc(var(--one) - 0.45em); }
+    .way .top { bottom: calc(100% + 0.4rem); } /* the tallest bar fills the chart, so the scale changes with it */
+
+    .ends { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 2.25rem 0 0; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.35; }
+    .ends i { position: relative; flex: 1; border-top: 1px solid var(--ink-soft); }
+    .ends i::before { content: ''; position: absolute; left: 1px; top: -4px; width: 6px; height: 6px; border: solid var(--ink-soft); border-width: 0 0 1px 1px; transform: rotate(45deg); }
+    .after { margin-top: 0.9rem; font-size: 0.8125rem; line-height: 1.35; }
+    .after p { display: grid; justify-content: center; justify-items: center; grid-row: 1; color: var(--ink-soft); white-space: nowrap; }
+    .after b { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+    .after p:first-child { justify-content: start; justify-items: start; }
+  }
+  @container (max-width: 30rem) { [data-demo='blame'] .sentence { min-height: 2.4em; } }
+  /* until the script has put its slider above the chart, its room is kept free. The slider says what the line under the title says. */
+  @media screen and (scripting: enabled) {
+    [data-demo='blame'] .by { display: none; }
+    [data-demo='blame'] .chart-title:first-child { padding-top: 4.25rem; }
+    @container (max-width: 30rem) { [data-demo='blame'] .chart-title:first-child { padding-top: 5.775rem; } }
+  }
+</style>

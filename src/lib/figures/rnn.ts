@@ -729,7 +729,7 @@ export const asks: Drawing = {
         const top = y + 24;
         s.box(0, top, 126, 46, { fill: 'white', label: '3 sheet layers', sub: copied ? 'asked for carrot' : 'asked for mango', dash: copied });
         s.arrow([[132, top + 23], [176, top + 23]], { tone: 'ink', dash: copied });
-        s.box(182, top, 130, 46, { fill: 'amber', label: `wants ${wanted}`, sub: copied ? 'the copied list' : 'the last word’s list' });
+        s.box(182, top, 130, 46, { fill: 'amber', label: `wants ${wanted}`, sub: copied ? 'with the copy in it' : 'the last word’s list' });
         s.arrow([[247, top + 52], [247, top + 74]], { tone: 'ink' });
         const low = top + 100;
         s.text(156, low - 13, 'layer with cards', { anchor: 'start', size: 13, tone: 'soft' });
@@ -742,7 +742,7 @@ export const asks: Drawing = {
       const top = y + 24, high = 4 * ch + 3 * cg, mid = top + high / 2;
       s.box(0, mid - 25, 130, 50, { fill: 'white', label: '3 sheet layers', sub: copied ? 'asked for carrot' : 'asked for mango', dash: copied });
       s.arrow([[136, mid], [180, mid]], { tone: 'ink', dash: copied });
-      s.box(186, mid - 25, 128, 50, { fill: 'amber', label: `wants ${wanted}`, sub: copied ? 'the copied list' : 'the last word’s list' });
+      s.box(186, mid - 25, 128, 50, { fill: 'amber', label: `wants ${wanted}`, sub: copied ? 'with the copy in it' : 'the last word’s list' });
       s.lit({ x: 186, y: mid - 25, w: 128, h: 50 }, start, start + 1.2);
       const cy = top + found * (ch + cg) + ch / 2;
       s.arrow([[320, mid], [342, mid], [342, cy], [362, cy]], { tone: 'ink' });
@@ -754,7 +754,7 @@ export const asks: Drawing = {
     };
     const first = row(8, 'Asked for mango', 'mango', false, 0) + s.pick(24, 22);
     s.rule(first);
-    return row(first + 26, s.pick('Asked for mango, with the list from the other question', 'Asked for mango, with the other list'), 'carrot', true, 3) + 4;
+    return row(first + 26, s.pick('Asked for mango, with the copy about carrot', 'Asked for mango, with the copy'), 'carrot', true, 3) + 4;
   },
 };
 

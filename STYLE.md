@@ -65,7 +65,7 @@ The page adds the numbers. Never type one.
 | A video | `<figure class="figure video" id="video-…" data-video="post/name"><figcaption>…</figcaption></figure>`, see [Videos](#videos) |
 | Code explained line by line | Start the block with ` ```python numbered `, then a numbered list with one item for each line |
 | What a piece of code printed | A block that starts with ` ```text printed `, right under the code |
-| A numbered table | The Markdown table, then `*Table: The caption. {#table-name}*`. With `{#table-name .stack}` each row is a block on a phone, which suits columns of words |
+| A numbered table | The Markdown table, then `*Table: The caption. {#table-name}*`. With `{#table-name .stack}` each row is a block on a phone, which suits columns of words. A table without a caption does this by itself when it is too wide for a phone |
 | A numbered table in HTML | `<figure class="figure tabular" id="table-…"><table>…</table><figcaption>…</figcaption></figure>` |
 
 In HTML, leave no other empty line inside a `<figure>`, or Markdown cuts it in two. Add `class="full"` to a table with five columns or more. A table with `class="verdicts"` compares claims with findings; copy the one in the example post.
