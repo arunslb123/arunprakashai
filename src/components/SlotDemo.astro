@@ -1,0 +1,54 @@
+---
+// The figure in the RNN to transformer post where the reader sets the three gates of one slot of an LSTM's note (src/scripts/slot.ts).
+---
+<script>
+  import '../scripts/slot';
+</script>
+
+<style is:global>
+  [data-demo='slot'] {
+    /* a line for each step: its name and sliders, and beside them the sum and its bar */
+    .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 2.25rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+    .do { color: var(--ink); font-weight: 600; line-height: 1.4; }
+    .sum, .track, .ends { grid-column: 2; }
+    .sum { grid-row: 1 / span 2; display: grid; grid-template-columns: 4rem 1.5rem 5.25rem 1.5rem minmax(0, 1fr); align-items: end; color: var(--ink); text-align: center; }
+    .sum span { display: grid; gap: 0.2rem; }
+    .sum small { color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.3; }
+    .sum i { font-style: normal; line-height: 2.25rem; }
+    .sum b { display: block; border: 1px solid var(--grey-line); border-radius: 2px; background: var(--paper); font-weight: 600; line-height: calc(2.25rem - 2px); font-variant-numeric: tabular-nums; }
+    .sum .less::after { content: '−'; visibility: hidden; } /* as wide as the minus sign on the left, so that the digits stay where they are */
+
+    /* violet is what the slot remembers, amber what is written in now, green what comes out */
+    .sum .was { border-color: var(--violet-line); background: var(--violet-fill); }
+    .sum .fresh { border-color: var(--amber-line); background: var(--amber-fill); }
+    .sum .seen { border-color: var(--green-line); background: var(--green-fill); }
+    .track { margin-top: 0.75rem; }
+    .track::after { content: ''; position: absolute; inset: -4px auto -4px calc(50% - 0.5px); width: 1px; background: var(--ink); }
+    .track i { background: var(--violet); }
+    .track .fresh { background: var(--amber); }
+    .track .seen { background: var(--green); }
+    .track .below { border-radius: 2px 0 0 2px; }
+    .ends { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.5rem; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+    .ends :first-child { text-align: left; }
+    .ends :last-child { text-align: right; }
+
+    .settings { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 0.75rem; margin: 0; }
+    .settings > .name.name { margin: 0; padding: 0; line-height: 2.5rem; }
+    .slide output { display: none; } /* the box beside the slider has the number */
+  }
+  @container (max-width: 37rem) {
+    [data-demo='slot'] {
+      .step { grid-template-columns: minmax(0, 1fr); margin-top: 0.9rem; padding-top: 0.8rem; }
+      .sum, .track, .ends { grid-column: 1; }
+      .sum { grid-row: auto; grid-template-columns: 3.5rem 1.15rem 5.2rem 1.15rem minmax(0, 1fr); margin-top: 0.5rem; }
+      .track { margin-top: 0.6rem; }
+      .settings { max-width: 26rem; }
+    }
+  }
+  /* until the script has put its sliders under the names of the steps, their room is kept free */
+  @media screen and (scripting: enabled) {
+    [data-demo='slot'] .step:nth-of-type(-n + 2) .do:has(+ .sum) { padding-bottom: 5rem; }
+    [data-demo='slot'] .step:nth-of-type(4) .do:has(+ .sum) { padding-bottom: 2.5rem; }
+    @container (max-width: 37rem) { [data-demo='slot'] .step:not(:nth-of-type(3)) .sum { margin-top: 0.1rem; } }
+  }
+</style>

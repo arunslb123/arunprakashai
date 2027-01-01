@@ -302,14 +302,19 @@
 .verdicts .no::before { background: var(--coral); border-color: var(--coral); }
 .verdicts .part::before { background: linear-gradient(90deg, var(--ink-soft) 50%, transparent 50%); }
 
-/* {#table-name .stack} after a caption: on a phone each row is a block, with the heading of a column before its cell */
+/* On a phone each row is a block, with the heading of a column before its cell: {#table-name .stack} after a caption,
+   and .rows, which a table in the text gets by itself when it is too wide (crowded in src/lib/rehype-post.mjs) */
 @media (max-width: 44rem) {
-  .prose .stack :is(table, tbody, tr, td) { display: block; }
-  .prose .stack .table { background: none; }
-  .prose .stack thead { display: none; }
-  .prose .stack tr { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
-  .prose .stack td { padding: 0 0 0.35rem; border: 0; }
-  .prose .stack td + td::before { content: attr(data-label) ': '; color: var(--ink-soft); }
+  .prose :is(.stack, .rows) :is(table, tbody, tr, td) { display: block; }
+  .prose :is(.stack .table, .rows) { background: none; }
+  .prose :is(.stack, .rows) thead { display: none; }
+  .prose :is(.stack, .rows) tr { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .prose .rows tr:first-child { border-top: 1px solid var(--rule-strong); }
+  .prose :is(.stack, .rows) td { padding: 0 0 0.35rem; border: 0; text-align: left; }
+  .prose :is(.stack td + td, .rows td[data-label]:not([data-label='']))::before { content: attr(data-label) ': '; color: var(--ink-soft); }
+  .prose .rows td:empty { display: none; }
+  .prose .rows td:first-child { color: var(--ink); font-weight: 600; }
+  .prose .rows td:first-child::before { font-weight: 400; }
 }
 
 .prose .output .data table { width: auto; font-size: 0.8125rem; line-height: 1.35; font-variant-numeric: tabular-nums; }

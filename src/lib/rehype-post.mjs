@@ -63,6 +63,24 @@ function markNumbers(table) {
   }
 }
 
+/** Gives each cell the heading of its column, which a phone shows before the cell when the rows of a table are blocks. */
+function labelCells(table) {
+  const heads = [];
+  visit(table, 'element', cell => { if (cell.tagName === 'th') heads.push(textOf(cell)); });
+  visit(table, 'element', row => { if (row.tagName === 'tr') row.children.filter(cell => cell.tagName === 'td').forEach((cell, i) => { cell.properties.dataLabel = heads[i]; }); });
+}
+
+/** Is a table of words too wide for a phone, or so narrow there that a sentence gets two words to a line? Widths are guessed from the longest word of each column. Tables of numbers stay tables. */
+function crowded(table) {
+  const rows = [];
+  visit(table, 'element', node => { if (node.tagName === 'tr') rows.push(node.children.filter(cell => /^t[hd]$/.test(cell.tagName))); });
+  const columns = rows[0]?.length ?? 0;
+  if (columns < 3 || rows.some((row, i) => row.length !== columns || (i && row.some(cell => cell.tagName === 'th')))) return false;
+  const words = rows.map(row => row.map(cell => textOf(cell).trim())), longest = Math.max(...words.slice(1).flatMap(row => row.slice(1)).map(cell => cell.length));
+  const width = words[0].reduce((sum, _, i) => sum + Math.max(80, 29 + 8.5 * Math.max(...words.flatMap(row => row[i].split(/\s+/)).map(word => word.length))), 0);
+  return longest > 24 && (width > 350 || columns > 3 || longest > 60);
+}
+
 /** A web address shown as text: undoes the typographic dash and lets the line break at its parts, not inside a word. */
 function address(link) {
   visit(link, 'text', text => { text.value = text.value.replace(/—/g, '--'); });
@@ -138,11 +156,7 @@ async function figures(tree) {
     if (table?.tagName !== 'table') throw new Error(`The caption "${textOf(only)}" does not follow a table.`);
     only.children[0].value = only.children[0].value.replace(/^Table: /, '');
     const { stack, ...id } = takeId(only.children);
-    if (stack) {
-      const heads = [];
-      visit(table, 'element', cell => { if (cell.tagName === 'th') heads.push(textOf(cell)); });
-      visit(table, 'element', row => { if (row.tagName === 'tr') row.children.filter(cell => cell.tagName === 'td').forEach((cell, i) => { cell.properties.dataLabel = heads[i]; }); });
-    }
+    if (stack) labelCells(table);
     parent.children.splice(before, index - before + 1, element('figure', { className: ['figure', 'tabular', ...(stack ? ['stack'] : [])], ...id }, [table, element('figcaption', {}, only.children)]));
     return before + 1;
   });
@@ -209,6 +223,12 @@ export function rehypePost() {
     newTabs(tree);
     // Before the tables are wrapped, because their contents are skipped below.
     visit(tree, 'element', node => { if (node.tagName === 'img' && /^https?:/.test(node.properties.src ?? '')) Object.assign(node.properties, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); });
+    // A table in the text that is too wide for a phone shows its rows as blocks there. One with a caption says so itself, and saved output stays as it was printed.
+    const rows = new Set();
+    visit(tree, 'element', node => {
+      if (has(node, 'output') || node.tagName === 'figure') return SKIP;
+      if (node.tagName === 'table' && crowded(node)) { labelCells(node); rows.add(node); }
+    });
     visit(tree, 'element', node => { if (node.tagName === 'th' && !textOf(node).trim()) { node.tagName = 'td'; delete node.properties.scope; } }); // the empty corner of a table heads nothing
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName === 'table' && !(parent.type === 'element' && has(parent, 'table'))) {
@@ -216,7 +236,7 @@ export function rehypePost() {
         let short = true;
         visit(node, 'element', cell => { if (/^t[hd]$/.test(cell.tagName) && textOf(cell).length > 60) short = false; });
         if (short) markNumbers(node);
-        parent.children[index] = wrap(short && node.children.length ? 'table data' : 'table', [node], { tabIndex: 0, role: 'group', ariaLabel: 'Table' });
+        parent.children[index] = wrap(`table${short && node.children.length ? ' data' : ''}${rows.has(node) ? ' rows' : ''}`, [node], { tabIndex: 0, role: 'group', ariaLabel: 'Table' });
         return SKIP;
       }
       if (node.tagName === 'a' && /^https?:\/\//.test(textOf(node))) { address(node); return SKIP; }
