@@ -34,6 +34,12 @@
     .track .new, .key .new { background: var(--violet); }
     .bars .run { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.4; }
   }
+  .figure.ladder {
+    .bars .run { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.3rem; }
+    .run i { flex: none; width: calc((100% - 6.5rem) * var(--part)); height: 0.3rem; border-radius: 1px; }
+    .run b { font-weight: 400; white-space: nowrap; }
+    .run i, .key .long { background: var(--amber); }
+  }
   [data-demo='imagenet:grow'] {
     .settings { margin: 1rem 0; }
     .filters { display: block; width: 100%; height: auto; image-rendering: pixelated; }
