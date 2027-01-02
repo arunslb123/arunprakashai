@@ -18,6 +18,8 @@ for folder in ('squash176', 'squash256'):
 if '--dev' in sys.argv:                                         # only for networks that never saw these pictures
     train = Store('squash176', 'train', 'cpu')
     dev = torch.from_numpy(np.random.default_rng(2027).permutation(train.n))[:DEV_N]
-    r['dev 176 at 128'] = evaluate(net, train, dev, 128, 0.875, True)
+    for folder, store, idx in (('squash176', train, dev), ('squash256', Store('squash256', 'dev', 'gpu'), torch.arange(DEV_N))):
+        for res in (128, 160, 192):
+            r[f'dev {folder[6:]} at {res}'] = evaluate(net, store, idx, res, 0.875, True)
 print(json.dumps(r))
 open(f'{OUT}/checks.jsonl', 'a').write(json.dumps(r) + '\n')
