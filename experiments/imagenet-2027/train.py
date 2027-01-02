@@ -221,18 +221,27 @@ def test_view(batch, res, src, frac, flip, dx=0, dy=0):
 
 # ---------------------------------------------------------------- the 2012 network
 
+class Bright(nn.Module):
+    """The brightness normalisation of the paper: each map is divided by what its five neighbours see at the same place.
+    The same sums as nn.LocalResponseNorm(5, 1e-4, 0.75, 2), written so that the compiler can make one step of them."""
+
+    def forward(self, x):
+        s = F.pad(x.float().square(), (0, 0, 0, 0, 2, 2))
+        near = s[:, :-4] + s[:, 1:-3] + s[:, 2:-2] + s[:, 3:-1] + s[:, 4:]
+        return (x * (2 + 1e-4 / 5 * near) ** -0.75).to(x.dtype)             # the 2012 code also divides 1e-4 by 5
+
+
 class AlexNet(nn.Module):
     """As in the paper, and as in the 2012 code where the two differ (computerhistory/AlexNet-Source-Code).
     groups=2 is its split over two cards: each half sees only its own channels."""
 
     def __init__(self, classes=1000):
         super().__init__()
-        lrn = lambda: nn.LocalResponseNorm(5, alpha=1e-4, beta=0.75, k=2)   # torch divides alpha by 5, and so did the 2012 code
         pool = lambda: nn.MaxPool2d(3, 2)
         r = lambda: nn.ReLU(inplace=True)
         self.features = nn.Sequential(
-            nn.Conv2d(3, 96, 11, 4, 2), r(), lrn(), pool(),
-            nn.Conv2d(96, 256, 5, 1, 2, groups=2), r(), lrn(), pool(),
+            nn.Conv2d(3, 96, 11, 4, 2), r(), Bright(), pool(),
+            nn.Conv2d(96, 256, 5, 1, 2, groups=2), r(), Bright(), pool(),
             nn.Conv2d(256, 384, 3, 1, 1), r(),
             nn.Conv2d(384, 384, 3, 1, 1, groups=2), r(),
             nn.Conv2d(384, 256, 3, 1, 1, groups=2), r(), pool())
@@ -500,7 +509,7 @@ def main():
     rest = [q for q in model.parameters() if id(q) not in fid]
     decay, plain = [q for q in rest if q.ndim > 1], [q for q in rest if q.ndim <= 1]
     sgd = torch.optim.SGD([{'params': decay, 'weight_decay': a.wd, 'times': 1}, {'params': plain, 'weight_decay': 0, 'times': 2 if alex else 1}],
-                          lr=0.1, momentum=0.9, nesterov=not alex, foreach=True)
+                          lr=0.1, momentum=0.9, nesterov=not alex, fused=DEV == 'cuda')
     muon = Muon(filters, a.mom) if filters else None
 
     avg = {k: v.detach().clone().float() for k, v in model.state_dict().items() if v.is_floating_point()} if a.ema else None
