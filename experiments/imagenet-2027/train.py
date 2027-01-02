@@ -215,7 +215,8 @@ def test_view(batch, res, src, frac, flip, dx=0, dy=0):
     y, c, lab, asp = batch
     fw, fh = frac * (1 / asp).clamp(max=1), frac * asp.clamp(max=1)
     fl = torch.full((len(y),), flip, device=y.device)
-    return look(y, c, 0.5, 0.5, fw, fh, fl, res, src), lab
+    mid = torch.full_like(asp, 0.5)
+    return look(y, c, mid, mid, fw, fh, fl, res, src), lab
 
 
 # ---------------------------------------------------------------- the 2012 network
