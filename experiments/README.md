@@ -9,6 +9,7 @@ Some posts on the blog were tested again after they were written, to answer a qu
 | `borrowed-notes` | [Does Claude’s reasoning help a small model, or just the answer?](https://arunprakash.ai/posts/2026/borrowed-notes.html) |
 | `forecast-own-learning` | [Forecasting what training breaks](https://arunprakash.ai/posts/2026/forecast-own-learning.html) |
 | `glm-5-4-loop` | [What does the loop in GLM-5.4 actually do?](https://arunprakash.ai/posts/2026/glm-5-4-loop.html) |
+| `imagenet-2027` | [ImageNet then and now: six days in 2012, six minutes in 2027](https://arunprakash.ai/posts/2027/imagenet-2027.html) |
 
 ## The code of a teaching series
 

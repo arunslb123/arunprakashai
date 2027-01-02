@@ -29,7 +29,7 @@ export const weights: Drawing = {
     s.text(s.W, 24 + h + 24, 'layer 8: 4.1', { size: 13, anchor: 'end' });
     s.line([[old[3].x + old[3].w / 2, 24 + h + 5], [old[3].x + old[3].w / 2, 24 + h + 14]]);
     const y = 24 + h + 56;
-    const now = bar(y, s.pick('Our ResNet-18: 11.7 million weights', 'ResNet-18, 2015: 11.7 million weights'), RES, 'violet');
+    const now = bar(y, 'Our ResNet-18: 11.7 million weights', RES, 'violet');
     s.text(now[1].x + now[1].w + 12, y + 24 + h / 2, s.pick('19 filter layers: 11.2, last layer: 0.5', 'filters: 11.2, last layer: 0.5'), { size: 13, anchor: 'start' });
     return y + 24 + h + 4;
   },
