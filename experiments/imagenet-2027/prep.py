@@ -2,6 +2,7 @@
 
 python prep.py squash --size 192     whole picture, squeezed into a square  (for the 2027 recipe)
 python prep.py jpeg                  the JPEG files as they are, one after the other (for AlexNet; the card unpacks them)
+python prep.py squash --shards 5     only the first 5 of 52 files: about 95 kinds, all of them animals
 python prep.py fake   --size 64      made-up pictures, to test the code
 
 Each picture is kept the way a JPEG keeps it: one brightness number per pixel (Y) and the two
@@ -41,13 +42,16 @@ def encode(job):
 def shard(task):
     """One parquet file -> its slice of the big arrays. Runs in its own process."""
     import pyarrow.parquet as pq
-    path, start, out, mode, S, n = task
+    path, start, out, mode, S, n, kinds = task
     Y = np.memmap(f'{out}/Y.bin', np.uint8, 'r+', shape=(n, S, S))
     C = np.memmap(f'{out}/C.bin', np.uint8, 'r+', shape=(n, 2, S // 2, S // 2))
     L = np.memmap(f'{out}/label.bin', np.int16, 'r+', shape=(n,))
     A = np.memmap(f'{out}/aspect.bin', np.float32, 'r+', shape=(n,))
     i = start
     for batch in pq.ParquetFile(path).iter_batches(batch_size=256):
+        if kinds:
+            import pyarrow.compute as pc
+            batch = batch.filter(pc.less(batch.column('label'), kinds))
         imgs, labs = batch.column('image'), batch.column('label').to_numpy()
         for k in range(len(batch)):
             Y[i], C[i], A[i] = encode((imgs[k]['bytes'].as_py(), mode, S))
@@ -56,18 +60,26 @@ def shard(task):
     return i - start
 
 
-def download():
+def download(shards=0):
     from huggingface_hub import snapshot_download
     t = time.time()
-    d = snapshot_download(REPO, revision=SHA, repo_type='dataset', allow_patterns=['data/train-*', 'data/val-*'],
+    some = [f'data/train-{k:05d}-*' for k in range(shards)] if shards else ['data/train-*']
+    d = snapshot_download(REPO, revision=SHA, repo_type='dataset', allow_patterns=[*some, 'data/val-*'],
                           local_dir=f'{ROOT}/parquet', max_workers=16)
     return d, time.time() - t
 
 
-def build(split, mode, S, workers):
+def labels(path):
     import pyarrow.parquet as pq
+    return pq.read_table(path, columns=['label']).column('label').to_numpy()
+
+
+def build(split, mode, S, workers, shards=0):
+    """With shards, only the kinds of picture that are complete in the first files. The files are sorted by kind."""
     files = sorted(glob.glob(f'{ROOT}/parquet/data/{split}-*.parquet'))
-    rows = [pq.ParquetFile(f).metadata.num_rows for f in files]
+    kinds = int(labels(sorted(glob.glob(f'{ROOT}/parquet/data/train-*.parquet'))[shards - 1]).max()) if shards else 0
+    files = files[:shards] if shards and split == 'train' else files
+    rows = [int((labels(f) < (kinds or 1 << 30)).sum()) for f in files]
     n, starts = sum(rows), np.cumsum([0] + rows[:-1]).tolist()
     out = f'{ROOT}/{mode}{S}/{split}'
     os.makedirs(out, exist_ok=True)
@@ -77,11 +89,11 @@ def build(split, mode, S, workers):
     t = time.time()
     with Pool(workers) as p:
         done = 0
-        for k in p.imap_unordered(shard, [(f, s, out, mode, S, n) for f, s in zip(files, starts)]):
+        for k in p.imap_unordered(shard, [(f, s, out, mode, S, n, kinds) for f, s in zip(files, starts)]):
             done += k
             print(f'{split} {done:,}/{n:,}  {time.time() - t:.0f}s', flush=True)
     assert done == n
-    json.dump({'n': n, 'size': S, 'mode': mode}, open(f'{out}/meta.json', 'w'))
+    json.dump({'n': n, 'size': S, 'mode': mode, 'kinds': kinds or 1000}, open(f'{out}/meta.json', 'w'))
     return n, time.time() - t
 
 
@@ -150,6 +162,7 @@ if __name__ == '__main__':
     p.add_argument('--fake_mode', default='squash')
     p.add_argument('--n', type=int, default=4096)
     p.add_argument('--split', default='val,train')
+    p.add_argument('--shards', type=int, default=0)
     p.add_argument('--workers', type=int, default=os.cpu_count())
     a = p.parse_args()
     os.makedirs(ROOT, exist_ok=True)
@@ -159,13 +172,13 @@ if __name__ == '__main__':
         fake(a.size, a.fake_mode, a.n)
     else:
         log = {}
-        _, log['download_s'] = download()
+        _, log['download_s'] = download(a.shards)
         print(f'download {log["download_s"]:.0f}s', flush=True)
         if a.mode == 'jpeg':
             for split in a.split.split(','):
                 log[split + '_n'], log[split + '_s'] = jpeg(split)
         elif a.mode != 'download':
             for split in a.split.split(','):
-                log[split + '_n'], log[split + '_s'] = build(split, a.mode, a.size, a.workers)
+                log[split + '_n'], log[split + '_s'] = build(split, a.mode, a.size, a.workers, a.shards)
             json.dump(log, open(f'{ROOT}/{a.mode}{a.size}/log-{a.split}.json', 'w'))
         print(json.dumps(log))

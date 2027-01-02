@@ -36,7 +36,7 @@ class Store:
         d = f'{ROOT}/{folder}/{split}'
         m = json.load(open(f'{d}/meta.json'))
         n, S = m['n'], m['size']
-        self.n, self.S, self.where = n, S, where
+        self.n, self.S, self.where, self.kinds = n, S, where, m.get('kinds', 1000)
         self.Y = torch.from_numpy(np.memmap(find(f'{d}/Y.bin'), np.uint8, 'r+', shape=(n, 1, S, S)))
         self.C = torch.from_numpy(np.memmap(find(f'{d}/C.bin'), np.uint8, 'r+', shape=(n, 2, S // 2, S // 2)))
         self.label = torch.from_numpy(np.fromfile(f'{d}/label.bin', np.int16).astype(np.int64)).to(DEV)
@@ -92,7 +92,7 @@ class Store:
 
 class Jpegs:
     """For AlexNet: the JPEG files in main memory, unpacked on the card, and of each the middle 256 x 256 pixels."""
-    S = 256
+    S, kinds = 256, 1000
 
     def __init__(self, split):
         d = f'{ROOT}/jpeg/{split}'
@@ -489,7 +489,7 @@ def main():
     val = None if not a.final else Jpegs('val') if alex else Store(a.val_store, 'val', 'gpu' if DEV == 'cuda' else 'cpu')
     t_load = time.time() - t_load
 
-    model = (AlexNet() if alex else ResNet(a.arch, 1000, a.width, a.stem, bool(a.blur))).to(DEV, memory_format=torch.channels_last)
+    model = (AlexNet() if alex else ResNet(a.arch, train.kinds, a.width, a.stem, bool(a.blur))).to(DEV, memory_format=torch.channels_last)
     n_params = sum(q.numel() for q in model.parameters())
     sizes = plan_res(a, a.epochs)
     cost = {r: flops_per_image(model, r) for r in sorted(set(sizes))}
