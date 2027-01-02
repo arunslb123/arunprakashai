@@ -452,6 +452,8 @@ def main():
     A('--name', default='')
     A('--recipe', choices=['alexnet', 'modern'], default='modern')
     A('--arch', default='r18')
+    A('--body', default='')                            # with --recipe alexnet: this ResNet instead of AlexNet
+    A('--falling', type=int, default=0)                # with --recipe alexnet: the learning rate of 2027
     A('--width', type=float, default=1.0)
     A('--stem', default='deep')
     A('--blur', type=int, default=0)
@@ -482,14 +484,17 @@ def main():
     A('--eval_every', type=int, default=1)
     a = p.parse_args()
     if a.recipe == 'alexnet':
-        a.arch, a.opt, a.bs, a.res0, a.res1, a.wd, a.mom, a.smooth = 'alexnet', 'sgd', 128, 224, 224, 5e-4, 0.9, 0.0
-        a.lr, a.store, a.val_store, a.eval_res, a.ema = a.lr or 0.01, 'jpeg', 'jpeg', 224, 0.0
+        a.opt, a.res0, a.res1, a.store, a.val_store, a.eval_res, a.ema = 'sgd', 224, 224, 'jpeg', 'jpeg', 224, 0.0
+        if a.body:                                     # a step between the two recipes: the pictures of 2012 with another network
+            a.arch, a.falling = a.body, 1
+        else:
+            a.arch, a.bs, a.wd, a.mom, a.smooth, a.lr = 'alexnet', 128, 5e-4, 0.9, 0.0, a.lr or 0.01
     a.lr = a.lr or (0.2 if a.opt == 'muon' else 2.0 * a.bs / 1024)
     os.makedirs(OUT, exist_ok=True)
     torch.manual_seed(a.seed)
     torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True
     torch.backends.cudnn.benchmark = True
-    alex = a.recipe == 'alexnet'
+    alex, old_net = a.recipe == 'alexnet', a.arch == 'alexnet'      # the pictures of 2012, the network of 2012
 
     t_load = time.time()
     train = Jpegs('train') if alex else Store(a.store, 'train', a.where)
@@ -499,7 +504,7 @@ def main():
     val = None if not a.final else Jpegs('val') if alex else Store(a.val_store, 'val', 'gpu' if DEV == 'cuda' else 'cpu')
     t_load = time.time() - t_load
 
-    model = (AlexNet() if alex else ResNet(a.arch, train.kinds, a.width, a.stem, bool(a.blur))).to(DEV, memory_format=torch.channels_last)
+    model = (AlexNet() if old_net else ResNet(a.arch, train.kinds, a.width, a.stem, bool(a.blur))).to(DEV, memory_format=torch.channels_last)
     n_params = sum(q.numel() for q in model.parameters())
     sizes = plan_res(a, a.epochs)
     cost = {r: flops_per_image(model, r) for r in sorted(set(sizes))}
@@ -509,8 +514,8 @@ def main():
     fid = {id(q) for q in filters}
     rest = [q for q in model.parameters() if id(q) not in fid]
     decay, plain = [q for q in rest if q.ndim > 1], [q for q in rest if q.ndim <= 1]
-    sgd = torch.optim.SGD([{'params': decay, 'weight_decay': a.wd, 'times': 1}, {'params': plain, 'weight_decay': 0, 'times': 2 if alex else 1}],
-                          lr=0.1, momentum=0.9, nesterov=not alex, fused=DEV == 'cuda')
+    sgd = torch.optim.SGD([{'params': decay, 'weight_decay': a.wd, 'times': 1}, {'params': plain, 'weight_decay': 0, 'times': 2 if old_net else 1}],
+                          lr=0.1, momentum=0.9, nesterov=not old_net, fused=DEV == 'cuda')
     muon = Muon(filters, a.mom) if filters else None
 
     avg = {k: v.detach().clone().float() for k, v in model.state_dict().items() if v.is_floating_point()} if a.ema else None
@@ -528,7 +533,7 @@ def main():
     g = torch.Generator(device=DEV).manual_seed(a.seed + 1)
 
     def lr_at(t):                                               # t runs from 0 to 1 over the whole training
-        if alex:                                                # divided by 10 three times, where the 2012 notes say
+        if alex and not a.falling:                              # divided by 10 three times, where the 2012 notes say
             return a.lr * 0.1 ** sum(t >= q for q in (25 / 91, 51 / 91, 79 / 91))
         return a.lr * (t / a.warm if t < a.warm else (1 - t) / (1 - a.warm))
 
@@ -548,7 +553,7 @@ def main():
     t_comp = time.time() - t_comp
 
     log, step, clock, work = [], 0, 0.0, 0.0
-    if alex and a.save:
+    if old_net and a.save:
         np.save(f'{OUT}/{a.save}-filters-00.npy', model.features[0].weight.detach().float().cpu().numpy().astype(np.float16))
     power = Power(); power.start()
     losses = []
@@ -588,7 +593,7 @@ def main():
             rec['dev'] = evaluate(model, train, dev, eval_res, 0.875, not alex)
         if val is not None and alex and (e + 1) % a.eval_every == 0:
             rec['val_centre'] = evaluate(model, val, torch.arange(val.n), 224, 0.875, False)
-        if alex and a.save:                                     # the 96 first filters, to see them grow
+        if old_net and a.save:                                     # the 96 first filters, to see them grow
             np.save(f'{OUT}/{a.save}-filters-{e + 1:02d}.npy', model.features[0].weight.detach().float().cpu().numpy().astype(np.float16))
         log.append(rec)
         print(json.dumps(rec), flush=True)
@@ -610,6 +615,7 @@ def main():
         def report(kind):
             if alex:
                 score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, 224, 0.875, False)
+                score[f'{tag}_flip{kind}'] = evaluate(model, target, idx, 224, 0.875, True)
                 score[f'{tag}_ten{kind}'] = evaluate(model, target, idx, 224, 0.875, False, ten=True, keep=a.save and a.save + '-answers')
             else:
                 score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, eval_res, 0.875, False)

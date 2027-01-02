@@ -7,7 +7,7 @@ import type { Drawing, Point } from './kit.ts';
 const round = (value: number) => +value.toFixed(2);
 
 type Run = { passes: number; seconds: number; wh: number; flop: number; top1: number; top5: number };
-const DATA = JSON.parse(readFileSync(new URL('./imagenet.json', import.meta.url), 'utf8')) as { price: number; then: Run & { dollars: number }; old: Run[]; new: Run[] };
+const DATA = JSON.parse(readFileSync(new URL('./imagenet.json', import.meta.url), 'utf8')) as { price: number; then: Run & { dollars: number }; old: Run[]; new: Run[]; match: Run; push: { before: number[]; after: number[] } };
 
 /** Weights of each part, in millions, counted in our code. */
 const ALEX: [name: string, millions: number][] = [['five filter layers', 2.334], ['layer 6', 37.753], ['layer 7', 16.781], ['layer 8', 4.097]];
@@ -147,5 +147,43 @@ export const curves: Drawing = {
     s.text(x(first.flop) + s.pick(18, 12), y(first.top1) + 20, '2027 recipe', { weight: 600, anchor: 'start' });
     s.text(x(DATA.old[1].flop) + 14, y(DATA.old[1].top1) + 18, '2012 recipe', { weight: 600, anchor: 'start' });
     return low + 45;
+  },
+};
+
+/** The whole training of 2012 as a wall of squares, each as long as our training. */
+const SQUARES = Math.round(DATA.then.seconds / DATA.match.seconds);
+export const wall: Drawing = {
+  alt: `A wall of ${SQUARES.toLocaleString('en-US')} small squares. Together they are the five and a half days of 2012. One of them, in violet, is our training with the same score.`,
+  draw(s) {
+    const cell = s.pick(8, 7), size = cell - 1.5, columns = Math.floor((s.W + 1.5) / cell), rows = Math.ceil(SQUARES / columns), rest = SQUARES % columns || columns, top = 30;
+    const id = `wall-${s.narrow ? 'n' : 'w'}`;
+    s.text(0, 8, `${SQUARES.toLocaleString('en-US')} squares: 2012, five and a half days`, { anchor: 'start', size: 13.5, weight: 600 });
+    s.raw(`<defs><pattern id="${id}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse"><rect width="${size}" height="${size}" style="fill:var(--blue)" opacity="0.5"/></pattern></defs>`);
+    const full = (rows - 1) * cell;
+    s.raw(`<g transform="translate(0 ${top})"><path d="M0 0H${columns * cell}V${full}H${rest * cell}V${full + cell}H0Z" style="fill:url(#${id});stroke:none"/><rect x="${(rest - 1) * cell - 1.5}" y="${full - 1.5}" width="${cell + 1.5}" height="${cell + 1.5}" style="fill:var(--violet)"/></g>`);
+    const end = (rest - 0.5) * cell, low = top + rows * cell, left = end > s.W / 2;
+    s.line([[end, low + 4], [end, low + 15]]);
+    s.text(left ? Math.min(s.W, end + 4) : Math.max(0, end - 4), low + 26, '1 square: 2027, the same score', { anchor: left ? 'end' : 'start', size: 13.5, weight: 600 });
+    return low + 36;
+  },
+};
+
+/** One real correction, before and after Muon: how strong it is in each of its directions. */
+export const push: Drawing = {
+  alt: 'Two rows of bars, one bar for each direction of a correction. In the normal correction the first bar is long and the others soon get very short. After Muon all bars are about equally long.',
+  draw(s) {
+    const w = s.pick(300, 312), h = s.pick(110, 92);
+    const plot = (x: number, y: number, name: string, tone: 'blue' | 'violet', bars: number[]) => {
+      s.text(x, y + 8, name, { anchor: 'start', size: 13.5, weight: 600 });
+      const a = y + 26, low = a + h, step = w / bars.length, most = Math.max(...bars);
+      s.raw(`<rect x="${x}" y="${a}" width="${w}" height="${h}" style="fill:#fff"/>`);
+      bars.forEach((v, i) => s.raw(`<rect x="${round(x + i * step + 2)}" y="${round(low - (v / most) * (h - 8))}" width="${round(step - 4)}" height="${round((v / most) * (h - 8))}" style="fill:var(--${tone})"/>`));
+      s.line([[x, low], [x + w, low]]);
+      s.text(x, low + 14, 'strongest', { size: 13, tone: 'soft', anchor: 'start' });
+      s.text(x + w, low + 14, 'weakest', { size: 13, tone: 'soft', anchor: 'end' });
+      return low + 22;
+    };
+    const y = plot(0, 0, 'The usual correction', 'blue', DATA.push.before);
+    return plot(s.pick(s.W - w, 0), s.pick(0, y + 18), 'After Muon', 'violet', DATA.push.after);
   },
 };
