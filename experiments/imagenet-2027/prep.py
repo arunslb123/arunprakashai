@@ -109,6 +109,7 @@ if __name__ == '__main__':
     p.add_argument('--size', type=int, default=192)
     p.add_argument('--fake_mode', default='squash')
     p.add_argument('--n', type=int, default=4096)
+    p.add_argument('--split', default='val,train')
     p.add_argument('--workers', type=int, default=os.cpu_count())
     a = p.parse_args()
     os.makedirs(ROOT, exist_ok=True)
@@ -119,7 +120,7 @@ if __name__ == '__main__':
         _, log['download_s'] = download()
         print(f'download {log["download_s"]:.0f}s', flush=True)
         if a.mode != 'download':
-            for split in ('val', 'train'):
+            for split in a.split.split(','):
                 log[split + '_n'], log[split + '_s'] = build(split, a.mode, a.size, a.workers)
-            json.dump(log, open(f'{ROOT}/{a.mode}{a.size}/log.json', 'w'))
+            json.dump(log, open(f'{ROOT}/{a.mode}{a.size}/log-{a.split}.json', 'w'))
         print(json.dumps(log))

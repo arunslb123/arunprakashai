@@ -520,7 +520,7 @@ def main():
                 score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, eval_res, 0.875, False)
                 score[f'{tag}_flip{kind}'] = evaluate(model, target, idx, eval_res, 0.875, True)
                 if not a.final:
-                    for r in (eval_res - 32, eval_res + 32):
+                    for r in (max(32, eval_res - 32), eval_res + 32):
                         score[f'{tag}_flip{kind}_r{r}'] = evaluate(model, target, idx, r, 0.875, True)
         report('')
         if avg:
