@@ -179,8 +179,21 @@ def conv(i, o, k, s=1):
     return nn.Conv2d(i, o, k, s, k // 2, bias=False)
 
 
+class Blur(nn.Module):
+    """A small fixed blur, so that skipping every second pixel afterwards loses less."""
+
+    def __init__(self, ch, s=1):
+        super().__init__()
+        f = torch.tensor([1., 2., 1.])
+        self.register_buffer('f', (f[:, None] * f[None] / 16)[None, None].repeat(ch, 1, 1, 1), persistent=False)
+        self.s = s
+
+    def forward(self, x):
+        return F.conv2d(x, self.f.to(x.dtype), stride=self.s, padding=1, groups=x.shape[1])
+
+
 class Block(nn.Module):
-    def __init__(self, i, o, s, deep):
+    def __init__(self, i, o, s, deep, blur=False):
         super().__init__()
         w = o // 4 if deep else o
         r = lambda: nn.ReLU(inplace=True)
@@ -188,6 +201,8 @@ class Block(nn.Module):
             f = [conv(i, w, 1), nn.BatchNorm2d(w), r(), conv(w, w, 3, s), nn.BatchNorm2d(w), r(), conv(w, o, 1), nn.BatchNorm2d(o)]
         else:
             f = [conv(i, o, 3, s), nn.BatchNorm2d(o), r(), conv(o, o, 3), nn.BatchNorm2d(o)]
+        if blur and s > 1:
+            f.insert(3 if deep else 0, Blur(w if deep else i))
         self.f = nn.Sequential(*f)
         nn.init.zeros_(self.f[-1].weight)                       # each block starts as "change nothing"
         short = []
@@ -205,7 +220,7 @@ class ResNet(nn.Module):
     PLANS = {'r10': ((1, 1, 1, 1), False), 'r18': ((2, 2, 2, 2), False), 'r34': ((3, 4, 6, 3), False),
              'r26': ((2, 2, 2, 2), True), 'r50': ((3, 4, 6, 3), True), 'r101': ((3, 4, 23, 3), True)}
 
-    def __init__(self, arch, classes=1000, width=1.0, stem='deep'):
+    def __init__(self, arch, classes=1000, width=1.0, stem='deep', blur=False):
         super().__init__()
         plan, deep = self.PLANS[arch]
         ch = [int(round(c * width / 8)) * 8 for c in (64, 128, 256, 512)]
@@ -216,11 +231,11 @@ class ResNet(nn.Module):
                     conv(s // 2, s, 3), nn.BatchNorm2d(s), r()]
         else:
             stem = [conv(3, s, 7, 2), nn.BatchNorm2d(s), r()]
-        layers, i = [*stem, nn.MaxPool2d(3, 2, 1)], s
+        layers, i = [*stem, *([nn.MaxPool2d(2, 1), Blur(s, 2)] if blur else [nn.MaxPool2d(3, 2, 1)])], s
         for stage, (n, c) in enumerate(zip(plan, ch)):
             o = c * 4 if deep else c
             for b in range(n):
-                layers.append(Block(i, o, 2 if stage and not b else 1, deep))
+                layers.append(Block(i, o, 2 if stage and not b else 1, deep, blur))
                 i = o
         self.body = nn.Sequential(*layers)
         self.head = nn.Linear(i, classes)
@@ -347,6 +362,8 @@ def main():
     A('--arch', default='r18')
     A('--width', type=float, default=1.0)
     A('--stem', default='deep')
+    A('--blur', type=int, default=0)
+    A('--muon_first', type=int, default=1)             # 0: leave the very first filters to SGD
     A('--epochs', type=int, default=4)
     A('--bs', type=int, default=1024)
     A('--res0', type=int, default=112)
@@ -390,13 +407,13 @@ def main():
     val = Store(a.val_store, 'val', 'gpu' if DEV == 'cuda' else 'cpu') if a.final else None
     t_load = time.time() - t_load
 
-    model = (AlexNet() if alex else ResNet(a.arch, 1000, a.width, a.stem)).to(DEV, memory_format=torch.channels_last)
+    model = (AlexNet() if alex else ResNet(a.arch, 1000, a.width, a.stem, bool(a.blur))).to(DEV, memory_format=torch.channels_last)
     n_params = sum(q.numel() for q in model.parameters())
     sizes = plan_res(a, a.epochs)
     cost = {r: flops_per_image(model, r) for r in sorted(set(sizes))}
     eval_res = a.eval_res or int(round(max(sizes) * 1.25 / 32) * 32)
 
-    filters = [q for q in model.parameters() if q.ndim == 4] if a.opt == 'muon' else []
+    filters = [q for q in model.parameters() if q.ndim == 4][0 if a.muon_first else 1:] if a.opt == 'muon' else []
     fid = {id(q) for q in filters}
     rest = [q for q in model.parameters() if id(q) not in fid]
     decay = [q for q in rest if q.ndim > 1 or alex]
