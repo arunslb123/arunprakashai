@@ -1,12 +1,13 @@
 """The exam once more for a saved network, with the pictures prepared in two ways and at several sizes.
 
-python check.py f4s0 [r18] [blur 0/1] [width]"""
+python check.py f4s0 [r18] [blur 0/1] [width] [--dev]"""
 import json, sys
 import numpy as np
 import torch
 from train import DEV, DEV_N, OUT, ResNet, Store, evaluate
 
-name, arch, blur, width = (sys.argv[1:] + ['r18', '1', '1.0'][len(sys.argv) - 2:])[:4]
+given = [a for a in sys.argv[1:] if a != '--dev']
+name, arch, blur, width = given + ['r18', '1', '1.0'][len(given) - 1:]
 net = ResNet(arch, 1000, float(width), 'deep', blur == '1').to(DEV, memory_format=torch.channels_last)
 net.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in torch.load(f'{OUT}/{name}.pt', map_location=DEV).items()})
 r = {'name': name}
