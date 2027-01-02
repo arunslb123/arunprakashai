@@ -435,7 +435,7 @@ def evaluate(model, store, idx, res, frac=0.875, tta=True, ten=False, bs=1000, k
         p = 0
         for dx, dy, fl in views:
             x, lab = test_view(batch, res, store.S, frac, fl, dx, dy)
-            with torch.autocast(DEV, torch.bfloat16, enabled=not isinstance(model, AlexNet)):
+            with torch.autocast(DEV, torch.bfloat16):
                 p = p + model(x).float().softmax(1)
         sure, top = (p / len(views)).topk(5, 1)
         if keep:
@@ -537,11 +537,8 @@ def main():
     avg = {k: v.detach().clone().float() for k, v in model.state_dict().items() if v.is_floating_point()} if a.ema else None
     live = [v for k, v in model.state_dict().items() if v.is_floating_point()]
 
-    # AlexNet starts with many outputs near 1 that differ only a little. 16-bit numbers round the differences away, and it doesn't learn.
-    short = not old_net
-
     def forward_loss(x, y):
-        with torch.autocast(DEV, torch.bfloat16, enabled=short):
+        with torch.autocast(DEV, torch.bfloat16):
             out = model(x)
         return F.cross_entropy(out.float(), y, label_smoothing=a.smooth)
     step_fn = torch.compile(forward_loss, dynamic=False) if a.compile and DEV == 'cuda' else forward_loss
