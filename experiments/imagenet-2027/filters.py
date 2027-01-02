@@ -12,5 +12,10 @@ load = lambda k: np.load(f'{OUT}/{name}-filters-{k:02d}.npy').astype(np.float32)
 top = np.abs(load(when[-1])).max((1, 2, 3), keepdims=True)
 rows = [np.clip(128 + 127 * load(k) / top, 0, 255).astype(np.uint8) for k in when]        # 96, 3, 11, 11
 sheet = np.concatenate([np.concatenate(list(r.transpose(0, 2, 3, 1)), 1) for r in rows])
-Image.fromarray(sheet).save(to, lossless=True) if to.endswith('webp') else Image.fromarray(sheet).save(to)
+Image.fromarray(sheet).save(to, lossless=True)
+end = np.full((6 * 12 - 1, 16 * 12 - 1, 3), 255, np.uint8)                              # the last moment once more, as 6 rows of 16
+for k, f in enumerate(rows[-1].transpose(0, 2, 3, 1)):
+    y, x = k // 16 * 12, k % 16 * 12
+    end[y:y + 11, x:x + 11] = f
+Image.fromarray(end).save(to.replace('.webp', '-end.webp'), lossless=True)
 print(sheet.shape, os.path.getsize(to), 'bytes')
