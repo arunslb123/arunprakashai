@@ -52,7 +52,7 @@ if __name__ == '__main__':
         print(step, *(f"{n} {exam(runs[n], 'val_flip')[0]:.2f}/{exam(runs[n], 'val_flip')[1]:.2f} in {runs[n]['train_s']:.0f} s" for n in names if n in runs))
     bill()
     old = [runs[n] for n in ('alex4', 'alex10', 'alex30', 'alex90') if n in runs]
-    new = [runs[n] for n in ('f1-s0', 'f4-s2', 'f8-s0', 'f18-r50') if n in runs]
+    new = [runs[n] for n in ('f1-s0', 'f4-s2', 'f8-s0', 'f16-s0') if n in runs]
     data = json.loads(TARGET.read_text())
     data.update(price=round(PRICE, 3), old=[row(r) for r in old], new=[row(r) for r in new], match=row(runs['f4-s2']))
     data.pop('draft', None)
