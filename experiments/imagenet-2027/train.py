@@ -396,9 +396,11 @@ class Power(threading.Thread):
 
 
 @torch.no_grad()
-def evaluate(model, store, idx, res, frac=0.875, tta=True, ten=False, bs=1000):
-    """Share of pictures with the right answer first (top-1) and among the first five (top-5)."""
+def evaluate(model, store, idx, res, frac=0.875, tta=True, ten=False, bs=1000, keep=None):
+    """Share of pictures with the right answer first (top-1) and among the first five (top-5).
+    keep: a file name for the five answers to every picture and how sure the network was of the first."""
     model.eval()
+    kept = []
     hit1 = hit5 = 0
     views = [(0, 0, f) for f in (False, True)] if tta else [(0, 0, False)]
     if ten:
@@ -409,10 +411,14 @@ def evaluate(model, store, idx, res, frac=0.875, tta=True, ten=False, bs=1000):
             x, lab = test_view(batch, res, store.S, frac, fl, dx, dy)
             with torch.autocast(DEV, torch.bfloat16):
                 p = p + model(x).float().softmax(1)
-        top = p.topk(5, 1).indices
+        sure, top = (p / len(views)).topk(5, 1)
+        if keep:
+            kept.append(torch.cat([top.float(), sure[:, :1], lab[:, None].float()], 1).cpu())
         ok = top == lab[:, None]
         hit1, hit5 = hit1 + ok[:, 0].sum(), hit5 + ok.any(1).sum()
     n = len(idx)
+    if keep:
+        np.save(f'{OUT}/{keep}.npy', torch.cat(kept).numpy().astype(np.float32))
     return round(hit1.item() / n * 100, 3), round(hit5.item() / n * 100, 3)
 
 
@@ -570,6 +576,8 @@ def main():
             rec['dev'] = evaluate(model, train, dev, eval_res, 0.875, not alex)
         if val is not None and alex and (e + 1) % a.eval_every == 0:
             rec['val_centre'] = evaluate(model, val, torch.arange(val.n), 224, 0.875, False)
+        if alex and a.save:                                     # the 96 first filters, to see them grow
+            np.save(f'{OUT}/{a.save}-filters-{e + 1:02d}.npy', model.features[0].weight.detach().float().cpu().numpy().astype(np.float16))
         log.append(rec)
         print(json.dumps(rec), flush=True)
         losses.append(loss)
@@ -590,10 +598,10 @@ def main():
         def report(kind):
             if alex:
                 score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, 224, 0.875, False)
-                score[f'{tag}_ten{kind}'] = evaluate(model, target, idx, 224, 0.875, False, ten=True)
+                score[f'{tag}_ten{kind}'] = evaluate(model, target, idx, 224, 0.875, False, ten=True, keep=a.save and a.save + '-answers')
             else:
                 score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, eval_res, 0.875, False)
-                score[f'{tag}_flip{kind}'] = evaluate(model, target, idx, eval_res, 0.875, True)
+                score[f'{tag}_flip{kind}'] = evaluate(model, target, idx, eval_res, 0.875, True, keep=a.save and a.save + '-answers' + kind)
                 if not a.final:
                     for r in (max(32, eval_res - 32), eval_res + 32):
                         score[f'{tag}_flip{kind}_r{r}'] = evaluate(model, target, idx, r, 0.875, True)
