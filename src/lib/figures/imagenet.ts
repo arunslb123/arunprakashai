@@ -29,8 +29,8 @@ export const weights: Drawing = {
     s.text(s.W, 24 + h + 24, 'layer 8: 4.1', { size: 13, anchor: 'end' });
     s.line([[old[3].x + old[3].w / 2, 24 + h + 5], [old[3].x + old[3].w / 2, 24 + h + 14]]);
     const y = 24 + h + 56;
-    const now = bar(y, s.pick('ResNet-18, 2015: 18 layers, 11.7 million weights', 'ResNet-18, 2015: 11.7 million weights'), RES, 'violet');
-    s.text(now[1].x + now[1].w + 12, y + 24 + h / 2, s.pick('17 filter layers: 11.2, last layer: 0.5', 'filters: 11.2, last layer: 0.5'), { size: 13, anchor: 'start' });
+    const now = bar(y, s.pick('Our ResNet-18: 11.7 million weights', 'ResNet-18, 2015: 11.7 million weights'), RES, 'violet');
+    s.text(now[1].x + now[1].w + 12, y + 24 + h / 2, s.pick('19 filter layers: 11.2, last layer: 0.5', 'filters: 11.2, last layer: 0.5'), { size: 13, anchor: 'start' });
     return y + 24 + h + 4;
   },
 };
@@ -127,9 +127,9 @@ export const step: Drawing = {
   },
 };
 
-/** Accuracy against arithmetic, for both recipes. The working figure (src/scripts/imagenet/budget.ts) also has time, money and electricity. */
+/** Accuracy against operations, for both recipes. The working figure (src/scripts/imagenet/budget.ts) also has time, money and electricity. */
 export const curves: Drawing = {
-  alt: `How many of the 50,000 test pictures each training gets right at the first guess, against the arithmetic it took. The 2012 recipe: ${DATA.old.map(r => `${r.passes} passes, ${r.top1} percent`).join('; ')}. The 2027 recipe: ${DATA.new.map(r => `${r.passes} ${r.passes === 1 ? 'pass' : 'passes'}, ${r.top1} percent`).join('; ')}. The 2027 line is higher everywhere, and further to the left.`,
+  alt: `How many of the 50,000 test pictures each training gets right at the first guess, against the operations it took. The 2012 recipe: ${DATA.old.map(r => `${r.passes} passes, ${r.top1} percent`).join('; ')}. The 2027 recipe: ${DATA.new.map(r => `${r.passes} ${r.passes === 1 ? 'pass' : 'passes'}, ${r.top1} percent`).join('; ')}. The 2027 line is higher everywhere, and further to the left.`,
   draw(s) {
     const left = s.pick(44, 36), right = s.W - s.pick(16, 10), top = 30, low = top + s.pick(270, 250), lo = Math.log10(3e15), hi = Math.log10(1e18), a = 25, b = 80;
     const x = (flop: number) => left + ((Math.log10(flop) - lo) / (hi - lo)) * (right - left), y = (share: number) => low - ((share - a) / (b - a)) * (low - top);
@@ -137,7 +137,7 @@ export const curves: Drawing = {
     s.raw(`<rect x="${left}" y="${top}" width="${right - left}" height="${low - top}" style="fill:#fff"/>`);
     for (const share of [30, 40, 50, 60, 70, 80]) { s.rule(y(share), left, right); s.text(left - 8, y(share), share === 80 ? '80%' : String(share), { size: 13, tone: 'soft', anchor: 'end' }); }
     for (const e of [1e16, 1e17, 1e18]) { s.line([[x(e), low], [x(e), low + 5]]); s.text(Math.min(x(e), right - 8), low + 15, String(e / 1e15).replace('1000', '1,000'), { size: 13, tone: 'soft' }); }
-    s.text(right, low + 36, s.pick('Arithmetic for the whole training, in million billion operations', 'Arithmetic, in million billion operations'), { size: 13, anchor: 'end' });
+    s.text(right, low + 36, s.pick('Operations for the whole training, in million billion', 'Operations, in million billion'), { size: 13, anchor: 'end' });
     const trace = (runs: Run[], tone: 'blue' | 'violet') => {
       s.raw(`<path d="M${runs.map(r => `${round(x(r.flop))} ${round(y(r.top1))}`).join('L')}" class="l-${tone}" style="stroke-width:2.25"/>`);
       for (const r of runs) s.dot(x(r.flop), y(r.top1), 5.5, tone);

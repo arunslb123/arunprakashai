@@ -1,4 +1,4 @@
-// data-demo="imagenet:budget": every training run as a dot, against its time, its price, its electricity or its arithmetic. The reader sets a budget and sees how far each recipe gets with it.
+// data-demo="imagenet:budget": every training run as a dot, against its time, its price, its electricity or its operations. The reader sets a budget and sees how far each recipe gets with it.
 // The post holds the still chart (src/lib/figures/imagenet.ts, curves), and this puts the working one in its place.
 import { choices, make, settings, slider } from '../demo';
 import DATA from '../../lib/figures/imagenet.json';
@@ -19,7 +19,7 @@ const COUNTS: Record<Count, { name: string; of: (run: Run) => number; say: (valu
   time: { name: 'Time', of: r => r.seconds, say: length, ticks: [60, 600, 3600, 36000, 86400 * 5], from: 50, to: 86400 * 8, axis: 'Time to train' },
   money: { name: 'Money', of: r => r.dollars ?? (r.seconds / 3600) * DATA.price, say: price, ticks: [0.01, 0.1, 1, 10, 100], from: 0.014, to: 500, axis: 'What the rented cards cost' },
   power: { name: 'Electricity', of: r => r.wh, say: wh => (wh < 1000 ? `${two(wh)} Wh` : `${two(wh / 1000)} kWh`), ticks: [10, 100, 1000, 10000], from: 4, to: 120000, axis: 'Electricity of the cards' },
-  flop: { name: 'Arithmetic', of: r => r.flop, say: f => `${two(f / 1e15)} million billion`, ticks: [1e16, 1e17, 1e18], from: 3e15, to: 1e18, axis: 'Operations for the whole training' },
+  flop: { name: 'Operations', of: r => r.flop, say: f => `${two(f / 1e15)} million billion`, ticks: [1e16, 1e17, 1e18], from: 3e15, to: 1e18, axis: 'Operations for the whole training' },
 };
 const LOW = 25, HIGH = 80, STEPS = 120;
 
