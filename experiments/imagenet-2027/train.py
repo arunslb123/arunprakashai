@@ -1,0 +1,523 @@
+"""Train one ImageNet classifier on one graphics card, and write down what it cost.
+
+python train.py --recipe alexnet --epochs 90          the 2012 network with its 2012 recipe
+python train.py --recipe modern --arch r18 --epochs 4 the 2027 recipe
+
+Every run appends one line of JSON to results.jsonl: the settings, the clock, the arithmetic
+(floating point operations), the energy and the accuracy.
+"""
+import argparse, json, math, os, queue, subprocess, threading, time
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+ROOT = os.environ.get('IMAGENET_ROOT', '/content/imagenet')
+OUT = os.environ.get('IMAGENET_OUT', '/content/out')
+DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
+DEV_N = 20_000          # training pictures kept aside to choose settings on; the real test set is not used for that
+
+
+# ---------------------------------------------------------------- pictures
+
+class Store:
+    """All pictures as two blocks of bytes, on the graphics card if they fit, else in main memory."""
+
+    def __init__(self, folder, split, where):
+        d = f'{ROOT}/{folder}/{split}'
+        m = json.load(open(f'{d}/meta.json'))
+        n, S = m['n'], m['size']
+        self.n, self.S, self.where = n, S, where
+        self.Y = torch.from_numpy(np.memmap(f'{d}/Y.bin', np.uint8, 'r+', shape=(n, 1, S, S)))
+        self.C = torch.from_numpy(np.memmap(f'{d}/C.bin', np.uint8, 'r+', shape=(n, 2, S // 2, S // 2)))
+        self.label = torch.from_numpy(np.fromfile(f'{d}/label.bin', np.int16).astype(np.int64)).to(DEV)
+        self.aspect = torch.from_numpy(np.fromfile(f'{d}/aspect.bin', np.float32)).to(DEV)
+        if m['mode'] == 'centre':                               # already square, nothing was squeezed
+            self.aspect.fill_(1)
+        if where == 'gpu':
+            self.Y, self.C = self._to_gpu(self.Y), self._to_gpu(self.C)
+
+    def _to_gpu(self, t, step=20_000):
+        g = torch.empty(t.shape, dtype=torch.uint8, device=DEV)
+        for i in range(0, len(t), step):
+            g[i:i + step] = t[i:i + step].to(DEV)
+        return g
+
+    def take(self, idx):
+        """idx is on the card (gpu store) or in main memory (cpu store)."""
+        if self.where == 'gpu':
+            idx = idx.to(DEV)
+            return self.Y[idx], self.C[idx], self.label[idx], self.aspect[idx]
+        y, c = self.Y.index_select(0, idx), self.C.index_select(0, idx)
+        if DEV == 'cuda':
+            y, c = y.pin_memory(), c.pin_memory()
+        i = idx.to(DEV, non_blocking=True)
+        return y.to(DEV, non_blocking=True), c.to(DEV, non_blocking=True), self.label[i], self.aspect[i]
+
+    def batches(self, order, bs, threads=6):
+        """Batches in the given order. With a cpu store, helper threads stay a few batches ahead."""
+        parts = [order[i:i + bs] for i in range(0, len(order), bs)]
+        if self.where == 'gpu':
+            for p in parts:
+                yield self.take(p)
+            return
+        slots = [queue.Queue(1) for _ in parts]
+        todo, room = iter(range(len(parts))), threading.Semaphore(threads * 2)
+        lock = threading.Lock()
+
+        def work():
+            while True:
+                room.acquire()
+                with lock:
+                    k = next(todo, None)
+                if k is None:
+                    room.release()
+                    return
+                slots[k].put(self.take(parts[k]))
+        for _ in range(threads):
+            threading.Thread(target=work, daemon=True).start()
+        for s in slots:
+            yield s.get()
+            room.release()
+
+
+# JPEG colours (Y, Cb, Cr) -> red, green, blue, and then the usual ImageNet scaling
+_M = torch.tensor([[1, 0, 1.402], [1, -0.344136, -0.714136], [1, 1.772, 0]])
+_MEAN = torch.tensor([123.675, 116.28, 103.53])
+_STD = torch.tensor([58.395, 57.12, 57.375])
+# how ImageNet colours vary together (principal components), for the 2012 colour jitter
+_EIG = torch.tensor([[-0.5675, 0.7192, 0.4009], [-0.5808, -0.0045, -0.8140], [-0.5836, -0.6948, 0.4203]])
+_VAL = torch.tensor([0.2175, 0.0188, 0.0045]) * 255
+
+
+def look(y, c, cx, cy, fw, fh, flip, res, src, colour=None, std=True):
+    """Cut a window out of every picture, turn it into res x res pixels, all on the card.
+
+    cx, cy, fw, fh: middle and size of the window, as shares of the picture's width and height.
+    """
+    n, k = len(y), 2 if src * 0.72 > res else 1                 # look twice as finely if we shrink a lot
+    r = res * k
+    lin = (torch.arange(r, device=y.device) * 2 + 1) / r - 1    # pixel middles, from -1 to 1
+    sign = torch.where(flip, -1.0, 1.0)
+    gx = (2 * cx - 1)[:, None] + lin[None] * (fw * sign)[:, None]
+    gy = (2 * cy - 1)[:, None] + lin[None] * fh[:, None]
+    grid = torch.stack([gx[:, None, :].expand(n, r, r), gy[:, :, None].expand(n, r, r)], -1)
+    y = F.grid_sample(y.float(), grid, 'bilinear', 'reflection', False)
+    c = F.grid_sample(c.float(), grid, 'bilinear', 'reflection', False) - 128
+    x = torch.cat([y, c], 1)
+    if k > 1:
+        x = F.avg_pool2d(x, k)
+    M, mean, sd = _M.to(x.device), _MEAN.to(x.device), _STD.to(x.device)
+    if not std:
+        sd = torch.ones_like(sd)
+    w = (M / sd[:, None])[:, :, None, None]
+    x = F.conv2d(x, w, -mean / sd)
+    if colour is not None:
+        x = x + colour[:, :, None, None]
+    return x.contiguous(memory_format=torch.channels_last)
+
+
+def train_view(batch, res, src, a, g):
+    y, c, lab, asp = batch
+    n = len(y)
+    u = torch.rand(5, n, device=y.device, generator=g)
+    flip = u[4] < 0.5
+    if a.recipe == 'alexnet':                                   # a random 224 x 224 piece of the 256 x 256 picture
+        f = torch.full((n,), res / src, device=y.device)
+        x0, y0 = (u[0] * (src - res + 1)).floor(), (u[1] * (src - res + 1)).floor()
+        alpha = torch.randn(n, 3, device=y.device, generator=g) * 0.1
+        colour = (alpha * _VAL.to(y.device)) @ _EIG.to(y.device).T
+        return look(y, c, (x0 + res / 2) / src, (y0 + res / 2) / src, f, f, flip, res, src, colour, False), lab
+    area = a.min_area + (1 - a.min_area) * u[0]                 # a random window, 1/min_area to all of the picture
+    ratio = torch.exp((u[1] * 2 - 1) * math.log(4 / 3))
+    fw, fh = (area * ratio / asp).sqrt(), (area / ratio * asp).sqrt()
+    s = torch.maximum(fw, fh).clamp(min=1)
+    fw, fh = fw / s, fh / s
+    return look(y, c, fw / 2 + u[2] * (1 - fw), fh / 2 + u[3] * (1 - fh), fw, fh, flip, res, src), lab
+
+
+def test_view(batch, res, src, frac, flip, std=True, dx=0.0, dy=0.0):
+    """The middle of the picture. dx, dy move the window (for AlexNet's five places)."""
+    y, c, lab, asp = batch
+    fw, fh = frac * (1 / asp).clamp(max=1), frac * asp.clamp(max=1)
+    fl = torch.full((len(y),), flip, device=y.device)
+    return look(y, c, 0.5 + dx * (1 - fw) / 2, 0.5 + dy * (1 - fh) / 2, fw, fh, fl, res, src, None, std), lab
+
+
+# ---------------------------------------------------------------- the 2012 network
+
+class AlexNet(nn.Module):
+    """As in the paper. groups=2 is its split over two cards: each half sees only its own channels."""
+
+    def __init__(self, classes=1000):
+        super().__init__()
+        lrn = lambda: nn.LocalResponseNorm(5, alpha=5e-4, beta=0.75, k=2)   # torch divides alpha by 5
+        pool = lambda: nn.MaxPool2d(3, 2)
+        r = lambda: nn.ReLU(inplace=True)
+        self.features = nn.Sequential(
+            nn.Conv2d(3, 96, 11, 4, 2), r(), lrn(), pool(),
+            nn.Conv2d(96, 256, 5, 1, 2, groups=2), r(), lrn(), pool(),
+            nn.Conv2d(256, 384, 3, 1, 1), r(),
+            nn.Conv2d(384, 384, 3, 1, 1, groups=2), r(),
+            nn.Conv2d(384, 256, 3, 1, 1, groups=2), r(), pool())
+        self.head = nn.Sequential(
+            nn.Dropout(0.5), nn.Linear(256 * 6 * 6, 4096), r(),
+            nn.Dropout(0.5), nn.Linear(4096, 4096), r(),
+            nn.Linear(4096, classes))
+        layers = [m for m in self.modules() if isinstance(m, (nn.Conv2d, nn.Linear))]
+        for i, m in enumerate(layers, 1):
+            nn.init.normal_(m.weight, 0, 0.01)
+            nn.init.constant_(m.bias, 1.0 if i in (2, 4, 5, 6, 7) else 0.0)
+
+    def forward(self, x):
+        return self.head(self.features(x).flatten(1))
+
+
+# ---------------------------------------------------------------- the 2027 network: a ResNet with a few repairs
+
+def conv(i, o, k, s=1):
+    return nn.Conv2d(i, o, k, s, k // 2, bias=False)
+
+
+class Block(nn.Module):
+    def __init__(self, i, o, s, deep):
+        super().__init__()
+        w = o // 4 if deep else o
+        r = lambda: nn.ReLU(inplace=True)
+        if deep:
+            f = [conv(i, w, 1), nn.BatchNorm2d(w), r(), conv(w, w, 3, s), nn.BatchNorm2d(w), r(), conv(w, o, 1), nn.BatchNorm2d(o)]
+        else:
+            f = [conv(i, o, 3, s), nn.BatchNorm2d(o), r(), conv(o, o, 3), nn.BatchNorm2d(o)]
+        self.f = nn.Sequential(*f)
+        nn.init.zeros_(self.f[-1].weight)                       # each block starts as "change nothing"
+        short = []
+        if s > 1:
+            short.append(nn.AvgPool2d(2, 2, ceil_mode=True))
+        if s > 1 or i != o:
+            short += [conv(i, o, 1), nn.BatchNorm2d(o)]
+        self.short = nn.Sequential(*short)
+
+    def forward(self, x):
+        return F.relu(self.short(x) + self.f(x), inplace=True)
+
+
+class ResNet(nn.Module):
+    PLANS = {'r10': ((1, 1, 1, 1), False), 'r18': ((2, 2, 2, 2), False), 'r34': ((3, 4, 6, 3), False),
+             'r26': ((2, 2, 2, 2), True), 'r50': ((3, 4, 6, 3), True), 'r101': ((3, 4, 23, 3), True)}
+
+    def __init__(self, arch, classes=1000, width=1.0, stem='deep'):
+        super().__init__()
+        plan, deep = self.PLANS[arch]
+        ch = [int(round(c * width / 8)) * 8 for c in (64, 128, 256, 512)]
+        r = lambda: nn.ReLU(inplace=True)
+        s = ch[0]
+        if stem == 'deep':
+            stem = [conv(3, s // 2, 3, 2), nn.BatchNorm2d(s // 2), r(), conv(s // 2, s // 2, 3), nn.BatchNorm2d(s // 2), r(),
+                    conv(s // 2, s, 3), nn.BatchNorm2d(s), r()]
+        else:
+            stem = [conv(3, s, 7, 2), nn.BatchNorm2d(s), r()]
+        layers, i = [*stem, nn.MaxPool2d(3, 2, 1)], s
+        for stage, (n, c) in enumerate(zip(plan, ch)):
+            o = c * 4 if deep else c
+            for b in range(n):
+                layers.append(Block(i, o, 2 if stage and not b else 1, deep))
+                i = o
+        self.body = nn.Sequential(*layers)
+        self.head = nn.Linear(i, classes)
+        nn.init.zeros_(self.head.bias)
+        for m in self.modules():
+            if isinstance(m, nn.Conv2d):
+                nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
+
+    def forward(self, x):
+        return self.head(self.body(x).mean((2, 3)))
+
+
+# ---------------------------------------------------------------- Muon: every direction of a layer gets an equal push
+
+def even_out(G, steps=5):
+    """Newton-Schulz: push all singular values of each matrix in the stack towards 1."""
+    X = G.to(torch.float32 if DEV == 'cpu' else torch.bfloat16)
+    X = X / (X.flatten(1).norm(dim=1).view(-1, 1, 1) + 1e-7).to(X.dtype)
+    for _ in range(steps):
+        A = X @ X.mT
+        X = 3.4445 * X + (2.0315 * (A @ A) - 4.7750 * A) @ X
+    return X.float()
+
+
+class Muon:
+    """For the 4-dimensional filters. Filters of one shape are handled together, which is much faster."""
+
+    def __init__(self, params, momentum=0.6, keep_norm=True):
+        self.groups, self.mom, self.keep = {}, momentum, keep_norm
+        for p in params:
+            self.groups.setdefault(tuple(p.shape), []).append(p)
+        self.buf = {k: [torch.zeros_like(p) for p in v] for k, v in self.groups.items()}
+        for ps in self.groups.values():
+            for p in ps:
+                p.data.mul_(len(p) ** 0.5 / p.data.norm())
+
+    @torch.no_grad()
+    def step(self, lr):
+        for shape, ps in self.groups.items():
+            bufs, gs = self.buf[shape], [p.grad for p in ps]
+            torch._foreach_mul_(bufs, self.mom)
+            torch._foreach_add_(bufs, gs)
+            G = torch.stack(torch._foreach_add(gs, bufs, alpha=self.mom)).flatten(2)       # Nesterov
+            wide = G.shape[1] <= G.shape[2]
+            U = even_out(G if wide else G.mT)
+            U = (U if wide else U.mT).reshape(len(ps), *shape)
+            if self.keep:
+                norms = torch._foreach_norm(ps)
+                torch._foreach_mul_(ps, [shape[0] ** 0.5 / n for n in norms])
+            torch._foreach_add_(ps, list(U.unbind(0)), alpha=-lr)
+
+
+# ---------------------------------------------------------------- measuring
+
+def flops_per_image(model, res):
+    """Operations to train on one picture once: forward as PyTorch counts it, times 3 (the way back costs about two
+    forwards). A multiplication and an addition are two operations."""
+    from torch.utils.flop_counter import FlopCounterMode
+    was = model.training
+    model.eval()
+    with torch.no_grad(), FlopCounterMode(display=False) as fc:
+        model(torch.randn(1, 3, res, res, device=next(model.parameters()).device))
+    model.train(was)
+    return 3 * fc.get_total_flops(), fc.get_total_flops()
+
+
+class Power(threading.Thread):
+    """Reads the card's power draw once a second."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.watts, self.on = [], True
+
+    def run(self):
+        while self.on:
+            try:
+                o = subprocess.run(['nvidia-smi', '--query-gpu=power.draw', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=5)
+                self.watts.append(float(o.stdout.split()[0]))
+            except Exception:
+                pass
+            time.sleep(1)
+
+
+@torch.no_grad()
+def evaluate(model, store, idx, res, frac=0.875, tta=True, std=True, ten=False, bs=1000):
+    """Share of pictures with the right answer first (top-1) and among the first five (top-5)."""
+    model.eval()
+    hit1 = hit5 = 0
+    views = [(0, 0, f) for f in (False, True)] if tta else [(0, 0, False)]
+    if ten:
+        views = [(x, y, f) for x, y in ((0, 0), (-1, -1), (-1, 1), (1, -1), (1, 1)) for f in (False, True)]
+    for batch in store.batches(idx, bs):
+        p = 0
+        for dx, dy, fl in views:
+            x, lab = test_view(batch, res, store.S, frac, fl, std, dx, dy)
+            with torch.autocast(DEV, torch.bfloat16):
+                p = p + model(x).float().softmax(1)
+        top = p.topk(5, 1).indices
+        ok = top == lab[:, None]
+        hit1, hit5 = hit1 + ok[:, 0].sum(), hit5 + ok.any(1).sum()
+    n = len(idx)
+    return round(hit1.item() / n * 100, 3), round(hit5.item() / n * 100, 3)
+
+
+# ---------------------------------------------------------------- training
+
+def plan_res(a, epochs):
+    """Picture size for each epoch: small first, then larger (in steps of 16 pixels)."""
+    if a.recipe == 'alexnet' or a.res0 == a.res1:
+        return [a.res1] * epochs
+    end = max(1, round(epochs * a.grow_until))
+    out = []
+    for e in range(epochs):
+        t = min(1, e / max(1, end - 1)) if end > 1 else 1
+        out.append(int(round((a.res0 + (a.res1 - a.res0) * t) / 16) * 16))
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser()
+    A = p.add_argument
+    A('--name', default='')
+    A('--recipe', choices=['alexnet', 'modern'], default='modern')
+    A('--arch', default='r18')
+    A('--width', type=float, default=1.0)
+    A('--stem', default='deep')
+    A('--epochs', type=int, default=4)
+    A('--bs', type=int, default=1024)
+    A('--res0', type=int, default=112)
+    A('--res1', type=int, default=128)
+    A('--grow_until', type=float, default=0.8)
+    A('--eval_res', type=int, default=0)
+    A('--opt', choices=['muon', 'sgd'], default='muon')
+    A('--lr', type=float, default=0.0)                 # for the filters with Muon, for everything with SGD
+    A('--lr_rest', type=float, default=1.0)            # for the last layer and the norms, with Muon
+    A('--wd', type=float, default=5e-5)
+    A('--mom', type=float, default=0.6)
+    A('--warm', type=float, default=0.15)              # share of the run spent speeding up
+    A('--smooth', type=float, default=0.1)
+    A('--min_area', type=float, default=0.35)
+    A('--ema', type=float, default=0.0)
+    A('--store', default='squash192')
+    A('--where', default='gpu')
+    A('--val_store', default='squash256')
+    A('--seed', type=int, default=0)
+    A('--final', action='store_true')                  # train on everything and use the real test set
+    A('--compile', type=int, default=1)
+    A('--save', default='')
+    A('--max_steps', type=int, default=0)              # only to time the code
+    A('--eval_every', type=int, default=1)
+    a = p.parse_args()
+    if a.recipe == 'alexnet':
+        a.arch, a.opt, a.bs, a.res0, a.res1, a.wd, a.mom, a.smooth = 'alexnet', 'sgd', 128, 224, 224, 5e-4, 0.9, 0.0
+        a.lr, a.store, a.val_store, a.eval_res, a.ema = a.lr or 0.01, 'centre256', 'centre256', 224, 0.0
+    a.lr = a.lr or (0.2 if a.opt == 'muon' else 2.0 * a.bs / 1024)
+    os.makedirs(OUT, exist_ok=True)
+    torch.manual_seed(a.seed)
+    torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True
+    torch.backends.cudnn.benchmark = True
+    alex = a.recipe == 'alexnet'
+
+    t_load = time.time()
+    train = Store(a.store, 'train', a.where)
+    shuffled = torch.from_numpy(np.random.default_rng(2027).permutation(train.n))
+    dev_n = min(DEV_N, train.n // 8)
+    pool, dev = (shuffled, None) if a.final else (shuffled[dev_n:], shuffled[:dev_n])
+    val = Store(a.val_store, 'val', 'gpu' if DEV == 'cuda' else 'cpu') if a.final else None
+    t_load = time.time() - t_load
+
+    model = (AlexNet() if alex else ResNet(a.arch, 1000, a.width, a.stem)).to(DEV, memory_format=torch.channels_last)
+    n_params = sum(q.numel() for q in model.parameters())
+    sizes = plan_res(a, a.epochs)
+    cost = {r: flops_per_image(model, r) for r in sorted(set(sizes))}
+    eval_res = a.eval_res or int(round(max(sizes) * 1.25 / 32) * 32)
+
+    filters = [q for q in model.parameters() if q.ndim == 4] if a.opt == 'muon' else []
+    fid = {id(q) for q in filters}
+    rest = [q for q in model.parameters() if id(q) not in fid]
+    decay = [q for q in rest if q.ndim > 1 or alex]
+    plain = [q for q in rest if not (q.ndim > 1 or alex)]
+    sgd = torch.optim.SGD([{'params': decay, 'weight_decay': a.wd}] + ([{'params': plain, 'weight_decay': 0}] if plain else []),
+                          lr=0.1, momentum=0.9, nesterov=not alex, foreach=True)
+    muon = Muon(filters, a.mom) if filters else None
+
+    avg = {k: v.detach().clone().float() for k, v in model.state_dict().items() if v.is_floating_point()} if a.ema else None
+    live = [v for k, v in model.state_dict().items() if v.is_floating_point()]
+
+    def forward_loss(x, y):
+        with torch.autocast(DEV, torch.bfloat16):
+            out = model(x)
+        return F.cross_entropy(out.float(), y, label_smoothing=a.smooth)
+    step_fn = torch.compile(forward_loss) if a.compile and DEV == 'cuda' else forward_loss
+
+    bs = a.bs
+    per_epoch = len(pool) // bs
+    total = per_epoch * a.epochs
+    g = torch.Generator(device=DEV).manual_seed(a.seed + 1)
+
+    def lr_at(t):                                               # t runs from 0 to 1 over the whole training
+        if alex:                                                # divided by 10 three times, as in 2012
+            return a.lr * 0.1 ** sum(t >= q for q in (30 / 90, 60 / 90, 80 / 90))
+        return a.lr * (t / a.warm if t < a.warm else (1 - t) / (1 - a.warm))
+
+    # get the compiler's work done before the clock starts (reported on its own)
+    t_comp = time.time()
+    keep = {k: v.clone() for k, v in model.state_dict().items()}
+    for r in sorted(set(sizes)):
+        b = train.take(pool[:bs])
+        for _ in range(3):
+            x, y = train_view(b, r, train.S, a, g)
+            step_fn(x, y).backward()
+        model.zero_grad(set_to_none=True)
+    model.load_state_dict(keep)
+    if DEV == 'cuda':
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    t_comp = time.time() - t_comp
+
+    log, step, clock, work = [], 0, 0.0, 0.0
+    power = Power(); power.start()
+    losses = []
+    for e in range(a.epochs):
+        t0 = time.time()
+        model.train()
+        order = pool[torch.randperm(len(pool), generator=torch.Generator().manual_seed(a.seed * 1000 + e))][:per_epoch * bs]
+        if a.where == 'gpu':
+            order = order.to(DEV)
+        run = torch.zeros((), device=DEV)
+        for batch in train.batches(order, bs):
+            t = step / total
+            lr = lr_at(t)
+            x, y = train_view(batch, sizes[e], train.S, a, g)
+            loss = step_fn(x, y)
+            loss.backward()
+            for grp in sgd.param_groups:
+                grp['lr'] = lr if a.opt == 'sgd' else a.lr_rest * lr / a.lr
+            if muon:
+                muon.step(lr)
+            sgd.step()
+            model.zero_grad(set_to_none=True)
+            run += loss.detach()
+            step += 1
+            if avg and step % 5 == 0:
+                d = min(a.ema ** 5, step / (step + 50))         # a running average of the weights
+                torch._foreach_lerp_(list(avg.values()), [v.float() for v in live], 1 - d)
+            if a.max_steps and step >= a.max_steps:
+                break
+        seen = (step - e * per_epoch) * bs
+        loss = run.item() / max(1, step - e * per_epoch)         # waits for the card to finish
+        dt = time.time() - t0
+        clock += dt
+        work += seen * cost[sizes[e]][0]
+        rec = {'epoch': e + 1, 'res': sizes[e], 'loss': round(loss, 4), 'seconds': round(dt, 2), 'img_s': round(seen / dt), 'clock': round(clock, 1), 'flop': work}
+        if dev is not None and ((e + 1) % a.eval_every == 0 or e + 1 == a.epochs):
+            rec['dev'] = evaluate(model, train, dev, eval_res, 0.875, not alex, not alex)
+        if val is not None and alex and (e + 1) % a.eval_every == 0:
+            rec['val_centre'] = evaluate(model, val, torch.arange(val.n), 224, 0.875, False, False)
+        log.append(rec)
+        print(json.dumps(rec), flush=True)
+        losses.append(loss)
+        if not math.isfinite(loss) or (a.max_steps and step >= a.max_steps):
+            break
+    power.on = False
+
+    res = {'name': a.name, 'args': vars(a), 'params': n_params, 'gpu': torch.cuda.get_device_name() if DEV == 'cuda' else 'cpu',
+           'torch': torch.__version__, 'train_images': len(pool), 'steps': step, 'load_s': round(t_load, 1), 'compile_s': round(t_comp, 1),
+           'train_s': round(clock, 1), 'flop': work, 'flop_per_image': {str(k): v for k, v in cost.items()},
+           'watts': round(float(np.mean(power.watts)), 1) if power.watts else None, 'eval_res': eval_res, 'log': log,
+           'peak_gb': round(torch.cuda.max_memory_allocated() / 1e9, 1) if DEV == 'cuda' else None, 'time': time.strftime('%Y-%m-%d %H:%M:%S')}
+    score = {}
+    if not a.max_steps:
+        target, idx = (val, torch.arange(val.n)) if a.final else (train, dev)
+        tag = 'val' if a.final else 'dev'
+
+        def report(kind):
+            if alex:
+                score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, 224, 0.875, False, False)
+                score[f'{tag}_ten{kind}'] = evaluate(model, target, idx, 224, 0.875, False, False, ten=True)
+            else:
+                score[f'{tag}_centre{kind}'] = evaluate(model, target, idx, eval_res, 0.875, False)
+                score[f'{tag}_flip{kind}'] = evaluate(model, target, idx, eval_res, 0.875, True)
+                if not a.final:
+                    for r in (eval_res - 32, eval_res + 32):
+                        score[f'{tag}_flip{kind}_r{r}'] = evaluate(model, target, idx, r, 0.875, True)
+        report('')
+        if avg:
+            sd = model.state_dict()
+            sd.update({k: v.to(sd[k].dtype) for k, v in avg.items()})
+            model.load_state_dict(sd)
+            report('_ema')
+    res['score'] = score
+    print(json.dumps({k: v for k, v in res.items() if k != 'log'}), flush=True)
+    with open(f'{OUT}/results.jsonl', 'a') as f:
+        f.write(json.dumps(res) + '\n')
+    if a.save:
+        torch.save({k: v.half() if v.is_floating_point() else v for k, v in model.state_dict().items()}, f'{OUT}/{a.save}.pt')
+
+
+if __name__ == '__main__':
+    main()

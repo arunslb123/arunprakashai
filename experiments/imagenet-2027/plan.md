@@ -1,0 +1,52 @@
+# ImageNet in 2012 and in 2027: the plan
+
+Written on 2 January 2027, before any run on ImageNet. Changes are added at the end with their date.
+
+## The question
+
+In 2012 AlexNet learned to sort ImageNet's 1.2 million pictures into 1,000 kinds in five to six days on two graphics cards. What does the same score cost on one Google Colab card in January 2027, in time, money and arithmetic? And how much of the gain comes from better cards, how much from better recipes?
+
+The idea of two curves, old and new, over total compute comes from Wenhao Chai's post on AlphaGo Zero, "Go Up and Down".
+
+## The two sides
+
+1. **2012, run again.** AlexNet as the paper describes it: same layers (also the split in two halves), same starting values, batches of 128, learning rate 0.01 divided by ten three times, 90 passes, the same crops, mirror images and colour jitter, dropout. What differs: one modern card, PyTorch, 16-bit numbers in the forward pass, fixed moments for the three drops (after passes 30, 60 and 80; the paper waited until the error stopped falling).
+   - Check: the single network in the paper gets 40.7% top-1 and 18.2% top-5 errors on the 2012 validation pictures, averaged over ten crops. If ours is more than 1.5 points away, we look for the mistake before anything else.
+   - Also with 30, 10 and 3 passes, with the same shape of schedule, to draw the old curve.
+2. **2027.** A small ResNet with today's recipe: small pictures that grow during training, a rising and then falling learning rate, the Muon optimiser, label smoothing. Runs of several lengths draw the new curve.
+
+## Targets
+
+| Target | Where it comes from | Top-1 | Top-5 |
+| --- | --- | --- | --- |
+| One AlexNet | paper, Table 2, validation, ten crops | 59.3% | 81.8% |
+| The winning entry of 2012, seven networks | paper, Table 2 | 63.3% | 84.6% |
+| ResNet-50 of 2015 | its paper, one crop | about 75% to 76% | about 93% |
+| One person | Karpathy, 2014 | | 94.9% |
+
+A target counts as reached when the top-5 **and** the top-1 share are at or above it, where both are known.
+
+## Rules
+
+- 20,000 training pictures are set aside (`dev`). All settings are chosen on them. The 50,000 validation pictures are used only for the final runs, which train on all training pictures.
+- The shortest run that reaches a target is repeated with three seeds. We report the middle one and show all three. All three must reach the target, otherwise the next longer run counts.
+- The training clock runs from the first to the last training step, with loading and changing pictures included. Preparing the files, compiling and measuring are reported on their own, and once all together.
+- Arithmetic: 3 times the forward pass for each picture (one forward, about two for the way back), a multiplication and an addition counted as two operations. The same rule for both sides.
+- Money: Colab units per hour for the card we got, at the price of a pack of units. For 2012: the price of two cards, and, as an estimate, renting the nearest cloud machine of the time.
+- Scores: one crop from the middle, and the mean of the picture and its mirror image. AlexNet with the ten crops of the paper and with one crop.
+
+## What gets the credit
+
+- **Cards:** the 2012 recipe on the 2027 card against five to six days.
+- **Recipe:** the 2027 recipe against the 2012 recipe, both on the 2027 card.
+- **A ladder:** starting from a plain network, one idea is added at a time with the same number of passes, to see which idea matters.
+
+## What could fool us
+
+- Fifteen years of papers have tuned these recipes on the same validation pictures. Our own search is counted (number of trial runs, hours, units) and reported.
+- The mean over two views is a small help that we count for both sides.
+- A pretrained model gets a better score with no training on our side. That is a different question, and gets its own short test with the cost of its earlier training named.
+
+## Changes
+
+None yet.
