@@ -7,6 +7,7 @@ Every run appends one line of JSON to results.jsonl: the settings, the clock, th
 (floating point operations), the energy and the accuracy.
 """
 import argparse, json, math, os, queue, subprocess, threading, time
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 import torch.nn as nn
@@ -19,6 +20,24 @@ DEV_N = 20_000          # training pictures kept aside to choose settings on; th
 
 
 # ---------------------------------------------------------------- pictures
+
+def warm(*paths, threads=8):
+    """Read the files once from front to back, so that they wait in main memory when training starts."""
+    def part(job):
+        path, a, b = job
+        buf = bytearray(16 << 20)
+        with open(path, 'rb', buffering=0) as f:
+            f.seek(a)
+            while a < b:
+                k = f.readinto(buf)
+                if not k:
+                    break
+                a += k
+    step = 1 << 30
+    jobs = [(p, a, min(a + step, os.path.getsize(p))) for p in paths for a in range(0, os.path.getsize(p), step)]
+    with ThreadPoolExecutor(threads) as ex:
+        list(ex.map(part, jobs))
+
 
 class Store:
     """All pictures as two blocks of bytes, on the graphics card if they fit, else in main memory."""
@@ -36,6 +55,8 @@ class Store:
             self.aspect.fill_(1)
         if where == 'gpu':
             self.Y, self.C = self._to_gpu(self.Y), self._to_gpu(self.C)
+        else:
+            warm(f'{d}/Y.bin', f'{d}/C.bin')
 
     def _to_gpu(self, t, step=20_000):
         g = torch.empty(t.shape, dtype=torch.uint8, device=DEV)
@@ -91,6 +112,7 @@ class Jpegs:
         self.start = np.fromfile(f'{d}/start.bin', np.int64)
         self.label = torch.from_numpy(np.fromfile(f'{d}/label.bin', np.int16).astype(np.int64)).to(DEV)
         self.n = len(self.label)
+        warm(f'{d}/blob.bin')
 
     def take(self, idx):
         from torchvision.io import ImageReadMode, decode_jpeg
