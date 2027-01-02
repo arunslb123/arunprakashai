@@ -1,0 +1,16 @@
+{
+  "draft": true,
+  "price": 0.958,
+  "then": { "name": "AlexNet on two cards of 2012", "passes": 90, "seconds": 475200, "dollars": 277, "wh": 64400, "flop": 5.02e17, "top1": 59.3, "top5": 81.8 },
+  "old": [
+    { "passes": 3, "seconds": 400, "wh": 30, "flop": 1.67e16, "top1": 32, "top5": 56 },
+    { "passes": 10, "seconds": 1300, "wh": 100, "flop": 5.6e16, "top1": 47, "top5": 72 },
+    { "passes": 30, "seconds": 3900, "wh": 300, "flop": 1.67e17, "top1": 55, "top5": 78.5 },
+    { "passes": 90, "seconds": 11700, "wh": 900, "flop": 5.02e17, "top1": 59, "top5": 81.5 }
+  ],
+  "new": [
+    { "passes": 1, "seconds": 84, "wh": 7, "flop": 5.1e15, "top1": 50, "top5": 75 },
+    { "passes": 3, "seconds": 220, "wh": 18, "flop": 1.3e16, "top1": 61, "top5": 83 },
+    { "passes": 16, "seconds": 2700, "wh": 240, "flop": 1.7e17, "top1": 74, "top5": 92 }
+  ]
+}
