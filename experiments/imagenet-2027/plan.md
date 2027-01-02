@@ -49,4 +49,5 @@ A target counts as reached when the top-5 **and** the top-1 share are at or abov
 
 ## Changes
 
-None yet.
+- 2 January 2027, before any run. We found Krizhevsky's own 2012 code and run notes (computerhistory/AlexNet-Source-Code on GitHub). Where they differ from the paper we follow the code: starting values of 0.03 in the third, fourth and fifth layers, twice the learning rate and no weight decay for the biases, the brightness normalisation divided by its window of five, and the three drops of the learning rate at passes 25, 51 and 79 of 91 (we use the same shares of our 90, 30, 10 and 3 passes). Not copied: an extra normalisation after the second layer, freezing the first layer near the end, colour jitter off for the last quarter, and one crop position shared by 32 pictures.
+- The same day. Colab gave us an A100 with 40 GB and 83 GB of main memory. The modern runs read packed pictures of 176 x 176 pixels from main memory. AlexNet reads the JPEG files (short side 256) and the card unpacks them.

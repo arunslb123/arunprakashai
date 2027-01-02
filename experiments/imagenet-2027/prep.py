@@ -1,7 +1,7 @@
 """Turn the ImageNet files into one big block of numbers that a graphics card can read from directly.
 
 python prep.py squash --size 192     whole picture, squeezed into a square  (for the 2027 recipe)
-python prep.py centre --size 256     the middle 256 x 256 of each picture   (what AlexNet was trained on)
+python prep.py jpeg                  the JPEG files as they are, one after the other (for AlexNet; the card unpacks them)
 python prep.py fake   --size 64      made-up pictures, to test the code
 
 Each picture is kept the way a JPEG keeps it: one brightness number per pixel (Y) and the two
@@ -85,6 +85,46 @@ def build(split, mode, S, workers):
     return n, time.time() - t
 
 
+def jpeg(split):
+    """All JPEG files of a split in one long file, with the place where each one starts."""
+    import pyarrow.parquet as pq
+    files = sorted(glob.glob(f'{ROOT}/parquet/data/{split}-*.parquet'))
+    out, t = f'{ROOT}/jpeg/{split}', time.time()
+    os.makedirs(out, exist_ok=True)
+    off, lab, at = [0], [], 0
+    with open(f'{out}/blob.bin', 'wb') as f:
+        for p in files:
+            for batch in pq.ParquetFile(p).iter_batches(batch_size=1000):
+                for b in batch.column('image').field('bytes'):
+                    b = b.as_buffer()
+                    f.write(b)
+                    at += b.size
+                    off.append(at)
+                lab.append(batch.column('label').to_numpy().astype(np.int16))
+    np.array(off, np.int64).tofile(f'{out}/start.bin')
+    np.concatenate(lab).tofile(f'{out}/label.bin')
+    return len(off) - 1, time.time() - t
+
+
+def fake_jpeg(n_train=2048, n_val=256):
+    from PIL import Image
+    g = np.random.default_rng(0)
+    for split, n in (('train', n_train), ('val', n_val)):
+        out = f'{ROOT}/jpeg/{split}'
+        os.makedirs(out, exist_ok=True)
+        lab, off = g.integers(0, 10, n).astype(np.int16), [0]
+        with open(f'{out}/blob.bin', 'wb') as f:
+            for l in lab:
+                x = 127 + 100 * np.sin(np.arange(300) * (int(l) + 1) * 6.28 / 256)
+                im = np.stack([np.tile(x, (256, 1)), np.full((256, 300), 20.0 * l + 30), np.full((256, 300), 128.0)], -1)
+                b = io.BytesIO()
+                Image.fromarray(im.astype(np.uint8)).save(b, 'JPEG', quality=90)
+                f.write(b.getvalue())
+                off.append(off[-1] + len(b.getvalue()))
+        np.array(off, np.int64).tofile(f'{out}/start.bin')
+        lab.tofile(f'{out}/label.bin')
+
+
 def fake(S, mode='squash', n_train=4096, n_val=512):
     """Coloured stripes: easy to learn, so a broken training loop shows at once."""
     g = np.random.default_rng(0)
@@ -105,7 +145,7 @@ def fake(S, mode='squash', n_train=4096, n_val=512):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('mode', choices=['squash', 'centre', 'fake', 'download'])
+    p.add_argument('mode', choices=['squash', 'centre', 'jpeg', 'fake', 'download'])
     p.add_argument('--size', type=int, default=192)
     p.add_argument('--fake_mode', default='squash')
     p.add_argument('--n', type=int, default=4096)
@@ -113,13 +153,18 @@ if __name__ == '__main__':
     p.add_argument('--workers', type=int, default=os.cpu_count())
     a = p.parse_args()
     os.makedirs(ROOT, exist_ok=True)
-    if a.mode == 'fake':
+    if a.mode == 'fake' and a.fake_mode == 'jpeg':
+        fake_jpeg(a.n)
+    elif a.mode == 'fake':
         fake(a.size, a.fake_mode, a.n)
     else:
         log = {}
         _, log['download_s'] = download()
         print(f'download {log["download_s"]:.0f}s', flush=True)
-        if a.mode != 'download':
+        if a.mode == 'jpeg':
+            for split in a.split.split(','):
+                log[split + '_n'], log[split + '_s'] = jpeg(split)
+        elif a.mode != 'download':
             for split in a.split.split(','):
                 log[split + '_n'], log[split + '_s'] = build(split, a.mode, a.size, a.workers)
             json.dump(log, open(f'{ROOT}/{a.mode}{a.size}/log-{a.split}.json', 'w'))
