@@ -54,7 +54,7 @@ export const sizes: Drawing = {
 
 /** The learning rate of both recipes, as a share of its highest value, over the whole training. */
 export const rates: Drawing = {
-  alt: 'Two charts of the learning rate over a whole training. In 2012 it is flat and drops to a tenth three times, after 27, 56 and 87 percent of the training. In 2027 it climbs to its highest value during the first 15 percent, and then falls in a straight line to zero.',
+  alt: 'Two charts of the learning rate over a whole training. In 2012 it is flat and drops to a tenth three times, after 27, 56 and 87 percent of the training. In 2027 it climbs to its highest value during the first 5 percent, and then falls in a straight line to zero.',
   draw(s) {
     const w = s.pick(300, 312), h = s.pick(120, 96), top = 26;
     const plot = (x: number, y: number, name: string, tone: 'blue' | 'violet', f: (t: number) => number, notes: [t: number, v: number, words: string, anchor: 'start' | 'end'][]) => {
@@ -71,9 +71,9 @@ export const rates: Drawing = {
       return low + 22;
     };
     const old = (t: number) => 0.1 ** [25 / 91, 51 / 91, 79 / 91].filter(q => t >= q).length;
-    const now = (t: number) => (t < 0.15 ? t / 0.15 : (1 - t) / 0.85);
+    const now = (t: number) => (t < 0.05 ? t / 0.05 : (1 - t) / 0.95);
     const y = plot(0, 0, '2012: three sudden drops', 'blue', old, [[0.31, 0.78, 'a tenth', 'start'], [0.31, 0.24, 'a tenth of that, twice', 'start']]);
-    return plot(s.pick(s.W - w, 0), s.pick(0, y + 18), '2027: up, then down to zero', 'violet', now, [[0.42, 0.9, 'large steps first …', 'start'], [0.99, 0.6, '… small ones last', 'end']]);
+    return plot(s.pick(s.W - w, 0), s.pick(0, y + 18), '2027: up, then down to zero', 'violet', now, [[0.24, 0.93, 'large steps first …', 'start'], [0.99, 0.6, '… small ones last', 'end']]);
   },
 };
 
