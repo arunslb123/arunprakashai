@@ -181,7 +181,7 @@ _MEAN = torch.tensor([123.675, 116.28, 103.53])
 _STD = torch.tensor([58.395, 57.12, 57.375])
 # how ImageNet colours vary together (principal components), for the 2012 colour jitter
 _EIG = torch.tensor([[-0.5675, 0.7192, 0.4009], [-0.5808, -0.0045, -0.8140], [-0.5836, -0.6948, 0.4203]])
-_VAL = torch.tensor([0.2175, 0.0188, 0.0045]) * 255
+_VAL = torch.tensor([0.2175, 0.0188, 0.0045]).sqrt() * 255     # the numbers are variances, and the 2012 code uses their roots
 
 
 def look(y, c, cx, cy, fw, fh, flip, res, src):
@@ -248,8 +248,15 @@ class Bright(nn.Module):
         return (x * r * r.sqrt()).to(x.dtype)                   # to the power of -0.75, but quicker
 
 
+class Drop(nn.Dropout):
+    """Dropout as in 2012: half of the outputs are 0 in training, and in the exam all of them count half."""
+
+    def forward(self, x):
+        return super().forward(x) * 0.5                         # PyTorch doubles the ones that it keeps in training
+
+
 class AlexNet(nn.Module):
-    """As in the paper, and as in the 2012 code where the two differ (computerhistory/AlexNet-Source-Code).
+    """As in the paper, and with the numbers of the 2012 code (computerhistory/AlexNet-Source-Code). plan.md lists what differs.
     groups=2 is its split over two cards: each half sees only its own channels."""
 
     def __init__(self, classes=1000):
@@ -263,8 +270,8 @@ class AlexNet(nn.Module):
             nn.Conv2d(384, 384, 3, 1, 1, groups=2), r(),
             nn.Conv2d(384, 256, 3, 1, 1, groups=2), r(), pool())
         self.head = nn.Sequential(
-            nn.Dropout(0.5), nn.Linear(256 * 6 * 6, 4096), r(),
-            nn.Dropout(0.5), nn.Linear(4096, 4096), r(),
+            nn.Linear(256 * 6 * 6, 4096), r(), Drop(0.5),
+            nn.Linear(4096, 4096), r(), Drop(0.5),
             nn.Linear(4096, classes))
         layers = [m for m in self.modules() if isinstance(m, (nn.Conv2d, nn.Linear))]
         for i, m in enumerate(layers, 1):
@@ -405,17 +412,18 @@ def flops_per_image(model, res):
 
 
 class Power(threading.Thread):
-    """Reads the card's power draw once a second."""
+    """Reads the card's power draw once a second, while the training clock runs."""
 
     def __init__(self):
         super().__init__(daemon=True)
-        self.watts, self.on = [], True
+        self.watts, self.on, self.clock = [], True, False
 
     def run(self):
         while self.on:
             try:
                 o = subprocess.run(['nvidia-smi', '--query-gpu=power.draw', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=5)
-                self.watts.append(float(o.stdout.split()[0]))
+                if self.clock:
+                    self.watts.append(float(o.stdout.split()[0]))
             except Exception:
                 pass
             time.sleep(1)
@@ -574,7 +582,7 @@ def main():
     power = Power(); power.start()
     losses = []
     for e in range(a.epochs):
-        t0 = time.time()
+        t0, power.clock = time.time(), True
         model.train()
         order = pool[torch.randperm(len(pool), generator=torch.Generator().manual_seed(a.seed * 1000 + e))][:per_epoch * bs]
         if a.where == 'gpu' and not alex:
@@ -588,6 +596,8 @@ def main():
             loss.backward()
             for grp in sgd.param_groups:
                 grp['lr'] = grp['times'] * (lr if a.opt == 'sgd' else a.lr_rest * lr / a.lr)
+            if old_net and not a.falling:                       # in 2012 only the weights got smaller steps, the biases didn't
+                sgd.param_groups[1]['lr'] = 2 * a.lr
             if muon:
                 muon.step(lr)
             sgd.step()
@@ -601,7 +611,7 @@ def main():
                 break
         seen = (step - e * per_epoch) * bs
         loss = run.item() / max(1, step - e * per_epoch)         # waits for the card to finish
-        dt = time.time() - t0
+        dt, power.clock = time.time() - t0, False
         clock += dt
         work += seen * cost[sizes[e]][0]
         rec = {'epoch': e + 1, 'res': sizes[e], 'loss': round(loss, 4), 'seconds': round(dt, 2), 'img_s': round(seen / dt), 'clock': round(clock, 1), 'flop': work}
