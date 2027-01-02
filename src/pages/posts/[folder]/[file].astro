@@ -27,6 +27,7 @@ import SharesDemo from '../../../components/SharesDemo.astro';
 import Torch1Demo from '../../../components/Torch1Demo.astro';
 import Torch2Demo from '../../../components/Torch2Demo.astro';
 import Torch3Demo from '../../../components/Torch3Demo.astro';
+import ImagenetDemo from '../../../components/ImagenetDemo.astro';
 import Videos from '../../../components/Videos.astro';
 import profile from '../../../assets/profile.jpg';
 import { allPosts, citeOf, keepDash, longDate, minutesOf, shorten, slugOf, urlOf, type Post } from '../../../lib/posts';
@@ -115,6 +116,7 @@ const schema = {
       {post.body?.includes('data-demo="torch1') && <Torch1Demo />}
       {post.body?.includes('data-demo="torch2') && <Torch2Demo />}
       {post.body?.includes('data-demo="torch3') && <Torch3Demo />}
+      {post.body?.includes('data-demo="imagenet') && <ImagenetDemo />}
       {post.body?.includes('data-video="') && <Videos />}
       {cite && (
         <section class="cite" aria-labelledby="cite">

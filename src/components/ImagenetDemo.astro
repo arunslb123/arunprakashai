@@ -1,0 +1,25 @@
+---
+// The figures that a reader works in "ImageNet in 2027". The post holds a still example of each, and src/scripts/imagenet/demo.ts puts the working one in its place.
+---
+<script>
+  import '../scripts/imagenet/demo';
+</script>
+
+<style is:global>
+  [data-demo='imagenet:look'] {
+    .look { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; margin-top: 1rem; }
+    .sight { aspect-ratio: 1; background: var(--grey-fill); }
+    .sight > * { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+    .small { margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.4; }
+    .prose & .bars, .bars { margin-top: 0; gap: 0.7rem; }
+    .busy .bars { opacity: 0.45; }
+    .ready { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1.5rem; }
+    .ready img { display: block; width: 3.75rem; height: 3.75rem; object-fit: cover; }
+    .ready button { padding: 0; border: 0; background: none; cursor: pointer; }
+    .ready button[aria-pressed='true'] img { outline: 3px solid var(--violet); outline-offset: 2px; }
+    .own { position: relative; display: inline-flex; align-items: center; margin-left: auto; cursor: pointer; }
+    .own:focus-within { outline: 2px solid var(--violet); outline-offset: 2px; }
+    .note { min-height: 3em; margin-top: 0.9rem; color: var(--ink); font-size: 0.9375rem; line-height: 1.5; }
+    @container (max-width: 34rem) { .look { grid-template-columns: minmax(0, 1fr); } .sight { max-width: 15rem; } .own { margin-left: 0; } }
+  }
+</style>
