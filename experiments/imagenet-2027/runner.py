@@ -17,6 +17,7 @@ while not os.path.exists(Q + '/STOP'):
     t = time.time()
     with open(f'{OUT}/{name}.log', 'w') as f:
         code = subprocess.run(['bash', job], stdout=f, stderr=subprocess.STDOUT).returncode
-    os.rename(job, f'{Q}/done/{name}.sh')
+    if os.path.exists(job):                                     # it may have been taken out of the folder meanwhile
+        os.rename(job, f'{Q}/done/{name}.sh')
     with open(f'{OUT}/runner.log', 'a') as f:
         f.write(f'{time.strftime("%H:%M:%S")} {name} exit {code} {time.time() - t:.0f}s\n')
