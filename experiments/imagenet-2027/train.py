@@ -100,8 +100,22 @@ class Jpegs:
         self.start = np.fromfile(f'{d}/start.bin', np.int64)
         self.label = torch.from_numpy(np.fromfile(f'{d}/label.bin', np.int16).astype(np.int64)).to(DEV)
         self.n = len(self.label)
+        self.own = threading.local()
 
     def take(self, idx):
+        """The unpacker writes its pictures on a queue of its own, next to the one where the network computes. If both draw on the same
+        memory, it can write over numbers that the network still needs. So each helper thread has its own memory, and waits before it frees any."""
+        if DEV != 'cuda':
+            return self.unpack(idx)
+        if not hasattr(self.own, 'queue'):
+            self.own.queue = torch.cuda.Stream()
+        with torch.cuda.stream(self.own.queue):
+            x, lab = self.unpack(idx, self.own.queue.synchronize)
+        for v in (x, lab):
+            v.record_stream(torch.cuda.default_stream())
+        return x, lab
+
+    def unpack(self, idx, wait=lambda: None):
         from torchvision.io import ImageReadMode, decode_jpeg
         rows = idx.tolist()
         ims = decode_jpeg([self.blob[self.start[i]:self.start[i + 1]] for i in rows], ImageReadMode.RGB, device=DEV)
@@ -113,7 +127,9 @@ class Jpegs:
                 h, w = im.shape[1:]
             y, x = (h - 256) // 2, (w - 256) // 2
             out.append(im[:, y:y + 256, x:x + 256])
-        return torch.stack(out), self.label[idx.to(DEV)]
+        x, lab = torch.stack(out), self.label[idx.to(DEV)]
+        wait()                                                  # only now may the unpacked pictures be freed
+        return x, lab
 
     def batches(self, order, bs, threads=2):
         big = bs * max(1, 1024 // bs)                           # unpack many at once, hand them out in small batches
