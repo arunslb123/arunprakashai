@@ -7,7 +7,6 @@ Every run appends one line of JSON to results.jsonl: the settings, the clock, th
 (floating point operations), the energy and the accuracy.
 """
 import argparse, json, math, os, queue, subprocess, threading, time
-from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 import torch.nn as nn
@@ -21,22 +20,13 @@ DEV_N = 20_000          # training pictures kept aside to choose settings on; th
 
 # ---------------------------------------------------------------- pictures
 
-def warm(*paths, threads=8):
-    """Read the files once from front to back, so that they wait in main memory when training starts."""
-    def part(job):
-        path, a, b = job
-        buf = bytearray(16 << 20)
-        with open(path, 'rb', buffering=0) as f:
-            f.seek(a)
-            while a < b:
-                k = f.readinto(buf)
-                if not k:
-                    break
-                a += k
-    step = 1 << 30
-    jobs = [(p, a, min(a + step, os.path.getsize(p))) for p in paths for a in range(0, os.path.getsize(p), step)]
-    with ThreadPoolExecutor(threads) as ex:
-        list(ex.map(part, jobs))
+def find(path):
+    """The copy in main memory that hold.py keeps, if there is one, else the file itself."""
+    try:
+        p = json.load(open(f'{ROOT}/held.json'))[path]
+        return p if os.path.exists(p) else path
+    except (OSError, KeyError):
+        return path
 
 
 class Store:
@@ -47,16 +37,14 @@ class Store:
         m = json.load(open(f'{d}/meta.json'))
         n, S = m['n'], m['size']
         self.n, self.S, self.where = n, S, where
-        self.Y = torch.from_numpy(np.memmap(f'{d}/Y.bin', np.uint8, 'r+', shape=(n, 1, S, S)))
-        self.C = torch.from_numpy(np.memmap(f'{d}/C.bin', np.uint8, 'r+', shape=(n, 2, S // 2, S // 2)))
+        self.Y = torch.from_numpy(np.memmap(find(f'{d}/Y.bin'), np.uint8, 'r+', shape=(n, 1, S, S)))
+        self.C = torch.from_numpy(np.memmap(find(f'{d}/C.bin'), np.uint8, 'r+', shape=(n, 2, S // 2, S // 2)))
         self.label = torch.from_numpy(np.fromfile(f'{d}/label.bin', np.int16).astype(np.int64)).to(DEV)
         self.aspect = torch.from_numpy(np.fromfile(f'{d}/aspect.bin', np.float32)).to(DEV)
         if m['mode'] == 'centre':                               # already square, nothing was squeezed
             self.aspect.fill_(1)
         if where == 'gpu':
             self.Y, self.C = self._to_gpu(self.Y), self._to_gpu(self.C)
-        else:
-            warm(f'{d}/Y.bin', f'{d}/C.bin')
 
     def _to_gpu(self, t, step=20_000):
         g = torch.empty(t.shape, dtype=torch.uint8, device=DEV)
@@ -108,11 +96,10 @@ class Jpegs:
 
     def __init__(self, split):
         d = f'{ROOT}/jpeg/{split}'
-        self.blob = torch.from_numpy(np.memmap(f'{d}/blob.bin', np.uint8, 'r+'))
+        self.blob = torch.from_numpy(np.memmap(find(f'{d}/blob.bin'), np.uint8, 'r+'))
         self.start = np.fromfile(f'{d}/start.bin', np.int64)
         self.label = torch.from_numpy(np.fromfile(f'{d}/label.bin', np.int16).astype(np.int64)).to(DEV)
         self.n = len(self.label)
-        warm(f'{d}/blob.bin')
 
     def take(self, idx):
         from torchvision.io import ImageReadMode, decode_jpeg
