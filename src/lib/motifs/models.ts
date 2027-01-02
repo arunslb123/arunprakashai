@@ -50,6 +50,17 @@ const wave: Motif = ({ tint, line, rand }) => {
   return { art: box(fx, 66, fw, 388, YELLOW) + bars, lead: [[fx + fw / 2, 430]], edge: 454 };
 };
 
+/** A wall of days, and the one small square that is enough today. */
+const wall: Motif = ({ tint, rand }) => {
+  const rows = 12, cols = 31, step = 33, size = 25, x0 = 600 - (cols * step - (step - size)) / 2, hot = whole(rand, 11, 19);
+  const art = range(rows * cols).map(i => {
+    const c = i % cols, r = Math.floor(i / cols), on = r === rows - 1 && c === hot;
+    return on ? '' : box(x0 + c * step, 64 + r * step, size, size, rand() < 0.25 ? tint : WHITE, INK, 3);
+  }).join('');
+  const x = x0 + hot * step - 7, y = 64 + (rows - 1) * step - 7;
+  return { art: art + box(x, y, size + 14, size + 14, YELLOW), lead: [[x + size / 2 + 7, y + size / 2 + 7]], edge: y + size + 14 };
+};
+
 /** One small tile per item, so the drawing shows the real count. */
 const episodes: Motif = ({ tint, rand, count = 84 }) => {
   const rows = 7, cols = Math.ceil(count / rows), step = 56, size = 42, x0 = 600 - (cols * step - (step - size)) / 2, hot = Math.min(whole(rand, Math.floor(cols * 0.25), Math.floor(cols * 0.75)), Math.floor(count / rows) - 1);
@@ -300,4 +311,4 @@ const filter: Motif = ({ line, tint }) => {
   return { art: squares + map + poly([[wx + 3 * c + 4, wy + 1.5 * c], [mx + 3 * m - 6, my + 1.5 * m]], INK, 5) + pane, lead: [[wx + 1.5 * c, wy + 2.7 * c]], edge: y0 + 7 * c };
 };
 
-export const models = { filter, network, valley, program, versus, lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather } satisfies Record<string, Motif>;
+export const models = { filter, network, valley, program, versus, lookback, crib, again, nudge, window, curve, relay, candles, wave, episodes, transcript, house, parts, slots, braces, stream, bubbles, crew, split, hub, route, cycle, lanes, gather, wall } satisfies Record<string, Motif>;
