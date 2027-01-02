@@ -47,7 +47,7 @@ if __name__ == '__main__':
         print(f"{name:16} {r['args']['epochs']:3} passes {r['train_s']:8.1f} s {PRICE * r['train_s'] / 3600:6.2f} $ "
               f"{r['watts']} W {r['flop']:.3g} | {s}")
     print('\nThe ladder: four passes, two looks')
-    for step, names in {'a': ['alex4'], 'b': ['fall-final'], 'c': ['step-c-s0'], 'd': ['step-d-s0', 'step-d-s1'],
+    for step, names in {'a': ['alex4'], 'b': ['fall-final'], 'c': ['step-c'], 'd': ['step-d-s0', 'step-d-s1'],
                         'e': ['step-e-s0', 'step-e-s1'], 'f': ['f4-s0', 'f4-s1', 'f4-s2']}.items():
         print(step, *(f"{n} {exam(runs[n], 'val_flip')[0]:.2f}/{exam(runs[n], 'val_flip')[1]:.2f} in {runs[n]['train_s']:.0f} s" for n in names if n in runs))
     bill()
