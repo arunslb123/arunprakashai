@@ -130,7 +130,7 @@ export const step: Drawing = {
 
 /** Accuracy against operations, for both recipes. The working figure (src/scripts/imagenet/budget.ts) also has time, money and electricity. */
 export const curves: Drawing = {
-  alt: `How many of the 50,000 test pictures each training gets right at the first guess, against the operations it took. The 2012 recipe: ${DATA.old.map(r => `${r.passes} passes, ${r.top1} percent`).join('; ')}. The 2027 recipe: ${DATA.new.map(r => `${r.passes} ${r.passes === 1 ? 'pass' : 'passes'}, ${r.top1} percent`).join('; ')}. The 2027 line is higher everywhere, and further to the left.`,
+  alt: `How many of the 50,000 test pictures each training gets right at the first guess, against the operations it took. The 2012 recipe, with ten looks at each picture: ${DATA.old.map(r => `${r.passes} passes, ${r.top1} percent`).join('; ')}. The 2027 recipe, with two looks: ${DATA.new.map(r => `${r.passes} ${r.passes === 1 ? 'pass' : 'passes'}, ${r.top1} percent`).join('; ')}. The 2027 line is higher everywhere, and further to the left.`,
   draw(s) {
     const left = s.pick(44, 36), right = s.W - s.pick(16, 10), top = 30, low = top + s.pick(270, 250), lo = Math.log10(3e15), hi = Math.log10(1e18), a = 25, b = 80;
     const x = (flop: number) => left + ((Math.log10(flop) - lo) / (hi - lo)) * (right - left), y = (share: number) => low - ((share - a) / (b - a)) * (low - top);

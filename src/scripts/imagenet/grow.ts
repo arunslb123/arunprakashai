@@ -17,7 +17,7 @@ export function grow(figure: HTMLElement) {
     pen.imageSmoothingEnabled = false;
     for (let k = 0; k < COUNT; k++) pen.drawImage(rows, k * SIDE, at * SIDE, SIDE, SIDE, (k % cols) * step, Math.floor(k / cols) * step, SIDE * zoom, SIDE * zoom);
     const p = passes[at];
-    say.textContent = p ? `After ${p} ${p === 1 ? 'pass' : 'passes'}${says[at] ? `: ${says[at]}% right at the first guess` : ''}` : 'Before training: random numbers';
+    say.textContent = p ? `After ${p} ${p === 1 ? 'pass' : 'passes'}${says[at] ? `: ${says[at]}% right at the first guess, with one look` : ''}` : 'Before training: random numbers';
     sheet.setAttribute('role', 'img');
     sheet.setAttribute('aria-label', `The 96 filters. ${say.textContent}`);
   }
