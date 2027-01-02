@@ -525,7 +525,7 @@ def main():
         with torch.autocast(DEV, torch.bfloat16):
             out = model(x)
         return F.cross_entropy(out.float(), y, label_smoothing=a.smooth)
-    step_fn = torch.compile(forward_loss) if a.compile and DEV == 'cuda' else forward_loss
+    step_fn = torch.compile(forward_loss, dynamic=False) if a.compile and DEV == 'cuda' else forward_loss
 
     bs = a.bs
     per_epoch = len(pool) // bs
