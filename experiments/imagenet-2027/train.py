@@ -228,7 +228,8 @@ class Bright(nn.Module):
     def forward(self, x):
         s = F.pad(x.float().square(), (0, 0, 0, 0, 2, 2))
         near = s[:, :-4] + s[:, 1:-3] + s[:, 2:-2] + s[:, 3:-1] + s[:, 4:]
-        return (x * (2 + 1e-4 / 5 * near) ** -0.75).to(x.dtype)             # the 2012 code also divides 1e-4 by 5
+        r = torch.rsqrt(2 + 1e-4 / 5 * near)                    # the 2012 code also divides 1e-4 by 5
+        return (x * r * r.sqrt()).to(x.dtype)                   # to the power of -0.75, but quicker
 
 
 class AlexNet(nn.Module):
@@ -547,6 +548,8 @@ def main():
     t_comp = time.time() - t_comp
 
     log, step, clock, work = [], 0, 0.0, 0.0
+    if alex and a.save:
+        np.save(f'{OUT}/{a.save}-filters-00.npy', model.features[0].weight.detach().float().cpu().numpy().astype(np.float16))
     power = Power(); power.start()
     losses = []
     for e in range(a.epochs):
