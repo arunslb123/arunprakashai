@@ -85,30 +85,35 @@ def build(split, mode, S, workers):
     return n, time.time() - t
 
 
-def fake(S, n_train=4096, n_val=512, classes=1000):
+def fake(S, mode='squash', n_train=4096, n_val=512):
     """Coloured stripes: easy to learn, so a broken training loop shows at once."""
     g = np.random.default_rng(0)
     for split, n in (('train', n_train), ('val', n_val)):
-        out = f'{ROOT}/squash{S}/{split}'
+        out = f'{ROOT}/{mode}{S}/{split}'
         os.makedirs(out, exist_ok=True)
         lab = g.integers(0, 10, n).astype(np.int16)
         x = np.arange(S)
-        Y = np.stack([127 + 100 * np.sin(x * (l + 1) * 6.28 / S)[None].repeat(S, 0) for l in lab]).astype(np.uint8)
-        C = np.broadcast_to((lab * 20 + 30).astype(np.uint8)[:, None, None, None], (n, 2, S // 2, S // 2))
-        Y.tofile(f'{out}/Y.bin'); np.ascontiguousarray(C).tofile(f'{out}/C.bin'); lab.tofile(f'{out}/label.bin')
+        kinds = np.stack([127 + 100 * np.sin(x * (k + 1) * 6.28 / S)[None].repeat(S, 0) for k in range(10)]).astype(np.uint8)
+        with open(f'{out}/Y.bin', 'wb') as fy, open(f'{out}/C.bin', 'wb') as fc:
+            for l in lab:
+                fy.write(kinds[l].tobytes())
+                fc.write(bytes([int(l) * 20 + 30]) * (S * S // 2))
+        lab.tofile(f'{out}/label.bin')
         np.full(n, 1.33, np.float32).tofile(f'{out}/aspect.bin')
-        json.dump({'n': n, 'size': S, 'mode': 'squash'}, open(f'{out}/meta.json', 'w'))
+        json.dump({'n': n, 'size': S, 'mode': mode}, open(f'{out}/meta.json', 'w'))
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('mode', choices=['squash', 'centre', 'fake', 'download'])
     p.add_argument('--size', type=int, default=192)
+    p.add_argument('--fake_mode', default='squash')
+    p.add_argument('--n', type=int, default=4096)
     p.add_argument('--workers', type=int, default=os.cpu_count())
     a = p.parse_args()
     os.makedirs(ROOT, exist_ok=True)
     if a.mode == 'fake':
-        fake(a.size)
+        fake(a.size, a.fake_mode, a.n)
     else:
         log = {}
         _, log['download_s'] = download()
