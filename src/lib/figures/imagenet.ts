@@ -7,7 +7,8 @@ import type { Drawing, Point } from './kit.ts';
 const round = (value: number) => +value.toFixed(2);
 
 type Run = { passes: number; seconds: number; wh: number; flop: number; top1: number; top5: number };
-const DATA = JSON.parse(readFileSync(new URL('./imagenet.json', import.meta.url), 'utf8')) as { price: number; then: Run & { dollars: number }; old: Run[]; new: Run[]; match: Run; push: { before: number[]; after: number[] } };
+const DATA = JSON.parse(readFileSync(new URL('./imagenet.json', import.meta.url), 'utf8')) as { draft?: boolean; price: number; then: Run & { dollars: number }; old: Run[]; new: Run[]; match: Run; push: { before: number[]; after: number[] } };
+if (DATA.draft && process.env.CI) throw new Error('src/lib/figures/imagenet.json still holds draft numbers: run experiments/imagenet-2027/collect.py --write');
 
 /** Weights of each part, in millions, counted in our code. */
 const ALEX: [name: string, millions: number][] = [['five filter layers', 2.334], ['layer 6', 37.753], ['layer 7', 16.781], ['layer 8', 4.097]];

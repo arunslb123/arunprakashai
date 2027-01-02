@@ -1,6 +1,6 @@
 """Pack a trained ResNet for the figure in the post: one byte per weight, batch norm folded into the filters.
 
-python export_web.py out/web.pt public/data/imagenet-2027.bin --arch r18 --width 0.5 --res 160 --classes classes.json"""
+python export_web.py out/web.pt public/data/imagenet/small.bin --arch r18 --width 0.5 --res 160 --classes classes.json"""
 import argparse, json, struct
 import numpy as np
 import torch

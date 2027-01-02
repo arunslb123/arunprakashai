@@ -49,6 +49,7 @@ export function look(figure: HTMLElement) {
     if (!worker) {
       worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
       worker.addEventListener('message', told);
+      worker.addEventListener('error', () => { worker = undefined; panel.classList.remove('busy'); note.textContent = 'The network did not load. Please try again.'; });
       note.textContent = 'Getting the network (3 MB) …';
     } else note.textContent = 'Looking …';
     panel.classList.add('busy');
